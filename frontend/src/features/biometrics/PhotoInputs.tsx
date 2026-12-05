@@ -21,7 +21,6 @@ export function toBase64(file: File): Promise<string> {
 
 export function PhotoPicker({ photo, onSelect }: { photo?: File; onSelect: (file?: File) => void }) {
   const fileInput = useRef<HTMLInputElement>(null);
-  const cameraInput = useRef<HTMLInputElement>(null);
 
   function choose(event: ChangeEvent<HTMLInputElement>) {
     const file = event.currentTarget.files?.[0];
@@ -32,11 +31,8 @@ export function PhotoPicker({ photo, onSelect }: { photo?: File; onSelect: (file
   return <div className="face-picker">
     <input hidden ref={fileInput} type="file" aria-label="Selecionar foto"
       accept="image/jpeg,image/png" onChange={choose} />
-    <input hidden ref={cameraInput} type="file" aria-label="Tirar foto no celular"
-      accept="image/*" capture="user" onChange={choose} />
     <div className="directory-actions">
-      <Button variant="secondary" onClick={() => fileInput.current?.click()}>Escolher arquivo</Button>
-      <Button variant="secondary" onClick={() => cameraInput.current?.click()}>Tirar foto</Button>
+      <Button variant="secondary" onClick={() => fileInput.current?.click()}>Escolher foto</Button>
       {photo && <Button variant="secondary" onClick={() => onSelect()}>Remover seleção</Button>}
     </div>
     {photo && <SelectedPhoto file={photo} />}
@@ -56,7 +52,7 @@ function SelectedPhoto({ file }: { file: File }) {
     };
   }, [file]);
   return <figure className="face-preview">
-    {typeof URL.createObjectURL === "function" && <img ref={preview} alt="Prévia da foto selecionada" />}
     <figcaption role="status">Foto selecionada para envio · {file.name}</figcaption>
+    {typeof URL.createObjectURL === "function" && <img ref={preview} alt="Prévia da foto selecionada" />}
   </figure>;
 }

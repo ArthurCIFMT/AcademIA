@@ -4,7 +4,7 @@ import { ApiError, requestApi } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { money } from "../billing/format";
 import { ClientBiometrics } from "../biometrics/ClientBiometrics";
-import { listClients, type ClientSummary } from "../clients/api";
+import type { ClientSummary } from "../clients/api";
 import { DirectoryPager, DirectoryTag } from "../clients/directory-ui";
 import {
   listActivePlans, listManagedPlans, listMemberships, registerMembership, savePlan,
@@ -243,8 +243,8 @@ function LatestPurchase({ clientId }: { clientId: string }) {
   </div>;
 }
 
-export function ClientMemberships({ client, csrf, showCheckout = false }: {
-  client: ClientSummary; csrf: string; showCheckout?: boolean;
+export function ClientMemberships({ client, csrf }: {
+  client: ClientSummary; csrf: string;
 }) {
   const load = useCallback((page: number, signal: AbortSignal) =>
     listMemberships(client.id, page, signal), [client.id]);
@@ -257,7 +257,7 @@ export function ClientMemberships({ client, csrf, showCheckout = false }: {
   const latestEnd = firstPage?.itens[0]?.fim;
   return <>
     <h3>Matrículas de {client.nome}</h3>
-    {showCheckout && <LatestPurchase clientId={client.id} />}
+    <LatestPurchase clientId={client.id} />
     <ClientBiometrics key={client.id} clientId={client.id} csrf={csrf} refreshKey={refreshKey}
       onConfirmation={setConfirmed} />
     {notice && <p role="status">{notice}</p>}
@@ -278,38 +278,4 @@ export function ClientMemberships({ client, csrf, showCheckout = false }: {
     </ul>}</PageResult>
     <Button variant="secondary" onClick={() => history.reload(1)}>Atualizar histórico</Button>
   </>;
-}
-
-export function MembershipsPage({ csrf }: { csrf: string }) {
-  const [term, setTerm] = useState("");
-  const [client, setClient] = useState<ClientSummary>();
-  const load = useCallback((page: number, signal: AbortSignal) => listClients(term, page, signal), [term]);
-  const clients = usePage(load);
-  return <section className="directory" aria-labelledby="memberships-title">
-    <h2 id="memberships-title">Matrículas</h2>
-    {client ? <>
-      <Button variant="secondary" onClick={() => setClient(undefined)}>Trocar cliente</Button>
-      <ClientMemberships key={client.id} client={client} csrf={csrf} />
-    </> : <>
-      <form className="directory-form" onSubmit={event => {
-        event.preventDefault();
-        setTerm(String(new FormData(event.currentTarget).get("busca")).trim());
-        clients.reload(1);
-      }}>
-        <label>Buscar cliente <input type="search" name="busca" defaultValue={term} maxLength={120} /></label>
-        <Button type="submit">Buscar</Button>
-      </form>
-      <PageResult result={clients} labels={{
-        loading: "Carregando clientes…", error: "Não foi possível consultar os clientes.",
-        empty: "Nenhum cliente encontrado.", pager: "Páginas de clientes",
-      }}>{items => <ul className="directory-cards" aria-label="Clientes">
-        {items.map(item => <li className="directory-card" key={item.id}>
-          <h3>{item.nome}</h3>
-          <p className="directory-meta">{item.email}</p>
-          <Button variant="secondary" onClick={() => setClient(item)}
-            aria-label={"Ver matrículas de " + item.nome}>Ver matrículas</Button>
-        </li>)}
-      </ul>}</PageResult>
-    </>}
-  </section>;
 }

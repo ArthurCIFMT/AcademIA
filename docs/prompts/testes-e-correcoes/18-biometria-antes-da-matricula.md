@@ -7,8 +7,8 @@ Trata a falha de imagem e a mudança de ordem nos itens M08–M09.
 ## Tarefa e referências
 
 Em **Atendimento → Clientes e convites → Matrícula e acesso**, permita confirmar
-a foto de referência do cliente antes de efetivar a matrícula. Apresente
-seleção por arquivo e captura por câmera como alternativas de um mesmo campo.
+a foto de referência do cliente antes de efetivar a matrícula. Use um único
+seletor de foto do dispositivo e mostre a imagem antes de enviar.
 Mantenha a **nova captura para reconhecimento** na área de entrada e saída.
 Leia [AGENTS.md](../../../AGENTS.md), [SPEC](../../../SPEC.md), o
 [contrato operacional](../00-contrato-operacional.md),
@@ -24,8 +24,9 @@ Este cartão muda a regra anterior de cadastrar a referência depois da matrícu
 ## Escopo e restrições
 
 - `frontend/src/features/{biometrics,memberships,clients}/`, nos componentes
-  relacionados. Use um componente por imagem, com duas opções de origem,
-  nome, prévia proporcional, envio e resultado. Ajuste mensagens para foto
+  relacionados, e `frontend/src/app/AppRoutes.tsx` para encaminhar a rota
+  anterior de matrículas à lista de clientes. Mostre nome e prévia proporcional,
+  envio e resultado. Ajuste mensagens para foto
   selecionada, enviando, confirmada, rejeitada e serviço indisponível. Preserve
   o arquivo selecionado em falha recuperável durante a jornada.
 - `backend/app/modules/memberships/` e `backend/app/modules/access/biometrics/`
@@ -42,7 +43,7 @@ Este cartão muda a regra anterior de cadastrar a referência depois da matrícu
 
 | Cenário | Resultado esperado |
 |---|---|
-| Foto por câmera ou arquivo | As duas opções alimentam uma única seleção, com prévia legível no computador e no celular. O envio só mostra confirmação após a resposta da API e a referência continua confirmada depois de recarregar. Cancelar a seleção ou receber erro de formato, tamanho ou rosto produz estado claro. |
+| Seletor de foto | Há um único local para cadastrar a referência e um único seletor, que mostra o nome do arquivo e a imagem legível no computador e no celular. O envio só mostra confirmação após a resposta da API e a referência continua confirmada depois de recarregar. Cancelar a seleção ou receber erro de formato, tamanho ou rosto produz estado claro. |
 | Primeira matrícula | O atendente confirma a referência do cliente elegível ainda sem matrícula. Após essa confirmação, registra a matrícula no plano ativo. O backend rejeita a criação sem referência confirmada, inclusive por chamada direta à API. |
 | Falha ou indisponibilidade | Rejeição, pendência ou falha do CompreFace ao cadastrar a primeira referência impede efetivar a matrícula. Retomar a operação não duplica foto nem matrícula. Uma substituição malsucedida preserva a referência válida anterior. |
 | Renovação e cadastros antigos | Renova com referência válida já registrada. Matrículas anteriores sem foto e seus históricos continuam consultáveis, com pendência de regularização visível. Uma nova matrícula ou renovação desse cliente exige regularizar a referência. |

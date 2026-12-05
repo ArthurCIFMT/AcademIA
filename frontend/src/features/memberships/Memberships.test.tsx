@@ -65,12 +65,15 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   const writes: Record<string, unknown>[] = [];
   let entries: Membership[] = [];
   let reference = false;
+  const client = {
+    id: "cliente-teste", nome: "Cliente de exemplo", email: "cliente@example.test",
+    ativo: true, estado_conta: "CONVIDADO", idade: 32, revisao: 1,
+  };
   const mockFetch = vi.fn(async (url: string, options: RequestInit) => {
     if (url.endsWith("/auth/session")) return session("ATENDENTE");
-    if (url.startsWith("/api/v1/clientes?")) return page([{
-      id: "cliente-teste", nome: "Cliente de exemplo", email: "cliente@example.test",
-      ativo: true, estado_conta: "CONVIDADO", idade: 32, revisao: 1,
-    }]);
+    if (url.startsWith("/api/v1/clientes?")) return page([client]);
+    if (url === "/api/v1/clientes/" + client.id) return Response.json(client);
+    if (url.endsWith("/ultima-compra-simulada")) return Response.json(null);
     if (url.startsWith("/api/v1/atendimento/planos?")) return page([plan]);
     if (url.startsWith(historyPath + "?")) return page(entries);
     if (url.endsWith("/biometria")) {
@@ -94,7 +97,7 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   });
   vi.stubGlobal("fetch", mockFetch);
   mount(paths.attendant);
-  fireEvent.click(await screen.findByRole("button", { name: "Ver matrículas de Cliente de exemplo" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Matrícula e acesso de Cliente de exemplo" }));
   const selection = await screen.findByLabelText("Plano");
   expect((selection as HTMLSelectElement).matches(":disabled")).toBe(true);
   expect(writes).toHaveLength(0);

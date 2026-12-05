@@ -790,8 +790,8 @@ Permitir que o atendente autorizado confirme a referência facial do cliente
 elegível antes da primeira matrícula, sem exigir pagamento.
 
 - CA-22.1: cliente habilitado pode ter referência mesmo antes da matrícula.
-  Arquivo e câmera alimentam a mesma prévia e o cadastro só é confirmado
-  após validação de exatamente um rosto pelo provedor.
+  Em Matrícula e acesso, um único seletor de foto mostra o arquivo e sua imagem
+  antes de enviar. O cadastro só é confirmado após validação de um único rosto.
 - CA-22.2: nova referência substitui a anterior conforme política definida.
 - CA-22.3: somente funcionário autorizado altera a referência.
 - CA-22.4: Falha externa na substituição é registrada sem declarar troca concluída ou perder silenciosamente a referência anterior; troca concluída descarta o exemplo antigo e mantém uma referência ativa com autor/data auditáveis.
@@ -13186,9 +13186,10 @@ para proteger os campos do histórico.
 
 Fonte versionada: [docs/arquitetura/biometria.md](docs/arquitetura/biometria.md).
 
-O cadastro mostra o nome e a prévia local da foto selecionada por arquivo
-ou câmera em um único campo, o estado
-de envio e a confirmação da referência. A consulta exibe a data registrada
+O cadastro fica em **Clientes e convites → Matrícula e acesso**. O botão
+**Escolher foto** abre um único seletor do dispositivo. A interface mostra a
+imagem e o nome do arquivo antes do envio, depois o estado da confirmação.
+A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de
 comunicação durante o envio exibe o aviso de serviço indisponível.
@@ -20809,7 +20810,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/autorizacao-acesso.md` | `941024e9506a7a88989341df936c1f58ff8ec7d09d0e0cbdb85d7bd1de7bd40f` |
 | `docs/arquitetura/autorizacao.md` | `ecc640ca56100298a626e00eda9e1be020812bd70b27a1c854c1e7700c1ff7fe` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
-| `docs/arquitetura/biometria.md` | `6877d368393d840b7aabccb275875e9e24fb9e317f0f9083d55e4784cc2e0817` |
+| `docs/arquitetura/biometria.md` | `f8408d718acd701dcd3b0aa0a8865bb4fffc25b259189118e3e7d2dce0bc1d39` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
 | `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |
@@ -20886,7 +20887,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `70742937a3858945af6d5e360dca3fd343a340f696bb75b6882d19af0bc3ff43` |
+| `docs/requisitos/requisitos-funcionais.md` | `1b3d0bba390de82bd4e30014fc670974dcc43f7444cb31d5a842614578c57c9c` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

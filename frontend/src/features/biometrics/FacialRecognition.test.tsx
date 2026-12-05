@@ -27,7 +27,8 @@ test("envia somente captura, direção e evento e apresenta identificação sem 
   });
   vi.stubGlobal("fetch", mock);
   render(<FacialRecognition csrf="csrf-demo" />);
-  expect(screen.getByLabelText("Tirar foto no celular").getAttribute("capture")).toBe("user");
+  expect(screen.getAllByRole("button", { name: "Escolher foto" })).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: "Tirar foto" })).toBeNull();
   fireEvent.change(screen.getByLabelText("Direção"), { target: { value: "SAIDA" } });
   selectPhoto();
   fireEvent.click(screen.getByRole("button", { name: "Identificar cliente" }));

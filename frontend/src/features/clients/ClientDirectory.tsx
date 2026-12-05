@@ -232,7 +232,7 @@ export function ClientDirectory({
             </Link>}
           </div>}
           {form && membershipTab ? <>
-            <ClientMemberships key={form.id} client={form} csrf={session.csrf_token} showCheckout />
+            <ClientMemberships key={form.id} client={form} csrf={session.csrf_token} />
             <Button variant="secondary" onClick={() => openForm(undefined)}>Voltar à lista</Button>
           </> : <>
           <form key={form ? form.id + "/" + form.revisao : "new"} className="directory-form" onSubmit={save}>

@@ -2339,3 +2339,8 @@ designação existente e é compatível com o iniciador local.
   confirmação após recarga, matrícula e passagem.
 - Ruff, mypy, lint, tipos e build passaram. O iniciador local manteve a
   compatibilidade e a verificação do banco local passou. Sem nova migration.
+
+No ajuste do seletor, o Edge abriu apenas um seletor e exibiu a imagem sintética
+decodificada antes do envio, em larguras de desktop e de 375 px. A jornada manteve
+a confirmação após recarga e a matrícula. A suíte completa do frontend passou
+com 166 testes, incluindo o encaminhamento da rota antiga de matrículas.

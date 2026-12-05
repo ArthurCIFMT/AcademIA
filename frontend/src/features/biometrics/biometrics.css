@@ -26,9 +26,11 @@
 
 .face-preview img {
   display: block;
-  width: min(100%, 12rem);
-  max-height: 12rem;
+  width: auto;
+  max-width: min(100%, 18rem);
+  max-height: 16rem;
   height: auto;
   object-fit: contain;
-  margin-block-end: var(--ac-space-2);
+  margin-block-start: var(--ac-space-2);
+  border-radius: var(--ac-radius-control);
 }

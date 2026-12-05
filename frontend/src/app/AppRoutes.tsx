@@ -11,7 +11,7 @@ import { AdminClassSchedule, PublicClassSchedule } from "../features/classes/Cla
 import { AdminBilling, ClientBilling } from "../features/billing/Billing";
 import { Checkout } from "../features/checkout/Checkout";
 import { FacialRecognition } from "../features/biometrics/FacialRecognition";
-import { MembershipsPage, PlansPage } from "../features/memberships/Memberships";
+import { PlansPage } from "../features/memberships/Memberships";
 import { EquipmentCatalogPage, EquipmentInventoryPage } from "../features/equipment/EquipmentPages";
 import { TrainingQueuePage, TrainingReviewPage } from "../features/training-review/TrainingReview";
 import { CorpusPage } from "../features/corpus/CorpusPage";
@@ -37,7 +37,6 @@ function SessionBoundary() {
   const isEquipmentAdmin = useMatch(paths.equipment) !== null;
   const isClassesAdmin = useMatch(paths.adminClasses) !== null;
   const isPlans = useMatch(paths.adminPlans) !== null;
-  const isMemberships = useMatch(paths.attendantMemberships) !== null;
   const isFacialRecognition = useMatch(paths.attendantRecognition) !== null;
   const isAdminExercises = useMatch(paths.adminExercises) !== null;
   const isInstructorExercises = useMatch(paths.instructorExercises) !== null;
@@ -47,7 +46,7 @@ function SessionBoundary() {
   const isCorpus = useMatch("/area/administracao/corpus") !== null || isTechnicalCorpus;
   const isAIGeneration = useMatch(paths.clientGeneration) !== null;
   const isChat = useMatch(paths.clientAssistant) !== null;
-  const session = useSession(isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin || isPlans || isMemberships || isFacialRecognition || isAdminExercises || isInstructorExercises || isWorkoutEditor || isTrainingReview);
+  const session = useSession(isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin || isPlans || isFacialRecognition || isAdminExercises || isInstructorExercises || isWorkoutEditor || isTrainingReview);
   const { state } = session;
 
   if (state.status === "checking") return <PublicFrame><StatusMessage state="loading" title="Verificando sessão…" /></PublicFrame>;
@@ -96,7 +95,7 @@ function AccessDenied() {
 
 type Feature = "assistant" | "staff" | "clients" | "assignments" | "my-assignments"
   | "onboarding" | "assessments" | "equipment" | "exercises" | "training-editor" | "training-review"
-  | "training-queue" | "my-training" | "corpus" | "admin-classes" | "client-classes" | "admin-plans" | "memberships" | "facial-recognition"
+  | "training-queue" | "my-training" | "corpus" | "admin-classes" | "client-classes" | "admin-plans" | "facial-recognition"
   | "own-attendance" | "staff-attendance" | "occupancy" | "manual-payments" | "admin-billing" | "client-billing" | "client-checkout"
   | "client-equipment" | "own-profile";
 
@@ -113,7 +112,6 @@ function AreaContent({ feature, role, session, retrySession }: {
     case "admin-classes": return <AdminClassSchedule key={userId} csrf={csrf} />;
     case "client-classes": return <PublicClassSchedule inClientArea />;
     case "admin-plans": return <PlansPage key={userId} csrf={csrf} />;
-    case "memberships": return <MembershipsPage key={userId} csrf={csrf} />;
     case "facial-recognition": return <FacialRecognition key={userId} csrf={csrf} />;
     case "exercises": return <ExerciseCatalog key={userId} csrf={csrf} />;
     case "onboarding": return <OwnOnboardingPage key={userId} csrf={csrf} />;
@@ -228,7 +226,7 @@ export function AppRoutes() {
         <Route path={paths.adminClasses} element={<AreaPage requiredRole="ADMINISTRADOR" feature="admin-classes" />} />
         <Route path={paths.adminPlans} element={<AreaPage requiredRole="ADMINISTRADOR" feature="admin-plans" />} />
         <Route path={paths.attendantRecognition} element={<AreaPage requiredRole="ATENDENTE" feature="facial-recognition" />} />
-        <Route path={paths.attendantMemberships} element={<AreaPage requiredRole="ATENDENTE" feature="memberships" />} />
+        <Route path={paths.attendantMemberships} element={<Navigate to={paths.attendantClients} replace />} />
         <Route path={paths.staff} element={<AreaPage requiredRole="ADMINISTRADOR" feature="staff" />} />
         <Route path={paths.adminClients} element={<AreaPage requiredRole="ADMINISTRADOR" feature="clients" />} />
         <Route path={paths.adminClients + "/:clientId/cobrancas"}

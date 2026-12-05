@@ -1,8 +1,9 @@
 # Referência facial — ACS-01
 
-O cadastro mostra o nome e a prévia local da foto selecionada por arquivo
-ou câmera em um único campo, o estado
-de envio e a confirmação da referência. A consulta exibe a data registrada
+O cadastro fica em **Clientes e convites → Matrícula e acesso**. O botão
+**Escolher foto** abre um único seletor do dispositivo. A interface mostra a
+imagem e o nome do arquivo antes do envio, depois o estado da confirmação.
+A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de
 comunicação durante o envio exibe o aviso de serviço indisponível.

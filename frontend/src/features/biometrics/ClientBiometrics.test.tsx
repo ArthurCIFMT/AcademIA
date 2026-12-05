@@ -30,16 +30,24 @@ test("envia a foto por JSON e exibe somente o estado da referência", async () =
   });
   vi.stubGlobal("fetch", fetchMock);
   render(<ClientBiometrics clientId="aluno-teste" csrf="csrf" />);
-  const camera = await screen.findByLabelText("Tirar foto no celular");
-  expect(camera.getAttribute("capture")).toBe("user");
-  fireEvent.change(screen.getByLabelText("Selecionar foto"), {
-    target: { files: [new File(["foto"], "teste.jpg", { type: "image/jpeg" })] },
+  const createObjectURL = vi.fn(() => "blob:preview");
+  const revokeObjectURL = vi.fn();
+  vi.stubGlobal("URL", class extends URL {
+    static createObjectURL = createObjectURL;
+    static revokeObjectURL = revokeObjectURL;
   });
+  expect(await screen.findAllByRole("button", { name: "Escolher foto" })).toHaveLength(1);
+  expect(screen.queryByRole("button", { name: "Tirar foto" })).toBeNull();
+  const file = new File(["foto"], "teste.jpg", { type: "image/jpeg" });
+  fireEvent.change(screen.getByLabelText("Selecionar foto"), { target: { files: [file] } });
   expect(screen.getByText("Foto selecionada para envio · teste.jpg")).toBeTruthy();
+  expect(screen.getByRole("img", { name: "Prévia da foto selecionada" }).getAttribute("src")).toBe("blob:preview");
+  expect(createObjectURL).toHaveBeenCalledWith(file);
   fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));
   expect(await screen.findByText("Foto enviada. Referência facial cadastrada.")).toBeTruthy();
   expect(screen.queryByText(/Foto selecionada para envio/)).toBeNull();
   expect(screen.queryByRole("img")).toBeNull();
+  expect(revokeObjectURL).toHaveBeenCalledWith("blob:preview");
 });
 
 test("retoma troca pendente sem reenviar a imagem", async () => {
@@ -57,12 +65,12 @@ test("retoma troca pendente sem reenviar a imagem", async () => {
   expect(screen.getByRole("button", { name: "Substituir foto" })).toBeTruthy();
 });
 
-test("retém a foto da câmera após falha recuperável do provedor", async () => {
+test("retém a foto selecionada após falha recuperável do provedor", async () => {
   const fetchMock = vi.fn(async (_url: string, options: RequestInit) =>
     options.method === "POST" ? new Response(null, { status: 503 }) : Response.json(ready));
   vi.stubGlobal("fetch", fetchMock);
   render(<ClientBiometrics clientId="aluno-teste" csrf="csrf" />);
-  fireEvent.change(await screen.findByLabelText("Tirar foto no celular"), {
+  fireEvent.change(await screen.findByLabelText("Selecionar foto"), {
     target: { files: [new File(["foto"], "captura.jpg", { type: "image/jpeg" })] },
   });
   fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));

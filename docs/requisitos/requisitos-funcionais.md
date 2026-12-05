@@ -328,8 +328,8 @@ Permitir que o atendente autorizado confirme a referência facial do cliente
 elegível antes da primeira matrícula, sem exigir pagamento.
 
 - CA-22.1: cliente habilitado pode ter referência mesmo antes da matrícula.
-  Arquivo e câmera alimentam a mesma prévia e o cadastro só é confirmado
-  após validação de exatamente um rosto pelo provedor.
+  Em Matrícula e acesso, um único seletor de foto mostra o arquivo e sua imagem
+  antes de enviar. O cadastro só é confirmado após validação de um único rosto.
 - CA-22.2: nova referência substitui a anterior conforme política definida.
 - CA-22.3: somente funcionário autorizado altera a referência.
 - CA-22.4: Falha externa na substituição é registrada sem declarar troca concluída ou perder silenciosamente a referência anterior; troca concluída descarta o exemplo antigo e mantém uma referência ativa com autor/data auditáveis.
