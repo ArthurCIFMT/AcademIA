@@ -57,8 +57,8 @@ designação de instrutor, versionamento, IA/RAG e controle de acesso.
 - `EXERCICIO` não armazena séries/carga específicas de prescrição.
 - Validação técnica, publicação e parecer profissional por versão são dimensões
   independentes; consulta/chat não dependem de aceite.
-- Matrícula pelo atendente independe de pagamento e precede cadastro facial;
-  eventual vínculo financeiro é opcional.
+- Matrícula e renovação pelo atendente exigem referência facial confirmada.
+  Eventual vínculo financeiro é opcional.
 - Referência facial externa, nova captura e comando/passagem simulada são distinguíveis.
 - Reconhecimento externo e decisão de acesso são registros separados.
 - Cobrança pode possuir múltiplas tentativas de pagamento.

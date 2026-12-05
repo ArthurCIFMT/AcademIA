@@ -81,9 +81,10 @@ permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consu
   conflito e falha técnica têm encerramentos distintos e não contornam bloqueios.
 - Regras críticas e numéricas são validadas por código, não somente por LLM/RAG.
 - Reconhecimento facial por API real é separado da autorização e da catraca fictícia.
-- Matrícula pelo atendente, sem pagamento obrigatório → foto de referência → nova
-  captura facial → decisão → simulador externo. Financeiro continua tardio e não
-  bloqueia matrícula nem acesso acadêmico com matrícula válida.
+- Referência confirmada pelo atendente em **Matrícula e acesso**, com um seletor
+  e prévia → matrícula ou renovação sem pagamento obrigatório → nova foto em
+  **Reconhecimento facial** → decisão → simulador externo. Financeiro continua
+  tardio e não bloqueia matrícula nem acesso acadêmico com matrícula válida.
 - Consulte `docs/arquitetura/fluxos-atualizados.md` para os contratos e estados.
 - A instalação é local. Docker fica restrito à instância dedicada do CompreFace.
 - O financeiro usa simulação local e registros didáticos, sem gateway.

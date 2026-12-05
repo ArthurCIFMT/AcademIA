@@ -6,7 +6,7 @@ Ao reusar o cartão, execute primeiro a verificação focal. A correção fica l
 
 ## Tarefa
 
-Exibir ao titular uma miniatura associada ao cadastro facial confirmado na matrícula. Separar a imagem para exibição da referência técnica e das capturas de chegada.
+Exibir ao titular a miniatura da referência facial ativa. **Meu perfil** apresenta a foto cadastrada em **Matrícula e acesso** e somente o atendente autorizado gerencia a referência nessa ficha.
 
 ## Escopo permitido
 

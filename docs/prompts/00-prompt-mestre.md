@@ -207,11 +207,16 @@ Falha/timeout não muda vigente; dados de clientes diferentes nunca se misturam.
 
 ### 7.5 Biometria, matrícula e catraca
 
-Atendente matricula sem pagamento obrigatório → captura e
-cadastro da foto de referência → nova captura facial → API real de reconhecimento →
+Atendente confirma a foto de referência → registra ou renova a matrícula sem
+pagamento obrigatório → nova foto para identificação → API real de reconhecimento →
 identidade resolvida pelo backend → decisão por conta, matrícula, validade,
 modalidade e limites → comando autenticado à API externa fictícia de catraca →
 confirmação de passagem simulada → frequência/lotação.
+
+O cadastro da referência ocorre em **Atendimento → Clientes e convites →
+Matrícula e acesso**, com um único seletor **Escolher foto**. Mostre a imagem
+e o nome do arquivo antes de enviar. A foto de chegada é usada em
+**Reconhecimento facial** para identificar o cliente.
 
 Reconhecimento é real; apenas o equipamento físico é substituído por um serviço
 fictício. Usar o contrato e a instância local do CompreFace definidos em GATE-08.
@@ -423,8 +428,9 @@ Planeje testes durante cada entrega, não apenas no encerramento:
 
 Inclua usuários distintos, instrutor não designado, duplicidade, concorrência,
 mudança de onboarding durante geração/revisão e falha de provedor/aviso.
-Na extensão de acesso, teste matrícula sem pagamento → referência → nova captura
-com provedor facial real → decisão → API fictícia → passagem simulada idempotente.
+Na extensão de acesso, teste seletor único com prévia da imagem, confirmação da
+referência → matrícula sem pagamento → nova foto com provedor facial real →
+decisão → API fictícia → passagem simulada idempotente.
 IA requer casos sintéticos rotulados e políticas/fontes aceitas.
 Diferencie doubles de unitários, teste real de integração e avaliação do modelo.
 JSON válido não demonstra qualidade do treino ou da triagem resumida; teste com mock não comprova

@@ -6,7 +6,7 @@ Ao reusar o cartão, execute primeiro a verificação focal. A correção fica l
 
 ## Tarefa
 
-Reunir matrícula, consulta da compra simulada e cadastro facial em **Atendimento → Clientes → Matrícula e acesso**, mantendo a pessoa selecionada ao alternar as ações.
+Reunir matrícula, consulta da compra simulada e cadastro facial em **Atendimento → Clientes e convites → Matrícula e acesso**, mantendo a pessoa selecionada ao alternar as ações. Use essa ficha como único local de cadastro facial, com um seletor que mostra a imagem e o nome do arquivo. A rota antiga de matrículas encaminha para **Clientes e convites**.
 
 ## Escopo permitido
 

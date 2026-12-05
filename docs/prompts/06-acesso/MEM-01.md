@@ -46,7 +46,10 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 - Ausência de pagamento e estados pendente/recusado não impedem matrícula manual.
 - O [Cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md)
   aplica a referência facial confirmada como pré-condição de inscrição ou
-  renovação, após integrar ACS-01. O histórico anterior continua consultável.
+  renovação, após integrar ACS-01. O cadastro da foto fica na ficha do cliente,
+  em **Matrícula e acesso**, por um único seletor com prévia da imagem. A rota
+  antiga de matrículas encaminha para a lista de clientes. O histórico
+  anterior continua consultável.
 - Cliente errado ou funcionário sem permissão impede matrícula; cliente não se
   matricula sozinho. Validade e regras do plano continuam obrigatórias.
 

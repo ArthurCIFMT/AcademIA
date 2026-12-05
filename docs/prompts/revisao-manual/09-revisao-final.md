@@ -16,7 +16,7 @@ Conferir as correções entregues e produzir evidência suficiente para a regres
 
 1. Confira destino direto, celular, retorno, recarga, links antigos, seção ativa e teclado nos quatro papéis e em conta acumulada.
 2. Confira dados próprios, endereço opcional para cadastros antigos, persistência da edição e permissão exclusiva do titular.
-3. Confira seleção e confirmação da foto, preservação da referência em falha, miniatura privada, substituição e reconhecimento com CompreFace real. Identifique os ensaios que usaram dublês.
+3. Confira o seletor único e a imagem visível antes de enviar, confirmação da foto antes da matrícula, preservação da referência em falha, miniatura privada, substituição e reconhecimento com CompreFace real. Identifique os ensaios que usaram dublês.
 4. Confira continuidade da seleção do cliente, matrícula com ou sem pagamento, biometria pendente, contingência auditada e frequência após passagem simulada.
 5. Confira idade derivada e snapshot histórico, dúvida complementar, dúvida essencial, bloqueio grave, preservação de chat/ficha e erro técnico controlado.
 
@@ -33,7 +33,7 @@ Selecione as linhas atingidas pela revisão. Os comandos focais estão nos cart�
 | Cenário | Comando ou cartão | Resultado esperado |
 |---|---|---|
 | Navegação e perfil | FE dos cartões 02 e 03, E2E-08 e inspeção com quatro papéis | Destino correto, teclado, recarga e endereço privado |
-| Biometria e matrícula | BE/INT dos cartões 04, 05, 08 e 11, e Edge de acesso | Foto confirmada, matrícula independente do pagamento e frequência só após passagem |
+| Biometria e matrícula | BE/INT dos cartões 04, 05, 08, 11 e 18, e Edge de acesso | Seletor único com imagem visível, foto confirmada antes da matrícula, independência do pagamento e frequência só após passagem |
 | Onboarding e triagem | BE/INT dos cartões 06 e 07, E2E-01, E2E-03 e E2E-04 | Idade atual e congelada, pendência específica e bloqueio grave |
 | Schema e documentos | Cartão 10 e verificações abaixo | Ida e volta com head correto, sem divergência de metadados, e links válidos |
 

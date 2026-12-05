@@ -28,8 +28,10 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 
 ## Implementação e entregáveis
 
-1. Capturar nova imagem e enviá-la pelo backend ao reconhecimento CompreFace
-   (POST /api/v1/recognition/recognize); resolver subject no vínculo local.
+1. Em **Reconhecimento facial**, selecionar uma nova imagem com um único
+   seletor que exibe a imagem e o nome do arquivo. O backend envia a foto ao
+   CompreFace (POST /api/v1/recognition/recognize) e resolve o subject no
+   vínculo local. A ação consulta a identidade para entrada ou saída.
 2. Definir JSON normalizado: evento, origem, identidade, pontuação de correspondência,
    instante e direção. Separar score de identificação, detecção e qualidade da foto.
 3. Autenticar origem, validar payload/replays e persistir recebimento idempotente.

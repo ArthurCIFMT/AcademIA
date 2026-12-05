@@ -24,7 +24,7 @@ Deixe a reorganização da ficha do cliente para 05 e a foto no perfil para 08. 
 
 Depende de 01. Leia RF-20/21/22/36/37, RN-06–RN-10, ACS-01/02 e GATE-08. A interface limpa o seletor ao ler a foto e deve comunicar que conseguiu selecionar o arquivo. Verifique a resposta real da API e a prontidão do CompreFace dedicado em loopback. Diferencie CompreFace configurado de serviço pronto.
 
-Mostre nome e, se apropriado, uma prévia local temporária antes do envio. Use estados claros para seleção, envio, cadastro confirmado e erro. Trate rejeição por tipo, tamanho, dimensões, ausência de rosto e falha do provedor. Após o cadastro, confirme o estado da referência e a data após recarga. Nova captura para reconhecimento é uma ação própria. Um resultado positivo inicia a autorização de acesso existente. Preserve idempotência, troca de referência e confirmação manual auditada.
+Mostre o nome do arquivo e a imagem em uma prévia local antes do envio pelo seletor único. Use estados claros para seleção, envio, cadastro confirmado e erro. Trate rejeição por tipo, tamanho, dimensões, ausência de rosto e falha do provedor. Após o cadastro, confirme o estado da referência e a data após recarga. Nova captura para reconhecimento é uma ação própria. Um resultado positivo inicia a autorização de acesso existente. Preserve idempotência, troca de referência e confirmação manual auditada.
 
 ## Critérios de aceite
 
