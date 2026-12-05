@@ -383,10 +383,10 @@ Permitir consulta autorizada da situação financeira já registrada.
   situação; ausência de cobrança retorna estado vazio, não dados de terceiro.
 - CA-27.3: cliente não consulta cobrança de terceiro.
 
-### RF-31 — Simular compra de plano e matricular cliente pelo atendente
+### RF-31 — Registrar pagamento de plano e matricular cliente pelo atendente
 
-Permitir simulação local de compra de plano e matrícula independente pelo
-atendente. A simulação não movimenta dinheiro nem coleta credenciais financeiras.
+Permitir ao atendente registrar um pagamento de plano na ficha do cliente e
+matricular ou renovar de forma independente. Os registros são acadêmicos.
 
 - CA-31.1: atendente autorizado cria ou renova matrícula sem exigir pagamento
   confirmado, comprovante ou existência do módulo financeiro.
@@ -398,10 +398,16 @@ atendente. A simulação não movimenta dinheiro nem coleta credenciais financei
   financeira ou falha da simulação não bloqueiam a ação do atendente.
 - CA-31.6: matrícula manual registra responsável, início, término e plano ativo;
   falta de pagamento não invalida automaticamente uma matrícula vigente.
-- CA-31.7: Em FIN-02, cliente autenticado escolhe plano ativo e inicia uma compra simulada vinculada ao próprio cliente/plano, com valor e identificador local. Plano inativo não origina nova compra simulada.
-- CA-31.8: O simulador local grava resultado confirmado, pendente ou recusado no backend. Repetir a mesma operação não duplica recebimento nem regride estado final. A interface identifica a simulação e não solicita cartão, chave Pix ou dados bancários.
+- CA-31.7: Em **Matrícula e acesso**, o atendente registra o recebimento e
+  recebe comprovante local com plano, cliente, valor, data e responsável.
+  Plano inativo, cliente inelegível, valor não positivo ou data futura são recusados.
+- CA-31.8: O backend exige autorização e grava autoria na auditoria. Repetir
+  a mesma operação devolve o comprovante sem duplicar o pagamento. A interface
+  identifica o registro acadêmico e dispensa credenciais financeiras.
 - CA-31.9: Após compra, matrícula/renovação continua ação do atendente. Pagamento confirmado não cria matrícula, referência facial ou autorização sozinho; exceção acadêmica sem pagamento de CA-31.1 continua válida.
-- CA-31.10: atendente autorizado consulta a última compra simulada na ficha do cliente. A consulta disponibiliza o status da simulação sem condicionar matrícula ao pagamento.
+- CA-31.10: atendente autorizado consulta o último registro local na ficha e
+  o cliente consulta recibos próprios em **Minhas cobranças**. O formulário
+  antigo redireciona para a consulta e a API do cliente aceita apenas leitura.
 - CA-31.11: primeira matrícula e renovação exigem referência facial ativa
   para o cliente. Ausência de confirmação retorna 409. O histórico de
   matrículas anteriores permanece consultável e reenvio do mesmo registro

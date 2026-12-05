@@ -9,7 +9,6 @@ import { RequestRecoveryPage, ResetPasswordPage } from "../features/auth/Recover
 import { useSession, type SessionController } from "../features/auth/useSession";
 import { AdminClassSchedule, PublicClassSchedule } from "../features/classes/ClassSchedule";
 import { AdminBilling, ClientBilling } from "../features/billing/Billing";
-import { Checkout } from "../features/checkout/Checkout";
 import { FacialRecognition } from "../features/biometrics/FacialRecognition";
 import { PlansPage } from "../features/memberships/Memberships";
 import { EquipmentCatalogPage, EquipmentInventoryPage } from "../features/equipment/EquipmentPages";
@@ -96,7 +95,7 @@ function AccessDenied() {
 type Feature = "assistant" | "staff" | "clients" | "assignments" | "my-assignments"
   | "onboarding" | "assessments" | "equipment" | "exercises" | "training-editor" | "training-review"
   | "training-queue" | "my-training" | "corpus" | "admin-classes" | "client-classes" | "admin-plans" | "facial-recognition"
-  | "own-attendance" | "staff-attendance" | "occupancy" | "manual-payments" | "admin-billing" | "client-billing" | "client-checkout"
+  | "own-attendance" | "staff-attendance" | "occupancy" | "manual-payments" | "admin-billing" | "client-billing"
   | "client-equipment" | "own-profile";
 
 function AreaContent({ feature, role, session, retrySession }: {
@@ -125,8 +124,7 @@ function AreaContent({ feature, role, session, retrySession }: {
     case "assessments": return <AssessmentPage key={userId} csrf={csrf} />;
     case "my-assignments": return <div className="area-overview" key={userId}><MyAssignmentsPage csrf={csrf} /><PendingNotices /></div>;
     case "admin-billing": return <AdminBilling key={userId} clientsPath={paths.adminClients} csrf={csrf} />;
-    case "client-billing": return <ClientBilling key={userId} checkoutPath={paths.clientCheckout} />;
-    case "client-checkout": return <Checkout key={userId} csrf={csrf} billingPath={paths.clientBilling} />;
+    case "client-billing": return <ClientBilling key={userId} />;
     case "manual-payments": return <ManualPayments key={userId} back={paths.adminClients} csrf={csrf} />;
     case "own-attendance": return <Attendance key={userId} />;
     case "staff-attendance": {
@@ -247,7 +245,7 @@ export function AppRoutes() {
         <Route path={paths.clientClasses} element={<AreaPage requiredRole="CLIENTE" feature="client-classes" />} />
         <Route path={paths.clientEquipment} element={<AreaPage requiredRole="CLIENTE" feature="client-equipment" />} />
         <Route path={paths.clientBilling} element={<AreaPage requiredRole="CLIENTE" feature="client-billing" />} />
-        <Route path={paths.clientCheckout} element={<AreaPage requiredRole="CLIENTE" feature="client-checkout" />} />
+        <Route path={paths.clientCheckout} element={<Navigate to={paths.clientBilling} replace />} />
         <Route path={paths.clientAttendance} element={<AreaPage requiredRole="CLIENTE" feature="own-attendance" />} />
         {(["ATENDENTE", "ADMINISTRADOR"] as const).map(role =>
           <Route key={role} path={clientAttendanceBase(role) + "/:clientId"}

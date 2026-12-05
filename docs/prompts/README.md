@@ -54,7 +54,7 @@ instrutor e conferência técnica de corpus/casos pelo responsável permanecem.
 | GATE-06 | Serviços e comandos locais | Guia local aceito | FECHADO |
 | GATE-07 | Escopo e regras de reservas | RF complementar aceito ou dispensa | ABERTO |
 | GATE-08 | CompreFace confirmado; hospedagem/versão/contrato/ensaio, matrícula sem pagamento, simulador e alternativa manual | [Regras e ensaio real de prontidão](../arquitetura/preparacao-gate-08.md) | FECHADO |
-| GATE-09 | Financeiro simulado local, independente da matrícula | [RF-31](../requisitos/requisitos-funcionais.md#rf-31--simular-compra-de-plano-e-matricular-cliente-pelo-atendente) e FIN-02. Decisão do responsável para a entrega acadêmica | FECHADO |
+| GATE-09 | Financeiro simulado local, independente da matrícula | [RF-31](../requisitos/requisitos-funcionais.md#rf-31--registrar-pagamento-de-plano-e-matricular-cliente-pelo-atendente) e FIN-02. Decisão do responsável para a entrega acadêmica | FECHADO |
 | PG-01 | MVP funcionando localmente | TST-01 e evidências críticas aprovados | FECHADO |
 | PG-03 | Maioria dos módulos implementada antes da validação final da instalação local | PG-01 (inclui EQP-01), ACS-06, AUL-01 e [DSH-01 concluído](../testes/comandos.md#dsh-01--painel-administrativo) | FECHADO |
 | PG-02 | Módulos funcionais selecionados e infraestrutura aplicável concluídos ou dispensados; UX-09 concluído; exclui VAL-01–VAL-03 | [Escopo, qualidade visual e evidências](../arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02) | FECHADO |
@@ -423,6 +423,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](../testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](../testes/comandos.md#revisão-18--foto-antes-da-matrícula).
+
+Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](../testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
 
 ## Fronteira do MVP
 

@@ -63,8 +63,8 @@ Ausência de pagamento, pagamento pendente/recusado ou falha do serviço finance
 não impedem essa operação nem invalidam automaticamente uma matrícula vigente.
 
 O [registro de pagamentos manuais](pagamentos-manuais.md) do MEM-00 é opcional
-e didático. A compra simulada de FIN-02 atualiza a situação financeira sem
-matricular automaticamente ou introduzir bloqueio de acesso.
+e didático. Em FIN-02, o atendente registra o pagamento local do plano na ficha
+do cliente. A operação atualiza o financeiro; matrícula e acesso seguem seus fluxos.
 
 Conta ativa, matrícula válida e referência facial são estados diferentes. Um
 cadastro não significa autorização de entrada. Matrícula contém plano, validade,

@@ -185,7 +185,7 @@ complementares das pendências essenciais antes de chamar o LLM.
 | MOD-05 — Conhecimento | [Curadoria e versões](docs/arquitetura/corpus.md), [conexão vetorial](docs/arquitetura/banco-vetorial.md), [extração](docs/arquitetura/extracao-documental.md), [ingestão e recuperação semântica](docs/arquitetura/rag-semantico.md) | Curadoria, extração, indexação e recuperação semântica com E5 CPU entregues; avaliação inicial delimitada; quatro fontes com revisão técnica pendente; livro Nahas com política/seleção explícitas de quatro páginas válidas, sem declarar extração integral |
 | MOD-06 — Orquestrador/IA | [Triagem resumida, geração, chat e adaptação](docs/arquitetura/funcionamento-ia-rag.md) | Triagem, API de preparação, [orquestrador fixo e adaptador Groq](docs/arquitetura/orquestracao-ia.md) entregues com schemas e portas; [persistência/publicação IA e API próprias](docs/arquitetura/geracao-persistente.md) entregues; [interface de geração/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue; [chat/adaptação públicos](docs/arquitetura/chat-e-adaptacao.md) entregues com confirmação de snapshot e comparação de versões |
 | MOD-07 — Biometria/acesso | [Referência facial](docs/arquitetura/biometria.md) e [identificação](docs/arquitetura/reconhecimento-facial.md) | Cadastro, troca, identificação e [catraca fictícia](docs/instalacao/catraca-ficticia.md) entregues. [Motor de autorização e retorno](docs/arquitetura/autorizacao-acesso.md) implementados pelo ACS-03. [Confirmação manual](docs/arquitetura/confirmacao-manual.md) entregue pelo ACS-04. [Projeção de frequência e lotação](docs/arquitetura/frequencia-lotacao.md) entregue pelo ACS-05. ACS-06 entrega as consultas protegidas, telas de frequência e lotação e autorização na tela de reconhecimento |
-| MOD-08 — Matrícula/financeiro | [Planos e matrícula independente de pagamento](docs/arquitetura/matriculas.md) | MEM-01, MEM-00, FIN-01 e [compra simulada de plano](docs/arquitetura/compra-simulada.md) entregues. FIN-03 fornece a leitura dos agregados financeiros. |
+| MOD-08 — Matrícula/financeiro | [Planos e matrícula independente de pagamento](docs/arquitetura/matriculas.md) | MEM-01, MEM-00, FIN-01 e [registro de pagamento de plano no atendimento](docs/arquitetura/compra-simulada.md) entregues. FIN-03 fornece a leitura dos agregados financeiros. |
 | MOD-09 — Agenda | [Agenda por ocorrência](docs/arquitetura/agenda.md) | AUL-01 entregue. Reserva depende do GATE-07 |
 | MOD-10 — Equipamentos | [Inventário e disponibilidade](docs/arquitetura/equipamentos.md) | Entregue |
 | MOD-11 — Indicadores | [Painel administrativo](docs/arquitetura/painel-administrativo.md) | DSH-01 entrega clientes, matrículas, funcionários, frequência e lotação. FIN-03 mostra valores cobrados, recebidos e saldos simulados. |
@@ -845,10 +845,10 @@ Permitir consulta autorizada da situação financeira já registrada.
   situação; ausência de cobrança retorna estado vazio, não dados de terceiro.
 - CA-27.3: cliente não consulta cobrança de terceiro.
 
-##### RF-31 — Simular compra de plano e matricular cliente pelo atendente
+##### RF-31 — Registrar pagamento de plano e matricular cliente pelo atendente
 
-Permitir simulação local de compra de plano e matrícula independente pelo
-atendente. A simulação não movimenta dinheiro nem coleta credenciais financeiras.
+Permitir ao atendente registrar um pagamento de plano na ficha do cliente e
+matricular ou renovar de forma independente. Os registros são acadêmicos.
 
 - CA-31.1: atendente autorizado cria ou renova matrícula sem exigir pagamento
   confirmado, comprovante ou existência do módulo financeiro.
@@ -860,10 +860,16 @@ atendente. A simulação não movimenta dinheiro nem coleta credenciais financei
   financeira ou falha da simulação não bloqueiam a ação do atendente.
 - CA-31.6: matrícula manual registra responsável, início, término e plano ativo;
   falta de pagamento não invalida automaticamente uma matrícula vigente.
-- CA-31.7: Em FIN-02, cliente autenticado escolhe plano ativo e inicia uma compra simulada vinculada ao próprio cliente/plano, com valor e identificador local. Plano inativo não origina nova compra simulada.
-- CA-31.8: O simulador local grava resultado confirmado, pendente ou recusado no backend. Repetir a mesma operação não duplica recebimento nem regride estado final. A interface identifica a simulação e não solicita cartão, chave Pix ou dados bancários.
+- CA-31.7: Em **Matrícula e acesso**, o atendente registra o recebimento e
+  recebe comprovante local com plano, cliente, valor, data e responsável.
+  Plano inativo, cliente inelegível, valor não positivo ou data futura são recusados.
+- CA-31.8: O backend exige autorização e grava autoria na auditoria. Repetir
+  a mesma operação devolve o comprovante sem duplicar o pagamento. A interface
+  identifica o registro acadêmico e dispensa credenciais financeiras.
 - CA-31.9: Após compra, matrícula/renovação continua ação do atendente. Pagamento confirmado não cria matrícula, referência facial ou autorização sozinho; exceção acadêmica sem pagamento de CA-31.1 continua válida.
-- CA-31.10: atendente autorizado consulta a última compra simulada na ficha do cliente. A consulta disponibiliza o status da simulação sem condicionar matrícula ao pagamento.
+- CA-31.10: atendente autorizado consulta o último registro local na ficha e
+  o cliente consulta recibos próprios em **Minhas cobranças**. O formulário
+  antigo redireciona para a consulta e a API do cliente aceita apenas leitura.
 - CA-31.11: primeira matrícula e renovação exigem referência facial ativa
   para o cliente. Ausência de confirmação retorna 409. O histórico de
   matrículas anteriores permanece consultável e reenvio do mesmo registro
@@ -12945,7 +12951,8 @@ já usados pelo iniciador.
 Fonte versionada: [docs/arquitetura/matriculas.md](docs/arquitetura/matriculas.md).
 
 O atendente trabalha em **Clientes e convites → Matrícula e acesso**, com o
-cliente selecionado. A leitura da última compra simulada retorna plano,
+cliente selecionado. **Registrar pagamento do plano** grava localmente um
+recebimento. O resumo do último registro simulado retorna plano,
 estado e instante pelo contrato de cobrança próprio. A seção **Foto de
 referência** vem antes da inscrição. Ao confirmar a referência, o atendente
 pode efetivar a matrícula mesmo na ausência de compra. Cadastros antigos
@@ -12954,13 +12961,13 @@ captura na chegada permanece na tela de reconhecimento. Frequência muda
 após confirmação da passagem.
 
 O plano pode ter um preço fictício em reais para a
-[compra simulada](docs/arquitetura/compra-simulada.md). O preço é opcional na API e no cadastro
+[registro de pagamento de plano](docs/arquitetura/compra-simulada.md). O preço é opcional na API e no cadastro
 administrativo. Uma edição que omite o campo preserva o preço atual.
 
 MOD-08 mantém os planos da academia e os períodos contratados pelo cliente.
 Na área administrativa, **Gerenciar planos** permite criar, editar e desativar
-planos. Na área de atendimento, **Matrículas** permite buscar o cliente pelo
-cadastro existente, consultar o histórico e registrar o próximo período.
+planos. No atendimento, **Clientes e convites → Matrícula e acesso** permite
+consultar o histórico e registrar o próximo período.
 Administrador e atendente usam seus respectivos papéis. Uma conta com ambos
 os papéis pode operar nas duas áreas.
 
@@ -13079,8 +13086,8 @@ independentes da confirmação financeira.
 Fonte versionada: [docs/arquitetura/cobrancas.md](docs/arquitetura/cobrancas.md).
 
 Os valores representam registros didáticos de cobrança e recebimento.
-O cliente acessa a [compra simulada de plano](docs/arquitetura/compra-simulada.md) pela área
-financeira. Seus recibos têm histórico próprio.
+Em **Minhas cobranças**, o cliente também consulta o histórico de recibos
+do [registro de pagamentos de plano no atendimento](docs/arquitetura/compra-simulada.md).
 
 Em **Administração → Gerenciar clientes → Cobranças de …**, o administrador
 registra a competência, o vencimento e o valor. A matrícula é opcional e a
@@ -13142,46 +13149,43 @@ adiciona vínculos com integridade de cliente e mantém os dados da revisão ant
 
 Fonte versionada: [docs/arquitetura/compra-simulada.md](docs/arquitetura/compra-simulada.md).
 
-Em **Administração → Gerenciar planos**, o administrador informa o preço
-simulado em reais. Deixar o campo vazio mantém o plano disponível para
-matrícula manual, de acordo com seu estado. No catálogo da simulação aparecem
-apenas planos ativos com preço, incluindo os de valor zero.
+Em **Administração → Gerenciar planos**, o administrador pode informar o preço
+simulado em reais. Planos ativos com preço cadastrado aparecem no registro de
+pagamento. O preço sugere o valor inicial do formulário.
 
-Em **Cliente → Simular compra de plano**, ou pelo link de **Minhas cobranças**,
-o cliente escolhe o plano e o resultado de demonstração: confirmado, pendente
-ou recusado. O backend lê o preço do cadastro e grava um recibo com plano,
-nome e valor no instante da operação. O histórico continua consultável após
-alteração de preço ou inativação do plano.
+Em **Atendimento → Clientes e convites → Matrícula e acesso**, o atendente
+seleciona **Registrar pagamento do plano**, escolhe um plano ativo e confirma
+valor recebido e data. O sistema grava comprovante local e auditoria, com
+identificadores do plano, cliente e responsável. O valor recebido deve ser
+positivo, com até duas casas decimais. A data não pode ser futura no horário de
+São Paulo. O nome do plano e o valor recebido ficam no histórico.
 
-Cada recibo usa a tabela de pagamentos já existente e a origem `SIMULACAO`.
-Somente um resultado confirmado tem data de pagamento e confirmação. Cada
-simulação registra o resultado escolhido uma vez. Se a demonstração precisar
-de outro resultado, o cliente inicia nova simulação. Cobranças lançadas pelo
-administrador continuam consultáveis separadamente. A compra simulada gera
-o próprio recibo financeiro e a matrícula continua a cargo do atendente.
+**Minhas cobranças** mostra ao titular os próprios recibos. O endereço antigo
+da compra aponta para essa tela. Os recibos anteriores, inclusive pendentes
+e recusados, continuam consultáveis. A matrícula ou renovação exige referência
+facial confirmada e é registrada separadamente pelo atendente.
 
 #### Contratos REST
 
-As rotas abaixo usam `/api/v1/cliente/compra-simulada` como base. A sessão
-identifica o cliente. A resposta usa `Cache-Control: no-store` e a escrita
-exige CSRF.
+As sessões protegem as rotas, a escrita exige CSRF e as respostas usam
+`Cache-Control: no-store` para dados do cliente.
 
-| Método e sufixo | Operação |
+| Método e rota (prefixo `/api/v1`) | Operação |
 |---|---|
-| `GET /planos` | Oferta paginada de planos ativos com preço. |
-| `GET` | Histórico paginado do cliente autenticado. |
-| `GET /{purchase_id}` | Detalhe de recibo próprio. ID ausente ou de terceiro retorna 404. |
-| `POST` | Grava o resultado da simulação. Recebe `solicitacao_id`, `plano_id` e `resultado`. |
+| `GET /atendimento/clientes/{client_id}/pagamentos-plano/planos` | Planos ativos com preço para o formulário do atendimento. |
+| `POST /atendimento/clientes/{client_id}/pagamentos-plano` | Registra `solicitacao_id`, `plano_id`, `valor` e `pago_em`. |
+| `GET /atendimento/clientes/{client_id}/ultima-compra-simulada` | Resumo do último registro simulado na ficha. |
+| `GET /cliente/compra-simulada` | Histórico paginado do titular. |
+| `GET /cliente/compra-simulada/{purchase_id}` | Recibo próprio. ID ausente ou de terceiro retorna 404. |
 
-A criação devolve 201. O mesmo ID e conteúdo devolvem 200 com o recibo original.
-Reutilizar um ID com dados divergentes ou selecionar um plano que deixou de
-estar disponível retorna 409. Valores são strings decimais e datas de eventos
-usam UTC. O painel converte o instante para São Paulo.
+A criação devolve 201. Reenvio idêntico pelo mesmo atendente devolve 200 com
+o recibo original. ID reutilizado com dados divergentes, plano indisponível ou
+cliente inelegível retornam 409. A rota antiga de escrita do cliente retorna 405.
 
-A revisão `0027` acrescenta o nome do plano no recibo, o instante da simulação,
-uma constraint de estados e um índice de histórico por cliente. A reversão
-preserva lançamentos anteriores e interrompe se já houver recibos simulados,
-para proteger os campos do histórico.
+O registro usa `pagamento` com origem `SIMULACAO`, estado `CONFIRMADO`, instantâneo
+do nome do plano e vínculo `registrado_por_id` existente. `pago_em` é a data civil
+do recebimento; `simulado_em` e `confirmado_em` registram o instante UTC da inclusão.
+A tabela e a revisão `0027` comportam o registro. Os totais usam a data do recebimento.
 ### 15. Cadastro e substituição da referência facial
 
 Fonte versionada: [docs/arquitetura/biometria.md](docs/arquitetura/biometria.md).
@@ -14104,8 +14108,8 @@ Ausência de pagamento, pagamento pendente/recusado ou falha do serviço finance
 não impedem essa operação nem invalidam automaticamente uma matrícula vigente.
 
 O [registro de pagamentos manuais](docs/arquitetura/pagamentos-manuais.md) do MEM-00 é opcional
-e didático. A compra simulada de FIN-02 atualiza a situação financeira sem
-matricular automaticamente ou introduzir bloqueio de acesso.
+e didático. Em FIN-02, o atendente registra o pagamento local do plano na ficha
+do cliente. A operação atualiza o financeiro; matrícula e acesso seguem seus fluxos.
 
 Conta ativa, matrícula válida e referência facial são estados diferentes. Um
 cadastro não significa autorização de entrada. Matrícula contém plano, validade,
@@ -14642,7 +14646,7 @@ Fonte versionada: [docs/prompts/README.md](docs/prompts/README.md).
 | GATE-06 | Serviços e comandos locais | Guia local aceito | FECHADO |
 | GATE-07 | Escopo e regras de reservas | RF complementar aceito ou dispensa | ABERTO |
 | GATE-08 | CompreFace confirmado; hospedagem/versão/contrato/ensaio, matrícula sem pagamento, simulador e alternativa manual | [Regras e ensaio real de prontidão](docs/arquitetura/preparacao-gate-08.md) | FECHADO |
-| GATE-09 | Financeiro simulado local, independente da matrícula | [RF-31](docs/requisitos/requisitos-funcionais.md#rf-31--simular-compra-de-plano-e-matricular-cliente-pelo-atendente) e FIN-02. Decisão do responsável para a entrega acadêmica | FECHADO |
+| GATE-09 | Financeiro simulado local, independente da matrícula | [RF-31](docs/requisitos/requisitos-funcionais.md#rf-31--registrar-pagamento-de-plano-e-matricular-cliente-pelo-atendente) e FIN-02. Decisão do responsável para a entrega acadêmica | FECHADO |
 | PG-01 | MVP funcionando localmente | TST-01 e evidências críticas aprovados | FECHADO |
 | PG-03 | Maioria dos módulos implementada antes da validação final da instalação local | PG-01 (inclui EQP-01), ACS-06, AUL-01 e [DSH-01 concluído](docs/testes/comandos.md#dsh-01--painel-administrativo) | FECHADO |
 | PG-02 | Módulos funcionais selecionados e infraestrutura aplicável concluídos ou dispensados; UX-09 concluído; exclui VAL-01–VAL-03 | [Escopo, qualidade visual e evidências](docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02) | FECHADO |
@@ -14823,6 +14827,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](docs/testes/comandos.md#revisão-18--foto-antes-da-matrícula).
+
+Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](docs/testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
 
 #### Fronteira do MVP
 
@@ -20814,8 +20820,8 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
 | `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |
-| `docs/arquitetura/cobrancas.md` | `85aabb7cc941ec09079eeba98e5a9908a095d0921d775d1bb7e738993ff6e8fe` |
-| `docs/arquitetura/compra-simulada.md` | `0691bef3231d992f12ac24645436c1f4b23b4f271f79851b834228b8f3419efe` |
+| `docs/arquitetura/cobrancas.md` | `bba43da6ac063f99ce038a3cadb81bba2def828cc1b84f3caa9a08fcbed2bc23` |
+| `docs/arquitetura/compra-simulada.md` | `2e71700223afbd190596b98e1a309746269769ba159cb61ccef63072479d370a` |
 | `docs/arquitetura/confirmacao-manual.md` | `bde88217918c55471d89a2ec24d7e8d5db25d9eca409513dee19d1c9cbba1120` |
 | `docs/arquitetura/contratos-rest.md` | `894d3aafcaec68a6c578b256800693e52eba23ee249579ba95782f34549b4e7b` |
 | `docs/arquitetura/corpus.md` | `3b4c1a245942ca90d5685ae1ca29965589fa506a55d059502b7b42519bb06202` |
@@ -20837,12 +20843,12 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
-| `docs/arquitetura/fluxos-atualizados.md` | `a2e6bc3aefde7f2aa3163ec41f923d660d632ba152c8df5f7a05193d8bb9092c` |
+| `docs/arquitetura/fluxos-atualizados.md` | `131082e6a215ae98ae32264a899be1dece34334dbaec19b584ba130d8a763192` |
 | `docs/arquitetura/frequencia-lotacao.md` | `f5d92ddbdcfd7d60f54211e0bfd8f852fffab3b89375da7f336c6cabb724d767` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
-| `docs/arquitetura/matriculas.md` | `040356c9479273017a46dfb829732709fe7a46f4b4eae491c2cf40d8a42230fe` |
+| `docs/arquitetura/matriculas.md` | `9cefb74fbbaaef83a7844d73941696892bb8cf2f2a49483981d7c03c91395c4a` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
 | `docs/arquitetura/modelo-de-dados/dicionario.md` | `46b22f6b27e8316322dccaef387b96443cf91f681d2a4085a3da9d8c1d105e03` |
 | `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
@@ -20865,7 +20871,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `c4bd979c2a323d12648d5f8185deadbb021f9b8a61caa25f8f1c4dfd6dbf3591` |
-| `docs/especificacao/visao-geral.md` | `0e489e0d6b2a188188acf5705b99344f9c5179a7f7986f871c99a47462c12871` |
+| `docs/especificacao/visao-geral.md` | `7bd25b0271613f1f3f588162842f9247c964c85b64733f5239a88e26cf78f548` |
 | `docs/instalacao/catraca-ficticia.md` | `ef50f62fea629101ace34e0ccc8663c943fd1b97f1ee1b4d68db3260de194bc8` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `4eabaa44ef6cfbc5c308522ced17c4ac2110f4cb3abd980d410092271099e524` |
 | `docs/instalacao/instalacao-local.md` | `fbcf734192b3b3ff1b040039da43a44214580d9fa6c050cfbff916e6481cac4c` |
@@ -20880,14 +20886,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `8ad6eb1bdf6b3140c581b1bb43d52dd1eea67c5ad828ef043dc26236e5446dee` |
+| `docs/prompts/README.md` | `aab13fca6ff1d41a245c0590a62feee3e47e060822cd8feb6dcea491a5d91773` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `1b3d0bba390de82bd4e30014fc670974dcc43f7444cb31d5a842614578c57c9c` |
+| `docs/requisitos/requisitos-funcionais.md` | `56795ab20f2ccb46bd0f0782f6b39ef74bc00157e347d69636f9c884421d170f` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

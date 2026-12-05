@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 
+import { RegisterPlanPayment } from "./Checkout";
 import { App } from "../../App";
 import type { Receipt } from "./api";
 
@@ -25,52 +26,60 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("simula a própria compra e reutiliza o ID se o primeiro recibo não chegar", async () => {
+const attendantApi = "/api/v1/atendimento/clientes/cliente-teste/pagamentos-plano";
+const receipt: Receipt = {
+  id: "comprovante-sintetico", plano_id: plan.id, plano_nome_snapshot: plan.nome,
+  estado: "CONFIRMADO", valor: "129.90", simulado: true,
+  simulado_em: "2026-11-24T12:00:00Z", confirmado_em: "2026-11-24T12:00:00Z", pago_em: "2026-11-24",
+};
+
+test("atendente registra pagamento e reutiliza o ID após erro recuperável", async () => {
   const submitted: Record<string, unknown>[] = [];
-  const history: Receipt[] = [];
+  const saved = vi.fn();
   vi.stubGlobal("fetch", vi.fn(async (url: string, options: RequestInit) => {
-    if (url.endsWith("/auth/session")) return session("CLIENTE");
-    if (url.startsWith(api + "/planos?")) return page([plan]);
-    if (url.startsWith(api + "?")) return page(history);
-    if (url === api && options.method === "POST") {
+    if (url.startsWith(attendantApi + "/planos?")) return page([plan]);
+    if (url === attendantApi && options.method === "POST") {
       expect(options.headers).toMatchObject({ "X-CSRF-Token": "csrf-demo" });
-      const request = JSON.parse(String(options.body));
-      submitted.push(request);
-      if (submitted.length === 1) return Response.json({}, { status: 503 });
-      const receipt: Receipt = {
-        id: request.solicitacao_id, plano_id: plan.id, plano_nome_snapshot: plan.nome,
-        estado: "RECUSADO", valor: "129.90", simulado: true,
-        simulado_em: "2026-11-24T12:00:00Z", confirmado_em: null,
-      };
-      history.push(receipt);
-      return Response.json(receipt, { status: 201 });
+      submitted.push(JSON.parse(String(options.body)));
+      return submitted.length === 1 ? Response.json({}, { status: 503 }) : Response.json(receipt, { status: 201 });
     }
     throw new Error("Rota inesperada: " + url);
   }));
-  render(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
-  expect(await screen.findByRole("heading", { name: "Compra simulada de plano" })).toBeTruthy();
-  fireEvent.change(await screen.findByLabelText("Plano", { exact: true }), { target: { value: plan.id } });
-  fireEvent.change(screen.getByLabelText("Resultado da simulação"), { target: { value: "RECUSADO" } });
-  fireEvent.click(screen.getByRole("button", { name: "Registrar simulação" }));
-  expect(await screen.findByText(/Não foi possível confirmar o registro/)).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Registrar simulação" }));
-  expect(await screen.findByText(/Simulação registrada · Recusado/)).toBeTruthy();
-  const list = await screen.findByRole("list", { name: "Compras simuladas" });
-  expect(within(list).getByText(plan.nome)).toBeTruthy();
-  expect(within(list).getByText("Recusado")).toBeTruthy();
+  render(<RegisterPlanPayment clientId="cliente-teste" csrf="csrf-demo" onSaved={saved} />);
+  fireEvent.change(await screen.findByLabelText("Plano pago"), { target: { value: plan.id } });
+  fireEvent.change(screen.getByLabelText("Data do pagamento do plano"), { target: { value: "2025-10-01" } });
+  const submit = screen.getByRole("button", { name: "Confirmar pagamento do plano" });
+  fireEvent.change(screen.getByLabelText("Valor recebido"), { target: { value: "0" } });
+  fireEvent.click(submit);
+  expect(await screen.findByText(/Informe um valor positivo/)).toBeTruthy();
+  expect(submitted).toHaveLength(0);
+  fireEvent.change(screen.getByLabelText("Valor recebido"), { target: { value: "129,90" } });
+  fireEvent.click(submit);
+  expect(await screen.findByText(/Não foi possível confirmar o pagamento/)).toBeTruthy();
+  fireEvent.click(submit);
+  expect(await screen.findByText("Pagamento do plano registrado.")).toBeTruthy();
+  expect(await screen.findByText(receipt.id)).toBeTruthy();
+  expect(saved).toHaveBeenCalledTimes(1);
   expect(submitted).toEqual([
-    { solicitacao_id: expect.any(String), plano_id: plan.id, resultado: "RECUSADO" },
+    { solicitacao_id: expect.any(String), plano_id: plan.id, valor: "129.90", pago_em: "2025-10-01" },
     submitted[0],
   ]);
 });
 
-test("atendente não carrega o catálogo privado pelo endereço da tela", async () => {
+test("endereço antigo abre Minhas cobranças com recibo e sem opção de registrar", async () => {
   const fetch = vi.fn(async (url: string) => {
-    if (url.endsWith("/auth/session")) return session("ATENDENTE");
+    if (url.endsWith("/auth/session")) return session("CLIENTE");
+    if (url.startsWith("/api/v1/cliente/cobrancas?")) return page([]);
+    if (url.startsWith(api + "?")) return page([receipt]);
     throw new Error("Rota inesperada: " + url);
   });
   vi.stubGlobal("fetch", fetch);
   render(<MemoryRouter initialEntries={[route]}><App /></MemoryRouter>);
-  expect(await screen.findByRole("heading", { name: "Acesso não permitido" })).toBeTruthy();
-  expect(fetch).toHaveBeenCalledTimes(1);
+  expect(await screen.findByRole("heading", { name: "Minhas cobranças" })).toBeTruthy();
+  const list = await screen.findByRole("list", { name: "Pagamentos de planos" });
+  expect(within(list).getByText(plan.nome)).toBeTruthy();
+  expect(within(list).getByText("Confirmado")).toBeTruthy();
+  expect(screen.queryByText("Simular compra de plano")).toBeNull();
+  expect(screen.queryByRole("button", { name: /pagamento do plano/i })).toBeNull();
+  expect(fetch.mock.calls.some(([url]) => url.includes("/pagamentos-plano"))).toBe(false);
 });

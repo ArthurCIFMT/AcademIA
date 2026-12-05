@@ -2344,3 +2344,17 @@ No ajuste do seletor, o Edge abriu apenas um seletor e exibiu a imagem sintétic
 decodificada antes do envio, em larguras de desktop e de 375 px. A jornada manteve
 a confirmação após recarga e a matrícula. A suíte completa do frontend passou
 com 166 testes, incluindo o encaminhamento da rota antiga de matrículas.
+
+## Revisão 19 — Pagamento de plano no atendimento
+
+- **Backend:** 38 testes aprovados em cobrança, plano pago, pagamento manual,
+  matrícula e painel, com PostgreSQL de teste. Cobrem autorização, CSRF, rejeição
+  de dados inválidos, reenvio, auditoria, recibos legados e totais por período.
+- **Frontend:** 166 testes aprovados na suíte completa. Tipos, lint e build passaram.
+- **Edge:** jornada com atendente e cliente sintéticos passou. Matriculou com foto
+  confirmada antes de qualquer pagamento, registrou o recebimento no atendimento,
+  conferiu o comprovante em Minhas cobranças pelo endereço antigo e preservou
+  frequência e acesso simulados.
+- A tabela de pagamento já comporta autoria, data e nome do plano registrado.
+  O iniciador continua compatível, pois a entrega usa os serviços e schema atuais.
+  M06–M10, incluindo M07, continuam no checklist manual pré-VAL-02.

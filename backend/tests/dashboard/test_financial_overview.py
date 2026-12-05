@@ -8,7 +8,11 @@ from sqlalchemy import Connection
 from app.contracts.time import academy_date
 from app.database.connection import create_session_factory
 from app.modules.billing.charges.models import Charge
-from app.modules.billing.payments.checkout import SimulatePurchase, simulate_purchase
+from app.modules.billing.payments.checkout import (
+    RegisterPlanPayment,
+    register_plan_payment,
+)
+from app.modules.billing.payments.models import Payment
 from app.modules.billing.payments.schemas import CorrectPayment, RegisterPayment
 from app.modules.billing.payments.service import record_payment
 from app.modules.billing.reporting import (
@@ -129,31 +133,39 @@ def test_finance_uses_civil_periods_and_only_valid_confirmations(
             )
         )
         db.flush()
-        confirmed = SimulatePurchase(
-            solicitacao_id=uuid4(), plano_id=plan_id, resultado="CONFIRMADO"
+        confirmed = RegisterPlanPayment(
+            solicitacao_id=uuid4(),
+            plano_id=plan_id,
+            valor="120.00",
+            pago_em=academy_date(at),
         )
-        _, created = simulate_purchase(
-            db, client, confirmed, correlation=uuid4(), now=at
+        attendant = people["atendente"]
+        _, created = register_plan_payment(
+            db, client, confirmed, actor_id=attendant, correlation=uuid4(), now=at
         )
         assert created
-        _, replay_created = simulate_purchase(
-            db, client, confirmed, correlation=uuid4(), now=at
+        _, replay_created = register_plan_payment(
+            db, client, confirmed, actor_id=attendant, correlation=uuid4(), now=at
         )
         assert not replay_created
-        for outcome in ("PENDENTE", "RECUSADO"):
-            simulate_purchase(
-                db,
-                client,
-                SimulatePurchase(
-                    solicitacao_id=uuid4(), plano_id=plan_id, resultado=outcome
-                ),
-                correlation=uuid4(),
-                now=at,
+        for state in ("PENDENTE", "RECUSADO"):
+            db.add(
+                Payment(
+                    id=uuid4(),
+                    cliente_id=client,
+                    origem="SIMULACAO",
+                    plano_id=plan_id,
+                    plano_nome_snapshot="Plano demonstrativo",
+                    valor=Decimal("120.00"),
+                    estado=state,
+                    simulado_em=at,
+                )
             )
-        simulate_purchase(
+        register_plan_payment(
             db,
             client,
             confirmed.model_copy(update={"solicitacao_id": uuid4()}),
+            actor_id=attendant,
             correlation=uuid4(),
             now=at + timedelta(seconds=1),
         )

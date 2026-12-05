@@ -1,8 +1,8 @@
 # Cobranças e consulta financeira — FIN-01
 
 Os valores representam registros didáticos de cobrança e recebimento.
-O cliente acessa a [compra simulada de plano](compra-simulada.md) pela área
-financeira. Seus recibos têm histórico próprio.
+Em **Minhas cobranças**, o cliente também consulta o histórico de recibos
+do [registro de pagamentos de plano no atendimento](compra-simulada.md).
 
 Em **Administração → Gerenciar clientes → Cobranças de …**, o administrador
 registra a competência, o vencimento e o valor. A matrícula é opcional e a

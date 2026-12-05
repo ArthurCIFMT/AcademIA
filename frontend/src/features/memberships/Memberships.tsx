@@ -5,6 +5,7 @@ import { Button, StatusMessage } from "../../ui/primitives";
 import { money } from "../billing/format";
 import { ClientBiometrics } from "../biometrics/ClientBiometrics";
 import type { ClientSummary } from "../clients/api";
+import { RegisterPlanPayment } from "../checkout/Checkout";
 import { DirectoryPager, DirectoryTag } from "../clients/directory-ui";
 import {
   listActivePlans, listManagedPlans, listMemberships, registerMembership, savePlan,
@@ -252,12 +253,21 @@ export function ClientMemberships({ client, csrf }: {
   const [notice, setNotice] = useState("");
   const [confirmed, setConfirmed] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [purchaseRefresh, setPurchaseRefresh] = useState(0);
+  const [showPayment, setShowPayment] = useState(false);
   const eligible = client.ativo && ["ATIVO", "CONVIDADO"].includes(client.estado_conta);
   const firstPage = history.page?.pagina === 1 ? history.page : undefined;
   const latestEnd = firstPage?.itens[0]?.fim;
   return <>
     <h3>Matrículas de {client.nome}</h3>
-    <LatestPurchase clientId={client.id} />
+    <LatestPurchase key={purchaseRefresh} clientId={client.id} />
+    {eligible && <div className="directory-card">
+      <Button variant="secondary" aria-expanded={showPayment} onClick={() => setShowPayment(value => !value)}>
+        {showPayment ? "Fechar registro de pagamento" : "Registrar pagamento do plano"}
+      </Button>
+      {showPayment && <RegisterPlanPayment clientId={client.id} csrf={csrf}
+        onSaved={() => setPurchaseRefresh(value => value + 1)} />}
+    </div>}
     <ClientBiometrics key={client.id} clientId={client.id} csrf={csrf} refreshKey={refreshKey}
       onConfirmation={setConfirmed} />
     {notice && <p role="status">{notice}</p>}

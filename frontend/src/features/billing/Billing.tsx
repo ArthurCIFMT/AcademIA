@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { Button, StatusMessage } from "../../ui/primitives";
 import { DirectoryPager, DirectoryTag, useDirectoryFocus } from "../clients/directory-ui";
+import { PlanPaymentHistory } from "../checkout/Checkout";
 import { ChargeForm } from "./ChargeForm";
 import { charges, revisions, type Charge, type ChargeSituation } from "./api";
 import { civilDate, money, monthLabel } from "./format";
@@ -40,7 +41,7 @@ function Revisions({ clientId, item, close }: { clientId: string; item: Charge; 
   </>;
 }
 
-function BillingPage({ admin, checkoutPath }: { admin?: AdminContext; checkoutPath?: string }) {
+function BillingPage({ admin }: { admin?: AdminContext }) {
   const clientId = admin?.clientId;
   const load = useCallback((page: number, signal: AbortSignal) => charges(clientId, page, signal), [clientId]);
   const { result, reload } = useBillingPage(load);
@@ -58,7 +59,6 @@ function BillingPage({ admin, checkoutPath }: { admin?: AdminContext; checkoutPa
   return <section className="directory" aria-labelledby="billing-title">
     <h2 id="billing-title" ref={heading} tabIndex={-1}>{title}</h2>
     <p className="directory-meta">Os valores desta tela são simulados para a demonstração acadêmica.</p>
-    {checkoutPath && <Link to={checkoutPath}>Simular compra de plano</Link>}
     {admin && <Link to={admin.clientsPath}>Voltar à lista de clientes</Link>}
     {admin && result && <p>{result.cliente_nome}</p>}
     {notice && <StatusMessage state="success" title={notice} />}
@@ -96,11 +96,12 @@ function BillingPage({ admin, checkoutPath }: { admin?: AdminContext; checkoutPa
             </ul>}
           <DirectoryPager page={result} label="Páginas de cobranças" changePage={reload} />
         </>}
+    {!admin && <PlanPaymentHistory />}
   </section>;
 }
 
-export function ClientBilling({ checkoutPath }: { checkoutPath: string }) {
-  return <BillingPage checkoutPath={checkoutPath} />;
+export function ClientBilling() {
+  return <BillingPage />;
 }
 
 export function AdminBilling({ clientsPath, csrf }: { clientsPath: string; csrf: string }) {

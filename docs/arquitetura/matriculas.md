@@ -1,7 +1,8 @@
 # Planos e matrículas — MEM-01
 
 O atendente trabalha em **Clientes e convites → Matrícula e acesso**, com o
-cliente selecionado. A leitura da última compra simulada retorna plano,
+cliente selecionado. **Registrar pagamento do plano** grava localmente um
+recebimento. O resumo do último registro simulado retorna plano,
 estado e instante pelo contrato de cobrança próprio. A seção **Foto de
 referência** vem antes da inscrição. Ao confirmar a referência, o atendente
 pode efetivar a matrícula mesmo na ausência de compra. Cadastros antigos
@@ -10,13 +11,13 @@ captura na chegada permanece na tela de reconhecimento. Frequência muda
 após confirmação da passagem.
 
 O plano pode ter um preço fictício em reais para a
-[compra simulada](compra-simulada.md). O preço é opcional na API e no cadastro
+[registro de pagamento de plano](compra-simulada.md). O preço é opcional na API e no cadastro
 administrativo. Uma edição que omite o campo preserva o preço atual.
 
 MOD-08 mantém os planos da academia e os períodos contratados pelo cliente.
 Na área administrativa, **Gerenciar planos** permite criar, editar e desativar
-planos. Na área de atendimento, **Matrículas** permite buscar o cliente pelo
-cadastro existente, consultar o histórico e registrar o próximo período.
+planos. No atendimento, **Clientes e convites → Matrícula e acesso** permite
+consultar o histórico e registrar o próximo período.
 Administrador e atendente usam seus respectivos papéis. Uma conta com ambos
 os papéis pode operar nas duas áreas.
 

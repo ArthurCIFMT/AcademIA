@@ -1,42 +1,39 @@
-# Compra simulada de plano — FIN-02
+# Pagamento de plano no atendimento — FIN-02 e cartão 19
 
-Em **Administração → Gerenciar planos**, o administrador informa o preço
-simulado em reais. Deixar o campo vazio mantém o plano disponível para
-matrícula manual, de acordo com seu estado. No catálogo da simulação aparecem
-apenas planos ativos com preço, incluindo os de valor zero.
+Em **Administração → Gerenciar planos**, o administrador pode informar o preço
+simulado em reais. Planos ativos com preço cadastrado aparecem no registro de
+pagamento. O preço sugere o valor inicial do formulário.
 
-Em **Cliente → Simular compra de plano**, ou pelo link de **Minhas cobranças**,
-o cliente escolhe o plano e o resultado de demonstração: confirmado, pendente
-ou recusado. O backend lê o preço do cadastro e grava um recibo com plano,
-nome e valor no instante da operação. O histórico continua consultável após
-alteração de preço ou inativação do plano.
+Em **Atendimento → Clientes e convites → Matrícula e acesso**, o atendente
+seleciona **Registrar pagamento do plano**, escolhe um plano ativo e confirma
+valor recebido e data. O sistema grava comprovante local e auditoria, com
+identificadores do plano, cliente e responsável. O valor recebido deve ser
+positivo, com até duas casas decimais. A data não pode ser futura no horário de
+São Paulo. O nome do plano e o valor recebido ficam no histórico.
 
-Cada recibo usa a tabela de pagamentos já existente e a origem `SIMULACAO`.
-Somente um resultado confirmado tem data de pagamento e confirmação. Cada
-simulação registra o resultado escolhido uma vez. Se a demonstração precisar
-de outro resultado, o cliente inicia nova simulação. Cobranças lançadas pelo
-administrador continuam consultáveis separadamente. A compra simulada gera
-o próprio recibo financeiro e a matrícula continua a cargo do atendente.
+**Minhas cobranças** mostra ao titular os próprios recibos. O endereço antigo
+da compra aponta para essa tela. Os recibos anteriores, inclusive pendentes
+e recusados, continuam consultáveis. A matrícula ou renovação exige referência
+facial confirmada e é registrada separadamente pelo atendente.
 
 ## Contratos REST
 
-As rotas abaixo usam `/api/v1/cliente/compra-simulada` como base. A sessão
-identifica o cliente. A resposta usa `Cache-Control: no-store` e a escrita
-exige CSRF.
+As sessões protegem as rotas, a escrita exige CSRF e as respostas usam
+`Cache-Control: no-store` para dados do cliente.
 
-| Método e sufixo | Operação |
+| Método e rota (prefixo `/api/v1`) | Operação |
 |---|---|
-| `GET /planos` | Oferta paginada de planos ativos com preço. |
-| `GET` | Histórico paginado do cliente autenticado. |
-| `GET /{purchase_id}` | Detalhe de recibo próprio. ID ausente ou de terceiro retorna 404. |
-| `POST` | Grava o resultado da simulação. Recebe `solicitacao_id`, `plano_id` e `resultado`. |
+| `GET /atendimento/clientes/{client_id}/pagamentos-plano/planos` | Planos ativos com preço para o formulário do atendimento. |
+| `POST /atendimento/clientes/{client_id}/pagamentos-plano` | Registra `solicitacao_id`, `plano_id`, `valor` e `pago_em`. |
+| `GET /atendimento/clientes/{client_id}/ultima-compra-simulada` | Resumo do último registro simulado na ficha. |
+| `GET /cliente/compra-simulada` | Histórico paginado do titular. |
+| `GET /cliente/compra-simulada/{purchase_id}` | Recibo próprio. ID ausente ou de terceiro retorna 404. |
 
-A criação devolve 201. O mesmo ID e conteúdo devolvem 200 com o recibo original.
-Reutilizar um ID com dados divergentes ou selecionar um plano que deixou de
-estar disponível retorna 409. Valores são strings decimais e datas de eventos
-usam UTC. O painel converte o instante para São Paulo.
+A criação devolve 201. Reenvio idêntico pelo mesmo atendente devolve 200 com
+o recibo original. ID reutilizado com dados divergentes, plano indisponível ou
+cliente inelegível retornam 409. A rota antiga de escrita do cliente retorna 405.
 
-A revisão `0027` acrescenta o nome do plano no recibo, o instante da simulação,
-uma constraint de estados e um índice de histórico por cliente. A reversão
-preserva lançamentos anteriores e interrompe se já houver recibos simulados,
-para proteger os campos do histórico.
+O registro usa `pagamento` com origem `SIMULACAO`, estado `CONFIRMADO`, instantâneo
+do nome do plano e vínculo `registrado_por_id` existente. `pago_em` é a data civil
+do recebimento; `simulado_em` e `confirmado_em` registram o instante UTC da inclusão.
+A tabela e a revisão `0027` comportam o registro. Os totais usam a data do recebimento.

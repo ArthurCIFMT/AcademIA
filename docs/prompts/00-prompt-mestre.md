@@ -244,9 +244,9 @@ Planeje também ocorrências de aula, lotação e indicadores.
 Reservas/capacidade dependem de GATE-07 e requisito complementar aprovado.
 Dashboard usa dados de módulos entregues e diferencia erro parcial de ausência de
 dados. Sem despesas, não apresente receita/faturamento como lucro.
-O simulador local registra resultado idempotente; atendente continua
-responsável por matricular/renovar independentemente desse registro. A simulação não
-matricula automaticamente nem bloqueia matrícula/acesso por falta de pagamento.
+O atendente registra o pagamento de plano na ficha do cliente com comprovante
+local idempotente. Em **Minhas cobranças** o titular consulta seus recibos.
+Matrícula, renovação e acesso seguem suas próprias regras.
 
 ## 8. Dados, invariantes e análise do MER
 

@@ -61,7 +61,6 @@ const tasks: Record<Role, MenuItem[]> = {
     { path: paths.clientTraining, label: "Meus treinos" },
     { path: paths.clientAttendance, label: "Minha frequência" },
     { path: paths.clientBilling, label: "Minhas cobranças" },
-    { path: paths.clientCheckout, label: "Simular compra de plano" },
     { path: paths.clientAssistant, label: "Assistente" },
     { path: paths.clientOnboarding, label: "Meus dados de treino" },
     { path: paths.clientEquipment, label: "Equipamentos disponíveis" },

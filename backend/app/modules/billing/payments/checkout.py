@@ -1,9 +1,9 @@
-from datetime import datetime
+from datetime import date, datetime
 from decimal import Decimal
 from typing import Literal
 from uuid import UUID, uuid4
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_validator
 from sqlalchemy import func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -12,23 +12,30 @@ from app.contracts.time import UtcTimestamp, academy_date
 from app.events.contracts import AuditEvent
 from app.modules.audit.service import record_audit
 from app.modules.billing.charges.schemas import Page
+from app.modules.billing.money import Amount
 from app.modules.billing.payments.models import Payment
 from app.modules.billing.payments.service import PaymentError
-from app.modules.identity.models import Role
-from app.modules.identity.roles import effective_roles
 from app.modules.memberships.service import active_plan_offer
-from app.modules.people.assignment_directory import AssignmentDirectory
+from app.modules.people.membership_directory import MembershipDirectory
 
 SimulationState = Literal["CONFIRMADO", "PENDENTE", "RECUSADO"]
 _ORIGIN = "SIMULACAO"
 
 
-class SimulatePurchase(BaseModel):
+class RegisterPlanPayment(BaseModel):
     model_config = ConfigDict(extra="forbid", hide_input_in_errors=True)
 
     solicitacao_id: UUID
     plano_id: UUID
-    resultado: SimulationState
+    valor: Amount
+    pago_em: date
+
+    @field_validator("valor")
+    @classmethod
+    def positive_value(cls, value: str) -> str:
+        if Decimal(value) <= 0:
+            raise ValueError("Informe um valor positivo.")
+        return value
 
 
 class SimulatedReceipt(BaseModel):
@@ -41,7 +48,13 @@ class SimulatedReceipt(BaseModel):
     estado: SimulationState
     simulado_em: UtcTimestamp
     confirmado_em: UtcTimestamp | None
+    pago_em: date | None
     simulado: Literal[True] = True
+
+
+class AttendantPlanReceipt(SimulatedReceipt):
+    cliente_id: UUID
+    registrado_por_id: UUID
 
 
 def own_purchase(db: Session, client_id: UUID, purchase_id: UUID) -> SimulatedReceipt:
@@ -78,36 +91,46 @@ def purchase_history(
 
 
 def _replay(
-    row: Payment, client_id: UUID, data: SimulatePurchase
-) -> tuple[SimulatedReceipt, bool]:
+    row: Payment, client_id: UUID, data: RegisterPlanPayment, actor_id: UUID
+) -> tuple[AttendantPlanReceipt, bool]:
     if (
         row.origem != _ORIGIN
         or row.cliente_id != client_id
         or row.plano_id != data.plano_id
-        or row.estado != data.resultado
+        or row.registrado_por_id != actor_id
+        or row.estado != "CONFIRMADO"
+        or row.pago_em != data.pago_em
+        or row.valor != Decimal(data.valor)
     ):
         raise PaymentError(409)
-    return SimulatedReceipt.model_validate(row), False
+    return AttendantPlanReceipt.model_validate(row), False
 
 
-def simulate_purchase(
+def register_plan_payment(
     db: Session,
     client_id: UUID,
-    data: SimulatePurchase,
+    data: RegisterPlanPayment,
     *,
+    actor_id: UUID,
     correlation: UUID,
     now: datetime,
-) -> tuple[SimulatedReceipt, bool]:
-    AssignmentDirectory(db).lock_people(client_id)
-    if Role.CLIENTE not in effective_roles(db, client_id):
+) -> tuple[AttendantPlanReceipt, bool]:
+    directory = MembershipDirectory(db)
+    directory.lock_people(client_id, actor_id)
+    if not directory.attendant_is_active(actor_id):
         raise PaymentError(403)
+    if not directory.client_exists(client_id):
+        raise PaymentError(404)
     existing = db.get(Payment, data.solicitacao_id)
     if existing is not None:
-        return _replay(existing, client_id, data)
+        return _replay(existing, client_id, data, actor_id)
+    if not directory.client_is_eligible(client_id):
+        raise PaymentError(409)
+    if data.pago_em > academy_date(now):
+        raise PaymentError(422)
     offer = active_plan_offer(db, data.plano_id)
     if offer is None:
         raise PaymentError(409)
-    confirmed = data.resultado == "CONFIRMADO"
     row = db.scalar(
         insert(Payment)
         .values(
@@ -116,27 +139,30 @@ def simulate_purchase(
             cliente_id=client_id,
             plano_id=data.plano_id,
             plano_nome_snapshot=offer.nome,
-            valor=offer.preco,
-            estado=data.resultado,
+            valor=Decimal(data.valor),
+            estado="CONFIRMADO",
             simulado_em=now,
-            confirmado_em=now if confirmed else None,
-            pago_em=academy_date(now) if confirmed else None,
+            confirmado_em=now,
+            pago_em=data.pago_em,
+            registrado_por_id=actor_id,
         )
         .on_conflict_do_nothing(index_elements=[Payment.id])
         .returning(Payment)
     )
     if row is None:
-        return _replay(db.get_one(Payment, data.solicitacao_id), client_id, data)
+        return _replay(
+            db.get_one(Payment, data.solicitacao_id), client_id, data, actor_id
+        )
     record_audit(
         db,
         AuditEvent(
             id=uuid4(),
-            actor_id=client_id,
+            actor_id=actor_id,
             correlation_id=correlation,
-            action="pagamento.simulado",
+            action="pagamento.plano_registrado",
             resource_type="pagamento",
             resource_id=row.id,
             occurred_at=now,
         ),
     )
-    return SimulatedReceipt.model_validate(row), True
+    return AttendantPlanReceipt.model_validate(row), True

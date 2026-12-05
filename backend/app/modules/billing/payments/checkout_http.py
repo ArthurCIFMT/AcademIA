@@ -11,12 +11,13 @@ from sqlalchemy.orm import Session, sessionmaker
 from app.contracts.time import UtcTimestamp
 from app.modules.billing.charges.schemas import Page
 from app.modules.billing.payments.checkout import (
+    AttendantPlanReceipt,
+    RegisterPlanPayment,
     SimulatedReceipt,
-    SimulatePurchase,
     SimulationState,
     own_purchase,
     purchase_history,
-    simulate_purchase,
+    register_plan_payment,
 )
 from app.modules.billing.payments.http import PageNumber, PageSize
 from app.modules.billing.payments.service import PaymentError
@@ -45,6 +46,8 @@ class LatestSimulatedPurchase(BaseModel):
 
 def attendant_checkout_router(
     get_sessions: Callable[[], sessionmaker[Session]],
+    *,
+    clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> APIRouter:
     router = APIRouter(prefix="/api/v1/atendimento/clientes", tags=["Compra simulada"])
 
@@ -65,13 +68,55 @@ def attendant_checkout_router(
                 simulado_em=purchase.simulado_em,
             )
 
+    @router.get("/{client_id}/pagamentos-plano/planos")
+    def plan_catalog(
+        client_id: UUID,
+        actor: AuthenticatedActor,
+        response: Response,
+        pagina: PageNumber = 1,
+        limite: PageSize = 20,
+    ) -> MembershipPage[PlanView]:
+        require_permission(actor, Operation.MANAGE_MEMBERSHIPS)
+        response.headers["Cache-Control"] = "no-store"
+        with get_sessions().begin() as db:
+            return list_plans(
+                db, active_only=True, priced_only=True, page=pagina, limit=limite
+            )
+
+    @router.post(
+        "/{client_id}/pagamentos-plano",
+        status_code=201,
+        responses={200: {"model": AttendantPlanReceipt}},
+    )
+    def register(
+        client_id: UUID,
+        data: RegisterPlanPayment,
+        request: Request,
+        response: Response,
+        actor: AuthenticatedActor,
+    ) -> AttendantPlanReceipt:
+        require_permission(actor, Operation.MANAGE_MEMBERSHIPS)
+        response.headers["Cache-Control"] = "no-store"
+        try:
+            with get_sessions().begin() as db:
+                result, created = register_plan_payment(
+                    db,
+                    client_id,
+                    data,
+                    actor_id=actor.user_id,
+                    correlation=request.state.correlation_id,
+                    now=clock(),
+                )
+        except PaymentError as exc:
+            raise HTTPException(exc.status) from None
+        response.status_code = 201 if created else 200
+        return result
+
     return router
 
 
 def simulated_checkout_router(
     get_sessions: Callable[[], sessionmaker[Session]],
-    *,
-    clock: Callable[[], datetime] = lambda: datetime.now(UTC),
 ) -> APIRouter:
     router = APIRouter(
         prefix="/api/v1/cliente/compra-simulada",
@@ -86,15 +131,6 @@ def simulated_checkout_router(
         except PaymentError as exc:
             raise HTTPException(exc.status) from None
 
-    @router.get("/planos")
-    def plan_catalog(
-        _actor: CheckoutClient, pagina: PageNumber = 1, limite: PageSize = 20
-    ) -> MembershipPage[PlanView]:
-        with transaction() as db:
-            return list_plans(
-                db, active_only=True, priced_only=True, page=pagina, limit=limite
-            )
-
     @router.get("")
     def history(
         actor: CheckoutClient, pagina: PageNumber = 1, limite: PageSize = 20
@@ -106,23 +142,5 @@ def simulated_checkout_router(
     def detail(purchase_id: UUID, actor: CheckoutClient) -> SimulatedReceipt:
         with transaction() as db:
             return own_purchase(db, actor.user_id, purchase_id)
-
-    @router.post("", status_code=201, responses={200: {"model": SimulatedReceipt}})
-    def simulate(
-        data: SimulatePurchase,
-        request: Request,
-        response: Response,
-        actor: CheckoutClient,
-    ) -> SimulatedReceipt:
-        with transaction() as db:
-            result, created = simulate_purchase(
-                db,
-                actor.user_id,
-                data,
-                correlation=request.state.correlation_id,
-                now=clock(),
-            )
-        response.status_code = 201 if created else 200
-        return result
 
     return router

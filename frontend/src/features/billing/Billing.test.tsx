@@ -104,6 +104,7 @@ test("cria, edita e consulta o histórico de uma cobrança administrativa", asyn
 
 test("o cliente consulta somente a rota própria e vê o saldo sem ações administrativas", async () => {
   const fetch = mount("CLIENTE", ownRoute, (url) => {
+    if (url.startsWith("/api/v1/cliente/compra-simulada?")) return billing([]);
     expect(url).toBe(ownApi + "?pagina=1");
     return billing([{ ...item, situacao: "VENCIDA", valor_pago: "70.00", saldo: "80.00" }]);
   });
