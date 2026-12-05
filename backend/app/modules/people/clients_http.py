@@ -9,6 +9,11 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.contracts.errors import ErrorResponse
+from app.modules.assignments.service import (
+    current_instructor,
+    distribute_pending,
+    lock_distribution,
+)
 from app.modules.people.clients import (
     ClientDetail,
     ClientError,
@@ -59,6 +64,11 @@ def client_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRoute
         except InviteLimitReached:
             raise HTTPException(429) from None
 
+    def registered_client(session: Session, user_id: UUID) -> ClientDetail:
+        return get_client(session, user_id).model_copy(
+            update={"instrutor_responsavel": current_instructor(session, user_id)}
+        )
+
     @router.get("")
     def index(
         _actor: ClientActor,
@@ -72,7 +82,7 @@ def client_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRoute
     @router.get("/{user_id}")
     def detail(user_id: UUID, _actor: ClientActor) -> ClientDetail:
         with transaction() as session:
-            return get_client(session, user_id)
+            return registered_client(session, user_id)
 
     @router.post("", status_code=201, responses=THROTTLED)
     def create(
@@ -80,7 +90,9 @@ def client_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRoute
     ) -> ClientDetail:
         correlation = request.state.correlation_id
         with transaction() as session:
+            lock_distribution(session)
             user_id, email, invite = create_client(session, data, actor, correlation)
+            distribute_pending(session, actor.user_id, correlation)
         if invite is not None:
             send_first_access_invite(
                 get_sessions(),
@@ -90,16 +102,19 @@ def client_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRoute
                 correlation,
             )
         with transaction() as session:
-            return get_client(session, user_id)
+            return registered_client(session, user_id)
 
     @router.put("/{user_id}")
     def edit(
         user_id: UUID, data: UpdateClient, request: Request, actor: ClientActor
     ) -> ClientDetail:
         with transaction() as session:
-            return update_client(
-                session, user_id, data, actor, request.state.correlation_id
-            )
+            correlation = request.state.correlation_id
+            lock_distribution(session)
+            update_client(session, user_id, data, actor, correlation)
+            if data.ativo:
+                distribute_pending(session, actor.user_id, correlation)
+            return registered_client(session, user_id)
 
     @router.post("/{user_id}/convite", responses=THROTTLED)
     def reissue(
@@ -118,6 +133,6 @@ def client_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRoute
             correlation,
         )
         with transaction() as session:
-            return get_client(session, user_id)
+            return registered_client(session, user_id)
 
     return router

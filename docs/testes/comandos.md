@@ -2305,3 +2305,22 @@ O [cartão 12](../prompts/revisao-manual/12-seguranca-basica.md) foi executado
 em PostgreSQL isolado com contas sintéticas. Os cinco itens foram aprovados
 no recorte da rodada. Consulte a [evidência da execução](revisao-seguranca-basica-20261127.md)
 e o [checklist manual final](checklist-manual-final.md).
+
+## Revisão 17 — Designação automática e perfil
+
+O [cartão 17](../prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md)
+passou com 65 testes de backend, incluindo PostgreSQL, Mailpit, autorização
+e contratos REST. No frontend passaram 15 testes focais, tipos, lint e build.
+Ruff e mypy passaram no backend.
+
+No Edge, E2E-01 verificou o vínculo após o cadastro, a transferência pelo
+instrutor, a perda de acesso do anterior, a publicação pelo novo responsável
+e a consulta pelo cliente. E2E-08 verificou o perfil em 390 px, edição de
+endereço pelo teclado e persistência após recarga e troca de área. As oito
+jornadas foram executadas com IA controlada e rollback no banco de teste.
+
+Use os comandos focais registrados no cartão. Para repetir E2E, siga o
+[roteiro de aceitação](aceitacao-mvp.md) com PostgreSQL de teste e Mailpit.
+Em `academia_dev`, a distribuição de manutenção criou três vínculos
+pendentes e preservou dois vigentes. A mudança reutiliza o schema de
+designação existente e é compatível com o iniciador local.

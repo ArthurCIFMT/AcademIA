@@ -12,6 +12,10 @@ Quando existe miniatura de referência ativa, `GET /api/v1/meu-perfil/foto`
 retorna JPEG somente ao titular. A tela de perfil mantém as iniciais quando
 o arquivo não está disponível.
 
+**Meu perfil** agrupa identidade, dados cadastrais dos papéis ativos e
+edição de endereço. O layout se ajusta à largura da tela e a foto ou as
+iniciais ocupam um espaço fixo no cabeçalho.
+
 PES-02 monta as rotas no ponto de composição `backend/app/main.py` e liga
 a tela às áreas administrativa e de atendimento em `frontend/src/app/AppRoutes.tsx`.
 O módulo reutiliza o cliente HTTP da SPA e a tela pública de primeiro acesso.
@@ -28,6 +32,10 @@ a essa extração e mantém o contrato de funcionários.
 | POST /api/v1/clientes | Cria o cadastro e devolve 201. `vincular_existente` permite anexar o perfil à conta de funcionário identificada pelo e-mail. |
 | PUT /api/v1/clientes/{user_id} | Atualiza nome, nascimento, telefone, CPF e estado do perfil. Exige a `revisao` da consulta. |
 | POST /api/v1/clientes/{user_id}/convite | Emite outro convite de primeiro acesso. Exige conta convidada, perfil ativo e a `revisao` da consulta. |
+
+O detalhe retornado pelas operações de cadastro expõe o campo opcional
+`instrutor_responsavel` com ID e nome. Consulte a
+[distribuição automática](designacoes.md#distribuição-automática-e-transferência).
 
 Administrador e atendente ativos acessam as rotas. O backend verifica
 permissões da sessão e exige origem e CSRF nas mutações. Nome, e-mail e

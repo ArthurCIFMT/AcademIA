@@ -1,11 +1,17 @@
 from dataclasses import dataclass
 from uuid import UUID
 
+from pydantic import BaseModel
 from sqlalchemy import Select, func, or_, select
 from sqlalchemy.orm import Session
 
 from app.modules.identity.models import AccountState, Role, User, UserRole
 from app.modules.people.profiles import ClientProfile, EmployeeProfile
+
+
+class PersonName(BaseModel):
+    id: UUID
+    nome: str
 
 
 @dataclass(frozen=True)
@@ -92,17 +98,55 @@ class AssignmentDirectory:
             is not None
         )
 
+    def active_instructors(self) -> list[InstructorReference]:
+        return [
+            InstructorReference(*row)
+            for row in self.session.execute(self._instructors())
+        ]
+
+    def eligible_clients(
+        self, search: str = "", *, offset: int = 0, limit: int | None = None
+    ) -> tuple[list[ClientReference], int]:
+        base = (
+            select(ClientProfile.usuario_id, ClientProfile.nome)
+            .join(User, User.id == ClientProfile.usuario_id)
+            .where(
+                ClientProfile.ativo.is_(True),
+                User.estado.in_((AccountState.ATIVO, AccountState.CONVIDADO)),
+            )
+        )
+        if search.strip():
+            base = base.where(
+                func.lower(ClientProfile.nome).contains(
+                    search.strip().lower(), autoescape=True
+                )
+            )
+        rows = self.session.execute(
+            base.order_by(ClientProfile.nome, ClientProfile.usuario_id)
+            .offset(offset)
+            .limit(limit)
+        ).all()
+        total = (
+            len(rows)
+            if limit is None
+            else (
+                self.session.scalar(select(func.count()).select_from(base.subquery()))
+                or 0
+            )
+        )
+        return [ClientReference(user_id, name, True) for user_id, name in rows], total
+
     def list_instructors(
-        self, search: str, page: int, limit: int
+        self, search: str, page: int, limit: int, *, include_email_match: bool = True
     ) -> tuple[list[InstructorReference], int]:
         base = self._instructors()
         term = search.strip().lower()
         if term:
+            match = func.lower(EmployeeProfile.nome).contains(term, autoescape=True)
             base = base.where(
-                or_(
-                    func.lower(EmployeeProfile.nome).contains(term, autoescape=True),
-                    User.email.contains(term, autoescape=True),
-                )
+                or_(match, User.email.contains(term, autoescape=True))
+                if include_email_match
+                else match
             )
         total = (
             self.session.scalar(select(func.count()).select_from(base.subquery())) or 0

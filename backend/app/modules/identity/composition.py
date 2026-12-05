@@ -17,6 +17,7 @@ from pydantic import BaseModel, ConfigDict, Field, SecretStr
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.database.connection import create_database_engine, create_session_factory
+from app.modules.assignments.service import distribute_pending, lock_distribution
 from app.modules.identity.accounts import validate_email
 from app.modules.identity.first_access import InvalidFirstAccess, complete_first_access
 from app.modules.identity.http import BrowserAuth, EmailInput
@@ -112,12 +113,16 @@ def install_identity(
         current = get_runtime()
         try:
             with current.sessions.begin() as session:
-                complete_first_access(
+                lock_distribution(session)
+                user_id = complete_first_access(
                     session,
                     data.token.get_secret_value(),
                     data.senha.get_secret_value(),
                     current.passwords,
                     now=utc_now(),
+                )
+                distribute_pending(
+                    session, user_id, request.state.correlation_id, instructor=user_id
                 )
         except InvalidFirstAccess:
             raise HTTPException(401) from None

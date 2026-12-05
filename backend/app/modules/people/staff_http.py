@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.contracts.errors import ErrorResponse
+from app.modules.assignments.service import distribute_pending, lock_distribution
 from app.modules.people.invitations import send_first_access_invite
 from app.modules.people.staff import (
     CreateStaff,
@@ -66,7 +67,9 @@ def staff_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRouter
     def create(data: CreateStaff, request: Request, actor: StaffActor) -> StaffDetail:
         correlation = request.state.correlation_id
         with transaction() as session:
+            lock_distribution(session)
             user_id, email, invite = create_staff(session, data, actor, correlation)
+            distribute_pending(session, actor.user_id, correlation, instructor=user_id)
         if invite is not None:
             send_first_access_invite(
                 get_sessions(),
@@ -83,9 +86,11 @@ def staff_router(get_sessions: Callable[[], sessionmaker[Session]]) -> APIRouter
         user_id: UUID, data: UpdateStaff, request: Request, actor: StaffActor
     ) -> StaffDetail:
         with transaction() as session:
-            return update_staff(
-                session, user_id, data, actor, request.state.correlation_id
-            )
+            correlation = request.state.correlation_id
+            lock_distribution(session)
+            result = update_staff(session, user_id, data, actor, correlation)
+            distribute_pending(session, actor.user_id, correlation, instructor=user_id)
+            return result
 
     @router.post("/{user_id}/convite", responses=THROTTLED)
     def reissue(

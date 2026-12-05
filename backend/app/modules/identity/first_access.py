@@ -76,7 +76,7 @@ def provision_account(
 
 def complete_first_access(
     session: Session, token: str, password: str, passwords: Passwords, *, now: datetime
-) -> None:
+) -> UUID:
     if TOKEN_PATTERN.fullmatch(token) is None:
         raise InvalidFirstAccess
 
@@ -106,3 +106,4 @@ def complete_first_access(
     user.senha_hash = passwords.hash(password)
     user.estado = AccountState.ATIVO
     user.revision += 1
+    return user.id

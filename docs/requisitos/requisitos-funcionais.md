@@ -464,11 +464,18 @@ Permitir que visitantes ou clientes consultem equipamentos ativos e suas imagens
 
 Vincular cada cliente a um instrutor principal vigente, preservando substituições.
 
-- CA-34.1: administrador designa instrutor ativo a um cliente.
+- CA-34.1: cadastro elegível recebe instrutor ativo com menos vínculos vigentes,
+  com desempate estável. Sem instrutor disponível, pode continuar pendente.
+  Ativação ou reativação de instrutor distribui os clientes elegíveis sem vínculo.
+  O administrador mantém a designação manual.
 - CA-34.2: substituição encerra o vínculo anterior sem apagar o histórico.
 - CA-34.3: somente funcionário com papel de instrutor pode ser responsável.
 - CA-34.4: sistema identifica inequivocamente o instrutor principal vigente.
 - CA-34.5: Troca de designação retira do antigo responsável o acesso aos dados protegidos do cliente; pareceres/autoria históricos são mantidos e concorrência não cria dois principais vigentes.
+- CA-34.6: qualquer instrutor ativo pode transferir um cliente elegível para
+  um instrutor ativo. A consulta de transferência mostra somente ID, nome e
+  vínculo vigente. O histórico e a auditoria registram responsáveis, data,
+  origem automática ou autoria humana.
 
 ### RF-35 — Registrar avaliação posterior do treino pelo instrutor
 

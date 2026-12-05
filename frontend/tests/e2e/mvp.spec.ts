@@ -65,7 +65,8 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
   await page.getByLabel("E-mail", { exact: true }).fill(clientEmail);
   const created = page.waitForResponse(r => r.url().endsWith("/api/v1/clientes") && r.request().method() === "POST");
   await page.getByRole("button", { name: "Salvar cadastro", exact: true }).click();
-  const client = await (await created).json() as { id: string };
+  const client = await (await created).json() as { id: string; instrutor_responsavel: { nome: string } };
+  await expect(page.getByText("Instrutor responsável: " + client.instrutor_responsavel.nome)).toBeVisible();
   await expect(page.getByText("Cliente cadastrado.", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Voltar à lista", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Clientes", exact: true })).toBeFocused();
@@ -161,12 +162,21 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
   await signOut(clientPage); await signIn(clientPage, clientEmail);
   await clientPage.goto("/area/cliente/treinos");
   await expect(clientPage.getByText("Rosca Jornada", { exact: true })).toBeVisible();
-  const assignmentPath = "/v1/designacoes/clientes/" + client.id;
-  const assignment = await (await page.request.get("/api" + assignmentPath)).json() as { vigente: { id: string } };
-  const changed = await mutate(page, assignmentPath, {
-    instrutor_id: fixture.usuarios.instrutor_alheio.id, vigente_id: assignment.vigente.id,
-  }, "PUT");
-  expect(changed.status()).toBe(200);
+  const successor = await browser.newPage({ baseURL: origin });
+  await signIn(successor, fixture.usuarios.instrutor_alheio.email);
+  await successor.goto("/area/instrutor/clientes");
+  await successor.getByRole("button", { name: "Transferir cliente", exact: true }).click();
+  await successor.getByLabel("Nome do cliente").fill("Cliente Jornada");
+  await successor.getByRole("button", { name: "Buscar cliente", exact: true }).click();
+  await successor.getByRole("button", { name: "Cliente Jornada", exact: true }).click();
+  await expect(successor.getByText(/Responsável atual: Instrutor Jornada/)).toBeVisible();
+  const options = await successor.request.get("/api/v1/designacoes/transferencias/instrutores");
+  const { itens } = await options.json() as { itens: { id: string; nome: string }[] };
+  const target = itens.find(item => item.id === fixture.usuarios.instrutor_alheio.id);
+  expect(target).toBeDefined();
+  await successor.getByRole("button", { name: target!.nome, exact: true }).click();
+  await successor.getByRole("button", { name: "Confirmar transferência" }).click();
+  await expect(successor.getByText(/Cliente Jornada está sob responsabilidade de/)).toBeVisible();
   await instructor.getByRole("button", { name: "Recarregar versão" }).click();
   await expect(instructor.getByRole("alert")).toContainText("Seu acesso a esta ficha não está disponível.");
   await expect(instructor.getByText("Rosca Jornada", { exact: true })).toHaveCount(0);
@@ -175,11 +185,14 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
     .getByRole("link", { name: "Fichas de treino", exact: true }).click();
   await expect(instructor.getByRole("alert")).toContainText("Seu acesso ao treino deste cliente não está disponível.");
   await expect(instructor.getByRole("button", { name: "Novo rascunho manual" })).toHaveCount(0);
-  const successor = await browser.newPage({ baseURL: origin });
-  await signIn(successor, fixture.usuarios.instrutor_alheio.email);
   await successor.goto("/area/instrutor/clientes");
   await successor.getByRole("link", { name: "Fichas de Cliente Jornada", exact: true }).click();
   await expect(successor.getByRole("heading", { name: "Cliente Jornada", exact: true })).toBeVisible();
+  await manualEditor(successor, client.id);
+  const replacement = await publishManual(successor);
+  expect(replacement.treino.ficha.autor_id).toBe(fixture.usuarios.instrutor_alheio.id);
+  await clientPage.reload();
+  await expect(clientPage.getByText("Agachamento E2E", { exact: true })).toBeVisible();
 });
 
 test("E2E-02 sessão de dois clientes, CSRF e resposta maliciosa inerte", async ({ page, browser }) => {
@@ -532,6 +545,8 @@ test("E2E-08 recuperação e perfis de cliente/funcionário independentes", asyn
     && response.request().method() === "PUT");
   await page.getByRole("button", { name: "Salvar alterações", exact: true }).click();
   expect((await inactivated).status()).toBe(200);
+  expect(await staffPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await staffPage.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/cartao17-perfil-390px.png", fullPage: true });
   await expect(page.getByText("Alterações salvas.", { exact: true })).toBeVisible();
   expect((await staffPage.request.get("/api/v1/clientes")).status()).toBe(200);
   expect((await staffPage.request.get("/api/v1/onboarding/meu")).status()).toBe(403);

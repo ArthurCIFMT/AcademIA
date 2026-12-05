@@ -15,6 +15,9 @@ cliente em `frontend/src/features/clients/ClientDirectory.tsx`.
 | GET /api/v1/designacoes/clientes/{client_id} | Administrador consulta vínculo atual e histórico paginado, com início, fim e autor. |
 | PUT /api/v1/designacoes/clientes/{client_id} | Administrador cria ou substitui o vínculo, enviando `instrutor_id` e `vigente_id`. |
 | GET /api/v1/designacoes/minhas | Instrutor consulta a lista paginada dos clientes elegíveis designados à própria sessão. |
+| GET /api/v1/designacoes/transferencias/clientes | Instrutor ativo pesquisa clientes elegíveis por nome. A projeção contém ID, nome e vínculo vigente com responsável. |
+| GET /api/v1/designacoes/transferencias/instrutores | Instrutor ativo pesquisa candidatos ativos, com ID e nome na resposta. |
+| PUT /api/v1/designacoes/transferencias/{client_id} | Instrutor ativo transfere mesmo quando o cliente pertence a outro responsável. Usa o mesmo DTO de troca e retorna 204. |
 
 A primeira designação usa `vigente_id: null`. Uma troca informa o UUID do
 vínculo que o administrador consultou. Se outro operador já o substituiu,
@@ -49,3 +52,26 @@ como indisponível. O administrador pode substituí-la. O registro permanece
 como referência histórica e fica fora da consulta profissional enquanto o
 perfil estiver inativo. O módulo de avaliação usa esse contrato nas
 [rotas profissionais](onboarding.md#avaliação-pelo-instrutor-designado).
+
+## Distribuição automática e transferência
+
+O cadastro e a reativação de cliente distribuem as pendências elegíveis.
+O primeiro acesso que ativa um instrutor, o vínculo de papel a uma conta ativa
+e a reativação de instrutor também executam a distribuição. Cada cliente sem
+vínculo recebe o instrutor ativo com menos vínculos vigentes, com desempate por
+UUID. Clientes já designados conservam o vínculo e, se faltarem instrutores,
+cadastro e convite seguem normalmente.
+
+Cadastro, ativação e edição das designações usam um bloqueio transacional
+comum da academia. Na transferência, confirma-se a vigência esperada antes
+de encerrar e criar vínculos. O índice parcial existente continua garantindo
+um vínculo vigente por cliente. A operação usa os mesmos controles de sessão,
+origem e CSRF das demais escritas.
+
+Em **Instrutor → Meus clientes → Transferir cliente**, qualquer instrutor ativo
+pesquisa cliente e destino pelo nome. A confirmação mostra responsável atual
+e novo responsável. A operação grava `assignment.replaced` com o autor e
+vincula a auditoria ao novo registro. O responsável anterior e a data da
+troca ficam no histórico de vínculos. Para distribuição automática, o evento
+`assignment.automatic` tem ator nulo, e a designação preserva a identidade
+do usuário cuja operação disparou a distribuição, quando o disparo vem da API.

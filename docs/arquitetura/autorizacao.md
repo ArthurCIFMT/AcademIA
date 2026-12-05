@@ -8,6 +8,7 @@ inativo retira apenas as permissões daquele perfil.
 | Operação | Papel e condição |
 |---|---|
 | Administrar contas, papéis, funcionários e designações | Administrador ativo |
+| Consultar dados mínimos de designação e transferir cliente | Instrutor ativo, inclusive fora do vínculo atual. A transferência não dá acesso ao cadastro privado, à saúde ou à ficha durante a busca |
 | Manter inventário e disponibilidade de equipamentos | Administrador ativo |
 | Manter agenda de aulas e consultar seu histórico | Administrador ativo |
 | Gerenciar planos ativos e inativos | Administrador ativo |

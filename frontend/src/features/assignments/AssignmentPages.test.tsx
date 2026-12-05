@@ -98,3 +98,33 @@ test("atendente não acessa a tela administrativa de designação", async () => 
   expect(await screen.findByRole("heading", { name: "Acesso não permitido" })).toBeTruthy();
   expect(request).toHaveBeenCalledTimes(1);
 });
+
+test("instrutor transfere cliente de outro responsável com confirmação e revisão vigente", async () => {
+  const page = <T,>(item: T) => ({ itens: [item], pagina: 1, limite: 20, total: 1 });
+  const request = vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/session")) return session(["INSTRUTOR"]);
+    if (url.startsWith(base + "/minhas?")) return Response.json({ ...page(null), itens: [], total: 0 });
+    if (url.startsWith(base + "/transferencias/clientes?")) return Response.json(page({
+      id: clientId, nome: "Cliente de outro instrutor",
+      vigente: { id: firstId, instrutor: { id: firstId, nome: "Responsável atual" } },
+    }));
+    if (url.startsWith(base + "/transferencias/instrutores?")) return Response.json(page({ id: secondId, nome: "Instrutor de destino" }));
+    if (url === base + "/transferencias/" + clientId) return new Response(null, { status: 204 });
+    return new Response(null, { status: 503 });
+  });
+  vi.stubGlobal("fetch", request);
+  mount("/area/instrutor/clientes");
+  fireEvent.click(await screen.findByRole("button", { name: "Transferir cliente" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Cliente de outro instrutor" }));
+  expect(screen.getByText(/Responsável atual: Responsável atual/)).toBeTruthy();
+  fireEvent.click(await screen.findByRole("button", { name: "Instrutor de destino" }));
+  expect(screen.getByText(/Novo responsável:/)).toBeTruthy();
+  expect(request.mock.calls.some(([url]) => url === base + "/transferencias/" + clientId)).toBe(false);
+  fireEvent.click(screen.getByRole("button", { name: "Confirmar transferência" }));
+  expect(await screen.findByText("Cliente de outro instrutor está sob responsabilidade de Instrutor de destino.")).toBeTruthy();
+  expect(request).toHaveBeenCalledWith(base + "/transferencias/" + clientId, expect.objectContaining({
+    method: "PUT",
+    headers: expect.objectContaining({ "X-CSRF-Token": "csrf-sintetico" }),
+    body: JSON.stringify({ instrutor_id: secondId, vigente_id: firstId }),
+  }));
+});

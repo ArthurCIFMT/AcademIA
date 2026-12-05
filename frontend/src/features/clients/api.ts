@@ -14,6 +14,7 @@ export type ClientDetail = ClientSummary & {
   data_nascimento: string;
   telefone: string | null;
   cpf: string | null;
+  instrutor_responsavel?: { id: string; nome: string } | null;
   convite: {
     estado: "ENVIANDO" | "ENVIADO" | "FALHOU" | "INCERTO" | "SEM_CONFIRMACAO";
     expira_em: string;

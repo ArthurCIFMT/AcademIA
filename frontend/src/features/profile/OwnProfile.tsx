@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from "react";
 
 import { requestApi } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
+import "./own-profile.css";
 
 type Profile = {
   email: string;
@@ -41,8 +42,8 @@ function ProfilePhoto({ name, available }: { name: string; available: boolean })
     };
   }, [available]);
   return available && url
-    ? <img width={96} height={96} src={url} alt="Minha foto de perfil" />
-    : <p aria-label="Iniciais do perfil">{name.split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toLocaleUpperCase("pt-BR")}</p>;
+    ? <img className="profile-avatar" width={80} height={80} src={url} alt="Minha foto de perfil" onError={() => setUrl(undefined)} />
+    : <span className="profile-avatar profile-initials" aria-hidden="true">{name.trim().split(/\s+/).slice(0, 2).map(part => part.charAt(0)).join("").toLocaleUpperCase("pt-BR")}</span>;
 }
 
 export function OwnProfile({ csrf }: { csrf: string }) {
@@ -87,31 +88,49 @@ export function OwnProfile({ csrf }: { csrf: string }) {
     }
   }
 
-  return <section className="directory" aria-labelledby="profile-title">
+  const name = profile?.nome_cliente || profile?.nome_funcionario;
+
+  return <section className="own-profile" aria-labelledby="profile-title">
     <h2 id="profile-title">Meu perfil</h2>
     {loadError ? <>
       <StatusMessage state="error" title="Não foi possível carregar seu perfil." />
       <Button onClick={() => { setLoadError(false); setAttempt(value => value + 1); }}>Tentar novamente</Button>
     </> : !profile ? <StatusMessage state="loading" title="Carregando perfil…" /> : <>
-      <ProfilePhoto name={profile.nome_cliente || profile.nome_funcionario || profile.email} available={profile.foto_disponivel} />
-      <dl>
-        {profile.nome_cliente && <><dt>Nome no cadastro de cliente</dt><dd>{profile.nome_cliente}</dd></>}
-        {profile.nome_funcionario && <><dt>Nome no cadastro de funcionário</dt><dd>{profile.nome_funcionario}</dd></>}
-        <dt>E-mail</dt><dd>{profile.email}</dd>
-        {profile.data_nascimento && <><dt>Data de nascimento</dt><dd>{dateLabel(profile.data_nascimento)}</dd></>}
-        {profile.telefone && <><dt>Telefone</dt><dd>{profile.telefone}</dd></>}
-        {profile.cargo && <><dt>Cargo</dt><dd>{profile.cargo}</dd></>}
-        {profile.data_admissao && <><dt>Data de admissão</dt><dd>{dateLabel(profile.data_admissao)}</dd></>}
-      </dl>
-      <form className="directory-form" onSubmit={event => void save(event)}>
-        <label className="ac-field">Endereço (opcional)
-          <textarea className="ac-field-control" autoComplete="street-address" rows={3} maxLength={300}
-            value={address} disabled={busy} onChange={event => { setAddress(event.target.value); setNotice(undefined); }} />
-        </label>
-        <Button type="submit" pending={busy}>Salvar endereço</Button>
-      </form>
-      {notice === "saved" && <StatusMessage state="success" title="Endereço salvo." />}
-      {notice === "error" && <StatusMessage state="error" title="Não foi possível salvar o endereço. Tente novamente." />}
+      <header className="profile-identity">
+        <ProfilePhoto name={name ?? profile.email} available={profile.foto_disponivel} />
+        <div>
+          {name && <h3>{name}</h3>}
+          <p>{profile.email}</p>
+        </div>
+      </header>
+      <div className="profile-grid">
+        {(profile.data_nascimento || profile.telefone || profile.nome_funcionario) && (
+          <section className="profile-card" aria-labelledby="profile-details">
+            <h3 id="profile-details">Dados cadastrais</h3>
+            <dl>
+              {profile.data_nascimento && <div><dt>Data de nascimento</dt><dd>{dateLabel(profile.data_nascimento)}</dd></div>}
+              {profile.telefone && <div><dt>Telefone</dt><dd>{profile.telefone}</dd></div>}
+              {profile.nome_funcionario && profile.nome_funcionario !== name && (
+                <div><dt>Nome no cadastro de funcionário</dt><dd>{profile.nome_funcionario}</dd></div>
+              )}
+              {profile.cargo && <div><dt>Cargo</dt><dd>{profile.cargo}</dd></div>}
+              {profile.data_admissao && <div><dt>Data de admissão</dt><dd>{dateLabel(profile.data_admissao)}</dd></div>}
+            </dl>
+          </section>
+        )}
+        <section className="profile-card" aria-labelledby="profile-address">
+          <h3 id="profile-address">Endereço</h3>
+          <form className="profile-address-form" onSubmit={event => void save(event)}>
+            <label className="ac-field">Endereço (opcional)
+              <textarea className="ac-field-control" autoComplete="street-address" rows={3} maxLength={300}
+                value={address} disabled={busy} onChange={event => { setAddress(event.target.value); setNotice(undefined); }} />
+            </label>
+            <Button type="submit" pending={busy}>Salvar endereço</Button>
+          </form>
+          {notice === "saved" && <StatusMessage state="success" title="Endereço salvo." />}
+          {notice === "error" && <StatusMessage state="error" title="Não foi possível salvar o endereço. Tente novamente." />}
+        </section>
+      </div>
     </>}
   </section>;
 }

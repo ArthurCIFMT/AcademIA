@@ -13,6 +13,7 @@ from app.modules.identity.service import utc_now
 from app.modules.people.assignment_directory import (
     AssignmentDirectory,
     InstructorReference,
+    PersonName,
 )
 from app.policies.access import Actor
 
@@ -41,17 +42,21 @@ class AssignmentRecord(BaseModel):
     atribuido_por: UUID
 
 
-class PersonName(BaseModel):
-    id: UUID
-    nome: str
-
-
 class InstructorOption(PersonName):
     email: str
 
 
 class ClientAssignment(PersonName):
     inicio: UtcTimestamp
+
+
+class CurrentInstructor(BaseModel):
+    id: UUID
+    instrutor: PersonName
+
+
+class TransferClient(PersonName):
+    vigente: CurrentInstructor | None
 
 
 class Page[Item](BaseModel):
@@ -75,6 +80,51 @@ def _current(session: Session, client_id: UUID) -> Assignment | None:
             Assignment.cliente_id == client_id, Assignment.fim.is_(None)
         )
     )
+
+
+def lock_distribution(session: Session) -> None:
+    # Uma academia: cadastro, ativação e troca compartilham a ordem de escrita.
+    session.execute(select(func.pg_advisory_xact_lock(0x41434144, 2)))
+
+
+def current_instructor(session: Session, client_id: UUID) -> PersonName | None:
+    current = _current(session, client_id)
+    if current is None:
+        return None
+    names = AssignmentDirectory(session).instructor_names([current.instrutor_id])
+    return PersonName(id=current.instrutor_id, nome=names[current.instrutor_id])
+
+
+def transfer_clients(
+    session: Session, search: str, page: int, limit: int
+) -> Page[TransferClient]:
+    directory = AssignmentDirectory(session)
+    clients, total = directory.eligible_clients(
+        search, offset=(page - 1) * limit, limit=limit
+    )
+    rows = {
+        row.cliente_id: row
+        for row in session.scalars(
+            select(Assignment).where(
+                Assignment.cliente_id.in_([client.id for client in clients]),
+                Assignment.fim.is_(None),
+            )
+        )
+    }
+    names = directory.instructor_names([row.instrutor_id for row in rows.values()])
+    items: list[TransferClient] = []
+    for client in clients:
+        row = rows.get(client.id)
+        current = (
+            CurrentInstructor(
+                id=row.id,
+                instrutor=PersonName(id=row.instrutor_id, nome=names[row.instrutor_id]),
+            )
+            if row
+            else None
+        )
+        items.append(TransferClient(id=client.id, nome=client.nome, vigente=current))
+    return Page[TransferClient](itens=items, pagina=page, limite=limit, total=total)
 
 
 def _record(row: Assignment, name: str) -> AssignmentRecord:
@@ -168,6 +218,20 @@ def candidates(
     )
 
 
+def transfer_instructors(
+    session: Session, search: str, page: int, limit: int
+) -> Page[PersonName]:
+    rows, total = AssignmentDirectory(session).list_instructors(
+        search, page, limit, include_email_match=False
+    )
+    return Page[PersonName](
+        itens=[PersonName(id=row.id, nome=row.nome) for row in rows],
+        pagina=page,
+        limite=limit,
+        total=total,
+    )
+
+
 def my_clients(
     session: Session, instructor_id: UUID, page: int, limit: int
 ) -> Page[ClientAssignment]:
@@ -205,9 +269,14 @@ def change_assignment(
     data: ChangeAssignment,
     actor: Actor,
     correlation: UUID,
+    *,
+    professional_transfer: bool = False,
 ) -> AssignmentRecord:
+    lock_distribution(session)
     directory = AssignmentDirectory(session)
-    directory.lock_people(client_id, data.instrutor_id)
+    directory.lock_people(client_id, data.instrutor_id, actor.user_id)
+    if professional_transfer and not directory.instructor_is_active(actor.user_id):
+        raise AssignmentError(403)
     client = directory.clients([client_id]).get(client_id)
     if client is None:
         raise AssignmentError(404)
@@ -222,6 +291,66 @@ def change_assignment(
     if current is not None and current.instrutor_id == data.instrutor_id:
         return _record(current, name)
 
+    row = _store_assignment(
+        session, client_id, data.instrutor_id, actor.user_id, correlation, current
+    )
+    return _record(row, name)
+
+
+def distribute_pending(
+    session: Session,
+    attributed_by: UUID,
+    correlation: UUID,
+    *,
+    instructor: UUID | None = None,
+) -> int:
+    lock_distribution(session)
+    directory = AssignmentDirectory(session)
+    if instructor is not None and not directory.instructor_is_active(instructor):
+        return 0
+    available = directory.active_instructors()
+    if not available:
+        return 0
+    client_rows, _ = directory.eligible_clients()
+    current = dict(
+        session.execute(
+            select(Assignment.cliente_id, Assignment.instrutor_id).where(
+                Assignment.fim.is_(None)
+            )
+        ).all()
+    )
+    loads = dict.fromkeys((option.id for option in available), 0)
+    for owner in current.values():
+        if owner in loads:
+            loads[owner] += 1
+    assigned = 0
+    for client in client_rows:
+        if client.id not in current:
+            target = min(loads, key=lambda key: (loads[key], key))
+            _store_assignment(
+                session,
+                client.id,
+                target,
+                attributed_by,
+                correlation,
+                None,
+                automatic=True,
+            )
+            loads[target] += 1
+            assigned += 1
+    return assigned
+
+
+def _store_assignment(
+    session: Session,
+    client_id: UUID,
+    instructor_id: UUID,
+    attributed_by: UUID,
+    correlation: UUID,
+    current: Assignment | None,
+    *,
+    automatic: bool = False,
+) -> Assignment:
     now = utc_now()
     if current is not None:
         now = max(now, current.inicio)
@@ -231,22 +360,28 @@ def change_assignment(
     row = Assignment(
         id=uuid4(),
         cliente_id=client_id,
-        instrutor_id=data.instrutor_id,
+        instrutor_id=instructor_id,
         inicio=now,
         fim=None,
-        atribuido_por=actor.user_id,
+        atribuido_por=attributed_by,
     )
     session.add(row)
     record_audit(
         session,
         AuditEvent(
             id=uuid4(),
-            actor_id=actor.user_id,
-            action="assignment.replaced" if current else "assignment.created",
+            actor_id=None if automatic else attributed_by,
+            action=(
+                "assignment.automatic"
+                if automatic
+                else "assignment.replaced"
+                if current
+                else "assignment.created"
+            ),
             resource_type="designacao",
             resource_id=row.id,
             correlation_id=correlation,
             occurred_at=now,
         ),
     )
-    return _record(row, name)
+    return row

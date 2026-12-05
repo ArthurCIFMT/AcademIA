@@ -29,6 +29,7 @@ class Operation(StrEnum):
     READ_DASHBOARD = "read_dashboard"
     MANAGE_CLIENTS = "manage_clients"
     MANAGE_ASSIGNMENTS = "manage_assignments"
+    TRANSFER_ASSIGNMENTS = "transfer_assignments"
     READ_ONBOARDING = "read_onboarding"
     EDIT_ONBOARDING = "edit_onboarding"
     READ_HEALTH = "read_health"
@@ -61,6 +62,7 @@ _ADMINISTRATIVE = {
     Operation.MANAGE_EMPLOYEES: frozenset({Role.ADMINISTRADOR}),
     Operation.MANAGE_CLIENTS: frozenset({Role.ADMINISTRADOR, Role.ATENDENTE}),
     Operation.MANAGE_ASSIGNMENTS: frozenset({Role.ADMINISTRADOR}),
+    Operation.TRANSFER_ASSIGNMENTS: frozenset({Role.INSTRUTOR}),
 }
 _OWN = frozenset(
     {

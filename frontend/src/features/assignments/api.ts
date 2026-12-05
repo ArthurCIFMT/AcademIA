@@ -20,6 +20,7 @@ export type AssignmentHistory = {
   historico: Page<Assignment>;
 };
 export type AssignedClient = Person & { inicio: string };
+export type TransferClient = Person & { vigente: { id: string; instrutor: Person } | null };
 
 const endpoint = "/v1/designacoes";
 const clientPath = (id: string) => endpoint + "/clientes/" + encodeURIComponent(id);
@@ -43,5 +44,23 @@ export async function changeAssignment(id: string, instructor: string, current: 
     method: "PUT",
     headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
     body: JSON.stringify({ instrutor_id: instructor, vigente_id: current }),
+  });
+}
+
+export async function transferClients(search: string, page: number, signal: AbortSignal) {
+  const query = new URLSearchParams({ busca: search, pagina: String(page) });
+  return (await requestApi(endpoint + "/transferencias/clientes?" + query, { signal })).json() as Promise<Page<TransferClient>>;
+}
+
+export async function transferInstructors(search: string, page: number, signal: AbortSignal) {
+  const query = new URLSearchParams({ busca: search, pagina: String(page) });
+  return (await requestApi(endpoint + "/transferencias/instrutores?" + query, { signal })).json() as Promise<Page<Person>>;
+}
+
+export async function transferAssignment(client: TransferClient, instructor: string, csrf: string) {
+  await requestApi(endpoint + "/transferencias/" + encodeURIComponent(client.id), {
+    method: "PUT",
+    headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
+    body: JSON.stringify({ instrutor_id: instructor, vigente_id: client.vigente?.id ?? null }),
   });
 }

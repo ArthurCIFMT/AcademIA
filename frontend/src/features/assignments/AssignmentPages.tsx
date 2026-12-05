@@ -4,6 +4,7 @@ import { Link, useSearchParams } from "react-router-dom";
 import { ApiError } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { DirectoryPager, DirectoryTag } from "../clients/directory-ui";
+import { TransferPanel } from "./TransferPanel";
 import {
   assignmentHistory,
   changeAssignment,
@@ -176,10 +177,11 @@ export function AssignmentPage({ csrf }: { csrf: string }) {
   );
 }
 
-export function MyAssignmentsPage() {
+export function MyAssignmentsPage({ csrf }: { csrf: string }) {
   const [query, setQuery] = useState({ page: 1 });
   const [records, setRecords] = useState<Page<AssignedClient> | null>(null);
   const [failed, setFailed] = useState(false);
+  const [transferOpen, setTransferOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -201,8 +203,12 @@ export function MyAssignmentsPage() {
       <h2 id="my-clients-title">Meus clientes</h2>
       <div className="instructor-actions">
         <Link to="/area/instrutor/revisoes">Fichas aguardando parecer</Link>
+        <Button variant="secondary" aria-expanded={transferOpen} onClick={() => setTransferOpen(open => !open)}>
+          {transferOpen ? "Fechar transferência" : "Transferir cliente"}
+        </Button>
         <Button variant="secondary" disabled={!records && !failed} onClick={() => load(query.page)}>Atualizar clientes</Button>
       </div>
+      {transferOpen && <TransferPanel csrf={csrf} onTransferred={() => load(1)} />}
       {records ? (
         <>
           {records.itens.length ? (

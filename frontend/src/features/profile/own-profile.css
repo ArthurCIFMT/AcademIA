@@ -1,0 +1,77 @@
+.own-profile {
+  display: grid;
+  gap: var(--ac-space-4);
+  min-width: 0;
+}
+
+.own-profile :is(h2, h3, p, dl, dd) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.profile-identity,
+.profile-card {
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-panel);
+  background: var(--ac-surface);
+}
+
+.profile-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--ac-space-4);
+  background: linear-gradient(120deg, var(--ac-brand-soft), var(--ac-surface) 68%);
+}
+
+.profile-identity div {
+  min-width: 0;
+}
+
+.profile-identity p,
+.profile-card dt {
+  color: var(--ac-muted);
+}
+
+.profile-avatar {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: clamp(3.25rem, 10vw, 5rem);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 1px solid var(--ac-control-border);
+  border-radius: 50%;
+  background: var(--ac-surface-raised);
+}
+
+.profile-initials {
+  display: grid;
+  place-items: center;
+  color: var(--ac-brand);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--ac-space-4);
+}
+
+.profile-card,
+.profile-card dl,
+.profile-address-form {
+  display: grid;
+  align-content: start;
+  gap: var(--ac-space-3);
+  min-width: 0;
+}
+
+.profile-card textarea {
+  resize: vertical;
+}
+
+.profile-address-form button {
+  justify-self: start;
+}

@@ -28,6 +28,7 @@ from app.modules.identity.http import EmailInput
 from app.modules.identity.models import AccountState, Role, User, UserRole
 from app.modules.identity.roles import effective_roles
 from app.modules.identity.service import utc_now
+from app.modules.people.assignment_directory import PersonName
 from app.modules.people.invitations import (
     InviteStatus,
     issue_limited_invite,
@@ -124,6 +125,7 @@ class ClientDetail(ClientSummary):
     telefone: str | None
     cpf: str | None
     convite: InviteStatus | None
+    instrutor_responsavel: PersonName | None = None
 
 
 class ClientPage(BaseModel):

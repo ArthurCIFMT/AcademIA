@@ -219,6 +219,7 @@ export function ClientDirectory({
             <h4>{form.nome}</h4>
             <p>Idade atual · {ageFormat.format(form.idade)}</p>
             <p className="directory-meta">{form.email} · {accountLabels[form.estado_conta]}</p>
+            <p>Instrutor responsável: {form.instrutor_responsavel?.nome ?? (form.ativo ? "Aguardando designação" : "Sem designação")}</p>
             {membershipAccess && <nav className="directory-actions" aria-label="Dados do cliente em atendimento">
               <Button variant="secondary" aria-pressed={!membershipTab} onClick={() => setMembershipTab(false)}>Cadastro</Button>
               <Button variant="secondary" aria-pressed={membershipTab} onClick={() => setMembershipTab(true)}>Matrícula e acesso</Button>

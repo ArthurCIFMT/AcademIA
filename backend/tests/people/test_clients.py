@@ -184,6 +184,7 @@ def test_validation_and_openapi(monkeypatch: pytest.MonkeyPatch) -> None:
     paths = openapi["paths"]
     schemas = openapi["components"]["schemas"]
     assert "cpf" in schemas["ClientDetail"]["properties"]
+    assert "instrutor_responsavel" in schemas["ClientDetail"]["properties"]
     assert "cpf" not in schemas["ClientSummary"]["properties"]
     assert "cpf" not in schemas["CreateClient"]["required"]
     assert "201" in paths[_CLIENTS]["post"]["responses"]

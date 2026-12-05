@@ -925,11 +925,18 @@ Permitir que visitantes ou clientes consultem equipamentos ativos e suas imagens
 
 Vincular cada cliente a um instrutor principal vigente, preservando substituições.
 
-- CA-34.1: administrador designa instrutor ativo a um cliente.
+- CA-34.1: cadastro elegível recebe instrutor ativo com menos vínculos vigentes,
+  com desempate estável. Sem instrutor disponível, pode continuar pendente.
+  Ativação ou reativação de instrutor distribui os clientes elegíveis sem vínculo.
+  O administrador mantém a designação manual.
 - CA-34.2: substituição encerra o vínculo anterior sem apagar o histórico.
 - CA-34.3: somente funcionário com papel de instrutor pode ser responsável.
 - CA-34.4: sistema identifica inequivocamente o instrutor principal vigente.
 - CA-34.5: Troca de designação retira do antigo responsável o acesso aos dados protegidos do cliente; pareceres/autoria históricos são mantidos e concorrência não cria dois principais vigentes.
+- CA-34.6: qualquer instrutor ativo pode transferir um cliente elegível para
+  um instrutor ativo. A consulta de transferência mostra somente ID, nome e
+  vínculo vigente. O histórico e a auditoria registram responsáveis, data,
+  origem automática ou autoria humana.
 
 ##### RF-35 — Registrar avaliação posterior do treino pelo instrutor
 
@@ -12255,6 +12262,7 @@ inativo retira apenas as permissões daquele perfil.
 | Operação | Papel e condição |
 |---|---|
 | Administrar contas, papéis, funcionários e designações | Administrador ativo |
+| Consultar dados mínimos de designação e transferir cliente | Instrutor ativo, inclusive fora do vínculo atual. A transferência não dá acesso ao cadastro privado, à saúde ou à ficha durante a busca |
 | Manter inventário e disponibilidade de equipamentos | Administrador ativo |
 | Manter agenda de aulas e consultar seu histórico | Administrador ativo |
 | Gerenciar planos ativos e inativos | Administrador ativo |
@@ -12423,6 +12431,10 @@ Quando existe miniatura de referência ativa, `GET /api/v1/meu-perfil/foto`
 retorna JPEG somente ao titular. A tela de perfil mantém as iniciais quando
 o arquivo não está disponível.
 
+**Meu perfil** agrupa identidade, dados cadastrais dos papéis ativos e
+edição de endereço. O layout se ajusta à largura da tela e a foto ou as
+iniciais ocupam um espaço fixo no cabeçalho.
+
 PES-02 monta as rotas no ponto de composição `backend/app/main.py` e liga
 a tela às áreas administrativa e de atendimento em `frontend/src/app/AppRoutes.tsx`.
 O módulo reutiliza o cliente HTTP da SPA e a tela pública de primeiro acesso.
@@ -12439,6 +12451,10 @@ a essa extração e mantém o contrato de funcionários.
 | POST /api/v1/clientes | Cria o cadastro e devolve 201. `vincular_existente` permite anexar o perfil à conta de funcionário identificada pelo e-mail. |
 | PUT /api/v1/clientes/{user_id} | Atualiza nome, nascimento, telefone, CPF e estado do perfil. Exige a `revisao` da consulta. |
 | POST /api/v1/clientes/{user_id}/convite | Emite outro convite de primeiro acesso. Exige conta convidada, perfil ativo e a `revisao` da consulta. |
+
+O detalhe retornado pelas operações de cadastro expõe o campo opcional
+`instrutor_responsavel` com ID e nome. Consulte a
+[distribuição automática](docs/arquitetura/designacoes.md#distribuição-automática-e-transferência).
 
 Administrador e atendente ativos acessam as rotas. O backend verifica
 permissões da sessão e exige origem e CSRF nas mutações. Nome, e-mail e
@@ -12576,6 +12592,9 @@ cliente em `frontend/src/features/clients/ClientDirectory.tsx`.
 | GET /api/v1/designacoes/clientes/{client_id} | Administrador consulta vínculo atual e histórico paginado, com início, fim e autor. |
 | PUT /api/v1/designacoes/clientes/{client_id} | Administrador cria ou substitui o vínculo, enviando `instrutor_id` e `vigente_id`. |
 | GET /api/v1/designacoes/minhas | Instrutor consulta a lista paginada dos clientes elegíveis designados à própria sessão. |
+| GET /api/v1/designacoes/transferencias/clientes | Instrutor ativo pesquisa clientes elegíveis por nome. A projeção contém ID, nome e vínculo vigente com responsável. |
+| GET /api/v1/designacoes/transferencias/instrutores | Instrutor ativo pesquisa candidatos ativos, com ID e nome na resposta. |
+| PUT /api/v1/designacoes/transferencias/{client_id} | Instrutor ativo transfere mesmo quando o cliente pertence a outro responsável. Usa o mesmo DTO de troca e retorna 204. |
 
 A primeira designação usa `vigente_id: null`. Uma troca informa o UUID do
 vínculo que o administrador consultou. Se outro operador já o substituiu,
@@ -12610,6 +12629,29 @@ como indisponível. O administrador pode substituí-la. O registro permanece
 como referência histórica e fica fora da consulta profissional enquanto o
 perfil estiver inativo. O módulo de avaliação usa esse contrato nas
 [rotas profissionais](docs/arquitetura/onboarding.md#avaliação-pelo-instrutor-designado).
+
+#### Distribuição automática e transferência
+
+O cadastro e a reativação de cliente distribuem as pendências elegíveis.
+O primeiro acesso que ativa um instrutor, o vínculo de papel a uma conta ativa
+e a reativação de instrutor também executam a distribuição. Cada cliente sem
+vínculo recebe o instrutor ativo com menos vínculos vigentes, com desempate por
+UUID. Clientes já designados conservam o vínculo e, se faltarem instrutores,
+cadastro e convite seguem normalmente.
+
+Cadastro, ativação e edição das designações usam um bloqueio transacional
+comum da academia. Na transferência, confirma-se a vigência esperada antes
+de encerrar e criar vínculos. O índice parcial existente continua garantindo
+um vínculo vigente por cliente. A operação usa os mesmos controles de sessão,
+origem e CSRF das demais escritas.
+
+Em **Instrutor → Meus clientes → Transferir cliente**, qualquer instrutor ativo
+pesquisa cliente e destino pelo nome. A confirmação mostra responsável atual
+e novo responsável. A operação grava `assignment.replaced` com o autor e
+vincula a auditoria ao novo registro. O responsável anterior e a data da
+troca ficam no histórico de vínculos. Para distribuição automática, o evento
+`assignment.automatic` tem ator nulo, e a designação preserva a identidade
+do usuário cuja operação disparou a distribuição, quando o disparo vem da API.
 ### 8. Convites e avaliações
 
 Fonte versionada: [docs/arquitetura/onboarding.md](docs/arquitetura/onboarding.md).
@@ -14757,6 +14799,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01 | PRONTO |
 | [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
+
+Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
 #### Fronteira do MVP
 
@@ -20742,12 +20786,12 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/auditoria-e-eventos.md` | `f0650c577005a182d82bb5b2114005f541a1e6eccf84cb0110d28b4f3eb816ce` |
 | `docs/arquitetura/autenticacao.md` | `52dca2c4632000a003c8824b4117c8f45c433f70a29e2567985e039ec848d282` |
 | `docs/arquitetura/autorizacao-acesso.md` | `941024e9506a7a88989341df936c1f58ff8ec7d09d0e0cbdb85d7bd1de7bd40f` |
-| `docs/arquitetura/autorizacao.md` | `0d2c30f9bad725e0506c2df986dc44c1bd704bae63d3facd71f3bda1e9db2b01` |
+| `docs/arquitetura/autorizacao.md` | `1b6bb744c493d78d740bd74e001fbcd1def76021ab33e604c1e272c8741b8b2d` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
 | `docs/arquitetura/biometria.md` | `9e953a9dca898fb7ea7e2dee7289012b2c55f889f489823aa1a939dc5efa49cb` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
-| `docs/arquitetura/clientes.md` | `71a5bd6e227c772e41ab3fb00c8231d25a5f08baba7a4cb66480177053cb4eb5` |
+| `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |
 | `docs/arquitetura/cobrancas.md` | `85aabb7cc941ec09079eeba98e5a9908a095d0921d775d1bb7e738993ff6e8fe` |
 | `docs/arquitetura/compra-simulada.md` | `0691bef3231d992f12ac24645436c1f4b23b4f271f79851b834228b8f3419efe` |
 | `docs/arquitetura/confirmacao-manual.md` | `bde88217918c55471d89a2ec24d7e8d5db25d9eca409513dee19d1c9cbba1120` |
@@ -20766,7 +20810,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `31758187da83231312208077b3ca892f86a6dbcf4466fccf68d934e5cad2eab5` |
 | `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `b459a09f63eeb1e6cf3790cab2dc685c864da923117d4db94eedeec43d7fe1c9` |
 | `docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md` | `1d6fe210330d7ed97d4454fcef830c3a1664fc08b9d403f5b899d376c339d763` |
-| `docs/arquitetura/designacoes.md` | `393b42673dc17c413348da48a80dee924c4ff56eb9fad0a7015bce4b03eb09b8` |
+| `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
@@ -20814,14 +20858,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `515db84432b70a31fab80f16d611c454db7751874a929873468da344abb45515` |
+| `docs/prompts/README.md` | `0f947ca26524da76f86900242ca154071bd60810c0ed7e13d837e9d7ba4a1b19` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `56466f8ff229788f66201cab4b5df1e2284a2379bab70a871a4fe5ef19d6fcc2` |
+| `docs/requisitos/requisitos-funcionais.md` | `e2697dd480221b23960bfd4c22c27a879d63162cbf79999831aa000b2e98a9a0` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |
