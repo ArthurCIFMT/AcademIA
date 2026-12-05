@@ -43,8 +43,9 @@ from app.modules.identity.composition import install_identity
 from app.modules.identity.models import AccountState, Role, UserRole
 from app.modules.identity.passwords import Passwords
 from app.modules.identity.settings import AuthSettings
-from app.modules.memberships.schemas import AccessLimits, CreateMembership, CreatePlan
-from app.modules.memberships.service import ValidMembership, create_plan, enroll
+from app.modules.memberships.models import Membership
+from app.modules.memberships.schemas import AccessLimits, CreatePlan
+from app.modules.memberships.service import ValidMembership, create_plan
 from app.modules.people.profiles import ClientProfile, EmployeeProfile
 
 NOW = datetime(2026, 11, 24, 15, tzinfo=UTC)
@@ -177,20 +178,21 @@ def membership(
         actor_id=attendee,
         correlation=uuid4(),
     )
-    result = enroll(
-        db,
-        client,
-        CreateMembership(
-            solicitacao_id=uuid4(),
-            plano_id=plan.id,
-            plano_revisao=1,
-            inicio=start,
-        ),
-        attendant_id=attendee,
-        correlation=uuid4(),
-        now=NOW,
+    # Acesso e contingência também operam sobre matrículas históricas sem foto.
+    row = Membership(
+        id=uuid4(),
+        cliente_id=client,
+        plano_id=plan.id,
+        atendente_id=attendee,
+        inicio=start,
+        fim=start + timedelta(days=days - 1),
+        estado="ATIVA",
+        modalidade_contratada=modality,
+        limites_snapshot={"limite_acessos": 1, "janela_limite": "DIA_CIVIL"},
     )
-    return result.id
+    db.add(row)
+    db.flush()
+    return row.id
 
 
 def identified(

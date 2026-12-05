@@ -12,7 +12,6 @@ from app.modules.access.biometrics.images import clean_face_image, profile_thumb
 from app.modules.access.biometrics.models import FacialReference
 from app.modules.access.biometrics.provider import FacialProvider, FacialProviderError
 from app.modules.audit.service import record_audit
-from app.modules.memberships.service import has_registered_membership
 from app.modules.notifications.service import notify_critical_change
 from app.modules.people.membership_directory import MembershipDirectory
 
@@ -52,6 +51,14 @@ def active_client_for_subject(db: Session, subject: str) -> UUID | None:
     )
 
 
+def has_confirmed_reference(db: Session, client_id: UUID) -> bool:
+    """Consulta apenas a confirmação local, sem expor dados da referência."""
+    confirmed = select(FacialReference.id).where(
+        FacialReference.cliente_id == client_id, FacialReference.estado == "ATIVA"
+    )
+    return bool(db.scalar(select(confirmed.exists())))
+
+
 def read_profile_photo(db: Session, client_id: UUID) -> bytes | None:
     return db.scalar(
         select(FacialReference.foto_perfil).where(
@@ -83,12 +90,6 @@ def _audit(
     return event.id
 
 
-def _eligible(db: Session, directory: MembershipDirectory, client_id: UUID) -> bool:
-    return directory.client_is_eligible(client_id) and has_registered_membership(
-        db, client_id
-    )
-
-
 def status(db: Session, client_id: UUID, *, available: bool) -> ReferenceStatus:
     directory = MembershipDirectory(db)
     if not directory.client_exists(client_id):
@@ -96,7 +97,7 @@ def status(db: Session, client_id: UUID, *, available: bool) -> ReferenceStatus:
     active, pending = _references(db, client_id)
     return ReferenceStatus(
         cadastrada=active is not None,
-        elegivel=_eligible(db, directory, client_id),
+        elegivel=directory.client_is_eligible(client_id),
         disponivel=available,
         atualizada_em=active.criada_em if active else None,
         pendencia=("TROCA" if pending.estado == "PRONTA" else "ENVIO")
@@ -112,7 +113,7 @@ def _require_write(db: Session, client_id: UUID, actor_id: UUID) -> None:
         raise BiometricsError(403)
     if not directory.client_exists(client_id):
         raise BiometricsError(404)
-    if not _eligible(db, directory, client_id):
+    if not directory.client_is_eligible(client_id):
         raise BiometricsError(409)
 
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ChangeEvent } from "react";
+import { Button } from "../../ui/primitives";
 
 export function supportedPhoto(file: File) {
   return (!file.type || ["image/jpeg", "image/png"].includes(file.type))
@@ -18,14 +19,31 @@ export function toBase64(file: File): Promise<string> {
   });
 }
 
-export function PhotoInputs({ onChange }: { onChange: (event: ChangeEvent<HTMLInputElement>) => void }) {
-  return <>
-    <label>Selecionar foto <input type="file" accept="image/jpeg,image/png" onChange={onChange} /></label>
-    <label>Tirar foto no celular <input type="file" accept="image/*" capture="user" onChange={onChange} /></label>
-  </>;
+export function PhotoPicker({ photo, onSelect }: { photo?: File; onSelect: (file?: File) => void }) {
+  const fileInput = useRef<HTMLInputElement>(null);
+  const cameraInput = useRef<HTMLInputElement>(null);
+
+  function choose(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.currentTarget.files?.[0];
+    event.currentTarget.value = "";
+    if (file) onSelect(file);
+  }
+
+  return <div className="face-picker">
+    <input hidden ref={fileInput} type="file" aria-label="Selecionar foto"
+      accept="image/jpeg,image/png" onChange={choose} />
+    <input hidden ref={cameraInput} type="file" aria-label="Tirar foto no celular"
+      accept="image/*" capture="user" onChange={choose} />
+    <div className="directory-actions">
+      <Button variant="secondary" onClick={() => fileInput.current?.click()}>Escolher arquivo</Button>
+      <Button variant="secondary" onClick={() => cameraInput.current?.click()}>Tirar foto</Button>
+      {photo && <Button variant="secondary" onClick={() => onSelect()}>Remover seleção</Button>}
+    </div>
+    {photo && <SelectedPhoto file={photo} />}
+  </div>;
 }
 
-export function SelectedPhoto({ file }: { file: File }) {
+function SelectedPhoto({ file }: { file: File }) {
   const preview = useRef<HTMLImageElement>(null);
   useEffect(() => {
     const image = preview.current;

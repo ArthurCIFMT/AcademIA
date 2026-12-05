@@ -284,9 +284,10 @@ Os detalhes e critérios completos estão nas fontes da seção 2.
 5. **Chat/adaptação:** dúvida usa recuperação semântica e resposta com
    fontes ou abstenção. Conversa informativa não altera ficha. Adaptação explícita
    exige contexto confirmado/versionado, nova triagem e publicação de nova versão.
-6. **Acesso pós-MVP:** atendente matricula sem pagamento obrigatório → referência
-   facial e nova captura pelo CompreFace → identidade → autorização por matrícula
-   e regras de acesso → API de catraca fictícia → passagem/frequência/lotação.
+6. **Acesso pós-MVP:** atendente confirma a referência facial pelo CompreFace →
+   matricula ou renova sem pagamento obrigatório → nova captura identifica o cliente
+   → autorização por matrícula e regras de acesso → API de catraca fictícia
+   → passagem/frequência/lotação.
 
 Preservar também os seguintes invariantes:
 

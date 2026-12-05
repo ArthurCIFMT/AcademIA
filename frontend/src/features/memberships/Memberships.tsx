@@ -158,8 +158,9 @@ function shiftDate(value: string, days: number) {
   return date.toISOString().slice(0, 10);
 }
 
-function EnrollForm({ client, csrf, latestEnd, saved }: {
+function EnrollForm({ client, csrf, latestEnd, confirmed, onConflict, saved }: {
   client: ClientSummary; csrf: string; latestEnd?: string; saved: (message: string) => void;
+  confirmed: boolean; onConflict: () => void;
 }) {
   const plans = usePage(listActivePlans);
   const earliest = latestEnd ? shiftDate(latestEnd, 1) : "";
@@ -173,7 +174,7 @@ function EnrollForm({ client, csrf, latestEnd, saved }: {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!plan || !start || !end || locked.current) return;
+    if (!confirmed || !plan || !start || !end || locked.current) return;
     locked.current = true;
     setBusy(true);
     setError("");
@@ -182,7 +183,8 @@ function EnrollForm({ client, csrf, latestEnd, saved }: {
       saved("Matrícula registrada até " + civilLabel(result.fim) + ".");
     } catch (reason) {
       if (reason instanceof ApiError && reason.status === 409) {
-        setError("A matrícula não foi registrada. Confira o histórico e selecione um plano atualizado.");
+        setError("A matrícula não foi registrada. Confira a foto de referência, o histórico e o plano.");
+        onConflict();
         setPlan(undefined);
         plans.reload(1);
       } else {
@@ -196,7 +198,7 @@ function EnrollForm({ client, csrf, latestEnd, saved }: {
 
   return <form className="directory-form membership-form" onSubmit={event => void submit(event)}
     onChange={() => setRequestId(crypto.randomUUID())}>
-    <fieldset className="directory-group" disabled={busy}>
+    <fieldset className="directory-group" disabled={busy || !confirmed}>
       <legend>{latestEnd ? "Renovar matrícula" : "Nova matrícula"}</legend>
       <PageResult result={plans} labels={{ ...plansLabels, empty: "Nenhum plano ativo disponível." }}>
         {items => <label>Plano <select value={plan?.id ?? ""} required
@@ -248,14 +250,20 @@ export function ClientMemberships({ client, csrf, showCheckout = false }: {
     listMemberships(client.id, page, signal), [client.id]);
   const history = usePage(load);
   const [notice, setNotice] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
   const eligible = client.ativo && ["ATIVO", "CONVIDADO"].includes(client.estado_conta);
   const firstPage = history.page?.pagina === 1 ? history.page : undefined;
   const latestEnd = firstPage?.itens[0]?.fim;
   return <>
     <h3>Matrículas de {client.nome}</h3>
     {showCheckout && <LatestPurchase clientId={client.id} />}
+    <ClientBiometrics key={client.id} clientId={client.id} csrf={csrf} refreshKey={refreshKey}
+      onConfirmation={setConfirmed} />
     {notice && <p role="status">{notice}</p>}
+    {eligible && !confirmed && <p>Confirme a foto de referência para registrar ou renovar a matrícula.</p>}
     {eligible && firstPage && <EnrollForm key={latestEnd ?? "first"} client={client} csrf={csrf} latestEnd={latestEnd}
+      confirmed={confirmed} onConflict={() => { setConfirmed(false); setRefreshKey(key => key + 1); }}
       saved={message => { setNotice(message); history.reload(1); }} />}
     {!eligible && <StatusMessage state="empty" title="O cadastro do cliente está inabilitado para novas matrículas." />}
     <PageResult result={history} labels={{
@@ -269,7 +277,6 @@ export function ClientMemberships({ client, csrf, showCheckout = false }: {
       </li>)}
     </ul>}</PageResult>
     <Button variant="secondary" onClick={() => history.reload(1)}>Atualizar histórico</Button>
-    <ClientBiometrics key={notice} clientId={client.id} csrf={csrf} />
   </>;
 }
 

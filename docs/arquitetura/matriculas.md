@@ -2,11 +2,12 @@
 
 O atendente trabalha em **Clientes e convites → Matrícula e acesso**, com o
 cliente selecionado. A leitura da última compra simulada retorna plano,
-estado e instante pelo contrato de cobrança próprio. Ausência de compra
-permite registrar matrícula normalmente. A seção de referência indica
-**Biometria pendente** quando o cadastro facial já é elegível e ainda não
-há referência confirmada. O fluxo de chegada permanece na tela de
-reconhecimento e só gera frequência após passagem confirmada.
+estado e instante pelo contrato de cobrança próprio. A seção **Foto de
+referência** vem antes da inscrição. Ao confirmar a referência, o atendente
+pode efetivar a matrícula mesmo na ausência de compra. Cadastros antigos
+sem referência exibem **Biometria pendente** e mantêm o histórico. A nova
+captura na chegada permanece na tela de reconhecimento. Frequência muda
+após confirmação da passagem.
 
 O plano pode ter um preço fictício em reais para a
 [compra simulada](compra-simulada.md). O preço é opcional na API e no cadastro
@@ -33,6 +34,10 @@ os papéis pode operar nas duas áreas.
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.
   O formulário do atendente registra o período com a revisão do plano exibido.
+- A transação valida a referência facial `ATIVA` do mesmo cliente pela porta
+  de biometria. A mesma referência confirmada pode ser reutilizada na renovação.
+  Sem referência confirmada, devolve 409 com `referencia_facial` em `details`.
+  A verificação não afeta consulta ou replay de períodos já gravados.
 - A transação serializa inscrições concorrentes pelo cliente por meio do serviço
   de pessoas e mantém a revisão do plano estável durante a contratação. A escrita
   e a auditoria do responsável são atômicas. Repetir o UUID de solicitação do

@@ -30,17 +30,18 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 1. Implementar adapter CompreFace (DEC-015), com versão/hospedagem e qualidade
    definidas em GATE-08. Cadastrar por subject opaco e guardar image_id;
    substituir/excluir exemplos pela API sem deixar referência antiga ativa.
-2. Exigir cliente matriculado, sem exigir pagamento; funcionário captura ou
-   envia foto, verifica exatamente um rosto e cadastra referência no provedor.
+2. Exigir cliente habilitado. O atendente captura ou envia a foto, verifica
+   exatamente um rosto e cadastra a referência no provedor conforme o
+   [Cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md).
 3. Criar upload protegido/referência externa, substituição atômica e descarte conforme regra aprovada.
 4. Registrar autor e aviso sem copiar imagem em auditoria.
 
 ## Critérios de aceite
 
-- Funcionário autorizado cadastra após matrícula; cliente não substitui referência própria pela API.
+- Atendente autorizado cadastra antes da matrícula; cliente não substitui referência própria pela API.
 - Foto sem rosto/com vários rostos ou qualidade insuficiente é recusada.
-- Cadastro sem matrícula registrada é recusado; cadastro do cliente e compra
-  sozinhos não substituem esse vínculo. Renovação futura continua ação do atendente.
+- Cliente inabilitado não cadastra referência. A confirmação da referência
+  precede a inscrição ou renovação feita pelo atendente.
 - Nova foto válida substitui a antiga; falha externa mantém referência anterior consistente.
 - Conteúdo biométrico não é público nem aparece em relatórios comuns.
 

@@ -44,6 +44,9 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 - Matrícula/renovação registra atendente e preserva histórico sem exigir pagamento,
   comprovante, MEM-00 ou serviço financeiro disponível.
 - Ausência de pagamento e estados pendente/recusado não impedem matrícula manual.
+- O [Cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md)
+  aplica a referência facial confirmada como pré-condição de inscrição ou
+  renovação, após integrar ACS-01. O histórico anterior continua consultável.
 - Cliente errado ou funcionário sem permissão impede matrícula; cliente não se
   matricula sozinho. Validade e regras do plano continuam obrigatórias.
 

@@ -17,6 +17,7 @@ from app.database.connection import (
     create_session_factory,
 )
 from app.main import create_app
+from app.modules.access.biometrics.models import FacialReference
 from app.modules.audit.models import AuditRecord
 from app.modules.identity.accounts import create_account
 from app.modules.identity.models import AccountState, Role, UserRole
@@ -272,6 +273,28 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
             assert (
                 await api.post(path, json=injected, headers=attendant)
             ).status_code == 422
+        blocked = await api.post(path, json=first_request, headers=attendant)
+        assert blocked.status_code == 409 and blocked.json()["details"] == [
+            "referencia_facial"
+        ]
+        reference_id = uuid4()
+        with sessions.begin() as db:
+            db.add(
+                FacialReference(
+                    id=reference_id,
+                    cliente_id=client_id,
+                    subject_externo=str(uuid4()),
+                    image_id=str(uuid4()),
+                    estado="PRONTA",
+                    cadastrada_por=ids[Role.ATENDENTE],
+                    criada_em=_NOW,
+                )
+            )
+        pending = await api.post(path, json=first_request, headers=attendant)
+        assert pending.status_code == 409
+        assert (await api.get(path)).json()["total"] == 0
+        with sessions.begin() as db:
+            db.get_one(FacialReference, reference_id).estado = "ATIVA"
         created = await api.post(path, json=first_request, headers=attendant)
         assert created.status_code == 201, created.text
         original = created.json()
@@ -305,6 +328,18 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
         overlap = await api.post(path, json=renewal, headers=attendant)
         assert overlap.status_code == 409 and overlap.json()["code"] == "CONFLICT"
         renewal["inicio"] = (today + timedelta(days=2)).isoformat()
+        with sessions.begin() as db:
+            db.get_one(FacialReference, reference_id).estado = "PRONTA"
+        assert (await api.get(path)).json()["itens"] == [original]
+        assert (
+            await api.post(path, json=first_request, headers=attendant)
+        ).json() == original
+        legacy = await api.post(path, json=renewal, headers=attendant)
+        assert legacy.status_code == 409 and legacy.json()["details"] == [
+            "referencia_facial"
+        ]
+        with sessions.begin() as db:
+            db.get_one(FacialReference, reference_id).estado = "ATIVA"
         stale = await api.post(
             path, json={**renewal, "plano_revisao": 1}, headers=attendant
         )

@@ -14,8 +14,10 @@
   font: inherit;
 }
 
-:is(.facial-reference, .facial-recognition) input[type="file"] {
-  max-inline-size: 100%;
+.face-picker {
+  display: grid;
+  gap: var(--ac-space-2);
+  min-inline-size: 0;
 }
 .face-preview {
   margin: 0;
@@ -26,6 +28,7 @@
   display: block;
   width: min(100%, 12rem);
   max-height: 12rem;
+  height: auto;
   object-fit: contain;
   margin-block-end: var(--ac-space-2);
 }

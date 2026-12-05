@@ -2324,3 +2324,18 @@ Use os comandos focais registrados no cartão. Para repetir E2E, siga o
 Em `academia_dev`, a distribuição de manutenção criou três vínculos
 pendentes e preservou dois vigentes. A mudança reutiliza o schema de
 designação existente e é compatível com o iniciador local.
+
+## Revisão 18 — Foto antes da matrícula
+
+- **API e banco:** 57 testes aprovados em matrícula, referência, identificação,
+  autorização, acesso manual e checkout. Testam ausência e pendência de foto,
+  renovação, replay, preservação de histórico e independência financeira.
+- **CompreFace local:** dois ensaios separados aprovados com fotos sintéticas,
+  cadastro e troca de referência com matrícula após a confirmação, e
+  reconhecimento com captura distinta. Foi reutilizada a coleção isolada
+  de ACS-02, vazia antes de cada ensaio.
+- **Interface:** 166 testes aprovados na suíte completa e uma jornada no Edge,
+  com provedor facial controlado e catraca simulada. A jornada cobre envio,
+  confirmação após recarga, matrícula e passagem.
+- Ruff, mypy, lint, tipos e build passaram. O iniciador local manteve a
+  compatibilidade e a verificação do banco local passou. Sem nova migration.

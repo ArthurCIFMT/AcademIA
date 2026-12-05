@@ -26,7 +26,7 @@
 | DEC-011 | Instalação local acadêmica. | Docker é reservado ao CompreFace dedicado. |
 | DEC-012 | Repositório remoto é `ArthurCIFMT/AcademIA`. | Entregas autorizadas devem ser sincronizadas. |
 | DEC-013 | Reconhecimento facial real e catraca fictícia por API externa. | Não há hardware; mocks isolados não comprovam reconhecimento. |
-| DEC-014 | Cadastro da foto após matrícula pelo atendente. | Referência vinculada ao cliente matriculado e autor da operação. |
+| DEC-014 | Referência confirmada pelo atendente antes da matrícula ou renovação, conforme [Cartão 18](../prompts/testes-e-correcoes/18-biometria-antes-da-matricula.md). | Referência vinculada ao cliente e ao autor da operação. O Cartão 18 reviu a ordem inicial. |
 | DEC-015 | CompreFace é a API de reconhecimento facial escolhida. | Adapter Python. Instância, contratos e ensaio de prontidão registrados no [GATE-08](preparacao-gate-08.md). |
 | DEC-016 | Nova ficha rejeitada substitui e exclui o conteúdo da rejeitada anterior. | RF-35 preserva consulta da última rejeitada, auditoria e treinos já executados. |
 | DEC-017 | Adaptação à saúde exige evidência pertinente recuperada do corpus aprovado. | Sem suporte suficiente, abster-se de gerar/publicar a adaptação. |

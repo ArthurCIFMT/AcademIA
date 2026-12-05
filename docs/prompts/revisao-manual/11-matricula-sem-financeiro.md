@@ -25,7 +25,10 @@ Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia RF-31, especialme
 
 ## Critérios de aceite
 
-- Com as tabelas financeiras ausentes, o login funciona e o atendente cria e renova pela API. A resposta e nova consulta confirmam a matrícula, o responsável, as datas e o histórico.
+- Com as tabelas financeiras ausentes, o login funciona e o atendente cria e
+  renova pela API quando a foto de referência está confirmada conforme o
+  [cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md). A consulta confirma a
+  matrícula, o responsável, as datas e o histórico.
 - Pagamento pendente ou recusado não bloqueia criação ou renovação. Mantêm-se as verificações de replay, sobreposição, plano inativo e revisões.
 - Cliente, instrutor e administrador sem permissão de matrícula continuam recebendo a negativa prevista. Mutações mantêm sessão, origem e CSRF.
 - A manipulação de schema afeta apenas o PostgreSQL de teste, com rollback confirmado. As três variantes executam sem `skip` ou `xfail` novos.

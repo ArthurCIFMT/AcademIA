@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 
 import { ApiError, requestApi } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { AccessAuthorization } from "../attendance/AccessAuthorization";
 import { ManualAccessForm } from "../manual-access/ManualAccessForm";
-import { PhotoInputs, SelectedPhoto, supportedPhoto, toBase64 } from "./PhotoInputs";
+import { PhotoPicker, supportedPhoto, toBase64 } from "./PhotoInputs";
 import "./biometrics.css";
 
 type Direction = "ENTRADA" | "SAIDA";
@@ -33,13 +33,10 @@ export function FacialRecognition({ csrf }: { csrf: string }) {
 
   useEffect(() => () => request.current?.abort(), []);
 
-  function choose(event: ChangeEvent<HTMLInputElement>) {
-    const selected = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!selected) return;
+  function choose(selected?: File) {
     setReceipt(undefined);
     eventId.current = null;
-    if (!supportedPhoto(selected)) {
+    if (selected && !supportedPhoto(selected)) {
       setPhoto(undefined);
       setError("Selecione uma foto JPG ou PNG de até 4 MB.");
       return;
@@ -99,8 +96,8 @@ export function FacialRecognition({ csrf }: { csrf: string }) {
             <option value="SAIDA">Saída</option>
           </select>
         </label>
-        <PhotoInputs onChange={choose} />
-        {photo && <SelectedPhoto file={photo} />}
+        <p>Use uma nova foto para identificar o cliente na entrada ou na saída.</p>
+        <PhotoPicker photo={photo} onSelect={choose} />
         <Button type="submit" disabled={!photo} pending={busy} pendingLabel="Identificando…">
           Identificar cliente
         </Button>

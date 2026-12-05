@@ -53,8 +53,8 @@ substituir evidência pela memória do modelo. Regras de bloqueio continuam prev
 
 ## Matrícula e cadastro facial sem pagamento obrigatório
 
-Fluxo confirmado: cliente cadastrado → atendente autorizado registra matrícula
-sem exigir pagamento → captura/cadastro da foto de referência → nova captura para acesso.
+Fluxo confirmado: cliente cadastrado → atendente autorizado confirma a foto de
+referência → registra a matrícula sem exigir pagamento → nova captura para acesso.
 
 A matrícula manual (MEM-01) funciona independentemente de cobranças e pagamentos
 simulados. Atendente escolhe plano ativo, validade, modalidade
@@ -148,7 +148,8 @@ registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 - Atendente matricula/renova sem pagamento e sem módulo financeiro disponível.
 - Cliente com matrícula válida e referência facial passa pelas regras de acesso
   mesmo sem pagamento; matrícula ausente/vencida continua negando entrada.
-- Cadastro facial depois da matrícula e reconhecimento com captura distinta.
+- Referência facial confirmada antes da matrícula ou renovação e reconhecimento
+  com captura distinta.
 - Rosto conhecido/desconhecido, baixa qualidade, múltiplos rostos e falha do provedor.
 - Matrícula ausente/vencida e limite excedido negam entrada mesmo com rosto reconhecido.
 - Comando aceito sem passagem não altera frequência; repetição não duplica presença.

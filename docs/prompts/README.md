@@ -422,6 +422,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](../testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
+Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](../testes/comandos.md#revisão-18--foto-antes-da-matrícula).
+
 ## Fronteira do MVP
 
 Fundação + IAM + PES + NTF + ONB + EQP-01 + TRN + RAG + AI + TST-01 compõem o MVP.

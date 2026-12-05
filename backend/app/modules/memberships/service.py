@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.contracts.time import academy_date
 from app.events.contracts import AuditEvent
+from app.modules.access.biometrics.service import has_confirmed_reference
 from app.modules.audit.service import record_audit
 from app.modules.memberships.models import Membership, Plan
 from app.modules.memberships.schemas import (
@@ -28,6 +29,10 @@ from app.modules.people.membership_directory import MembershipDirectory
 class MembershipError(Exception):
     def __init__(self, status: int) -> None:
         self.status = status
+
+
+class ReferenceRequired(Exception):
+    """A matrícula ainda não pode ser efetivada para este cliente."""
 
 
 @dataclass(frozen=True)
@@ -61,17 +66,6 @@ def membership_belongs_to_client(
                     Membership.cliente_id == client_id,
                 )
                 .exists()
-            )
-        )
-    )
-
-
-def has_registered_membership(db: Session, client_id: UUID) -> bool:
-    """Consulta o vínculo cadastrado, independentemente da vigência de entrada."""
-    return bool(
-        db.scalar(
-            select(
-                select(Membership.id).where(Membership.cliente_id == client_id).exists()
             )
         )
     )
@@ -301,6 +295,8 @@ def enroll(
 
     if not directory.client_is_eligible(client_id):
         raise MembershipError(409)
+    if not has_confirmed_reference(db, client_id):
+        raise ReferenceRequired
     plan = db.get(Plan, data.plano_id, with_for_update={"read": True})
     if plan is None:
         raise MembershipError(404)

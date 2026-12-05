@@ -324,11 +324,12 @@ Associar a identidade externa e executar separadamente as regras de autorizaçã
 
 ### RF-22 — Inserir referência biométrica do cliente
 
-Permitir que funcionário autorizado capture/cadastre a referência facial após
-matrícula registrada pelo atendente, sem exigir pagamento confirmado.
+Permitir que o atendente autorizado confirme a referência facial do cliente
+elegível antes da primeira matrícula, sem exigir pagamento.
 
-- CA-22.1: cliente já matriculado possui foto com exatamente um rosto e qualidade
-  conforme critérios técnicos do provedor; imagem inválida não cria referência.
+- CA-22.1: cliente habilitado pode ter referência mesmo antes da matrícula.
+  Arquivo e câmera alimentam a mesma prévia e o cadastro só é confirmado
+  após validação de exatamente um rosto pelo provedor.
 - CA-22.2: nova referência substitui a anterior conforme política definida.
 - CA-22.3: somente funcionário autorizado altera a referência.
 - CA-22.4: Falha externa na substituição é registrada sem declarar troca concluída ou perder silenciosamente a referência anterior; troca concluída descarta o exemplo antigo e mantém uma referência ativa com autor/data auditáveis.
@@ -401,6 +402,10 @@ atendente. A simulação não movimenta dinheiro nem coleta credenciais financei
 - CA-31.8: O simulador local grava resultado confirmado, pendente ou recusado no backend. Repetir a mesma operação não duplica recebimento nem regride estado final. A interface identifica a simulação e não solicita cartão, chave Pix ou dados bancários.
 - CA-31.9: Após compra, matrícula/renovação continua ação do atendente. Pagamento confirmado não cria matrícula, referência facial ou autorização sozinho; exceção acadêmica sem pagamento de CA-31.1 continua válida.
 - CA-31.10: atendente autorizado consulta a última compra simulada na ficha do cliente. A consulta disponibiliza o status da simulação sem condicionar matrícula ao pagamento.
+- CA-31.11: primeira matrícula e renovação exigem referência facial ativa
+  para o cliente. Ausência de confirmação retorna 409. O histórico de
+  matrículas anteriores permanece consultável e reenvio do mesmo registro
+  preserva a resposta original.
 
 ## Dashboard, aulas e equipamentos
 

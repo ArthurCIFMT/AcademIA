@@ -64,6 +64,7 @@ test("administra plano e pode desativá-lo pela tela", async () => {
 test("atendente matricula cliente pelo plano ativo e consulta a renovação", async () => {
   const writes: Record<string, unknown>[] = [];
   let entries: Membership[] = [];
+  let reference = false;
   const mockFetch = vi.fn(async (url: string, options: RequestInit) => {
     if (url.endsWith("/auth/session")) return session("ATENDENTE");
     if (url.startsWith("/api/v1/clientes?")) return page([{
@@ -72,8 +73,11 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
     }]);
     if (url.startsWith("/api/v1/atendimento/planos?")) return page([plan]);
     if (url.startsWith(historyPath + "?")) return page(entries);
-    if (url.endsWith("/biometria")) return Response.json({ cadastrada: false, elegivel: entries.length > 0,
-      disponivel: false, atualizada_em: null, pendencia: null });
+    if (url.endsWith("/biometria")) {
+      if (options.method === "POST") reference = true;
+      return Response.json({ cadastrada: reference, elegivel: true,
+        disponivel: true, atualizada_em: null, pendencia: null });
+    }
     if (url === historyPath && options.method === "POST") {
       expect(options.headers).toMatchObject({ "X-CSRF-Token": "csrf-demo" });
       writes.push(JSON.parse(String(options.body)));
@@ -91,8 +95,17 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   vi.stubGlobal("fetch", mockFetch);
   mount(paths.attendant);
   fireEvent.click(await screen.findByRole("button", { name: "Ver matrículas de Cliente de exemplo" }));
-  fireEvent.change(await screen.findByLabelText("Plano"), { target: { value: plan.id } });
+  const selection = await screen.findByLabelText("Plano");
+  expect((selection as HTMLSelectElement).matches(":disabled")).toBe(true);
+  expect(writes).toHaveLength(0);
+  fireEvent.change(await screen.findByLabelText("Selecionar foto"), {
+    target: { files: [new File(["foto"], "referencia.jpg", { type: "image/jpeg" })] },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));
+  expect(await screen.findByText("Referência cadastrada")).toBeTruthy();
+  expect((selection as HTMLSelectElement).matches(":disabled")).toBe(false);
   fireEvent.change(screen.getByLabelText("Início"), { target: { value: "2026-12-01" } });
+  fireEvent.change(selection, { target: { value: plan.id } });
   expect(screen.getByText(/Válida até 30\/12\/2026, inclusive/)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Registrar matrícula" }));
   expect(await screen.findByText("Matrícula registrada até 30/12/2026.")).toBeTruthy();

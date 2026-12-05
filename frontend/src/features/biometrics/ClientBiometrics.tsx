@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ApiError, requestApi } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { DirectoryTag } from "../clients/directory-ui";
-import { PhotoInputs, SelectedPhoto, supportedPhoto, toBase64 } from "./PhotoInputs";
+import { PhotoPicker, supportedPhoto, toBase64 } from "./PhotoInputs";
 import "./biometrics.css";
 
 type ReferenceStatus = {
@@ -23,12 +23,14 @@ function errorText(error: unknown) {
   if (status === 422 || status === 413) {
     return "A foto foi recusada. Use um JPG ou PNG de até 4 MB e 4096 px por lado, com um único rosto visível.";
   }
-  if (status === 409) return "Confira a matrícula e veja se há uma operação pendente.";
+  if (status === 409) return "Confira a situação do cliente e veja se há uma operação facial pendente.";
   if (status === 503) return "O CompreFace está indisponível ou não confirmou o cadastro. Confira a referência antes de reenviar.";
   return "Não foi possível confirmar a operação. Confira o estado da referência.";
 }
 
-export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: string }) {
+export function ClientBiometrics({ clientId, csrf, refreshKey = 0, onConfirmation }: {
+  clientId: string; csrf: string; refreshKey?: number; onConfirmation?: (confirmed: boolean) => void;
+}) {
   const path = "/v1/atendimento/clientes/" + encodeURIComponent(clientId) + "/biometria";
   const [photo, setPhoto] = useState<File>();
   const [status, setStatus] = useState<ReferenceStatus>();
@@ -42,27 +44,36 @@ export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: s
   useEffect(() => {
     const controller = new AbortController();
     void readStatus(path, { signal: controller.signal }).then(
-      next => { if (!controller.signal.aborted) setStatus(next); },
-      () => { if (!controller.signal.aborted) setFailed(true); },
+      next => {
+        if (!controller.signal.aborted) {
+          setStatus(next);
+          setFailed(false);
+          onConfirmation?.(next.cadastrada);
+        }
+      },
+      () => {
+        if (!controller.signal.aborted) {
+          setFailed(true);
+          onConfirmation?.(false);
+        }
+      },
     );
     return () => controller.abort();
-  }, [path, version]);
+  }, [path, version, refreshKey, onConfirmation]);
 
   useEffect(() => () => request.current?.abort(), []);
 
   function reload() {
+    onConfirmation?.(false);
     setFailed(false);
     setStatus(undefined);
     setVersion(current => current + 1);
   }
 
-  function choose(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.currentTarget.files?.[0];
-    event.currentTarget.value = "";
-    if (!file) return;
+  function choose(file?: File) {
     setError("");
     setNotice("");
-    if (!supportedPhoto(file)) {
+    if (file && !supportedPhoto(file)) {
       setError("Selecione um arquivo JPG ou PNG de até 4 MB.");
       setPhoto(undefined);
       return;
@@ -85,14 +96,18 @@ export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: s
         body,
       });
       if (controller.signal.aborted) return;
-      setPhoto(undefined);
       setStatus(result);
-      setNotice(recover ? "Pendência verificada." : "Foto enviada. Referência facial cadastrada.");
+      onConfirmation?.(result.cadastrada);
+      if (!recover || (result.cadastrada && result.atualizada_em !== status?.atualizada_em)) {
+        setPhoto(undefined);
+      }
+      setNotice(recover
+        ? result.cadastrada ? "Pendência verificada. Há uma referência confirmada." : "Pendência verificada. Envie a foto para confirmar a referência."
+        : "Foto enviada. Referência facial cadastrada.");
     } catch (reason) {
       if (!controller.signal.aborted) {
         setError(errorText(reason));
-        setPhoto(undefined);
-        reload();
+        if (!(reason instanceof ApiError && [413, 422].includes(reason.status))) reload();
       }
     } finally {
       request.current = null;
@@ -101,7 +116,7 @@ export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: s
   }
 
   return <section className="directory-card facial-reference" aria-labelledby="biometria-title">
-    <h4 id="biometria-title">Referência facial</h4>
+    <h4 id="biometria-title">Foto de referência</h4>
     {notice && <p role="status">{notice}</p>}
     {error && <StatusMessage state="error" title={error} />}
     {failed ? <>
@@ -112,7 +127,7 @@ export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: s
         {status.cadastrada ? "Referência cadastrada" : status.elegivel ? "Biometria pendente" : "Sem referência cadastrada"}
       </DirectoryTag>
       {status.atualizada_em && <p>Confirmada em {new Date(status.atualizada_em).toLocaleString("pt-BR")}.</p>}
-      {!status.elegivel && <p>O cadastro facial exige um cliente habilitado com matrícula registrada.</p>}
+      {!status.elegivel && <p>O cadastro facial exige um cliente habilitado.</p>}
       {!status.disponivel && <p>O CompreFace precisa estar configurado para cadastrar uma foto.</p>}
       {status.pendencia && <StatusMessage state="conflict" title="Há uma operação facial pendente.">
         Verifique a pendência para retomar a operação.
@@ -122,8 +137,7 @@ export function ClientBiometrics({ clientId, csrf }: { clientId: string; csrf: s
         : <form className="directory-form" onSubmit={event => { event.preventDefault(); void submit(false); }}>
           <fieldset className="directory-fieldset" disabled={busy}>
             <p className="directory-meta">Use JPG ou PNG de até 4 MB com um único rosto.</p>
-            <PhotoInputs onChange={choose} />
-            {photo && <SelectedPhoto file={photo} />}
+            <PhotoPicker photo={photo} onSelect={choose} />
             <Button type="submit" pending={busy} pendingLabel="Enviando foto…" disabled={!photo}>
               {status.cadastrada ? "Substituir foto" : "Cadastrar foto"}
             </Button>

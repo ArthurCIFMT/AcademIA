@@ -4,6 +4,10 @@
 
 Ao reusar o cartão, execute primeiro a verificação focal. A correção fica limitada aos caminhos abaixo e depende de uma regressão reproduzida.
 
+O [cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md) passou a exigir referência
+confirmada antes da matrícula e unificou arquivo, câmera e prévia em um campo
+por foto.
+
 ## Tarefa
 
 Reproduzir e corrigir a falha percebida no envio de foto, distinguindo seleção, registro da referência, nova captura e disponibilidade do CompreFace.

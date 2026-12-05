@@ -29,8 +29,8 @@ from app.modules.identity.accounts import create_account
 from app.modules.identity.models import AccountState, Role, UserRole
 from app.modules.identity.passwords import Passwords
 from app.modules.identity.settings import AuthSettings
-from app.modules.memberships.schemas import CreateMembership, CreatePlan
-from app.modules.memberships.service import create_plan, enroll
+from app.modules.memberships.schemas import CreatePlan
+from app.modules.memberships.service import create_plan
 from app.modules.people.profiles import ClientProfile, EmployeeProfile
 
 _ROOT = Path(__file__).resolve().parents[3]
@@ -279,15 +279,10 @@ async def test_register_replace_and_preserve_consistency(
                 )
                 assert response.status_code == 403
             attendant = await _login(api, Role.ATENDENTE)
-            assert (await api.get(path)).json()["elegivel"] is False
+            assert (await api.get(path)).json()["elegivel"] is True
             assert (
                 await api.post(path, json={"imagem_base64": reference})
             ).status_code == 403
-            response = await api.post(
-                path, json={"imagem_base64": reference}, headers=attendant
-            )
-            assert response.status_code == 409
-
             with sessions.begin() as db:
                 plan_id = uuid4()
                 create_plan(
@@ -302,19 +297,16 @@ async def test_register_replace_and_preserve_consistency(
                     actor_id=people[Role.ADMINISTRADOR],
                     correlation=uuid4(),
                 )
-                enroll(
-                    db,
-                    client,
-                    CreateMembership(
-                        solicitacao_id=uuid4(),
-                        plano_id=plan_id,
-                        plano_revisao=1,
-                        inicio=academy_date(_NOW) + timedelta(days=1),
-                    ),
-                    attendant_id=people[Role.ATENDENTE],
-                    correlation=uuid4(),
-                    now=_NOW,
-                )
+            enrollment = f"/api/v1/atendimento/clientes/{client}/matriculas"
+            period = {
+                "solicitacao_id": str(uuid4()),
+                "plano_id": str(plan_id),
+                "plano_revisao": 1,
+                "inicio": (academy_date(_NOW) + timedelta(days=1)).isoformat(),
+            }
+            blocked = await api.post(enrollment, json=period, headers=attendant)
+            assert blocked.status_code == 409
+            assert blocked.json()["details"] == ["referencia_facial"]
 
             if double:
                 double.reject = True
@@ -333,6 +325,9 @@ async def test_register_replace_and_preserve_consistency(
             assert added.status_code == 200, added.text
             assert added.json()["cadastrada"] and not added.json()["pendencia"]
             assert added.headers["cache-control"] == "no-store"
+            assert (
+                await api.post(enrollment, json=period, headers=attendant)
+            ).status_code == 201
             assert (await api.get("/api/v1/meu-perfil/foto")).status_code == 404
             await _login(api, Role.CLIENTE)
             photo = await api.get("/api/v1/meu-perfil/foto")

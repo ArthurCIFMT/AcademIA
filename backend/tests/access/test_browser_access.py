@@ -5,10 +5,8 @@ import secrets
 import shutil
 import subprocess
 from base64 import b64decode
-from datetime import UTC, datetime
 from pathlib import Path
 from socket import socket
-from uuid import uuid4
 
 import pytest
 from simulators.turnstile.contracts import Settings
@@ -18,7 +16,6 @@ from sqlalchemy import Connection
 
 from app.database.connection import create_session_factory
 from app.main import create_app
-from app.modules.access.biometrics.models import FacialReference
 from app.modules.access.biometrics.provider import FaceCandidate
 from app.modules.identity.settings import AuthSettings
 from tests.acceptance.__main__ import SerializedHTTP
@@ -29,6 +26,14 @@ from tests.access.test_identification import RecognitionDouble
 from tests.ai.evaluation.reporting import write_json
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+class EnrolledRecognitionDouble(RecognitionDouble):
+    def recognize(self, image: bytes) -> list[FaceCandidate]:
+        self.candidates = [
+            FaceCandidate(subject=subject, similarity=0.99) for subject in self.examples
+        ]
+        return super().recognize(image)
 
 
 @pytest.mark.integration
@@ -49,22 +54,8 @@ def test_edge_access_journey(
     password, suffix = secrets.token_urlsafe(24), secrets.token_hex(4)
     command_token, callback_token = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
     sessions = create_session_factory(migration)
-    people, users = seed_people(sessions, password, suffix)
-    subject = "referencia-facial-sintetica"
-    with sessions.begin() as db:
-        db.add(
-            FacialReference(
-                id=uuid4(),
-                cliente_id=people["seguranca"].user_id,
-                subject_externo=subject,
-                image_id=str(uuid4()),
-                estado="ATIVA",
-                cadastrada_por=people["atendente"].user_id,
-                criada_em=datetime.now(UTC),
-            )
-        )
-    provider = RecognitionDouble()
-    provider.candidates = [FaceCandidate(subject=subject, similarity=0.99)]
+    _, users = seed_people(sessions, password, suffix)
+    provider = EnrolledRecognitionDouble()
     fixture = tmp_path / "fixture-privada.json"
     write_json(fixture, {"usuarios": users, "sufixo": suffix})
     photo = tmp_path / "sintetica.jpg"

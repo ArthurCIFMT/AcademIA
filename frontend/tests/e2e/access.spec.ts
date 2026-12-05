@@ -63,6 +63,14 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await menu(staff, "Clientes e convites");
     await staff.getByRole("button", { name: "Matrícula e acesso de " + name, exact: true }).click();
     await expect(staff.getByText(/Nenhuma compra simulada registrada/)).toBeVisible();
+    await expect(staff.getByRole("button", { name: "Registrar matrícula" })).toBeDisabled();
+    await staff.getByLabel("Selecionar foto", { exact: true }).setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
+    await expect(staff.getByText(/Foto selecionada para envio/)).toBeVisible();
+    await staff.getByRole("button", { name: "Cadastrar foto", exact: true }).click();
+    await expect(staff.getByText("Referência cadastrada", { exact: true })).toBeVisible();
+    await staff.reload();
+    await staff.getByRole("button", { name: "Matrícula e acesso de " + name, exact: true }).click();
+    await expect(staff.getByText("Referência cadastrada", { exact: true })).toBeVisible();
     const planSelect = staff.getByRole("combobox", { name: "Plano", exact: true });
     await planSelect.selectOption({ label: plan + " · Musculação" });
     await staff.getByLabel("Início", { exact: true }).fill(today);

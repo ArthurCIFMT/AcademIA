@@ -13,10 +13,10 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-test("oculta o envio quando o cliente não tem matrícula", async () => {
+test("oculta o envio quando o perfil do cliente está inabilitado", async () => {
   vi.stubGlobal("fetch", vi.fn(async () => Response.json({ ...ready, elegivel: false })));
   render(<ClientBiometrics clientId="aluno-teste" csrf="csrf" />);
-  expect(await screen.findByText(/com matrícula registrada/)).toBeTruthy();
+  expect(await screen.findByText(/exige um cliente habilitado/)).toBeTruthy();
   expect(screen.queryByLabelText("Selecionar foto")).toBeNull();
 });
 
@@ -53,6 +53,20 @@ test("retoma troca pendente sem reenviar a imagem", async () => {
   vi.stubGlobal("fetch", fetchMock);
   render(<ClientBiometrics clientId="aluno-teste" csrf="csrf" />);
   fireEvent.click(await screen.findByRole("button", { name: "Verificar pendência" }));
-  expect(await screen.findByText("Pendência verificada.")).toBeTruthy();
+  expect(await screen.findByText("Pendência verificada. Há uma referência confirmada.")).toBeTruthy();
   expect(screen.getByRole("button", { name: "Substituir foto" })).toBeTruthy();
+});
+
+test("retém a foto da câmera após falha recuperável do provedor", async () => {
+  const fetchMock = vi.fn(async (_url: string, options: RequestInit) =>
+    options.method === "POST" ? new Response(null, { status: 503 }) : Response.json(ready));
+  vi.stubGlobal("fetch", fetchMock);
+  render(<ClientBiometrics clientId="aluno-teste" csrf="csrf" />);
+  fireEvent.change(await screen.findByLabelText("Tirar foto no celular"), {
+    target: { files: [new File(["foto"], "captura.jpg", { type: "image/jpeg" })] },
+  });
+  fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));
+  expect(await screen.findByRole("alert")).toHaveProperty("textContent", expect.stringContaining("CompreFace está indisponível"));
+  expect(await screen.findByText("Foto selecionada para envio · captura.jpg")).toBeTruthy();
+  expect(screen.queryByText("Foto enviada. Referência facial cadastrada.")).toBeNull();
 });

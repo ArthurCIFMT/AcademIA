@@ -12,8 +12,8 @@ inativo retira apenas as permissões daquele perfil.
 | Manter inventário e disponibilidade de equipamentos | Administrador ativo |
 | Manter agenda de aulas e consultar seu histórico | Administrador ativo |
 | Gerenciar planos ativos e inativos | Administrador ativo |
-| Consultar planos ativos, matricular e renovar clientes, consultar histórico | Atendente ativo |
-| Consultar estado e manter referência facial | Atendente ativo. Escrita exige cliente elegível e matrícula registrada |
+| Consultar planos ativos, matricular e renovar clientes, consultar histórico | Atendente ativo. Nova inscrição exige referência facial confirmada |
+| Consultar estado e manter referência facial | Atendente ativo. Escrita exige cliente elegível, inclusive antes da matrícula |
 | Solicitar identificação por foto | Atendente ativo |
 | Solicitar decisão de acesso e reenviar comando | Atendente ativo |
 | Confirmar identidade manualmente após falha facial | Atendente ativo, com motivo e confirmação explícita |

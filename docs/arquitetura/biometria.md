@@ -1,6 +1,7 @@
 # Referência facial — ACS-01
 
-O cadastro mostra o nome e a prévia local do arquivo selecionado, o estado
+O cadastro mostra o nome e a prévia local da foto selecionada por arquivo
+ou câmera em um único campo, o estado
 de envio e a confirmação da referência. A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de
@@ -8,9 +9,10 @@ comunicação durante o envio exibe o aviso de serviço indisponível.
 
 O atendente autorizado seleciona **Matrícula e acesso** nos dados do cliente,
 na área **Atendimento → Clientes e convites**,
-e envia ou captura a foto. O backend exige perfil de cliente habilitado e uma
-matrícula registrada pelo atendente. A data de vigência será avaliada no motor
-de acesso. Uma matrícula com início futuro permite preparar a referência.
+e envia ou captura a foto. O backend exige perfil de cliente habilitado.
+A [matrícula](matriculas.md) usa a confirmação local da mesma referência em
+sua transação. Para entrada ou saída, o atendente usa outra captura na tela
+de reconhecimento. A vigência é avaliada pelo motor de acesso.
 
 ## Validação e privacidade
 
@@ -60,6 +62,11 @@ migration, mostram as iniciais em Meu perfil.
 de uma referência `ATIVA`. O [ACS-02](reconhecimento-facial.md) usa essa leitura
 na captura de reconhecimento. A autorização de acesso pertence a outra etapa.
 Confiança de detecção e similaridade são medidas diferentes.
+
+A porta `has_confirmed_reference` retorna verdadeiro para uma referência
+`ATIVA` do cliente. `PREPARANDO` e `PRONTA` não liberam a nova matrícula.
+Se houver substituição pendente e a referência anterior seguir confirmada,
+ela continua válida para o cadastro. A consulta não chama o provedor.
 
 ## Rotas e configuração
 

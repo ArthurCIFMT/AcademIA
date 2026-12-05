@@ -7,6 +7,7 @@ from uuid import UUID
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.core.http import error_response
 from app.modules.memberships.schemas import (
     CreateMembership,
     CreatePlan,
@@ -17,6 +18,7 @@ from app.modules.memberships.schemas import (
 )
 from app.modules.memberships.service import (
     MembershipError,
+    ReferenceRequired,
     create_plan,
     enroll,
     list_memberships,
@@ -105,18 +107,27 @@ def memberships_router(get_sessions: Callable[[], sessionmaker[Session]]) -> API
     @router.post(
         "/atendimento/clientes/{client_id}/matriculas",
         status_code=201,
+        response_model=MembershipView,
     )
     def create(
         client_id: UUID, data: CreateMembership, request: Request, actor: Attendant
-    ) -> MembershipView:
-        with transaction() as db:
-            return enroll(
-                db,
-                client_id,
-                data,
-                attendant_id=actor.user_id,
-                correlation=request.state.correlation_id,
-                now=datetime.now(UTC),
+    ) -> MembershipView | Response:
+        try:
+            with transaction() as db:
+                return enroll(
+                    db,
+                    client_id,
+                    data,
+                    attendant_id=actor.user_id,
+                    correlation=request.state.correlation_id,
+                    now=datetime.now(UTC),
+                )
+        except ReferenceRequired:
+            return error_response(
+                request,
+                409,
+                details=["referencia_facial"],
+                headers={"Cache-Control": "no-store"},
             )
 
     return router

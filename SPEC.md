@@ -302,9 +302,10 @@ Os detalhes e critérios completos estão nas fontes da seção 2.
 5. **Chat/adaptação:** dúvida usa recuperação semântica e resposta com
    fontes ou abstenção. Conversa informativa não altera ficha. Adaptação explícita
    exige contexto confirmado/versionado, nova triagem e publicação de nova versão.
-6. **Acesso pós-MVP:** atendente matricula sem pagamento obrigatório → referência
-   facial e nova captura pelo CompreFace → identidade → autorização por matrícula
-   e regras de acesso → API de catraca fictícia → passagem/frequência/lotação.
+6. **Acesso pós-MVP:** atendente confirma a referência facial pelo CompreFace →
+   matricula ou renova sem pagamento obrigatório → nova captura identifica o cliente
+   → autorização por matrícula e regras de acesso → API de catraca fictícia
+   → passagem/frequência/lotação.
 
 Preservar também os seguintes invariantes:
 
@@ -785,11 +786,12 @@ Associar a identidade externa e executar separadamente as regras de autorizaçã
 
 ##### RF-22 — Inserir referência biométrica do cliente
 
-Permitir que funcionário autorizado capture/cadastre a referência facial após
-matrícula registrada pelo atendente, sem exigir pagamento confirmado.
+Permitir que o atendente autorizado confirme a referência facial do cliente
+elegível antes da primeira matrícula, sem exigir pagamento.
 
-- CA-22.1: cliente já matriculado possui foto com exatamente um rosto e qualidade
-  conforme critérios técnicos do provedor; imagem inválida não cria referência.
+- CA-22.1: cliente habilitado pode ter referência mesmo antes da matrícula.
+  Arquivo e câmera alimentam a mesma prévia e o cadastro só é confirmado
+  após validação de exatamente um rosto pelo provedor.
 - CA-22.2: nova referência substitui a anterior conforme política definida.
 - CA-22.3: somente funcionário autorizado altera a referência.
 - CA-22.4: Falha externa na substituição é registrada sem declarar troca concluída ou perder silenciosamente a referência anterior; troca concluída descarta o exemplo antigo e mantém uma referência ativa com autor/data auditáveis.
@@ -862,6 +864,10 @@ atendente. A simulação não movimenta dinheiro nem coleta credenciais financei
 - CA-31.8: O simulador local grava resultado confirmado, pendente ou recusado no backend. Repetir a mesma operação não duplica recebimento nem regride estado final. A interface identifica a simulação e não solicita cartão, chave Pix ou dados bancários.
 - CA-31.9: Após compra, matrícula/renovação continua ação do atendente. Pagamento confirmado não cria matrícula, referência facial ou autorização sozinho; exceção acadêmica sem pagamento de CA-31.1 continua válida.
 - CA-31.10: atendente autorizado consulta a última compra simulada na ficha do cliente. A consulta disponibiliza o status da simulação sem condicionar matrícula ao pagamento.
+- CA-31.11: primeira matrícula e renovação exigem referência facial ativa
+  para o cliente. Ausência de confirmação retorna 409. O histórico de
+  matrículas anteriores permanece consultável e reenvio do mesmo registro
+  preserva a resposta original.
 
 #### Dashboard, aulas e equipamentos
 
@@ -12266,8 +12272,8 @@ inativo retira apenas as permissões daquele perfil.
 | Manter inventário e disponibilidade de equipamentos | Administrador ativo |
 | Manter agenda de aulas e consultar seu histórico | Administrador ativo |
 | Gerenciar planos ativos e inativos | Administrador ativo |
-| Consultar planos ativos, matricular e renovar clientes, consultar histórico | Atendente ativo |
-| Consultar estado e manter referência facial | Atendente ativo. Escrita exige cliente elegível e matrícula registrada |
+| Consultar planos ativos, matricular e renovar clientes, consultar histórico | Atendente ativo. Nova inscrição exige referência facial confirmada |
+| Consultar estado e manter referência facial | Atendente ativo. Escrita exige cliente elegível, inclusive antes da matrícula |
 | Solicitar identificação por foto | Atendente ativo |
 | Solicitar decisão de acesso e reenviar comando | Atendente ativo |
 | Confirmar identidade manualmente após falha facial | Atendente ativo, com motivo e confirmação explícita |
@@ -12940,11 +12946,12 @@ Fonte versionada: [docs/arquitetura/matriculas.md](docs/arquitetura/matriculas.m
 
 O atendente trabalha em **Clientes e convites → Matrícula e acesso**, com o
 cliente selecionado. A leitura da última compra simulada retorna plano,
-estado e instante pelo contrato de cobrança próprio. Ausência de compra
-permite registrar matrícula normalmente. A seção de referência indica
-**Biometria pendente** quando o cadastro facial já é elegível e ainda não
-há referência confirmada. O fluxo de chegada permanece na tela de
-reconhecimento e só gera frequência após passagem confirmada.
+estado e instante pelo contrato de cobrança próprio. A seção **Foto de
+referência** vem antes da inscrição. Ao confirmar a referência, o atendente
+pode efetivar a matrícula mesmo na ausência de compra. Cadastros antigos
+sem referência exibem **Biometria pendente** e mantêm o histórico. A nova
+captura na chegada permanece na tela de reconhecimento. Frequência muda
+após confirmação da passagem.
 
 O plano pode ter um preço fictício em reais para a
 [compra simulada](docs/arquitetura/compra-simulada.md). O preço é opcional na API e no cadastro
@@ -12971,6 +12978,10 @@ os papéis pode operar nas duas áreas.
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.
   O formulário do atendente registra o período com a revisão do plano exibido.
+- A transação valida a referência facial `ATIVA` do mesmo cliente pela porta
+  de biometria. A mesma referência confirmada pode ser reutilizada na renovação.
+  Sem referência confirmada, devolve 409 com `referencia_facial` em `details`.
+  A verificação não afeta consulta ou replay de períodos já gravados.
 - A transação serializa inscrições concorrentes pelo cliente por meio do serviço
   de pessoas e mantém a revisão do plano estável durante a contratação. A escrita
   e a auditoria do responsável são atômicas. Repetir o UUID de solicitação do
@@ -13175,7 +13186,8 @@ para proteger os campos do histórico.
 
 Fonte versionada: [docs/arquitetura/biometria.md](docs/arquitetura/biometria.md).
 
-O cadastro mostra o nome e a prévia local do arquivo selecionado, o estado
+O cadastro mostra o nome e a prévia local da foto selecionada por arquivo
+ou câmera em um único campo, o estado
 de envio e a confirmação da referência. A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de
@@ -13183,9 +13195,10 @@ comunicação durante o envio exibe o aviso de serviço indisponível.
 
 O atendente autorizado seleciona **Matrícula e acesso** nos dados do cliente,
 na área **Atendimento → Clientes e convites**,
-e envia ou captura a foto. O backend exige perfil de cliente habilitado e uma
-matrícula registrada pelo atendente. A data de vigência será avaliada no motor
-de acesso. Uma matrícula com início futuro permite preparar a referência.
+e envia ou captura a foto. O backend exige perfil de cliente habilitado.
+A [matrícula](docs/arquitetura/matriculas.md) usa a confirmação local da mesma referência em
+sua transação. Para entrada ou saída, o atendente usa outra captura na tela
+de reconhecimento. A vigência é avaliada pelo motor de acesso.
 
 #### Validação e privacidade
 
@@ -13235,6 +13248,11 @@ migration, mostram as iniciais em Meu perfil.
 de uma referência `ATIVA`. O [ACS-02](docs/arquitetura/reconhecimento-facial.md) usa essa leitura
 na captura de reconhecimento. A autorização de acesso pertence a outra etapa.
 Confiança de detecção e similaridade são medidas diferentes.
+
+A porta `has_confirmed_reference` retorna verdadeiro para uma referência
+`ATIVA` do cliente. `PREPARANDO` e `PRONTA` não liberam a nova matrícula.
+Se houver substituição pendente e a referência anterior seguir confirmada,
+ela continua válida para o cadastro. A consulta não chama o provedor.
 
 #### Rotas e configuração
 
@@ -14075,8 +14093,8 @@ substituir evidência pela memória do modelo. Regras de bloqueio continuam prev
 
 #### Matrícula e cadastro facial sem pagamento obrigatório
 
-Fluxo confirmado: cliente cadastrado → atendente autorizado registra matrícula
-sem exigir pagamento → captura/cadastro da foto de referência → nova captura para acesso.
+Fluxo confirmado: cliente cadastrado → atendente autorizado confirma a foto de
+referência → registra a matrícula sem exigir pagamento → nova captura para acesso.
 
 A matrícula manual (MEM-01) funciona independentemente de cobranças e pagamentos
 simulados. Atendente escolhe plano ativo, validade, modalidade
@@ -14170,7 +14188,8 @@ registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 - Atendente matricula/renova sem pagamento e sem módulo financeiro disponível.
 - Cliente com matrícula válida e referência facial passa pelas regras de acesso
   mesmo sem pagamento; matrícula ausente/vencida continua negando entrada.
-- Cadastro facial depois da matrícula e reconhecimento com captura distinta.
+- Referência facial confirmada antes da matrícula ou renovação e reconhecimento
+  com captura distinta.
 - Rosto conhecido/desconhecido, baixa qualidade, múltiplos rostos e falha do provedor.
 - Matrícula ausente/vencida e limite excedido negam entrada mesmo com rosto reconhecido.
 - Comando aceito sem passagem não altera frequência; repetição não duplica presença.
@@ -14801,6 +14820,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
+
+Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](docs/testes/comandos.md#revisão-18--foto-antes-da-matrícula).
 
 #### Fronteira do MVP
 
@@ -20786,9 +20807,9 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/auditoria-e-eventos.md` | `f0650c577005a182d82bb5b2114005f541a1e6eccf84cb0110d28b4f3eb816ce` |
 | `docs/arquitetura/autenticacao.md` | `52dca2c4632000a003c8824b4117c8f45c433f70a29e2567985e039ec848d282` |
 | `docs/arquitetura/autorizacao-acesso.md` | `941024e9506a7a88989341df936c1f58ff8ec7d09d0e0cbdb85d7bd1de7bd40f` |
-| `docs/arquitetura/autorizacao.md` | `1b6bb744c493d78d740bd74e001fbcd1def76021ab33e604c1e272c8741b8b2d` |
+| `docs/arquitetura/autorizacao.md` | `ecc640ca56100298a626e00eda9e1be020812bd70b27a1c854c1e7700c1ff7fe` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
-| `docs/arquitetura/biometria.md` | `9e953a9dca898fb7ea7e2dee7289012b2c55f889f489823aa1a939dc5efa49cb` |
+| `docs/arquitetura/biometria.md` | `6877d368393d840b7aabccb275875e9e24fb9e317f0f9083d55e4784cc2e0817` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
 | `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |
@@ -20815,12 +20836,12 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
-| `docs/arquitetura/fluxos-atualizados.md` | `eb53dc26efa8885cd2b3ab06b7ded9955b5d6a73dc027b02c82f10c3228994e5` |
+| `docs/arquitetura/fluxos-atualizados.md` | `a2e6bc3aefde7f2aa3163ec41f923d660d632ba152c8df5f7a05193d8bb9092c` |
 | `docs/arquitetura/frequencia-lotacao.md` | `f5d92ddbdcfd7d60f54211e0bfd8f852fffab3b89375da7f336c6cabb724d767` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
-| `docs/arquitetura/matriculas.md` | `417d97e4b9fc2636c06b053d139349ca789f030901f4e369cbe1eee71ca524e5` |
+| `docs/arquitetura/matriculas.md` | `040356c9479273017a46dfb829732709fe7a46f4b4eae491c2cf40d8a42230fe` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
 | `docs/arquitetura/modelo-de-dados/dicionario.md` | `46b22f6b27e8316322dccaef387b96443cf91f681d2a4085a3da9d8c1d105e03` |
 | `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
@@ -20843,7 +20864,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `c4bd979c2a323d12648d5f8185deadbb021f9b8a61caa25f8f1c4dfd6dbf3591` |
-| `docs/especificacao/visao-geral.md` | `b88dc4500d6750f385a911ba670dd21b956e943612dd17bffc730619b3eb9b82` |
+| `docs/especificacao/visao-geral.md` | `0e489e0d6b2a188188acf5705b99344f9c5179a7f7986f871c99a47462c12871` |
 | `docs/instalacao/catraca-ficticia.md` | `ef50f62fea629101ace34e0ccc8663c943fd1b97f1ee1b4d68db3260de194bc8` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `4eabaa44ef6cfbc5c308522ced17c4ac2110f4cb3abd980d410092271099e524` |
 | `docs/instalacao/instalacao-local.md` | `fbcf734192b3b3ff1b040039da43a44214580d9fa6c050cfbff916e6481cac4c` |
@@ -20858,14 +20879,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `0f947ca26524da76f86900242ca154071bd60810c0ed7e13d837e9d7ba4a1b19` |
+| `docs/prompts/README.md` | `8ad6eb1bdf6b3140c581b1bb43d52dd1eea67c5ad828ef043dc26236e5446dee` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `e2697dd480221b23960bfd4c22c27a879d63162cbf79999831aa000b2e98a9a0` |
+| `docs/requisitos/requisitos-funcionais.md` | `70742937a3858945af6d5e360dca3fd343a340f696bb75b6882d19af0bc3ff43` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |
