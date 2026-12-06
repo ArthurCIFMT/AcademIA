@@ -199,7 +199,8 @@ para revisar esse acesso. O Git ignora os caminhos locais padrão.
    Confira o código de saída de cada comando. Guarde o hash junto ao
    inventário privado do backup.
 3. Com os serviços correspondentes parados, copie o diretório inteiro do
-   Qdrant, os diretórios de corpus/extrações e os arquivos de uploads,
+   Qdrant, os diretórios de corpus/extrações, as fotos próprias do perfil em
+   `backend/data/profile-photos` (ou `ACADEMIA_PROFILE_PHOTOS_DIR`) e os arquivos de uploads,
    Mailpit e catraca. Inclua a configuração privada com acesso restrito.
    Se usar reconhecimento facial, preserve separadamente o volume e a
    configuração do CompreFace da mesma instalação.

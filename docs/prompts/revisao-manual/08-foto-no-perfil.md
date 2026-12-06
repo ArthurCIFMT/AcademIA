@@ -6,12 +6,12 @@ Ao reusar o cartão, execute primeiro a verificação focal. A correção fica l
 
 ## Tarefa
 
-Exibir ao titular a miniatura da referência facial ativa. **Meu perfil** apresenta a foto cadastrada em **Matrícula e acesso** e somente o atendente autorizado gerencia a referência nessa ficha.
+Permitir a troca da foto própria em **Meu perfil**, pelo titular de qualquer papel. Preserve a miniatura da referência facial como opção para clientes sem foto própria. A gestão da referência em **Matrícula e acesso** pertence ao atendente autorizado.
 
 ## Escopo permitido
 
 - `frontend/src/features/profile/` e processamento do cadastro confirmado em `frontend/src/features/biometrics/` se pertinente.
-- `backend/app/modules/people/own_profile.py` apenas para a leitura privada. Em `backend/app/main.py`, ajuste somente a ligação dessa leitura ao perfil.
+- `backend/app/modules/people/own_profile.py` para leitura e escrita privadas da foto própria, com configuração local em `backend/app/core/config.py` e no exemplo de ambiente. Em `backend/app/main.py`, ajuste somente a ligação dessa leitura ao perfil.
 - `backend/app/modules/access/biometrics/{images.py,models.py,service.py}` para redução, coluna `biometria.foto_perfil` e ciclo de vida. Preserve a migration aplicada `0029_private_profile_photo.py`. Se houver regressão de schema demonstrada, use migration nova, dicionário e contrato afetados.
 - `backend/tests/access/test_facial_reference.py`, `backend/tests/people/test_clients.py` e testes da exibição no perfil.
 
@@ -25,6 +25,7 @@ Gere uma cópia reduzida apenas da foto de referência cadastrada. Publique a mi
 
 ## Critérios de aceite
 
+- Foto própria JPEG/PNG de até 4 MiB persiste após recarga. Sessão, CSRF e isolamento por titular são obrigatórios. O arquivo é redimensionado, perde os metadados e fica fora dos diretórios públicos. Trocar a foto própria não altera matrícula, biometria ou identificação da catraca.
 - Titular vê a miniatura após cadastro novo confirmado e recarga. Outros usuários, inclusive administradores, não consultam esse arquivo pela API de perfil.
 - Troca confirmada atualiza a miniatura. Falha antes da confirmação mantém a exibição coerente com a referência ainda ativa. Referência excluída não deixa imagem consultável.
 - Cadastros antigos funcionam sem miniatura. Fotografias de chegada, arquivos inválidos e imagens de tentativa não aparecem no perfil.

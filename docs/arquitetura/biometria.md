@@ -35,12 +35,14 @@ Auditoria e aviso interno para administradores registram a operação, sem
 armazenar foto, imagem codificada, credenciais ou IDs do provedor.
 
 Ao confirmar um novo cadastro, o AcademIA guarda uma miniatura JPEG com lado
-máximo de 192 px no próprio registro facial. A API do perfil só apresenta a
-miniatura da referência ativa ao titular autenticado. Alteração ou remoção da
-referência altera a foto consultável na mesma transação. Uma recuperação de
+máximo de 192 px no próprio registro facial. A API do perfil pode mostrar a
+miniatura da referência ativa ao titular autenticado que ainda não cadastrou
+uma foto própria. Alteração ou remoção da referência atualiza essa opção de
+exibição. A [foto própria](clientes.md#perfil-próprio) segue um fluxo separado.
+Uma recuperação de
 envio ambíguo pode ativar a referência sem miniatura quando os bytes originais
 já tiverem sido descartados. Esses casos, assim como cadastros anteriores à
-migration, mostram as iniciais em Meu perfil.
+migration, mostram as iniciais quando não houver uma foto própria.
 
 ## Troca e recuperação
 

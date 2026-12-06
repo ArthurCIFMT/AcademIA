@@ -87,7 +87,11 @@ def create_app(
     app.include_router(staff_router(get_sessions))
     app.include_router(dashboard_router(get_sessions))
     app.include_router(client_router(get_sessions))
-    app.include_router(own_profile_router(get_sessions, read_profile_photo))
+    app.include_router(
+        own_profile_router(
+            get_sessions, read_profile_photo, settings.profile_photos_dir
+        )
+    )
     app.include_router(onboarding_router(get_sessions))
     app.include_router(triage_router(get_sessions))
     app.include_router(generation_router(get_sessions))

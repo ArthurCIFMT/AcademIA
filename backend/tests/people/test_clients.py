@@ -1,7 +1,9 @@
 import re
+from base64 import b64encode
 from collections.abc import AsyncIterator, Iterator
 from datetime import UTC, date, datetime
 from email.message import EmailMessage
+from io import BytesIO
 from os import environ
 from pathlib import Path
 from uuid import UUID, uuid4
@@ -10,6 +12,7 @@ import httpx
 import pytest
 from alembic import command
 from alembic.config import Config
+from PIL import Image, PngImagePlugin
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -19,6 +22,7 @@ from app.database.connection import (
     create_session_factory,
 )
 from app.main import create_app
+from app.modules.access.biometrics.models import FacialReference
 from app.modules.audit.models import AuditRecord
 from app.modules.identity.accounts import create_account
 from app.modules.identity.bootstrap import bootstrap_admin
@@ -70,9 +74,10 @@ def sessions() -> Iterator[sessionmaker[Session]]:
 
 @pytest.fixture
 async def api(
-    sessions: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+    sessions: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> AsyncIterator[httpx.AsyncClient]:
     monkeypatch.setenv("ACADEMIA_APP_NAME", "AcademIA")
+    monkeypatch.setenv("ACADEMIA_PROFILE_PHOTOS_DIR", str(tmp_path / "profile-photos"))
     passwords = Passwords()
     today = date(2026, 1, 1)
     now = utc_now()
@@ -154,6 +159,104 @@ async def test_own_address_is_optional_and_private(api: httpx.AsyncClient) -> No
     assert (
         await api.patch(f"{route}/endereco", headers=staff, json={"endereco": None})
     ).json()["endereco"] is None
+
+
+def synthetic_profile_image(color: str, format_: str = "PNG") -> bytes:
+    metadata = PngImagePlugin.PngInfo()
+    metadata.add_text("Description", "Dados de teste que precisam ser descartados")
+    with BytesIO() as out, Image.new("RGB", (520, 380), color) as image:
+        image.save(out, format=format_, pnginfo=metadata)
+        return out.getvalue()
+
+
+@pytest.mark.integration
+@pytest.mark.anyio
+async def test_custom_profile_photo_is_private_and_independent(
+    api: httpx.AsyncClient, sessions: sessionmaker[Session], tmp_path: Path
+) -> None:
+    route = "/api/v1/meu-perfil/foto"
+    email = "foto-propria@example.test"
+    reference = synthetic_profile_image("blue", "JPEG")
+    with sessions.begin() as db:
+        client = create_account(
+            db,
+            email,
+            state=AccountState.ATIVO,
+            password_hash=Passwords().hash(_PASSWORD),
+            now=utc_now(),
+        )
+        attendant = db.scalars(select(User.id).where(User.email == _ATTENDANT)).one()
+        db.add_all(
+            [
+                ClientProfile(
+                    usuario_id=client,
+                    nome="Cliente sintético",
+                    ativo=True,
+                    data_nascimento=date(1990, 1, 1),
+                ),
+                UserRole(id=uuid4(), usuario_id=client, papel=Role.CLIENTE),
+            ]
+        )
+        db.flush()
+        reference_id = uuid4()
+        db.add(
+            FacialReference(
+                id=reference_id,
+                cliente_id=client,
+                subject_externo=str(uuid4()),
+                image_id=str(uuid4()),
+                estado="ATIVA",
+                cadastrada_por=attendant,
+                criada_em=utc_now(),
+                foto_perfil=reference,
+            )
+        )
+
+    payload = {"imagem_base64": b64encode(synthetic_profile_image("green")).decode()}
+    assert (await api.get(route)).status_code == 401
+    assert (await api.post(route, json=payload)).status_code == 401
+    csrf = await _login(api, email)
+    assert (await api.get(route)).content == reference
+    assert (await api.post(route, json=payload)).status_code == 403
+    forged = {**payload, "usuario_id": str(attendant)}
+    assert (await api.post(route, json=forged, headers=csrf)).status_code == 422
+    saved = await api.post(route, json=payload, headers=csrf)
+    assert saved.status_code == 204 and saved.content == b""
+    assert (await api.get("/api/v1/meu-perfil")).json()["foto_disponivel"] is True
+    current = await api.get(route)
+    assert current.headers["cache-control"] == "no-store"
+    assert current.headers["content-type"] == "image/jpeg"
+    assert current.content != reference
+    with Image.open(BytesIO(current.content)) as image:
+        assert image.format == "JPEG" and max(image.size) == 192
+        assert "Description" not in image.info and not image.getexif()
+    rejected = await api.post(route, headers=csrf, json={"imagem_base64": "?"})
+    assert (
+        rejected.status_code == 422
+        and (await api.get(route)).content == current.content
+    )
+    large = {"imagem_base64": "A" * (6 * 1024 * 1024)}
+    assert (await api.post(route, headers=csrf, json=large)).status_code == 413
+    with sessions.begin() as db:
+        original = db.get_one(FacialReference, reference_id)
+        assert original.foto_perfil == reference and original.estado == "ATIVA"
+
+    csrf_staff = await _login(api, _ATTENDANT)
+    assert (await api.get(route)).status_code == 404
+    assert (await api.get(f"{route}/{client}")).status_code == 404
+    assert (await api.post(route, headers=csrf_staff, json=payload)).status_code == 204
+    assert (await api.get("/api/v1/meu-perfil")).json()["foto_disponivel"] is True
+    await _login(api, _ADMIN)
+    assert (await api.get(route)).status_code == 404
+    assert (await api.get(route, params={"usuario_id": str(client)})).status_code == 404
+
+    csrf = await _login(api, email)
+    assert (await api.get(route)).content == current.content
+    different = {"imagem_base64": b64encode(synthetic_profile_image("red")).decode()}
+    assert (await api.post(route, headers=csrf, json=different)).status_code == 204
+    assert (await api.get(route)).content != current.content
+    private_files = {path.name for path in (tmp_path / "profile-photos").iterdir()}
+    assert private_files == {f"{client}.jpg", f"{attendant}.jpg"}
 
 
 def _form(email: str) -> dict[str, object]:

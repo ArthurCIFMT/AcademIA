@@ -153,7 +153,8 @@ esclarece estados de [dúvida e geração](../../docs/arquitetura/chat-e-adaptac
 Chat e geração seguem fluxos distintos. Triagem do onboarding e evidência
 específica de saúde continuam necessárias quando aplicáveis à ficha automática.
 A revisão manual seguinte reorganiza a navegação por papel, reúne matrícula
-e cadastro facial no atendimento e entrega Meu perfil. O onboarding mostra
+e cadastro facial no atendimento. **Meu perfil** permite editar o endereço e a foto
+própria da conta, com armazenamento independente da referência facial. O onboarding mostra
 a idade atual durante a edição. A política de triagem v2 distingue dúvidas
 complementares das pendências essenciais antes de chamar o LLM.
 

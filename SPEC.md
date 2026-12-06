@@ -171,7 +171,8 @@ esclarece estados de [dúvida e geração](docs/arquitetura/chat-e-adaptacao.md)
 Chat e geração seguem fluxos distintos. Triagem do onboarding e evidência
 específica de saúde continuam necessárias quando aplicáveis à ficha automática.
 A revisão manual seguinte reorganiza a navegação por papel, reúne matrícula
-e cadastro facial no atendimento e entrega Meu perfil. O onboarding mostra
+e cadastro facial no atendimento. **Meu perfil** permite editar o endereço e a foto
+própria da conta, com armazenamento independente da referência facial. O onboarding mostra
 a idade atual durante a edição. A política de triagem v2 distingue dúvidas
 complementares das pendências essenciais antes de chamar o LLM.
 
@@ -546,6 +547,7 @@ Aplicar permissões de cliente, administrador, atendente e instrutor.
 - CA-05.3: chamada direta a API proibida também é rejeitada.
 - CA-05.4: Papéis acumulados seguem a matriz de conta/perfis do ADR-002; alterar papel ou inativar perfil é refletido na próxima requisição, sem confiar em permissão enviada pelo frontend.
 - CA-05.5: Conta autenticada consulta o próprio cadastro em **Meu perfil**, em qualquer área habilitada. O endereço é opcional e só o titular pode mantê-lo, inclusive quando a conta tem mais de um papel.
+- CA-05.6: cliente, atendente, instrutor e administrador podem trocar sua própria foto em **Meu perfil**. Apenas o titular consulta a imagem. JPEG ou PNG válido de até 4 MiB é aceito, e envio recusado mantém a anterior. Alterar a foto própria não altera a referência facial da matrícula.
 
 ##### RF-06 — Recuperar acesso por e-mail
 
@@ -1184,8 +1186,8 @@ O caráter acadêmico não dispensa qualidade de apresentação ou clareza de us
 A reformulação é incremental, com React/TypeScript/Vite e contratos existentes.
 Não muda schema, backend, permissões, triagem, prompts internos da IA, modelos,
 corpus, publicação, parecer posterior, retenção ou quantidade de chamadas.
-Editar o próprio perfil é capacidade funcional separada, ainda não especificada
-por este trabalho; não criar botão sem função, API imaginária ou formulário falso.
+A edição de endereço e foto própria está disponível em **Meu perfil** para o
+titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
 com origem identificável; não mostrar estatísticas, fotos ou progresso fictícios.
@@ -12455,12 +12457,27 @@ dos seus perfis ativos. `PATCH /api/v1/meu-perfil/endereco` recebe apenas
 na conta e pode ser limpo com `null`. A escrita exige sessão e CSRF e
 usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados.
 As respostas usam `Cache-Control: no-store`.
-Quando existe miniatura de referência ativa, `GET /api/v1/meu-perfil/foto`
-retorna JPEG somente ao titular. A tela de perfil mantém as iniciais quando
-o arquivo não está disponível.
+`GET /api/v1/meu-perfil/foto` devolve JPEG ao titular, com a foto própria como
+primeira opção. Para um cliente sem foto própria, pode exibir a miniatura da
+referência facial ativa. Sem imagem disponível, a tela mostra as iniciais.
+
+Em **Meu perfil → Foto do perfil**, clientes, atendentes, instrutores e
+administradores atualizam a própria imagem. O `POST /api/v1/meu-perfil/foto`
+recebe JSON com apenas `imagem_base64` e retorna 204 após salvar. A sessão
+e o CSRF são obrigatórios. O servidor determina a conta, sem receber ID,
+caminho, URL externa ou dados do provedor. A foto acompanha a identidade ao
+trocar de papel. A API usa `Cache-Control: no-store` e serve o conteúdo como
+`image/jpeg`.
+
+Aceitam-se JPEG e PNG estáticos de até 4 MiB e até 4096 px por lado. O backend
+remove metadados e grava um JPEG de até 192 px por lado no diretório privado
+`backend/data/profile-photos`. Um novo envio válido substitui o arquivo anterior
+de forma atômica. A imagem está associada à conta pelo UUID e integra o backup
+local de arquivos privados. A foto própria não altera a referência de matrícula
+nem vai ao CompreFace, aos relatórios ou à IA.
 
 **Meu perfil** agrupa identidade, dados cadastrais dos papéis ativos e
-edição de endereço. O layout se ajusta à largura da tela e a foto ou as
+edição de endereço e foto. O layout se ajusta à largura da tela e a foto ou as
 iniciais ocupam um espaço fixo no cabeçalho.
 
 PES-02 monta as rotas no ponto de composição `backend/app/main.py` e liga
@@ -13263,12 +13280,14 @@ Auditoria e aviso interno para administradores registram a operação, sem
 armazenar foto, imagem codificada, credenciais ou IDs do provedor.
 
 Ao confirmar um novo cadastro, o AcademIA guarda uma miniatura JPEG com lado
-máximo de 192 px no próprio registro facial. A API do perfil só apresenta a
-miniatura da referência ativa ao titular autenticado. Alteração ou remoção da
-referência altera a foto consultável na mesma transação. Uma recuperação de
+máximo de 192 px no próprio registro facial. A API do perfil pode mostrar a
+miniatura da referência ativa ao titular autenticado que ainda não cadastrou
+uma foto própria. Alteração ou remoção da referência atualiza essa opção de
+exibição. A [foto própria](docs/arquitetura/clientes.md#perfil-próprio) segue um fluxo separado.
+Uma recuperação de
 envio ambíguo pode ativar a referência sem miniatura quando os bytes originais
 já tiverem sido descartados. Esses casos, assim como cadastros anteriores à
-migration, mostram as iniciais em Meu perfil.
+migration, mostram as iniciais quando não houver uma foto própria.
 
 #### Troca e recuperação
 
@@ -20334,6 +20353,8 @@ ACADEMIA_SMTP_TIMEOUT=5
 
 # Diretório local privado das imagens de equipamentos, relativo ao processo da API.
 ACADEMIA_EQUIPMENT_IMAGES_DIR=uploads/equipamentos
+# Opcional. Diretório privado, padrão backend/data/profile-photos.
+# ACADEMIA_PROFILE_PHOTOS_DIR=
 
 # Corpus privado. Diretório relativo ao processo do backend.
 ACADEMIA_CORPUS_DIR=data/corpus
@@ -20619,7 +20640,8 @@ para revisar esse acesso. O Git ignora os caminhos locais padrão.
    Confira o código de saída de cada comando. Guarde o hash junto ao
    inventário privado do backup.
 3. Com os serviços correspondentes parados, copie o diretório inteiro do
-   Qdrant, os diretórios de corpus/extrações e os arquivos de uploads,
+   Qdrant, os diretórios de corpus/extrações, as fotos próprias do perfil em
+   `backend/data/profile-photos` (ou `ACADEMIA_PROFILE_PHOTOS_DIR`) e os arquivos de uploads,
    Mailpit e catraca. Inclua a configuração privada com acesso restrito.
    Se usar reconhecimento facial, preserve separadamente o volume e a
    configuração do CompreFace da mesma instalação.
@@ -20888,7 +20910,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 
 | Fonte | SHA-256 |
 |---|---|
-| `.env.example` | `12eca92dae00954b938abd3b084761d20516014a1f714e87834ca5d59094e119` |
+| `.env.example` | `574d055d41b952decc86b65b373bd76a5e0cd1ddac65267c24ddfb5f210b6e7b` |
 | `AGENTS.md` | `75563a4b8bfdc75d7abfb72abc568ccd88f5ebfab86d31a9b4cc0978591a8deb` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
@@ -20900,10 +20922,10 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/autorizacao-acesso.md` | `b5c1370180ac51b721d3ee47e2ca678fbbb4636eadeb715293ddbec088a59cfb` |
 | `docs/arquitetura/autorizacao.md` | `ecc640ca56100298a626e00eda9e1be020812bd70b27a1c854c1e7700c1ff7fe` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
-| `docs/arquitetura/biometria.md` | `bc24d57e5184bb3c145f5e7e7a153c8ad31ec2b3848da8fc3b67d650fab5a180` |
+| `docs/arquitetura/biometria.md` | `e761a9f5691f5b5b9d83ea7317c48c3afdb957c3f5c5174ff91fa0a5f4a063c9` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
-| `docs/arquitetura/clientes.md` | `66c2b3fb3fd3559b52827e446dbe9c14d165210443f6187891b5ff357b977213` |
+| `docs/arquitetura/clientes.md` | `fea207582b335b89f40ef44297ee9ab75a9dc0bfe3a029347ff54b1dbbbdf4d2` |
 | `docs/arquitetura/cobrancas.md` | `6708f4a671e0b1b9aa8c47f98f59372e80e94e794067c5e48cc411ca1f3fbec0` |
 | `docs/arquitetura/compra-simulada.md` | `2e71700223afbd190596b98e1a309746269769ba159cb61ccef63072479d370a` |
 | `docs/arquitetura/confirmacao-manual.md` | `06f16122ac2cc58f7c30caf85979554924fb5357273e4d3a9fcf7f567cdc9096` |
@@ -20955,10 +20977,10 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
-| `docs/especificacao/visao-geral.md` | `05bfdbac3fb094af0b59f4360b8c7fc37e204c0c1bc0fc4f7b0688e7bebcc36a` |
+| `docs/especificacao/visao-geral.md` | `a4de64b5eb936096262e493874a39f942502d3ef535bebfb4ccf19f16e79251b` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
-| `docs/instalacao/instalacao-local.md` | `fbcf734192b3b3ff1b040039da43a44214580d9fa6c050cfbff916e6481cac4c` |
+| `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
 | `docs/instalacao/preparar-rag-local.md` | `84ca5c4e62a31328770afb9a3d50c265fbd1d25d901b5d1fb7417e77ecb1d7b4` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
 | `docs/prompts/11-experiencia-interface/UX-01.md` | `0bc321c8654b85591b2e23829d2aee835e3023093a7d1a159fd277de9490a2fe` |
@@ -20973,11 +20995,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/README.md` | `ced18726fa7e47729a92a4f10f6c48517eea7eeccb5e6153a4afc21d86d57aa5` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
-| `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
+| `docs/requisitos/experiencia-e-interface.md` | `e4ed71cf15262eb8797e95bddeebefbfeb656c902605cfa5bcd5c494a6a26261` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |
-| `docs/requisitos/requisitos-funcionais.md` | `539d3445c13abd779ef9166ae89dddc0a0be6aa779cd019e1f804e46ae9376a5` |
+| `docs/requisitos/requisitos-funcionais.md` | `ce8b1834669e5f105bb45a395534385575395352cee5e0c8b25fdac004040739` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

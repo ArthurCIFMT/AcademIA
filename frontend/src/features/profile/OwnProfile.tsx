@@ -1,6 +1,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 
 import { requestApi } from "../../lib/api/auth";
+import { ProfilePhotoEditor } from "./ProfilePhotoEditor";
 import { Button, StatusMessage } from "../../ui/primitives";
 import "./own-profile.css";
 
@@ -49,6 +50,7 @@ function ProfilePhoto({ name, available }: { name: string; available: boolean })
 export function OwnProfile({ csrf }: { csrf: string }) {
   const [profile, setProfile] = useState<Profile>();
   const [address, setAddress] = useState("");
+  const [photoRevision, setPhotoRevision] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -97,13 +99,14 @@ export function OwnProfile({ csrf }: { csrf: string }) {
       <Button onClick={() => { setLoadError(false); setAttempt(value => value + 1); }}>Tentar novamente</Button>
     </> : !profile ? <StatusMessage state="loading" title="Carregando perfil…" /> : <>
       <header className="profile-identity">
-        <ProfilePhoto name={name ?? profile.email} available={profile.foto_disponivel} />
+        <ProfilePhoto key={photoRevision} name={name ?? profile.email} available={profile.foto_disponivel || photoRevision > 0} />
         <div>
           {name && <h3>{name}</h3>}
           <p>{profile.email}</p>
         </div>
       </header>
       <div className="profile-grid">
+        <ProfilePhotoEditor csrf={csrf} onSaved={() => setPhotoRevision(revision => revision + 1)} />
         {(profile.data_nascimento || profile.telefone || profile.nome_funcionario) && (
           <section className="profile-card" aria-labelledby="profile-details">
             <h3 id="profile-details">Dados cadastrais</h3>

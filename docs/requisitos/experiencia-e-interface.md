@@ -17,8 +17,8 @@ O caráter acadêmico não dispensa qualidade de apresentação ou clareza de us
 A reformulação é incremental, com React/TypeScript/Vite e contratos existentes.
 Não muda schema, backend, permissões, triagem, prompts internos da IA, modelos,
 corpus, publicação, parecer posterior, retenção ou quantidade de chamadas.
-Editar o próprio perfil é capacidade funcional separada, ainda não especificada
-por este trabalho; não criar botão sem função, API imaginária ou formulário falso.
+A edição de endereço e foto própria está disponível em **Meu perfil** para o
+titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
 com origem identificável; não mostrar estatísticas, fotos ou progresso fictícios.

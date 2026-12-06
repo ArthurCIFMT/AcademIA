@@ -113,6 +113,34 @@ test("meu perfil guarda endereço na conta e confirma o envio", async () => {
   expect(await screen.findByText("Endereço salvo.")).toBeTruthy();
 });
 
+test("funcionário atualiza a própria foto de perfil", async () => {
+  const received: unknown[] = [];
+  const profile = { email: "atendente@example.test", foto_disponivel: false };
+  const api = vi.fn(async (url: string, options: RequestInit) => {
+    if (url === base + "session") return session(["ATENDENTE"]);
+    if (url === "/api/v1/meu-perfil") return Response.json(profile);
+    if (url === "/api/v1/meu-perfil/foto" && options.method === "POST") {
+      expect(options.headers).toMatchObject({ "X-CSRF-Token": "csrf-sintetico" });
+      received.push(JSON.parse(String(options.body)));
+      return new Response(null, { status: 204 });
+    }
+    return new Response(null, { status: 404 });
+  });
+  vi.stubGlobal("fetch", api);
+  mount("/area/atendimento");
+  fireEvent.click(await screen.findByRole("link", { name: "Meu perfil" }));
+  const input = await screen.findByLabelText("Selecionar foto de perfil");
+  const save = screen.getByRole<HTMLButtonElement>("button", { name: "Salvar foto" });
+  expect(save.disabled).toBe(true);
+  fireEvent.change(input, { target: { files: [new File(["dados"], "x.svg", { type: "image/svg+xml" })] } });
+  expect((await screen.findByRole("alert")).textContent).toContain("JPEG ou PNG");
+  expect(save.disabled).toBe(true);
+  fireEvent.change(input, { target: { files: [new File(["foto"], "x.jpg", { type: "image/jpeg" })] } });
+  fireEvent.click(save);
+  expect(await screen.findByText("Foto salva.")).toBeTruthy();
+  expect(received).toEqual([{ imagem_base64: "Zm90bw==" }]);
+});
+
 test("rejeita credenciais inválidas sem abrir sessão ou repetir a requisição", async () => {
   const fetchMock = mockRequests(new Response(null, { status: 401 }), new Response(null, { status: 401 }));
   mount("/login");

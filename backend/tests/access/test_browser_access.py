@@ -65,6 +65,7 @@ def test_edge_access_journey(
         "ACADEMIA_TURNSTILE_URL",
     ):
         monkeypatch.delenv(key, raising=False)
+    monkeypatch.setenv("ACADEMIA_PROFILE_PHOTOS_DIR", str(tmp_path / "profile-photos"))
     app = create_app(
         identity_sessions=sessions,
         auth_settings=AuthSettings(origin=origin, allow_local_http=True),

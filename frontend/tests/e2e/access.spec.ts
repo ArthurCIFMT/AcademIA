@@ -44,6 +44,12 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(admin.getByText("Plano salvo.", { exact: true })).toBeVisible();
 
     await signIn(staff, fixture.usuarios.atendente.email);
+    await staff.getByRole("link", { name: "Meu perfil" }).click();
+    await staff.getByLabel("Selecionar foto de perfil").setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
+    await staff.getByRole("button", { name: "Salvar foto" }).click();
+    await expect(staff.getByText("Foto salva.", { exact: true })).toBeVisible();
+    await staff.reload();
+    await expect(staff.getByRole("img", { name: "Minha foto de perfil" })).toBeVisible();
     await menu(staff, "Clientes e convites");
     await expect(staff.getByRole("link", { name: "Frequência de " + name, exact: true }))
       .toHaveAttribute("data-variant", "secondary");
@@ -84,6 +90,11 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(staff.getByText(/Próximo ciclo de cobrança em/)).toBeVisible();
 
     await signIn(client, person.email);
+    await client.getByRole("link", { name: "Meu perfil" }).click();
+    await client.getByLabel("Selecionar foto de perfil").setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
+    await client.getByRole("button", { name: "Salvar foto" }).click();
+    await expect(client.getByText("Foto salva.", { exact: true })).toBeVisible();
+    await expect(client.getByRole("img", { name: "Minha foto de perfil" })).toBeVisible();
     await menu(client, "Minha frequência");
     await expect(client.getByText("Nenhuma visita registrada neste período.")).toBeVisible();
     await menu(client, "Lotação atual");

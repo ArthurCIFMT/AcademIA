@@ -2422,3 +2422,14 @@ Verifique a jornada no Edge e o reconhecimento real de [ACS-08](#acs-08--biometr
 separadamente. No frontend, execute os testes de matrícula, cobrança,
 pagamento local, biometria e frequência. As colunas legadas foram preservadas
 para compatibilidade, sem alteração de esquema ou recadastro.
+
+## Foto própria do perfil
+
+`tests/people/test_clients.py::test_custom_profile_photo_is_private_and_independent`
+verifica sessão, CSRF, limites do arquivo, descarte de metadados, troca
+persistida e isolamento entre contas. O ensaio usa diretório temporário e banco
+de teste. O caso comprova que a referência facial ativa permanece intacta.
+
+`frontend/tests/auth/session.test.tsx` verifica seleção, rejeição de formato e envio
+do perfil de atendente. A jornada de ACS-08 no Edge verifica também o novo avatar
+após recarga e o acesso à catraca depois que o cliente troca sua foto própria.

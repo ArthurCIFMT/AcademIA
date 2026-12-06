@@ -83,6 +83,7 @@ Aplicar permissões de cliente, administrador, atendente e instrutor.
 - CA-05.3: chamada direta a API proibida também é rejeitada.
 - CA-05.4: Papéis acumulados seguem a matriz de conta/perfis do ADR-002; alterar papel ou inativar perfil é refletido na próxima requisição, sem confiar em permissão enviada pelo frontend.
 - CA-05.5: Conta autenticada consulta o próprio cadastro em **Meu perfil**, em qualquer área habilitada. O endereço é opcional e só o titular pode mantê-lo, inclusive quando a conta tem mais de um papel.
+- CA-05.6: cliente, atendente, instrutor e administrador podem trocar sua própria foto em **Meu perfil**. Apenas o titular consulta a imagem. JPEG ou PNG válido de até 4 MiB é aceito, e envio recusado mantém a anterior. Alterar a foto própria não altera a referência facial da matrícula.
 
 ### RF-06 — Recuperar acesso por e-mail
 

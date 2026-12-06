@@ -8,12 +8,27 @@ dos seus perfis ativos. `PATCH /api/v1/meu-perfil/endereco` recebe apenas
 na conta e pode ser limpo com `null`. A escrita exige sessão e CSRF e
 usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados.
 As respostas usam `Cache-Control: no-store`.
-Quando existe miniatura de referência ativa, `GET /api/v1/meu-perfil/foto`
-retorna JPEG somente ao titular. A tela de perfil mantém as iniciais quando
-o arquivo não está disponível.
+`GET /api/v1/meu-perfil/foto` devolve JPEG ao titular, com a foto própria como
+primeira opção. Para um cliente sem foto própria, pode exibir a miniatura da
+referência facial ativa. Sem imagem disponível, a tela mostra as iniciais.
+
+Em **Meu perfil → Foto do perfil**, clientes, atendentes, instrutores e
+administradores atualizam a própria imagem. O `POST /api/v1/meu-perfil/foto`
+recebe JSON com apenas `imagem_base64` e retorna 204 após salvar. A sessão
+e o CSRF são obrigatórios. O servidor determina a conta, sem receber ID,
+caminho, URL externa ou dados do provedor. A foto acompanha a identidade ao
+trocar de papel. A API usa `Cache-Control: no-store` e serve o conteúdo como
+`image/jpeg`.
+
+Aceitam-se JPEG e PNG estáticos de até 4 MiB e até 4096 px por lado. O backend
+remove metadados e grava um JPEG de até 192 px por lado no diretório privado
+`backend/data/profile-photos`. Um novo envio válido substitui o arquivo anterior
+de forma atômica. A imagem está associada à conta pelo UUID e integra o backup
+local de arquivos privados. A foto própria não altera a referência de matrícula
+nem vai ao CompreFace, aos relatórios ou à IA.
 
 **Meu perfil** agrupa identidade, dados cadastrais dos papéis ativos e
-edição de endereço. O layout se ajusta à largura da tela e a foto ou as
+edição de endereço e foto. O layout se ajusta à largura da tela e a foto ou as
 iniciais ocupam um espaço fixo no cabeçalho.
 
 PES-02 monta as rotas no ponto de composição `backend/app/main.py` e liga
