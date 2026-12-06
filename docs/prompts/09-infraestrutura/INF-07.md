@@ -46,7 +46,8 @@ testada em VAL-01 e VAL-02. A evidência em Compose é desta rodada.
    primeiro acesso. Registre qual máquina/VM foi de fato usada.
 2. Smoke e jornada integrada exercitam login/permissões, convites no Mailpit,
    onboarding, equipamentos/imagens, ficha manual, Assistente/RAG, geração
-   controlada, consulta antes do parecer, revisão do instrutor, matrícula,
+   controlada, consulta antes do parecer, exercício feito e histórico de
+   sessão de TRN-05, revisão do instrutor, matrícula,
    referência e reconhecimento sintéticos no CompreFace, entrada/saída e
    lotação, agenda e painel/financeiro simulado. Conferir isolamento, falha
    de provedor, REST/OpenAPI e caminhos móveis afetados.

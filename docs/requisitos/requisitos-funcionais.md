@@ -581,3 +581,34 @@ inativar exercícios/variações para a montagem profissional das fichas.
   prescrito na ficha, não a uma prescrição universal no cadastro do exercício.
 - CA-38.6: registros de exemplo são seeds/fixtures sintéticos produzidos na
   implementação, separados do corpus documental, sem confundir dados sintéticos com fichas reais ou literatura aprovada.
+
+## Acompanhamento de treino
+
+### RF-39 — Registrar exercícios realizados e consultar histórico
+
+O cliente titular e o instrutor atualmente designado podem registrar carga,
+repetições e conclusão dos exercícios de uma sessão associada ao dia e à
+versão da ficha publicada, tanto se criada manualmente quanto por IA.
+
+- CA-39.1: a partir de ficha publicada, usuário autorizado inicia ou reabre
+  sessão identificada, inclusive com parecer pendente. O backend valida
+  cliente, versão, dia e item. Cada nova execução do mesmo dia pode ter
+  seus próprios valores e data.
+- CA-39.2: usuário registra carga usada em kg, total de repetições
+  realizadas e marca ou desmarca o exercício como feito. Os dados persistem
+  após recarga. Na tela, a prescrição é distinguível da execução.
+- CA-39.3: carga zero representa ausência de carga externa e valores
+  desconhecidos podem ficar vazios. Carga finita, não negativa e com até
+  duas casas decimais é limitada a 999999,99 kg. Repetições informadas são
+  inteiras de 1 a 10000. Erro de validação não altera os dados existentes.
+- CA-39.4: cliente alheio, funcionário sem permissão e instrutor que perdeu
+  a designação não consultam nem alteram a sessão por tela ou API.
+  Correções registram responsável, data e valores anteriores. Reenvio
+  idempotente e controle de revisão evitam duplicação e perda de ajustes.
+- CA-39.5: histórico autorizado lista sessões por data, dia e versão de
+  origem, com os exercícios registrados e seus valores realizados. Se o
+  treino foi repetido, as sessões permanecem distinguíveis.
+- CA-39.6: alterações de prescrição, retenção de 15 versões, inativação de
+  exercício e substituição da ficha rejeitada anterior preservam as execuções
+  registradas. O snapshot mínimo da sessão mantém o histórico sem trazer
+  de volta a ficha expirada, alterar o parecer ou compor contexto da IA.

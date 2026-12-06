@@ -32,7 +32,7 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
 concluído. VAL-02 aprovou a instalação nativa. A próxima sequência é
-UX-10 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
+UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
 do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
@@ -104,6 +104,9 @@ necessária para sua entrega.
 - Reter no máximo 15 versões publicadas completas por cliente, incluindo a vigente;
   excluir conteúdo excedente das mais antigas, mantendo auditoria e snapshots de
   treinos executados. Aplicar também a regra específica de rejeitadas (RF-17/RF-35).
+- RF-39/TRN-05 prevê sessões executadas no MOD-04, distintas da prescrição.
+  Registro pelo titular ou instrutor designado, com histórico autorizado e
+  retenção independente do conteúdo da ficha.
 - Interface, prescrições e explicações são em português; fontes estrangeiras são
   permitidas com recuperação multilíngue e explicação/tradução fiel rastreável.
 - Dados de exemplo de equipamentos e exercícios usam fixtures/seeds sintéticos

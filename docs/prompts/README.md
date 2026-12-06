@@ -17,7 +17,7 @@
 - [Revisão dos módulos](../arquitetura/revisao-modulos.md) e
   [análise do MER preservado](../arquitetura/revisao-mer.md).
 
-Foram redigidos 75 prompts operacionais, incluindo UX-10 e INF-05–INF-07.
+Foram redigidos 76 prompts operacionais, incluindo UX-10, TRN-05 e INF-05–INF-07.
 P00 representa a preparação Git já concluída. Os cartões escritos são documentos revisáveis; nenhum módulo funcional
 foi implementado pela criação desses arquivos.
 
@@ -414,16 +414,17 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [INF-03](09-infraestrutura/INF-03.md) | Segurança e persistência locais | MOD-00 | INF-02 | CONCLUIDO |
 | [INF-04](09-infraestrutura/INF-04.md) | Instalação local e teste integrado | MOD-00 | INF-03, TST-01 | CONCLUIDO |
 
-## Aprimoramento visual e instalação portátil
+## Aprimoramento visual, registro de treinos e instalação portátil
 
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [UX-10](11-experiencia-interface/UX-10.md) | Fundos fotográficos e equipamentos de demonstração | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | PRONTO |
-| [INF-05](09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, UX-10 | BLOQUEADO |
+| [TRN-05](04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | BLOQUEADO |
+| [INF-05](09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | BLOQUEADO |
 | [INF-06](09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | BLOQUEADO |
 | [INF-07](09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | BLOQUEADO |
 
-Ordem de execução: UX-10 → INF-05 → INF-06 → INF-07 → VAL-03.
+Ordem de execução: UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
 Os aceites nativos de VAL-01 e VAL-02 mantêm sua revisão e evidência. A
 instalação empacotada será validada por INF-07 antes do roteiro final.
 [Decisão de arquitetura](../arquitetura/decisoes/ADR-014-docker-compose-local.md).

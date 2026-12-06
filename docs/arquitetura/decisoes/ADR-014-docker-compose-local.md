@@ -39,6 +39,7 @@ A instalação acadêmica preserva o domínio, a arquitetura e o iniciador nativ
 ## Implantação e validação
 
 A sequência é [UX-10](../../prompts/11-experiencia-interface/UX-10.md) →
+[TRN-05](../../prompts/04-treinos/TRN-05.md) →
 [INF-05](../../prompts/09-infraestrutura/INF-05.md) →
 [INF-06](../../prompts/09-infraestrutura/INF-06.md) →
 [INF-07](../../prompts/09-infraestrutura/INF-07.md) →

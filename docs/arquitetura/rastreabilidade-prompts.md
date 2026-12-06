@@ -86,11 +86,12 @@ representam execução de telas.
 | [UX-08](../prompts/11-experiencia-interface/UX-08.md) | MOD-01, MOD-02, MOD-04, MOD-10 | RF-01, RF-02, RF-03, RF-07, RF-08, RF-32, RF-33, RF-34, RF-38; RN-04, RN-11, RN-33, RN-37; RNF-14, RNF-19, RNF-20 |
 | [UX-09](../prompts/11-experiencia-interface/UX-09.md) | MOD-00, MOD-01, MOD-02, MOD-03, MOD-04, MOD-06, MOD-10, MOD-12 | RF-05, RF-10, RF-14, RF-15, RF-16, RF-18, RF-19, RF-35; RN-04, RN-05, RN-11, RN-29; RNF-07, RNF-14, RNF-19, RNF-20; MRF12, MRF14 |
 
-## Aprimoramento visual e instalação portátil
+## Aprimoramento visual, registro de treinos e instalação portátil
 
 | Prompt | Módulos | Requisitos |
 |---|---|---|
 | [UX-10](../prompts/11-experiencia-interface/UX-10.md) | MOD-00, MOD-01, MOD-10 | RF-32, RF-33, RNF-01, RNF-14, RNF-19, RNF-20 |
+| [TRN-05](../prompts/04-treinos/TRN-05.md) | MOD-02, MOD-04, MOD-12 | RF-16, RF-17, RF-34, RF-35, RF-39; RN-04, RN-05, RN-18, RN-27, RN-32, RN-33, RN-38; RNF-04, RNF-06, RNF-07, RNF-14, RNF-20 |
 | [INF-05](../prompts/09-infraestrutura/INF-05.md) | MOD-00 | RNF-01, RNF-02, RNF-04, RNF-06, RNF-08, RNF-10, RNF-11, RNF-12 |
 | [INF-06](../prompts/09-infraestrutura/INF-06.md) | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | RNF-03, RNF-05, RNF-06, RNF-07, RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-15, RNF-17 |
 | [INF-07](../prompts/09-infraestrutura/INF-07.md) | MOD-00–MOD-12 conforme escopo entregue | RNF-04, RNF-07, RNF-08, RNF-10, RNF-11, RNF-12, RNF-14, RNF-15, RNF-17, RNF-19, RNF-20 |

@@ -12,9 +12,9 @@ definido em modulos.md; participar de um requisito não transfere seu ownership.
 |---|---|---|---|
 | MOD-00 | Transversal | RN-23, RN-32, RN-33 | Critérios técnicos transversais |
 | MOD-01 | RF-01–RF-08 | RN-01–RN-05, RN-11, RN-28 | MRF12 |
-| MOD-02 | RF-34; apoio a RF-35 pela designação | RN-11, RN-31, RN-33 | Apoio a MRF10 |
+| MOD-02 | RF-34; apoio a RF-35 e RF-39 pela designação | RN-11, RN-31, RN-33 | Apoio a MRF10 |
 | MOD-03 | RF-09–RF-14 | RN-11, RN-13, RN-21, RN-23, RN-32, RN-33 | MRF03, MRF08 |
-| MOD-04 | RF-15–RF-17, RF-19, RF-35, RF-38 | RN-14–RN-20, RN-31, RN-33, RN-37–RN-39 | MRF05–MRF07, MRF09, MRF10 |
+| MOD-04 | RF-15–RF-17, RF-19, RF-35, RF-38, RF-39 | RN-14–RN-20, RN-31, RN-33, RN-37–RN-39 | MRF05–MRF07, MRF09, MRF10 |
 | MOD-05 | — | RN-15, RN-23, RN-29, RN-30, RN-39 | MRF01, MRF02, MRF11, MRF15 |
 | MOD-06 | RF-15, RF-18, RF-19 | RN-12–RN-19, RN-29, RN-30, RN-37–RN-39 | MRF04–MRF06, MRF08–MRF14 |
 | MOD-07 | RF-20–RF-25, RF-36, RF-37 | RN-06–RN-10, RN-24, RN-26, RN-34–RN-36 | — |
@@ -91,6 +91,7 @@ ou nas notas abaixo.
 | RF-36 | ACS-02 · nova captura com CompreFace | [Comparação real histórica e falhas controladas](../testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). | Entregue |
 | RF-37 | ACS-07/03/06 · simulador separado e callback | [Comando, reenvio e contrato](../testes/comandos.md#acs-07--simulador-de-catraca). [Decisão e retorno](../testes/comandos.md#acs-03--motor-de-autorização-e-passagens). [Jornada no Edge](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RF-38 | TRN-01/EQP-01/UX-08 · exercícios e recursos elegíveis | [Catálogo, autorização e combinações](../testes/comandos.md#catálogo-de-exercícios). [Jornadas do MVP](../testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-06. | Entregue |
+| RF-39 | TRN-05 · registro e histórico de sessões realizadas | [Contrato planejado](execucoes-de-treino.md) e [critérios de regressão](../prompts/04-treinos/TRN-05.md). | Planejado |
 
 ### Regras de negócio
 
@@ -190,7 +191,7 @@ O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
   contrato e do corpus tem [evidência própria](../testes/reparo-ia-20261119.md).
   As demais fontes e os quatro PDFs pendentes permanecem sem promoção automática.
 - A agenda usa ocorrências sem reservas, e a aplicação preserva os registros
-  históricos existentes. Um módulo de registro de execução de treinos exige
-  escopo próprio. [Fluxos vigentes](fluxos-atualizados.md).
+  históricos existentes. O [registro de execução de treinos](execucoes-de-treino.md)
+  entra no escopo de TRN-05, ainda pendente de implementação.
 - A avaliação visual cobre o Windows/Edge e as larguras declaradas. A revisão
   manual do responsável permanece disponível. [Escopo da avaliação](../testes/ux09-aceite-visual.md).

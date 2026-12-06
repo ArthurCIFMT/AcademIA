@@ -22,6 +22,9 @@ responsável e data quando disponíveis. Todos permitem consulta e exportação.
 A ausência de responsável atual também não bloqueia a consulta própria.
 O chat continua sendo uma entrega dos cartões AI.
 
+A [execução por sessão e seu histórico próprio](execucoes-de-treino.md) estão
+planejados em TRN-05. Os valores exibidos na ficha são os prescritos na versão.
+
 O painel **Histórico de versões** oferece até quinze versões publicadas
 completas, incluindo a vigente. Consultar uma versão histórica mantém
 visível a identificação da vigente e a ação de retorno. Rascunhos e

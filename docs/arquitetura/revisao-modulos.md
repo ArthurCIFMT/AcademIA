@@ -70,12 +70,12 @@ chat nem qualquer requisito do MVP silenciosamente.
 
 Equipamentos pertencem ao MVP. Matrícula/catraca, aulas e dashboard são extensões planejadas.
 Pagamento automático continua tardio e Docker depende de MVP e maioria dos módulos.
-Reserva e sessão executada de treino exigem escopo futuro confirmado. Academia
-única foi escolhida; múltiplas academias ficam fora deste início.
+Reserva continua como opção futura. A sessão executada foi posteriormente
+aprovada em [TRN-05](../prompts/04-treinos/TRN-05.md), dentro de MOD-04.
+Academia única foi escolhida. Múltiplas academias ficam fora deste início.
 
 ## Melhorias propostas, sem inclusão automática
 
-- Registrar sessão executada/repetições realizadas, além da ficha prescrita.
 - Expandir relatórios ou regras financeiras além do controle básico.
 - Introduzir múltiplos instrutores principais ou escala de substituição.
 

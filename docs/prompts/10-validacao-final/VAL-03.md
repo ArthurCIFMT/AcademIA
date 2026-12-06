@@ -38,7 +38,9 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Critérios de aceite
 
 - Roteiro reproduz cadastro até treino e chat antes do parecer, avaliação posterior
-  e caso bloqueado; extensão de acesso demonstra matrícula sem pagamento e biometria real.
+  e caso bloqueado. Acompanhamento mostra carga/repetições e histórico de
+  sessão pelo titular e instrutor designado. Acesso demonstra matrícula sem
+  pagamento e biometria real.
 - README aponta comandos reais e fontes de documentação atualizadas. O roteiro
   explicita o preparo de dados de exemplo, RAG, CompreFace e as credenciais
   necessárias aos ensaios externos. As fotos de UX-10 têm créditos e licença.

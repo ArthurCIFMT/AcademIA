@@ -351,14 +351,17 @@ Mantenha o MVP definido e apresente marcos internos para torná-lo executável:
 Biometria/catraca, matrícula mínima, aulas e dashboard são extensões do MVP.
 Financeiro usa simulação acadêmica. Caso recomende reduzir o MVP,
 apresente a opção e seu impacto sem retirar requisito aprovado silenciosamente.
-Relação exercício–equipamento foi confirmada e é necessária no MVP. Reserva,
-multiacademia e sessões executadas de treino continuam condicionadas a confirmação.
+Relação exercício–equipamento foi confirmada e é necessária no MVP. Reserva
+e multiacademia continuam fora desta entrega. O registro de execução foi
+solicitado como evolução funcional em [TRN-05](04-treinos/TRN-05.md).
 
 A validação final da instalação local requer PG-01 e PG-03. A IA não deve bloquear cadastro
 e treino manual; matrícula pelo atendente e acesso acadêmico não dependem do
 financeiro, inclusive de confirmação manual de pagamento.
-A entrega final segue UX-10 → INF-05 → INF-06 → INF-07 → VAL-03. UX-10
-refina a interface com fotografias licenciadas e exemplos de equipamentos.
+A entrega final segue UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
+UX-10 refina a interface com fotografias licenciadas e exemplos de equipamentos.
+TRN-05 registra o realizado por sessão para cliente e instrutor designado,
+separado de prescrição, parecer e histórico de versões.
 Os três cartões INF empacotam, integram e validam o modo Compose local sem
 subdividir o monólito modular. VAL-03 reúne o roteiro e as evidências dos
 modos validados. VAL-01 e VAL-02 conservam as evidências da rodada nativa.

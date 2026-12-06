@@ -113,7 +113,10 @@ de MER, banco, políticas clínicas ou fornecedor de IA é exigida pelo redesenh
 
 ## Instalação portátil antes da documentação final
 
-A ordem após a validação nativa é UX-10 → INF-05 → INF-06 → INF-07 → VAL-03.
+A ordem após a validação nativa é UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
+TRN-05 acrescenta registro de sessões de treino para o titular e o instrutor
+designado. Reproduzir o histórico de execução separado da prescrição e testar
+preservação dos registros após a retenção de fichas.
 O [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) define
 imagens separadas para entrega web e monólito Python, serviços/volumes privados,
 preparo explícito e validação em outra máquina ou VM limpa. Para reproduzir

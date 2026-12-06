@@ -575,6 +575,10 @@
           "titulo": "Publicação, parecer e retenção"
         },
         {
+          "arquivo": "docs/arquitetura/execucoes-de-treino.md",
+          "titulo": "Sessões executadas e histórico separado da prescrição (planejado)"
+        },
+        {
           "arquivo": "docs/arquitetura/ficha-do-cliente.md",
           "titulo": "Consulta e exportação"
         },
@@ -662,6 +666,10 @@
         {
           "arquivo": "docs/prompts/11-experiencia-interface/UX-10.md",
           "titulo": "UX-10 — Identidade visual com fotografias e catálogo de demonstração"
+        },
+        {
+          "arquivo": "docs/prompts/04-treinos/TRN-05.md",
+          "titulo": "TRN-05 — Registrar exercícios realizados e consultar histórico"
         },
         {
           "arquivo": "docs/prompts/09-infraestrutura/INF-05.md",

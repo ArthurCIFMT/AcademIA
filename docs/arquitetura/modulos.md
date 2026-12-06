@@ -6,7 +6,7 @@
 | MOD-01 | Identidade e pessoas | Usuários, papéis, clientes, funcionários, autenticação e autorização. |
 | MOD-02 | Designação profissional | Vínculo cliente–instrutor, responsabilidade vigente e histórico. |
 | MOD-03 | Onboarding e avaliações | Convites, dados físicos/saúde, avaliações versionadas e conclusão. |
-| MOD-04 | Exercícios e fichas | Catálogo, prescrição, publicação, versões imutáveis e parecer profissional posterior. |
+| MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas previstas em TRN-05. |
 | MOD-05 | Base de conhecimento RAG | Corpus, ingestão, embeddings e ferramentas de busca/contexto documental com proveniência. |
 | MOD-06 | Orquestrador e IA | Resumo de onboarding, triagem assistida, rotas fixas de RAG, geração/adaptação pelo LLM, validação e chat com orçamento. |
 | MOD-07 | Biometria e acesso | API facial real, referência/captura, decisão, simulador externo de catraca, frequência e lotação. |
@@ -46,6 +46,8 @@ Veja a [análise de cobertura](revisao-modulos.md) e a [análise do MER](revisao
   recebe candidatos elegíveis e MOD-04 revalida antes de publicar.
 - MOD-04 aplica limite de 15 versões publicadas completas por cliente; exclusão
   antiga preserva autoria/auditoria e snapshots de execuções, quando existentes.
+- MOD-04 mantém o [histórico de sessões](execucoes-de-treino.md) de RF-39 e
+  valida a designação por contrato com MOD-02, com auditoria em MOD-12.
 - MOD-06 gera conteúdo e decisões técnicas por contrato; MOD-04 publica conteúdo
   validado com parecer PENDENTE, sem esperar aceite humano.
 - MOD-07 separa API facial real, autorização interna e API externa fictícia de catraca.

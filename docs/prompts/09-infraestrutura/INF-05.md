@@ -4,7 +4,7 @@
 
 - Fase: Infraestrutura Docker após a validação nativa.
 - Estado de execução inicial: BLOQUEADO até concluir dependências.
-- Dependências: INF-04, UX-10.
+- Dependências: INF-04, TRN-05.
 - Requisitos: RNF-01, RNF-02, RNF-04, RNF-06, RNF-08, RNF-10, RNF-11, RNF-12.
 - Módulos: MOD-00.
 
@@ -45,7 +45,7 @@ do [frontend](../../../frontend/README.md) e [backend](../../../backend/README.m
    compatibilidade do iniciador nativo somente se afetado.
 4. As imagens são construídas sem depender de binários, volumes de dados,
    diretório `.git`, caminho absoluto ou configuração privada do host. As
-   referências de imagens de UX-10 acompanham a SPA.
+   referências de imagens de UX-10 e os fluxos de TRN-05 acompanham o build.
 
 ## Testes e registro
 

@@ -96,8 +96,9 @@ Veja [fluxos e integração](../arquitetura/fluxos-atualizados.md).
 A entrega inclui o MVP, as telas revisadas, planos e matrícula manual,
 biometria com CompreFace, catraca fictícia, frequência e lotação, agenda por
 ocorrências, painel administrativo e financeiro simulado. A matrícula continua
-independente de pagamento. A instalação nativa no Windows usa CompreFace em
-Docker e já foi validada. O modo Docker Compose para uma instalação local
+independente de pagamento. O acompanhamento de exercícios realizados e o
+histórico por sessão são a evolução de RF-39/TRN-05. A instalação nativa no
+Windows usa CompreFace em Docker e já foi validada. O modo Docker Compose para uma instalação local
 portátil depende de INF-05–INF-07.
 [Evidências e rastreabilidade](../arquitetura/rastreabilidade.md) e
 [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md).

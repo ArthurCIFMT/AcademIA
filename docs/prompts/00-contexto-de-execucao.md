@@ -61,7 +61,9 @@ permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consu
 - A instalação e os cadastros possuem caminho de bootstrap/primeiro acesso,
   distinto do link de onboarding.
 - O onboarding e as avaliações fornecem contexto versionado para o treino.
-- Exercícios formam catálogo; prescrição pertence ao item da ficha.
+- Exercícios formam catálogo; prescrição pertence ao item da ficha. TRN-05
+  prevê carga, repetições e estado realizado em sessões próprias, sem reescrever
+  versões publicadas e com acesso do titular e instrutor designado.
 - Equipamentos disponíveis são restrição obrigatória no MVP; administrador mantém
   inventário e gerador/publicador validam recursos por contrato.
 - Reter até 15 versões publicadas completas incluindo vigente; aplicar RF-17/RF-35
