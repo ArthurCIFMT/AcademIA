@@ -92,4 +92,4 @@ class MembershipChoice(BaseModel):
     id: UUID
     inicio: date
     fim: date
-    modalidade: str
+    plano_nome: str | None

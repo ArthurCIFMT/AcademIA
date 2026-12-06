@@ -96,7 +96,7 @@ export function RegisterPlanPayment({ clientId, csrf, onSaved }: {
                   }} required>
                   <option value="">Selecione um plano</option>
                   {plans.result.itens.map(item => <option key={item.id} value={item.id}>
-                    {item.nome} · {item.modalidade} · {money(item.preco_base)}
+                    {item.nome} · {item.duracao_dias} dias · {money(item.preco_base)}
                   </option>)}
                 </select>
               </label>

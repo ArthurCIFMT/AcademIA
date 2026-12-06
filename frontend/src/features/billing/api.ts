@@ -14,7 +14,7 @@ export type ChargePage = Page<Charge> & {
   cliente_nome: string; politica_inadimplencia: "SOMENTE_INFORMATIVA";
 };
 export type Revision = { revisao: number; autor_nome: string | null; registrado_em: string; dados: Snapshot };
-export type Membership = { id: string; inicio: string; fim: string; modalidade: string };
+export type Membership = { id: string; inicio: string; fim: string; plano_nome: string | null };
 
 const base = (id: string) => "/v1/admin/clientes/" + encodeURIComponent(id) + "/cobrancas";
 

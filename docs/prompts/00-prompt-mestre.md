@@ -210,7 +210,7 @@ Falha/timeout não muda vigente; dados de clientes diferentes nunca se misturam.
 Atendente confirma a foto de referência → registra ou renova a matrícula sem
 pagamento obrigatório → nova foto para identificação → API real de reconhecimento →
 identidade resolvida pelo backend → decisão por conta, matrícula, validade,
-modalidade, limites e janela de 12 horas → passagem acadêmica confirmada no
+limites e janela de 12 horas → passagem acadêmica confirmada no
 backend → frequência/lotação. A saída local é anônima e reduz total positivo.
 
 O cadastro da referência ocorre em **Atendimento → Clientes e convites →

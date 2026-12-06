@@ -57,8 +57,8 @@ Fluxo confirmado: cliente cadastrado → atendente autorizado confirma a foto de
 referência → registra a matrícula sem exigir pagamento → nova captura para acesso.
 
 A matrícula manual (MEM-01) funciona independentemente de cobranças e pagamentos
-simulados. Atendente escolhe plano ativo, validade, modalidade
-e limites; o sistema registra responsável e histórico, inclusive nas renovações.
+simulados. O atendente escolhe o plano ativo e o início da vigência. O sistema
+registra os limites do plano, o responsável e o histórico, inclusive nas renovações.
 Ausência de pagamento, pagamento pendente/recusado ou falha do serviço financeiro
 não impedem essa operação nem invalidam automaticamente uma matrícula vigente.
 
@@ -68,7 +68,7 @@ do cliente. A operação atualiza o financeiro; matrícula e acesso seguem seus 
 
 Conta ativa, matrícula válida e referência facial são estados diferentes. Um
 cadastro não significa autorização de entrada. Matrícula contém plano, validade,
-modalidade e limites; vencimento não apaga histórico nem referência.
+limites de entrada; vencimento não apaga histórico nem referência.
 Funcionário autorizado pode substituir a foto, mantendo auditoria e retirando
 a referência anterior conforme política. Cliente não troca sua própria biometria.
 [Cadastro e recuperação de referência facial](biometria.md).
@@ -137,7 +137,7 @@ e evento autenticado. Entrada e saída têm regras próprias; negação de entra
 deve impedir saída. Registrar sempre quando o evento é simulado.
 
 Fluxo de demonstração: foto nova → API facial real → identidade local → motor
-valida conta/matrícula/modalidade/limites → comando à API fictícia → confirmação
+valida conta/vigência da matrícula/limites → comando à API fictícia → confirmação
 de passagem simulada → [frequência e lotação](frequencia-lotacao.md). Na demonstração padrão, ACS-08 registra a entrada aprovada e a saída anônima diretamente no atendimento.
 A [confirmação manual](confirmacao-manual.md)
 registra o atendente e o motivo e aproveita as mesmas regras de autorização.

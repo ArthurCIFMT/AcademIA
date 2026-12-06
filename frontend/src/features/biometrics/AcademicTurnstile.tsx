@@ -15,7 +15,6 @@ const messages: Record<string, string> = {
   INTERVALO_12_HORAS: "O cliente já entrou nas últimas 12 horas.",
   SEM_MATRICULA_VIGENTE: "O cliente precisa de uma matrícula vigente.",
   CLIENTE_INABILITADO: "A conta ou o perfil do cliente está inativo.",
-  MODALIDADE_INCOMPATIVEL: "A modalidade da matrícula é incompatível com este acesso.",
   LIMITE_DIARIO: "O limite diário de entradas do plano foi atingido.",
   IDENTIFICACAO_FORA_DA_JANELA: "A identificação expirou. Use uma nova captura.",
   CAPTURA_INVALIDA: "Use uma foto com um único rosto visível.",

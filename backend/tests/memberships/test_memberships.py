@@ -195,7 +195,6 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
     path = _history(client_id)
     plan_fields = {
         "nome": "Plano sintético",
-        "modalidade": "Musculação",
         "duracao_dias": 2,
         "limite_acessos": 2,
         "ativo": True,
@@ -303,6 +302,9 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
         assert created.status_code == 201, created.text
         original = created.json()
         assert original["fim"] == (today + timedelta(days=1)).isoformat()
+        next_cycle = (today + timedelta(days=2)).isoformat()
+        assert original["proxima_cobranca_em"] == next_cycle
+        assert "modalidade_contratada" not in original
         assert original["atendente_id"] == str(ids[Role.ATENDENTE])
         assert original["situacao"] == "VIGENTE"
         assert original["limites_snapshot"] == {
@@ -314,7 +316,7 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
         ).json() == original
 
         admin = await _login(api, Role.ADMINISTRADOR)
-        later_fields = {**plan_fields, "modalidade": "Aulas", "limite_acessos": None}
+        later_fields = {**plan_fields, "limite_acessos": None}
         edited = await api.put(
             plan_url, json={**later_fields, "revisao": 1}, headers=admin
         )
@@ -382,17 +384,13 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
 
     with sessions.begin() as db:
         active = valid_membership(db, client_id, at=_NOW)
-        assert (
-            active
-            and str(active.id) == original["id"]
-            and active.modalidade == "Musculação"
-        )
+        assert active and str(active.id) == original["id"]
         assert active.limites.limite_acessos == 2
         next_period = datetime.combine(today + timedelta(days=2), time(15), UTC)
         active_next = valid_membership(db, client_id, at=next_period)
         assert (
             active_next
-            and active_next.modalidade == "Aulas"
+            and str(active_next.id) == new["id"]
             and active_next.limites.limite_acessos is None
         )
         for instant in (_NOW - timedelta(days=1), _NOW + timedelta(days=5)):

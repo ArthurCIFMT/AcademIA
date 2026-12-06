@@ -2,7 +2,6 @@ import { requestApi } from "../../lib/api/auth";
 
 export type PlanFields = {
   nome: string;
-  modalidade: string;
   duracao_dias: number;
   limite_acessos: number | null;
   preco_base: string | null;
@@ -19,7 +18,7 @@ export type Membership = {
   fim: string;
   estado: "ATIVA" | "ENCERRADA";
   situacao: "VIGENTE" | "FUTURA" | "VENCIDA" | "ENCERRADA";
-  modalidade_contratada: string;
+  proxima_cobranca_em: string | null;
   limites_snapshot: { limite_acessos: number | null; janela_limite: "DIA_CIVIL" | null };
 };
 export type Page<Item> = { itens: Item[]; total: number; pagina: number; limite: number };

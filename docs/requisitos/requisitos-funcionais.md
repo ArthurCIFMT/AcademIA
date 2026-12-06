@@ -321,7 +321,7 @@ Associar a identidade externa e executar separadamente as regras de autorizaçã
 - CA-21.4: correspondência facial somente é aceita quando atinge o limiar
   configurado, inicialmente 0,95 na escala 0–1 do CompreFace (95% na apresentação).
   Essa pontuação não constitui medida de acurácia do sistema.
-- CA-21.5: Mesmo com rosto conhecido, conta/perfil cliente inativo, matrícula inexistente/futura/vencida, modalidade incompatível ou limite excedido resultam em negação com código de motivo.
+- CA-21.5: Mesmo com rosto conhecido, conta/perfil cliente inativo, matrícula inexistente/futura/vencida ou limite excedido resultam em negação com código de motivo.
 - CA-21.6: Matrícula válida pode autorizar o fluxo sem pagamento simulado registrado; reconhecimento sozinho nunca concede autorização.
 
 ### RF-22 — Inserir referência biométrica do cliente
@@ -418,6 +418,10 @@ matricular ou renovar de forma independente. Os registros são acadêmicos.
   plano ou início de uma matrícula informando o motivo. O original encerrado
   fica no histórico. A correção respeita os outros períodos, registra o
   responsável e preserva cobranças, decisões e passagens já registradas.
+- CA-31.13: o plano usa duração em dias. A matrícula dá acesso à academia durante
+  o período de vigência, sem escolher modalidade. Em um plano de 30 dias com
+  início em 01/12, o acesso vai até 30/12, inclusive, e a data de referência
+  do próximo ciclo é 31/12. O atendente registra pagamento e renovação.
 
 ## Dashboard, aulas e equipamentos
 

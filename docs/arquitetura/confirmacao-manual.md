@@ -26,7 +26,7 @@ ID da falha, a origem `ATENDIMENTO_MANUAL` e o recibo normal da decisão.
   registrar a primeira confirmação. HTTP 422 cobre motivo ou confirmação
   inválidos. HTTP 404 indica tentativa ou cliente indisponível.
 - O motor aplica as regras vigentes de cada direção. Na entrada, exige conta
-  e perfil de cliente ativos, matrícula vigente, modalidade e limite diário.
+  e perfil de cliente ativos, matrícula vigente e limite diário.
   Aceitação do comando pela catraca permanece distinta da passagem.
 
 ## Trilha de auditoria

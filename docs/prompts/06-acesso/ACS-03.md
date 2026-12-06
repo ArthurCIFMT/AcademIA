@@ -28,7 +28,7 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 
 ## Implementação e entregáveis
 
-1. Aplicar identidade, conta, matrícula, validade, modalidade e limite por contrato.
+1. Aplicar identidade, conta, vigência da matrícula e limite por contrato.
 2. Definir semântica de evento: tentativa/decisão é distinta de passagem confirmada pela catraca.
 3. Retornar código de decisão e registrar regra/instante utilizados.
 4. Enviar comando autenticado/idempotente à API fictícia de ACS-07, com validade
@@ -42,7 +42,7 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
   separadamente da correspondência facial e do financeiro. Compra paga sem
   matrícula é negada; matrícula válida sem pagamento continua elegível.
 
-- Sem matrícula/vencida, modalidade incompatível ou limite excedido nega entrada.
+- Sem matrícula vigente ou com limite excedido nega entrada.
 - Reconhecimento válido sozinho não permite acesso.
 - Matrícula vigente permite seguir as regras de acesso sem pagamento registrado
   e sem consulta obrigatória ao módulo financeiro.

@@ -55,7 +55,6 @@ def evaluate(
     is_exit: bool,
     enabled: bool,
     membership: ValidMembership | None,
-    point: str,
     used: int,
 ) -> DecisionReason:
     if not recognized:
@@ -68,8 +67,6 @@ def evaluate(
         return "CLIENTE_INABILITADO"
     if membership is None:
         return "SEM_MATRICULA_VIGENTE"
-    if membership.modalidade.strip().casefold() != point.strip().casefold():
-        return "MODALIDADE_INCOMPATIVEL"
     limit = membership.limites.limite_acessos
     if limit is not None and used >= limit:
         return "LIMITE_DIARIO"
@@ -165,7 +162,6 @@ def prepare_decision(
         is_exit=is_exit,
         enabled=enabled,
         membership=membership,
-        point=settings.access_modalidade_ponto,
         used=used,
     )
     outcome = "ALLOW" if reason in ("ENTRADA_PERMITIDA", "SAIDA_PERMITIDA") else "DENY"
@@ -177,8 +173,6 @@ def prepare_decision(
         motivo=reason,
         criada_em=now,
         regra_json={
-            "modalidade_ponto": settings.access_modalidade_ponto,
-            "modalidade_contratada": membership.modalidade if membership else None,
             "limite_diario": membership.limites.limite_acessos if membership else None,
             "entradas_e_reservas": used if membership else None,
             "dia_civil": academy_date(now).isoformat(),

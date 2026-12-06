@@ -40,7 +40,6 @@ class ReferenceRequired(Exception):
 @dataclass(frozen=True)
 class ValidMembership:
     id: UUID
-    modalidade: str
     limites: AccessLimits
 
 
@@ -107,7 +106,6 @@ def valid_membership(
         return None
     return ValidMembership(
         row.id,
-        row.modalidade_contratada,
         AccessLimits.model_validate(row.limites_snapshot),
     )
 
@@ -115,7 +113,6 @@ def valid_membership(
 def _plan_values(data: PlanFields) -> dict[str, str | int | bool | Decimal | None]:
     return {
         "nome": data.nome,
-        "modalidade": data.modalidade,
         "duracao_dias": data.duracao_dias,
         "limite_acessos": data.limite_acessos,
         "janela_limite": "DIA_CIVIL" if data.limite_acessos is not None else None,
@@ -245,7 +242,11 @@ def _membership_view(
         situacao=membership_situation(
             start=row.inicio, end=row.fim, closed=row.estado == "ENCERRADA", on=today
         ),
-        modalidade_contratada=row.modalidade_contratada,
+        proxima_cobranca_em=(
+            row.fim + timedelta(days=1)
+            if row.estado == "ATIVA" and row.fim < date.max
+            else None
+        ),
         limites_snapshot=AccessLimits.model_validate(row.limites_snapshot),
     )
 
@@ -356,7 +357,6 @@ def enroll(
             inicio=data.inicio,
             fim=end,
             estado="ATIVA",
-            modalidade_contratada=plan.modalidade,
             limites_snapshot={
                 "limite_acessos": plan.limite_acessos,
                 "janela_limite": plan.janela_limite,
@@ -418,14 +418,12 @@ def correct_membership(
         raise MembershipError(422)
 
     duration = (original.fim - original.inicio).days + 1
-    modality = original.modalidade_contratada
     limits = original.limites_snapshot
     if target_plan != original.plano_id:
         plan = db.get(Plan, target_plan, with_for_update={"read": True})
         if plan is None or not plan.ativo or plan.revision != data.plano_revisao:
             raise MembershipError(409)
         duration = plan.duracao_dias
-        modality = plan.modalidade
         limits = {
             "limite_acessos": plan.limite_acessos,
             "janela_limite": plan.janela_limite,
@@ -461,7 +459,6 @@ def correct_membership(
             inicio=data.inicio,
             fim=end,
             estado="ATIVA",
-            modalidade_contratada=modality,
             limites_snapshot=limits,
         )
         .on_conflict_do_nothing(index_elements=[Membership.id])

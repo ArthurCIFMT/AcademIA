@@ -37,7 +37,8 @@ class Plan(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True)
     nome: Mapped[str] = mapped_column(String(100))
     duracao_dias: Mapped[int]
-    modalidade: Mapped[str] = mapped_column(String(80))
+    # Coluna histórica obrigatória em bancos criados antes do acesso por vigência.
+    modalidade: Mapped[str] = mapped_column(String(80), default="Academia")
     limite_acessos: Mapped[int | None]
     janela_limite: Mapped[str | None] = mapped_column(String(25))
     preco_base: Mapped[Decimal | None] = mapped_column(Numeric(12, 2))
@@ -78,5 +79,5 @@ class Membership(Base):
     inicio: Mapped[date]
     fim: Mapped[date]
     estado: Mapped[MembershipState] = mapped_column(String(20))
-    modalidade_contratada: Mapped[str] = mapped_column(String(80))
+    modalidade_contratada: Mapped[str] = mapped_column(String(80), default="Academia")
     limites_snapshot: Mapped[dict[str, int | str | None]] = mapped_column(JSONB)

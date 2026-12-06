@@ -74,7 +74,7 @@ possuir simultaneamente perfil de cliente e perfil de funcionário.
 
 Atendente autorizado registra matrícula sem exigir pagamento →
 funcionário captura/cadastra foto válida → nova captura usa reconhecimento facial
-real → motor verifica conta, matrícula, validade, modalidade e limites → API externa
+real → motor verifica conta, vigência da matrícula e limites → API externa
 fictícia simula catraca → passagem simulada confirmada gera frequência.
 Financeiro permanece tardio e independente: nenhum pagamento/comprovante é
 obrigatório para matricular. Acesso depende da matrícula e das regras do plano.

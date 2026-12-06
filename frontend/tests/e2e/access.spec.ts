@@ -37,7 +37,6 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await menu(admin, "Gerenciar planos");
     await admin.getByRole("button", { name: "Novo plano" }).click();
     await admin.getByLabel("Nome", { exact: true }).fill(plan);
-    await admin.getByLabel("Modalidade", { exact: true }).fill("Musculação");
     await admin.getByLabel("Duração em dias").fill("30");
     await admin.getByLabel("Entradas por dia").fill("1");
     await admin.getByLabel("Preço simulado em reais").fill("129,90");
@@ -78,10 +77,11 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await staff.getByRole("button", { name: "Matrícula e acesso de " + name, exact: true }).click();
     await expect(staff.getByText("Referência cadastrada", { exact: true })).toBeVisible();
     const planSelect = staff.getByRole("combobox", { name: "Plano", exact: true });
-    await planSelect.selectOption({ label: plan + " · Musculação" });
+    await planSelect.selectOption({ label: plan + " · 30 dias" });
     await staff.getByLabel("Início", { exact: true }).fill(today);
     await staff.getByRole("button", { name: "Registrar matrícula" }).click();
     await expect(staff.getByText(/Matrícula registrada até/)).toBeVisible();
+    await expect(staff.getByText(/Próximo ciclo de cobrança em/)).toBeVisible();
 
     await signIn(client, person.email);
     await menu(client, "Minha frequência");
@@ -166,7 +166,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await admin.getByLabel("Vencimento", { exact: true }).fill(today);
     await admin.getByLabel("Valor em reais", { exact: true }).fill("95,50");
     const membership = admin.getByRole("combobox", { name: /Matrícula vinculada/ });
-    await expect(membership.getByRole("option", { name: /Musculação/ })).toBeAttached();
+    await expect(membership.getByRole("option", { name: new RegExp(plan) })).toBeAttached();
     await membership.selectOption({ index: 1 });
     await admin.getByRole("button", { name: "Salvar cobrança" }).click();
     await expect(admin.getByText("Cobrança salva.", { exact: true })).toBeVisible();

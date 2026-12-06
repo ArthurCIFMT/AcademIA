@@ -42,8 +42,8 @@ continuam registrados no histórico.
   do atendente. Preserve a configuração autorizada do CompreFace dedicado.
 - Preserve registros biométricos, permissões, matrículas e recibos. A janela de
   12 horas vale para toda matrícula válida, inclusive a registrada sem
-  confirmação financeira conforme RN-24. Mantenha modalidade e demais regras
-  aplicáveis de acesso. Preserve a contingência auditada e aplique a mesma
+  confirmação financeira conforme RN-24. Mantenha a vigência e os limites
+  de acesso. Toda matrícula vigente habilita a avaliação da entrada. Preserve a contingência auditada e aplique a mesma
   janela a qualquer entrada alternativa confirmada no modo acadêmico.
 
 ## Implementação e entregáveis

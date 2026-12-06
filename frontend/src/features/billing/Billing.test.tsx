@@ -55,7 +55,7 @@ test("cria, edita e consulta o histórico de uma cobrança administrativa", asyn
   mount("ADMINISTRADOR", adminRoute, (url, options) => {
     if (url.startsWith(adminApi + "?")) return billing(items);
     if (url.startsWith(adminApi + "/matriculas?")) return Response.json(page([
-      { id: item.matricula_id, inicio: "2026-11-01", fim: "2026-11-30", modalidade: "Musculação" },
+      { id: item.matricula_id, inicio: "2026-11-01", fim: "2026-11-30", plano_nome: "Plano mensal" },
     ]));
     if (url.includes("/historico?")) return Response.json(page([
       { revisao: 2, dados: items[0], autor_nome: "Administrador teste", registrado_em: "2026-11-24T02:00:00Z" },
@@ -76,7 +76,7 @@ test("cria, edita e consulta o histórico de uma cobrança administrativa", asyn
 
   await screen.findByText("Nenhuma cobrança registrada.");
   fireEvent.click(screen.getByRole("button", { name: "Nova cobrança" }));
-  await screen.findByRole("option", { name: /Musculação/ });
+  await screen.findByRole("option", { name: /Plano mensal/ });
   fill("Competência", "2026-11");
   fill("Vencimento", item.vencimento);
   fill("Valor em reais", "150,00");

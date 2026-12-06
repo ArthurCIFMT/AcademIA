@@ -496,7 +496,7 @@ Unicidades: execucao_id+fragmento_id.
 | id | uuid | pk | — |
 | nome | varchar(100) | required | — |
 | duracao_dias | integer | required | — |
-| modalidade | varchar(80) | required | — |
+| modalidade | varchar(80) | compatibilidade histórica; novas operações gravam Academia internamente | — |
 | limite_acessos | integer | opcional | — |
 | janela_limite | varchar(25) | opcional | — |
 | preco_base | numeric(12,2) | opcional | — |
@@ -516,7 +516,7 @@ Fim civil inclusive no fuso da academia; sem FK obrigatória para pagamento
 | inicio | date | required | — |
 | fim | date | required | — |
 | estado | varchar(20) | required | — |
-| modalidade_contratada | varchar(80) | required | — |
+| modalidade_contratada | varchar(80) | compatibilidade histórica; fora dos DTOs e das regras de entrada | — |
 | limites_snapshot | jsonb | required | — |
 
 ## biometria — MOD-07

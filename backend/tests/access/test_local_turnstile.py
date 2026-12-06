@@ -75,7 +75,7 @@ def test_local_routes_link_entry_and_leave_anonymous_exit(
     now = datetime.now(NOW.tzinfo)
     with sessions.begin() as db:
         attendant, client = people(db)
-        membership(db, attendant, client, academy_date(now))
+        membership(db, attendant, client, academy_date(now), modality="Natação")
         db.add(
             FacialReference(
                 id=uuid4(),
@@ -289,7 +289,7 @@ def test_real_local_entry_links_synthetic_face_to_its_client(
     try:
         with sessions.begin() as db:
             attendant, client = people(db)
-            membership(db, attendant, client, academy_date(now))
+            membership(db, attendant, client, academy_date(now), modality="Natação")
             db.add(
                 FacialReference(
                     id=uuid4(),

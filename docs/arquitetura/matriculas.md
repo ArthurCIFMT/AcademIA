@@ -23,7 +23,7 @@ os papéis pode operar nas duas áreas.
 
 ## Regras aplicadas
 
-- Plano possui nome, modalidade, duração positiva em dias, estado ativo/inativo
+- Plano possui nome, duração positiva em dias, estado ativo/inativo
   e limite diário opcional. Limite ausente representa entradas sem teto diário.
 - Somente o atendente ativo pode matricular cliente com perfil habilitado e
   conta ativa ou convidada. A autenticação do aluno segue os estados da conta.
@@ -31,7 +31,7 @@ os papéis pode operar nas duas áreas.
   são inclusivos, no dia civil de São Paulo. A renovação cria outro registro e
   pode começar a partir do dia seguinte ao último término, inclusive de uma
   matrícula futura. As datas podem ser consultadas no histórico.
-- Modalidade, janela e limite ficam congelados em cada matrícula. Editar ou
+- Vigência, janela e limite ficam congelados em cada matrícula. Editar ou
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.
   O formulário do atendente registra o período com a revisão do plano exibido.
@@ -46,7 +46,9 @@ os papéis pode operar nas duas áreas.
 - O histórico expõe estado persistido (`ATIVA` ou `ENCERRADA`) e situação
   calculada (`FUTURA`, `VIGENTE`, `VENCIDA` ou `ENCERRADA`). O calendário
   deriva a situação sem atualizar cada registro na virada do dia. A lista
-  exibe o nome atual do catálogo e a modalidade contratada, registrada no período.
+  exibe o nome do plano e a vigência. O início do próximo ciclo de cobrança é
+  o dia seguinte ao término inclusivo. A data orienta o atendente a registrar
+  o pagamento e a renovação. Cobranças continuam com lançamento manual.
 - **Corrigir matrícula** permite ajustar o plano ou o início, com término
   derivado da duração. Mantendo o plano, a correção preserva a duração e
   as condições registradas. O atendente seleciona um motivo. A operação
@@ -73,11 +75,10 @@ Rotas sob `/api/v1`. Operações de escrita exigem sessão e CSRF. Listas usam
 | `POST /atendimento/clientes/{client_id}/matriculas` | Atendente | Matricula ou renova (201) |
 | `POST /atendimento/clientes/{client_id}/matriculas/{membership_id}/correcao` | Atendente | Encerra o original e devolve a matrícula corrigida (200) |
 
-Planos recebem `nome`, `modalidade`, `duracao_dias`, `limite_acessos` e
+Planos recebem `nome`, `duracao_dias`, `limite_acessos` e
 `ativo`, com `solicitacao_id` UUID na criação e `revisao` na edição.
 Matrículas recebem `solicitacao_id`, `plano_id`, `plano_revisao` e `inicio`.
-O backend obtém o responsável da sessão e devolve a modalidade contratada e o
-objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
+O backend obtém o responsável da sessão e devolve a vigência, `proxima_cobranca_em` e o objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
 limitada, a janela é `DIA_CIVIL`. Sem teto, os dois campos são nulos. Plano
 inativo, revisão superada e período conflitante retornam 409.
 
@@ -89,9 +90,9 @@ recuperado no reenvio da correção com os mesmos dados e responsável.
 ## Porta para acesso
 
 `app.modules.memberships.service.valid_membership(db, client_id, at=instante)`
-recebe um instante com fuso e devolve `ValidMembership` com ID, modalidade e
+recebe um instante com fuso e devolve `ValidMembership` com ID e
 limites contratados, ou `None` quando não há matrícula ativa no dia consultado.
-A autorização de entrada combina essa consulta com conta, identidade,
-modalidade e uso diário no motor do ACS-03. A contagem das passagens confirmadas
+A autorização de entrada combina essa consulta com conta, identidade
+e uso diário no motor do ACS-03. A contagem das passagens confirmadas
 pertence ao módulo de acesso e continua por cliente e dia civil, inclusive em
 caso de renovação. [Decisões do GATE-08](preparacao-gate-08.md).

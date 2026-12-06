@@ -49,7 +49,7 @@ A consulta do cliente é `GET /api/v1/cliente/cobrancas`. As respostas usam
 |---|---|
 | `GET` | Lista paginada das cobranças do cliente. |
 | `POST` | Cria cobrança aberta e revisão inicial usando `solicitacao_id`. |
-| `GET /matriculas` | Lista paginada das matrículas com modalidade e período. |
+| `GET /matriculas` | Lista paginada das matrículas com nome do plano e período. |
 | `GET /{charge_id}` | Consulta cobranças dentro do cliente selecionado. |
 | `PUT /{charge_id}` | Atualiza campos e estado com a revisão esperada. |
 | `GET /{charge_id}/historico` | Lista revisões paginadas com autoria e data. |

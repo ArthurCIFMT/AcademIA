@@ -17,7 +17,7 @@ DecisionReason = Literal[
     "IDENTIFICACAO_FORA_DA_JANELA",
     "CLIENTE_INABILITADO",
     "SEM_MATRICULA_VIGENTE",
-    "MODALIDADE_INCOMPATIVEL",
+    "MODALIDADE_INCOMPATIVEL",  # Recibos históricos da catraca legada.
     "LIMITE_DIARIO",
 ]
 

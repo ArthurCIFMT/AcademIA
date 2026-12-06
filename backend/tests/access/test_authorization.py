@@ -75,7 +75,6 @@ def settings() -> AccessSettings:
         ({"recent": False}, "IDENTIFICACAO_FORA_DA_JANELA"),
         ({"enabled": False}, "CLIENTE_INABILITADO"),
         ({"membership": None}, "SEM_MATRICULA_VIGENTE"),
-        ({"point": "Natação"}, "MODALIDADE_INCOMPATIVEL"),
         ({"used": 1}, "LIMITE_DIARIO"),
         ({"is_exit": True, "enabled": False, "membership": None}, "SAIDA_PERMITIDA"),
     ],
@@ -88,10 +87,8 @@ def test_decision_table(changes: dict[str, object], expected: str) -> None:
         "enabled": True,
         "membership": ValidMembership(
             uuid4(),
-            "musculação",
             AccessLimits(limite_acessos=1, janela_limite="DIA_CIVIL"),
         ),
-        "point": "Musculação",
         "used": 0,
     }
     from typing import Any
@@ -170,7 +167,6 @@ def membership(
         CreatePlan(
             solicitacao_id=uuid4(),
             nome="Plano",
-            modalidade=modality,
             duracao_dias=days,
             limite_acessos=1,
             ativo=True,
@@ -218,7 +214,7 @@ def identified(
 
 
 @pytest.mark.integration
-def test_only_active_compatible_memberships_can_authorize(
+def test_only_active_memberships_can_authorize(
     migration: Connection,
     settings: AccessSettings,
 ) -> None:
@@ -249,7 +245,7 @@ def test_only_active_compatible_memberships_can_authorize(
         assert decision(client) == "SEM_MATRICULA_VIGENTE"
         membership(db, attendee, client, today + timedelta(days=1), modality="Natação")
         assert decision(client) == "SEM_MATRICULA_VIGENTE"
-        assert decision(client, NOW + timedelta(days=1)) == "MODALIDADE_INCOMPATIVEL"
+        assert decision(client, NOW + timedelta(days=1)) == "ENTRADA_PERMITIDA"
         db.get_one(ClientProfile, client).ativo = False
         assert decision(client) == "CLIENTE_INABILITADO"
         assert decision(client, direction="SAIDA") == "SAIDA_PERMITIDA"

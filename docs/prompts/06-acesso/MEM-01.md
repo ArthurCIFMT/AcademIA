@@ -28,7 +28,8 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Implementação e entregáveis
 
 1. Criar plano ativo/inativo e matrícula pelo atendente com início, término,
-   modalidade, limites e atendente responsável, sem exigir registro financeiro.
+   limites e atendente responsável. A duração em dias define a vigência e o
+   próximo ciclo de cobrança começa no dia seguinte ao término inclusivo.
 2. Aplicar as [regras aprovadas de validade, renovação e janela de acesso](../../arquitetura/preparacao-gate-08.md#regras-aprovadas-para-os-cartões-de-implementação).
 3. Expor consulta de validade por contrato ao módulo de acesso.
 4. Cobrir compra confirmada seguida de matrícula pelo atendente na fase financeira,
@@ -38,7 +39,8 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Critérios de aceite
 
 - Plano inativo não origina matrícula nova.
-- Matrícula inexistente, futura ou vencida não é retornada como válida.
+- Matrícula inexistente, futura ou vencida não é retornada como válida. Os
+  planos concedem acesso à academia sem classificação por modalidade.
 - Renovação preserva os períodos anteriores e não sobrepõe matrículas do
   cliente. A matrícula conserva o limite diário contratado.
 - Matrícula/renovação registra atendente e preserva histórico sem exigir pagamento,

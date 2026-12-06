@@ -290,7 +290,6 @@ async def test_register_replace_and_preserve_consistency(
                     CreatePlan(
                         solicitacao_id=plan_id,
                         nome="Plano teste",
-                        modalidade="Musculação",
                         duracao_dias=30,
                         ativo=True,
                     ),

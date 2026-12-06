@@ -101,7 +101,7 @@ def charges_router(
                     id=item.id,
                     inicio=item.inicio,
                     fim=item.fim,
-                    modalidade=item.modalidade_contratada,
+                    plano_nome=item.plano_nome,
                 )
                 for item in page.itens
             ],

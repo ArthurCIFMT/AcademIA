@@ -28,9 +28,6 @@ class AccessSettings(BaseSettings):
     turnstile_url: str = "http://127.0.0.1:8011"
     turnstile_command_token: SecretStr | None = None
     turnstile_callback_token: SecretStr | None = None
-    access_modalidade_ponto: Annotated[
-        str, Field(min_length=1, max_length=80, pattern=r"\S")
-    ] = "Musculação"
     access_command_ttl_seconds: Annotated[int, Field(ge=1, le=120)] = 30
     access_identification_max_age_seconds: Annotated[int, Field(ge=1, le=300)] = 60
     access_turnstile_timeout_seconds: Annotated[float, Field(gt=0, le=10)] = 2

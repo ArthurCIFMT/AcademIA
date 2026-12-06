@@ -28,15 +28,12 @@ class PlanFields(MembershipInput):
     nome: Annotated[
         str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
     ]
-    modalidade: Annotated[
-        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)
-    ]
     duracao_dias: PositiveInt
     limite_acessos: PositiveInt | None = None
     preco_base: Amount | None = None
     ativo: Annotated[bool, Field(strict=True)]
 
-    @field_validator("nome", "modalidade")
+    @field_validator("nome")
     @classmethod
     def valid_text(cls, value: str) -> str:
         if not value or "\x00" in value:
@@ -114,7 +111,7 @@ class MembershipView(BaseModel):
     fim: date
     estado: MembershipState
     situacao: MembershipSituation
-    modalidade_contratada: str
+    proxima_cobranca_em: date | None
     limites_snapshot: AccessLimits
 
 

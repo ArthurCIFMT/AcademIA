@@ -79,7 +79,7 @@ function PlanForm({ plan, csrf, close, saved }: {
     setError("");
     try {
       await savePlan({
-        nome: String(data.get("nome")).trim(), modalidade: String(data.get("modalidade")).trim(),
+        nome: String(data.get("nome")).trim(),
         duracao_dias: Number(data.get("duracao")), limite_acessos: limit ? Number(limit) : null,
         preco_base: String(data.get("preco") ?? "").trim().replace(",", ".") || null,
         ativo: data.has("ativo"),
@@ -100,7 +100,6 @@ function PlanForm({ plan, csrf, close, saved }: {
     <fieldset className="directory-group" disabled={busy}>
       <legend>{plan ? "Editar plano" : "Novo plano"}</legend>
       <label>Nome <input name="nome" defaultValue={plan?.nome} required maxLength={100} /></label>
-      <label>Modalidade <input name="modalidade" defaultValue={plan?.modalidade} required maxLength={80} /></label>
       <label>Duração em dias <input name="duracao" type="number" required min={1} max={2147483647} defaultValue={plan?.duracao_dias} /></label>
       <label>Entradas por dia <input name="limite" type="number" min={1} max={2147483647} defaultValue={plan?.limite_acessos ?? ""} /></label>
       <p className="directory-meta">Deixe as entradas por dia em branco para acesso sem limite diário.</p>
@@ -131,7 +130,7 @@ export function PlansPage({ csrf }: { csrf: string }) {
         <ul className="directory-cards">{items.map(plan => <li className="directory-card" key={plan.id}>
           <h3>{plan.nome}</h3>
           <DirectoryTag tone={plan.ativo ? "positive" : "neutral"}>{plan.ativo ? "Ativo" : "Inativo"}</DirectoryTag>
-          <p>{plan.modalidade} · {plan.duracao_dias} dias · {accessLimit(plan.limite_acessos)}</p>
+          <p>{plan.duracao_dias} dias · {accessLimit(plan.limite_acessos)}</p>
           {plan.preco_base != null && <p>Preço simulado · {money(plan.preco_base)}</p>}
           <Button variant="secondary" onClick={() => { setNotice(""); setEdit(plan); }}
             aria-label={"Editar plano " + plan.nome}>Editar</Button>
@@ -206,7 +205,7 @@ function EnrollForm({ client, csrf, latestEnd, confirmed, onConflict, saved }: {
           onChange={event => setPlan(items.find(item => item.id === event.target.value))}>
           <option value="">Selecione um plano</option>
           {plan && !items.some(item => item.id === plan.id) && <option value={plan.id}>{plan.nome}</option>}
-          {items.map(item => <option key={item.id} value={item.id}>{item.nome} · {item.modalidade}</option>)}
+          {items.map(item => <option key={item.id} value={item.id}>{item.nome} · {item.duracao_dias} dias</option>)}
         </select></label>}
       </PageResult>
       <label>Início <input type="date" required value={start} min={earliest || undefined} max="9999-12-31"
@@ -254,14 +253,14 @@ function CorrectionForm({ clientId, membership, csrf, close, saved }: {
     onChange={() => setRequestId(crypto.randomUUID())}>
     <fieldset className="directory-group" disabled={busy}>
       <legend>Corrigir matrícula</legend>
-      <p>Original · {membership.plano_nome ?? membership.modalidade_contratada} · {civilLabel(membership.inicio)} a {civilLabel(membership.fim)}</p>
+      <p>Original · {membership.plano_nome ?? "Matrícula"} · {civilLabel(membership.inicio)} a {civilLabel(membership.fim)}</p>
       <PageResult result={plans} labels={{ ...plansLabels, empty: "Nenhum outro plano ativo disponível." }}>
         {items => <label>Plano corrigido <select value={plan?.id ?? ""}
           onChange={event => setPlan(items.find(item => item.id === event.target.value))}>
           <option value="">Manter plano registrado</option>
           {plan && !items.some(item => item.id === plan.id) && <option value={plan.id}>{plan.nome}</option>}
           {items.filter(item => item.id !== membership.plano_id).map(item =>
-            <option key={item.id} value={item.id}>{item.nome} · {item.modalidade}</option>)}
+            <option key={item.id} value={item.id}>{item.nome} · {item.duracao_dias} dias</option>)}
         </select></label>}
       </PageResult>
       <label>Início corrigido <input type="date" required value={start} max="9999-12-31"
@@ -354,10 +353,10 @@ export function ClientMemberships({ client, csrf }: {
       empty: "Ainda não há matrículas para este cliente.", pager: "Páginas de matrículas",
     }}>{items => <ul className="directory-cards" aria-label="Histórico de matrículas">
       {items.map(item => <li className="directory-card" key={item.id}>
-        <h4>{item.plano_nome ?? item.modalidade_contratada}</h4>
-        {item.plano_nome && <p>{item.modalidade_contratada}</p>}
+        <h4>{item.plano_nome ?? "Matrícula"}</h4>
         <p><time dateTime={item.inicio}>{civilLabel(item.inicio)}</time> a <time dateTime={item.fim}>{civilLabel(item.fim)}</time></p>
         <p>{labels[item.situacao]} · {accessLimit(item.limites_snapshot.limite_acessos)}</p>
+        {item.proxima_cobranca_em && <p>Próximo ciclo de cobrança em <time dateTime={item.proxima_cobranca_em}>{civilLabel(item.proxima_cobranca_em)}</time>.</p>}
         {item.estado === "ATIVA" && <Button variant="secondary" disabled={correction !== undefined}
           onClick={() => { setNotice(""); setCorrection(item); }}>Corrigir matrícula</Button>}
       </li>)}

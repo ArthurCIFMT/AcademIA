@@ -8,7 +8,7 @@ import { civilDate } from "./format";
 import { useBillingPage } from "./useBillingPage";
 
 function membershipLabel(item: Membership) {
-  return item.modalidade + " · " + civilDate(item.inicio) + " a " + civilDate(item.fim);
+  return (item.plano_nome ?? "Matrícula") + " · " + civilDate(item.inicio) + " a " + civilDate(item.fim);
 }
 
 function MembershipInput({ clientId, initial }: { clientId: string; initial?: string | null }) {

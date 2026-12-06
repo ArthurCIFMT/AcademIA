@@ -6,7 +6,7 @@ Em **Atendimento → Biometria catraca**, a entrada confirmada usa uma nova foto
 O CompreFace identifica a referência e o backend associa o evento ao cliente,
 valida o acesso e registra a passagem. Uma entrada confirmada inicia uma janela
 de 12 horas para o mesmo cliente. Saída anônima reduz o total e mantém a janela.
-Modalidade, matrícula e limite diário do plano continuam válidos.
+A entrada vale durante a vigência da matrícula e respeita o limite diário contratado.
 
 | Rota `POST` sob `/api/v1/atendimento/catraca` | Operação |
 |---|---|

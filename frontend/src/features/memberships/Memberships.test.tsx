@@ -6,7 +6,7 @@ import { App } from "../../App";
 import type { Membership, Plan } from "./api";
 
 const plan: Plan = {
-  id: "plano-teste", nome: "Mensal", modalidade: "Musculação", duracao_dias: 30,
+  id: "plano-teste", nome: "Mensal", duracao_dias: 30,
   limite_acessos: 2, preco_base: null, ativo: true, revisao: 1,
 };
 const historyPath = "/api/v1/atendimento/clientes/cliente-teste/matriculas";
@@ -56,7 +56,7 @@ test("administra plano e pode desativá-lo pela tela", async () => {
   expect(await screen.findByText("Plano salvo.")).toBeTruthy();
   expect(await screen.findByText("Inativo")).toBeTruthy();
   expect(writes).toEqual([{
-    nome: plan.nome, modalidade: plan.modalidade, duracao_dias: 30,
+    nome: plan.nome, duracao_dias: 30,
     limite_acessos: 2, preco_base: "149.90", ativo: false, revisao: 1,
   }]);
 });
@@ -96,7 +96,7 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
       const saved: Membership = {
         id: "matricula-teste", cliente_id: "cliente-teste", plano_id: plan.id,
         atendente_id: "atendente-teste", inicio: "2026-12-01", fim: "2026-12-30",
-        estado: "ATIVA", situacao: "FUTURA", modalidade_contratada: plan.modalidade,
+        estado: "ATIVA", situacao: "FUTURA", proxima_cobranca_em: "2026-12-31",
         limites_snapshot: { limite_acessos: 2, janela_limite: "DIA_CIVIL" },
       };
       entries = [saved];
@@ -128,6 +128,7 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   expect(await screen.findByText("Matrícula registrada até 30/12/2026.")).toBeTruthy();
   const history = await screen.findByRole("list", { name: "Histórico de matrículas" });
   expect(within(history).getByText("Futura · 2 entradas por dia")).toBeTruthy();
+  expect(within(history).getByText("31/12/2026")).toBeTruthy();
   expect(await screen.findByText("Renovar matrícula")).toBeTruthy();
   expect((screen.getByLabelText("Início") as HTMLInputElement).value).toBe("2026-12-31");
   expect(writes).toEqual([{
@@ -146,7 +147,7 @@ test("atendente corrige o início de um plano vencido e conserva os dois registr
   const past: Membership = {
     id: "matricula-antiga", cliente_id: client.id, plano_id: plan.id, plano_nome: "Plano anterior",
     atendente_id: "atendente-teste", inicio: "2025-01-01", fim: "2025-01-30",
-    estado: "ATIVA", situacao: "VENCIDA", modalidade_contratada: "Musculação",
+    estado: "ATIVA", situacao: "VENCIDA", proxima_cobranca_em: "2025-01-31",
     limites_snapshot: { limite_acessos: 2, janela_limite: "DIA_CIVIL" },
   };
   const writes: Record<string, unknown>[] = [];

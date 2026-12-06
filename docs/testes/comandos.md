@@ -2408,3 +2408,17 @@ anônima, recusa de nova entrada e leitura no painel. O ensaio adicional com
 CompreFace real confirmou o vínculo da entrada ao cliente sintético cadastrado.
 A passagem usa o esquema existente. O ciclo local de início e encerramento
 validou health, OpenAPI e operação sem o simulador separado.
+
+## Acesso por vigência da matrícula
+
+A regressão reúne `tests/access tests/memberships tests/billing tests/dashboard
+tests/contracts` no PostgreSQL de teste. A matrícula antiga com valor de
+modalidade diferente permite entrada quando vigente. Matrícula vencida ou
+futura continua inelegível. A criação e a edição de planos não pedem
+modalidade. O histórico mostra a data do próximo ciclo no dia seguinte ao
+término do período contratado.
+
+Verifique a jornada no Edge e o reconhecimento real de [ACS-08](#acs-08--biometria-catraca-e-lotação-acadêmica)
+separadamente. No frontend, execute os testes de matrícula, cobrança,
+pagamento local, biometria e frequência. As colunas legadas foram preservadas
+para compatibilidade, sem alteração de esquema ou recadastro.

@@ -784,7 +784,7 @@ Associar a identidade externa e executar separadamente as regras de autorizaçã
 - CA-21.4: correspondência facial somente é aceita quando atinge o limiar
   configurado, inicialmente 0,95 na escala 0–1 do CompreFace (95% na apresentação).
   Essa pontuação não constitui medida de acurácia do sistema.
-- CA-21.5: Mesmo com rosto conhecido, conta/perfil cliente inativo, matrícula inexistente/futura/vencida, modalidade incompatível ou limite excedido resultam em negação com código de motivo.
+- CA-21.5: Mesmo com rosto conhecido, conta/perfil cliente inativo, matrícula inexistente/futura/vencida ou limite excedido resultam em negação com código de motivo.
 - CA-21.6: Matrícula válida pode autorizar o fluxo sem pagamento simulado registrado; reconhecimento sozinho nunca concede autorização.
 
 ##### RF-22 — Inserir referência biométrica do cliente
@@ -881,6 +881,10 @@ matricular ou renovar de forma independente. Os registros são acadêmicos.
   plano ou início de uma matrícula informando o motivo. O original encerrado
   fica no histórico. A correção respeita os outros períodos, registra o
   responsável e preserva cobranças, decisões e passagens já registradas.
+- CA-31.13: o plano usa duração em dias. A matrícula dá acesso à academia durante
+  o período de vigência, sem escolher modalidade. Em um plano de 30 dias com
+  início em 01/12, o acesso vai até 30/12, inclusive, e a data de referência
+  do próximo ciclo é 31/12. O atendente registra pagamento e renovação.
 
 #### Dashboard, aulas e equipamentos
 
@@ -1077,7 +1081,7 @@ Fonte versionada: [docs/requisitos/regras-de-negocio.md](docs/requisitos/regras-
 | RN-33 | Exclusão/inativação não quebra relacionamentos históricos necessários. Nas exclusões de RF-17/RF-35, manter referência de auditoria e snapshots de execuções, sem expor novamente conteúdo excluído como ficha consultável. | Integridade |
 | RN-34 | Dados biométricos não são enviados para relatórios operacionais comuns. | Dados sensíveis |
 | RN-35 | Somente cliente habilitado com matrícula existente, ativa e vigente pode seguir à autorização. Matrícula ausente/futura/vencida/encerrada nega acesso; plano comprado ou rosto reconhecido sozinho não cria matrícula ou libera catraca. | Controle de acesso |
-| RN-36 | Liberação da catraca valida identidade, matrícula, validade, modalidade e limites de acesso. No modo acadêmico, uma nova entrada só é elegível após 12 horas completas desde a última entrada confirmada do mesmo cliente. Uma saída anônima não altera essa janela. | Autorização de entrada |
+| RN-36 | Liberação da catraca valida identidade, vigência da matrícula e limites de acesso. No modo acadêmico, uma nova entrada só é elegível após 12 horas completas desde a última entrada confirmada do mesmo cliente. Uma saída anônima não altera essa janela. | Autorização de entrada |
 | RN-37 | Nova prescrição/adaptação só usa exercícios ativos cujos recursos obrigatórios ou alternativa completa cadastrada estão disponíveis na academia. Disponibilidade é cadastral e operacional, sem exigir controle de ocupação em tempo real. Dispensa de equipamento deve ser explícita. | Equipamentos/Treino |
 | RN-38 | Cada cliente mantém no máximo 15 versões publicadas completas, incluindo a vigente. Publicar excedente exclui conteúdo das mais antigas, independentemente do parecer, sem apagar auditoria/snapshots de treinos executados. A regra de rejeitadas também se aplica e pode reduzir esse total. | Fichas/Retenção |
 | RN-39 | Interface, prescrições, chat e explicações ao usuário são em português. Fontes estrangeiras são permitidas com original/idioma identificados e recuperação/tradução avaliadas; não há aprovação automática da fonte ou de uma tradução pela IA. | IA/Idioma |
@@ -3202,7 +3206,7 @@ Unicidades: execucao_id+fragmento_id.
 | id | uuid | pk | — |
 | nome | varchar(100) | required | — |
 | duracao_dias | integer | required | — |
-| modalidade | varchar(80) | required | — |
+| modalidade | varchar(80) | compatibilidade histórica; novas operações gravam Academia internamente | — |
 | limite_acessos | integer | opcional | — |
 | janela_limite | varchar(25) | opcional | — |
 | preco_base | numeric(12,2) | opcional | — |
@@ -3222,7 +3226,7 @@ Fim civil inclusive no fuso da academia; sem FK obrigatória para pagamento
 | inicio | date | required | — |
 | fim | date | required | — |
 | estado | varchar(20) | required | — |
-| modalidade_contratada | varchar(80) | required | — |
+| modalidade_contratada | varchar(80) | compatibilidade histórica; fora dos DTOs e das regras de entrada | — |
 | limites_snapshot | jsonb | required | — |
 
 #### biometria — MOD-07
@@ -12989,7 +12993,7 @@ os papéis pode operar nas duas áreas.
 
 #### Regras aplicadas
 
-- Plano possui nome, modalidade, duração positiva em dias, estado ativo/inativo
+- Plano possui nome, duração positiva em dias, estado ativo/inativo
   e limite diário opcional. Limite ausente representa entradas sem teto diário.
 - Somente o atendente ativo pode matricular cliente com perfil habilitado e
   conta ativa ou convidada. A autenticação do aluno segue os estados da conta.
@@ -12997,7 +13001,7 @@ os papéis pode operar nas duas áreas.
   são inclusivos, no dia civil de São Paulo. A renovação cria outro registro e
   pode começar a partir do dia seguinte ao último término, inclusive de uma
   matrícula futura. As datas podem ser consultadas no histórico.
-- Modalidade, janela e limite ficam congelados em cada matrícula. Editar ou
+- Vigência, janela e limite ficam congelados em cada matrícula. Editar ou
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.
   O formulário do atendente registra o período com a revisão do plano exibido.
@@ -13012,7 +13016,9 @@ os papéis pode operar nas duas áreas.
 - O histórico expõe estado persistido (`ATIVA` ou `ENCERRADA`) e situação
   calculada (`FUTURA`, `VIGENTE`, `VENCIDA` ou `ENCERRADA`). O calendário
   deriva a situação sem atualizar cada registro na virada do dia. A lista
-  exibe o nome atual do catálogo e a modalidade contratada, registrada no período.
+  exibe o nome do plano e a vigência. O início do próximo ciclo de cobrança é
+  o dia seguinte ao término inclusivo. A data orienta o atendente a registrar
+  o pagamento e a renovação. Cobranças continuam com lançamento manual.
 - **Corrigir matrícula** permite ajustar o plano ou o início, com término
   derivado da duração. Mantendo o plano, a correção preserva a duração e
   as condições registradas. O atendente seleciona um motivo. A operação
@@ -13039,11 +13045,10 @@ Rotas sob `/api/v1`. Operações de escrita exigem sessão e CSRF. Listas usam
 | `POST /atendimento/clientes/{client_id}/matriculas` | Atendente | Matricula ou renova (201) |
 | `POST /atendimento/clientes/{client_id}/matriculas/{membership_id}/correcao` | Atendente | Encerra o original e devolve a matrícula corrigida (200) |
 
-Planos recebem `nome`, `modalidade`, `duracao_dias`, `limite_acessos` e
+Planos recebem `nome`, `duracao_dias`, `limite_acessos` e
 `ativo`, com `solicitacao_id` UUID na criação e `revisao` na edição.
 Matrículas recebem `solicitacao_id`, `plano_id`, `plano_revisao` e `inicio`.
-O backend obtém o responsável da sessão e devolve a modalidade contratada e o
-objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
+O backend obtém o responsável da sessão e devolve a vigência, `proxima_cobranca_em` e o objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
 limitada, a janela é `DIA_CIVIL`. Sem teto, os dois campos são nulos. Plano
 inativo, revisão superada e período conflitante retornam 409.
 
@@ -13055,10 +13060,10 @@ recuperado no reenvio da correção com os mesmos dados e responsável.
 #### Porta para acesso
 
 `app.modules.memberships.service.valid_membership(db, client_id, at=instante)`
-recebe um instante com fuso e devolve `ValidMembership` com ID, modalidade e
+recebe um instante com fuso e devolve `ValidMembership` com ID e
 limites contratados, ou `None` quando não há matrícula ativa no dia consultado.
-A autorização de entrada combina essa consulta com conta, identidade,
-modalidade e uso diário no motor do ACS-03. A contagem das passagens confirmadas
+A autorização de entrada combina essa consulta com conta, identidade
+e uso diário no motor do ACS-03. A contagem das passagens confirmadas
 pertence ao módulo de acesso e continua por cliente e dia civil, inclusive em
 caso de renovação. [Decisões do GATE-08](docs/arquitetura/preparacao-gate-08.md).
 ### 12. Registro manual, anulação e correção financeira
@@ -13167,7 +13172,7 @@ A consulta do cliente é `GET /api/v1/cliente/cobrancas`. As respostas usam
 |---|---|
 | `GET` | Lista paginada das cobranças do cliente. |
 | `POST` | Cria cobrança aberta e revisão inicial usando `solicitacao_id`. |
-| `GET /matriculas` | Lista paginada das matrículas com modalidade e período. |
+| `GET /matriculas` | Lista paginada das matrículas com nome do plano e período. |
 | `GET /{charge_id}` | Consulta cobranças dentro do cliente selecionado. |
 | `PUT /{charge_id}` | Atualiza campos e estado com a revisão esperada. |
 | `GET /{charge_id}/historico` | Lista revisões paginadas com autoria e data. |
@@ -13404,15 +13409,15 @@ vincula uma confirmação manual auditada à falha facial e usa o mesmo motor.
 | `POST /api/v1/acesso/catraca/passagens` | Recebe retorno autenticado do simulador. Uma confirmação válida retorna 201. O mesmo evento e conteúdo retornam 200, e conflito de chave, corpo ou direção retorna 409. |
 
 O recibo de autorização expõe ALLOW/DENY, motivo, matrícula consultada,
-regra e instante aplicados, além do estado e UUID do comando. O ponto de acesso
-usa a modalidade local configurada, inicialmente **Musculação**. Cada
-identificação deve ser recente, com janela inicial de 60 segundos.
+regra e instante aplicados, além do estado e UUID do comando. Cada identificação
+precisa ser recente, com janela inicial de 60 segundos. Qualquer plano com
+matrícula vigente habilita a avaliação de entrada pelo mesmo motor.
 
 #### Regras e concorrência
 
 - Entrada exige identificação positiva, conta e perfil de cliente ativos,
-  matrícula vigente e modalidade compatível. O financeiro não faz parte
-  dessa decisão no modelo acadêmico.
+  matrícula vigente e respeito aos limites de entrada. O financeiro segue
+  o fluxo manual do modelo acadêmico.
 - O limite usa entradas confirmadas mais reservas ainda válidas daquele
   cliente no dia civil de São Paulo. Uma autorização de entrada vence em até
   30 segundos ou na virada do dia, o que ocorrer primeiro. Saída exige uma
@@ -13437,7 +13442,7 @@ identificação deve ser recente, com janela inicial de 60 segundos.
 O backend reutiliza as chaves privadas `ACADEMIA_TURNSTILE_COMMAND_TOKEN`
 e `ACADEMIA_TURNSTILE_CALLBACK_TOKEN`, uma por sentido. O destino de
 comandos usa `ACADEMIA_TURNSTILE_URL` e só aceita loopback. A configuração
-de modalidade, janela, validade e timeout está no `.env.example`.
+de janela, validade e timeout está no `.env.example`.
 O [guia da catraca](docs/instalacao/catraca-ficticia.md) descreve a operação
 nativa com o iniciador e como provocar uma passagem simulada.
 ### 18. Confirmação manual auditada
@@ -13470,7 +13475,7 @@ ID da falha, a origem `ATENDIMENTO_MANUAL` e o recibo normal da decisão.
   registrar a primeira confirmação. HTTP 422 cobre motivo ou confirmação
   inválidos. HTTP 404 indica tentativa ou cliente indisponível.
 - O motor aplica as regras vigentes de cada direção. Na entrada, exige conta
-  e perfil de cliente ativos, matrícula vigente, modalidade e limite diário.
+  e perfil de cliente ativos, matrícula vigente e limite diário.
   Aceitação do comando pela catraca permanece distinta da passagem.
 
 #### Trilha de auditoria
@@ -13496,7 +13501,7 @@ Em **Atendimento → Biometria catraca**, a entrada confirmada usa uma nova foto
 O CompreFace identifica a referência e o backend associa o evento ao cliente,
 valida o acesso e registra a passagem. Uma entrada confirmada inicia uma janela
 de 12 horas para o mesmo cliente. Saída anônima reduz o total e mantém a janela.
-Modalidade, matrícula e limite diário do plano continuam válidos.
+A entrada vale durante a vigência da matrícula e respeita o limite diário contratado.
 
 | Rota `POST` sob `/api/v1/atendimento/catraca` | Operação |
 |---|---|
@@ -14170,8 +14175,8 @@ Fluxo confirmado: cliente cadastrado → atendente autorizado confirma a foto de
 referência → registra a matrícula sem exigir pagamento → nova captura para acesso.
 
 A matrícula manual (MEM-01) funciona independentemente de cobranças e pagamentos
-simulados. Atendente escolhe plano ativo, validade, modalidade
-e limites; o sistema registra responsável e histórico, inclusive nas renovações.
+simulados. O atendente escolhe o plano ativo e o início da vigência. O sistema
+registra os limites do plano, o responsável e o histórico, inclusive nas renovações.
 Ausência de pagamento, pagamento pendente/recusado ou falha do serviço financeiro
 não impedem essa operação nem invalidam automaticamente uma matrícula vigente.
 
@@ -14181,7 +14186,7 @@ do cliente. A operação atualiza o financeiro; matrícula e acesso seguem seus 
 
 Conta ativa, matrícula válida e referência facial são estados diferentes. Um
 cadastro não significa autorização de entrada. Matrícula contém plano, validade,
-modalidade e limites; vencimento não apaga histórico nem referência.
+limites de entrada; vencimento não apaga histórico nem referência.
 Funcionário autorizado pode substituir a foto, mantendo auditoria e retirando
 a referência anterior conforme política. Cliente não troca sua própria biometria.
 [Cadastro e recuperação de referência facial](docs/arquitetura/biometria.md).
@@ -14250,7 +14255,7 @@ e evento autenticado. Entrada e saída têm regras próprias; negação de entra
 deve impedir saída. Registrar sempre quando o evento é simulado.
 
 Fluxo de demonstração: foto nova → API facial real → identidade local → motor
-valida conta/matrícula/modalidade/limites → comando à API fictícia → confirmação
+valida conta/vigência da matrícula/limites → comando à API fictícia → confirmação
 de passagem simulada → [frequência e lotação](docs/arquitetura/frequencia-lotacao.md). Na demonstração padrão, ACS-08 registra a entrada aprovada e a saída anônima diretamente no atendimento.
 A [confirmação manual](docs/arquitetura/confirmacao-manual.md)
 registra o atendente e o motivo e aproveita as mesmas regras de autorização.
@@ -14307,10 +14312,10 @@ MEM-01 e ACS-07. Os testes integrados de cada módulo pertencem ao seu cartão.
 
 - O atendente autorizado matricula e renova com plano ativo, sem exigir
   confirmação de pagamento. A validade começa e termina em datas civis
-  inclusivas no fuso de São Paulo. Alterações no plano preservam a modalidade
+  inclusivas no fuso de São Paulo. Alterações no plano preservam a vigência
   e os limites já contratados na matrícula.
 - CompreFace realiza reconhecimento real. A identidade reconhecida entra
-  no motor de acesso do AcademIA, que avalia conta, matrícula, modalidade e
+  no motor de acesso do AcademIA, que avalia conta, vigência da matrícula e
   limites. O limiar inicial é 0,95 de similaridade.
 - A catraca acadêmica é uma API fictícia separada. A confirmação do comando
   e a passagem simulada são eventos distintos. Frequência e lotação usam
@@ -14332,13 +14337,13 @@ Fontes do projeto: [fluxos de acesso](docs/arquitetura/fluxos-atualizados.md),
 |---|---|---|
 | Janela e unidade | Limite de entradas confirmadas por cliente no dia civil de São Paulo, configurável no plano e congelado na matrícula. Limite ausente representa acesso sem teto diário. Renovar no mesmo dia conserva o uso já realizado. | MEM-01, ACS-03 |
 | Renovação | Evitar sobreposição de períodos de matrícula do cliente. Uma renovação antecipada pode começar no dia seguinte ao fim do período já contratado. Preservar o histórico. | MEM-01 |
-| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, matrícula, validade, modalidade e limite continuam obrigatórios. O registro distingue a origem manual. | ACS-04 |
+| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, vigência da matrícula e limite continuam obrigatórios. O registro distingue a origem manual. | ACS-04 |
 
 #### Contratos para a integração
 
 | Tema | Decisão técnica | Cartão |
 |---|---|---|
-| Validade e modalidade | A consulta retorna a matrícula ativa no intervalo civil e a modalidade contratada. Para a demonstração, comparar essa modalidade com a do ponto de entrada configurado no backend. | MEM-01, ACS-03 |
+| Validade | A consulta retorna a matrícula ativa no intervalo civil e os limites contratados. Todos os planos dão acesso ao ponto de entrada da academia durante a vigência. | MEM-01, ACS-03 |
 | Concorrência | Uma decisão de entrada pendente reserva uma unidade do limite aplicável até a passagem ou expiração do comando. A passagem confirmada consome a entrada. Repetição, negação, saída e autorização expirada não incrementam o uso. A reserva do limite e o registro da decisão são atômicos. | ACS-03, ACS-05 |
 | Serviço simulado | Serviço Python/FastAPI separado em `simulators/turnstile/`, executado nativamente. O AcademIA e a catraca trocam JSON versionado, com credenciais distintas por sentido e endereços fixados na configuração. | ACS-07, ACS-03 |
 
@@ -14386,7 +14391,7 @@ na instância. Comparar imagens não comprova prova de vida. Consultar a
 |---|---|
 | Prontidão do provedor no GATE-08 | Instância acessível e autorizada para teste, versão e modelo identificados, autenticação e chamadas reais de detecção/cadastro/comparação/exclusão em coleção isolada. |
 | Biometria no ACS-01/02 | Referência e nova captura da mesma identidade, rosto diferente, imagem sem rosto, múltiplos rostos, pontuação insuficiente, troca de referência e falha do provedor. |
-| Acesso no MEM-01 e ACS-03/04 | Matrícula sem pagamento, vencimento, modalidade incompatível, limite, falha facial e alternativa manual auditada. |
+| Acesso no MEM-01 e ACS-03/04 | Matrícula sem pagamento, vencimento, limite, falha facial e alternativa manual auditada. |
 | Catraca e frequência no ACS-07, ACS-03 e ACS-05 | Comando aceito sem passagem, passagem autorizada, negação, expiração, timeout e repetição. A lotação muda só após passagem confirmada. |
 
 Usar dados de teste sintéticos e capturas distintas. A evidência registra
@@ -15923,7 +15928,7 @@ ou nas notas abaixo.
 | RF-18 | AI-05/UX-05 · dúvida em português com evidências e histórico | [Chat](docs/testes/comandos.md#chat-e-adaptação-ai-05). [Histórico após nova ficha](docs/testes/comandos.md#histórico-do-chat-e-regressão-completa-do-mvp--2026-11-19). [AI-06 v4](docs/testes/ai06-enxuto.md). | Entregue |
 | RF-19 | AI-05/UX-05 · adaptação explícita e versionada | [Triagem, confirmação e nova versão](docs/testes/comandos.md#chat-e-adaptação-ai-05). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-04. [AI-06 v4](docs/testes/ai06-enxuto.md). | Entregue |
 | RF-20 | ACS-02 · DTO de identificação e origem confiável | [Contrato, conflito e deduplicação](docs/testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). | Entregue |
-| RF-21 | ACS-02/03/04/MEM-01 · limiar e decisão de acesso | [Identidade e score](docs/testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). [Matrícula, modalidade e limite](docs/testes/comandos.md#acs-03--motor-de-autorização-e-passagens). [Alternativa manual](docs/testes/comandos.md#acs-04--confirmação-manual-de-identidade). | Entregue |
+| RF-21 | ACS-02/03/04/MEM-01 · limiar e decisão de acesso | [Identidade e score](docs/testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). [Vigência da matrícula e limite](docs/testes/comandos.md#acs-03--motor-de-autorização-e-passagens). [Alternativa manual](docs/testes/comandos.md#acs-04--confirmação-manual-de-identidade). | Entregue |
 | RF-22 | ACS-01 · cadastro, substituição e miniatura privada | [Cadastro e substituição com CompreFace real](docs/testes/comandos.md#acs-01--referência-facial). [Matrícula e acesso com miniatura privada](docs/testes/comandos.md#revisão-dos-fluxos-após-val-01). | Entregue |
 | RF-23 | ACS-03/05/06 · passagem confirmada e histórico | [Entrada, saída e deduplicação](docs/testes/comandos.md#acs-05--frequência-e-lotação). [Jornada da catraca](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RF-24 | ACS-05 · cálculo de presença | [Total e consistência](docs/testes/comandos.md#acs-05--frequência-e-lotação). [Lotação 0 → 1 → 0](docs/testes/comandos.md#acs-06--interface-de-frequência-e-lotação). | Entregue |
@@ -16243,7 +16248,9 @@ necessária para sua entrega.
   rejeitada, excluir o conteúdo da rejeitada anterior e manter a nova; preservar
   metadados de auditoria e registros de treinos já executados (RF-35).
 - O atendente autorizado pode matricular e renovar o cliente sem pagamento
-  confirmado. Matrícula e acesso acadêmico não dependem do módulo financeiro.
+  confirmado. O plano define a duração em dias e a data do próximo ciclo é o dia
+  posterior ao término inclusivo da matrícula. A vigência habilita o acesso à
+  academia, com os limites de entrada. O registro de pagamento permanece manual.
 - Reconhecimento facial usa CompreFace. Na **Biometria catraca**, a entrada
   acadêmica se vincula ao cliente reconhecido, a saída é anônima e há uma janela
   de 12 horas por cliente. A API fictícia externa fica disponível para ensaios legados.
@@ -20391,8 +20398,7 @@ ACADEMIA_TURNSTILE_STORE_PATH=backend/data/turnstile.sqlite3
 ACADEMIA_TURNSTILE_CALLBACK_TIMEOUT_SECONDS=2
 ACADEMIA_TURNSTILE_FAULT=NONE
 
-# Motor de autorização. A modalidade deve corresponder ao plano contratado.
-ACADEMIA_ACCESS_MODALIDADE_PONTO=Musculação
+# Motor de autorização. O acesso usa a vigência da matrícula e o limite diário contratado.
 ACADEMIA_ACCESS_COMMAND_TTL_SECONDS=30
 ACADEMIA_ACCESS_IDENTIFICATION_MAX_AGE_SECONDS=60
 ACADEMIA_ACCESS_TURNSTILE_TIMEOUT_SECONDS=2
@@ -20882,8 +20888,8 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 
 | Fonte | SHA-256 |
 |---|---|
-| `.env.example` | `36edea401353698b709f248eb489dac1ca21d380e1174c57bfe727536f269c50` |
-| `AGENTS.md` | `c39560b00f7b0a2372a9180647ce37421c719a8ab5233c98374a85ce824b09dc` |
+| `.env.example` | `12eca92dae00954b938abd3b084761d20516014a1f714e87834ca5d59094e119` |
+| `AGENTS.md` | `75563a4b8bfdc75d7abfb72abc568ccd88f5ebfab86d31a9b4cc0978591a8deb` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `4f9b03aca946846fb6add9b3b828a2ab59e8fa9b051365a537f719e23b614c69` |
@@ -20891,16 +20897,16 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/agenda.md` | `d0e60a63783476b414eb495fbdb9d17b9d6c6e4a29606423e5a6bcd8a3ceb883` |
 | `docs/arquitetura/auditoria-e-eventos.md` | `f0650c577005a182d82bb5b2114005f541a1e6eccf84cb0110d28b4f3eb816ce` |
 | `docs/arquitetura/autenticacao.md` | `52dca2c4632000a003c8824b4117c8f45c433f70a29e2567985e039ec848d282` |
-| `docs/arquitetura/autorizacao-acesso.md` | `941024e9506a7a88989341df936c1f58ff8ec7d09d0e0cbdb85d7bd1de7bd40f` |
+| `docs/arquitetura/autorizacao-acesso.md` | `b5c1370180ac51b721d3ee47e2ca678fbbb4636eadeb715293ddbec088a59cfb` |
 | `docs/arquitetura/autorizacao.md` | `ecc640ca56100298a626e00eda9e1be020812bd70b27a1c854c1e7700c1ff7fe` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
 | `docs/arquitetura/biometria.md` | `bc24d57e5184bb3c145f5e7e7a153c8ad31ec2b3848da8fc3b67d650fab5a180` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
 | `docs/arquitetura/clientes.md` | `66c2b3fb3fd3559b52827e446dbe9c14d165210443f6187891b5ff357b977213` |
-| `docs/arquitetura/cobrancas.md` | `bba43da6ac063f99ce038a3cadb81bba2def828cc1b84f3caa9a08fcbed2bc23` |
+| `docs/arquitetura/cobrancas.md` | `6708f4a671e0b1b9aa8c47f98f59372e80e94e794067c5e48cc411ca1f3fbec0` |
 | `docs/arquitetura/compra-simulada.md` | `2e71700223afbd190596b98e1a309746269769ba159cb61ccef63072479d370a` |
-| `docs/arquitetura/confirmacao-manual.md` | `bde88217918c55471d89a2ec24d7e8d5db25d9eca409513dee19d1c9cbba1120` |
+| `docs/arquitetura/confirmacao-manual.md` | `06f16122ac2cc58f7c30caf85979554924fb5357273e4d3a9fcf7f567cdc9096` |
 | `docs/arquitetura/contratos-rest.md` | `894d3aafcaec68a6c578b256800693e52eba23ee249579ba95782f34549b4e7b` |
 | `docs/arquitetura/corpus.md` | `3b4c1a245942ca90d5685ae1ca29965589fa506a55d059502b7b42519bb06202` |
 | `docs/arquitetura/decisoes/ADR-001-stack-e-arquitetura.md` | `66262e75b51ca8f90f3f394b3cfb01e068796ae8cddbdfa1ade1eea8cbcc7381` |
@@ -20921,14 +20927,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
-| `docs/arquitetura/fluxos-atualizados.md` | `6b42adeec4e33b9c39a751bc9d94c39dcd568ac82c3befbacfc34e2b1f69849a` |
-| `docs/arquitetura/frequencia-lotacao.md` | `ae96935cfa193a2a5bff85cc9c5cc19900179a81bc27ba0e1ff76606dd519941` |
+| `docs/arquitetura/fluxos-atualizados.md` | `20ac61d8490bccce8e74e78620659314b7c7766831284f7aeb86bf4802dd8129` |
+| `docs/arquitetura/frequencia-lotacao.md` | `0a1caf7e04bdd23527713c8d5c30fb44e9f6590e5bd02149e499afb763b3f0aa` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
-| `docs/arquitetura/matriculas.md` | `38a3bc53159c326d33fa728f4a6ca48b8d319cc83424f99c2f95d7010d724bb8` |
+| `docs/arquitetura/matriculas.md` | `06fe871b0e1cfc34cf223e9d37f7595315cc9e405bf9326fc58b4c20d051ed22` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
-| `docs/arquitetura/modelo-de-dados/dicionario.md` | `9305350c2e4df48f520fe6df2d9f01f70005b0fb1902c234d42913ba17c2454e` |
+| `docs/arquitetura/modelo-de-dados/dicionario.md` | `91fe709374c426d2371d111666fe31cddb1d0ecc64e8a3bb80194a5cd39b8a6c` |
 | `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
 | `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `f91e05a33f9216531e2734efb113870a544e2c483cc4646097e2e0ca2e7b748f` |
 | `docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md` | `4bd6d62ca9083fdeb546eb6c9c0fe8a177edfc15769959b7738501f47b7db2e1` |
@@ -20938,11 +20944,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/orquestracao-ia.md` | `2cfc3ca6f3a54ba0005f8b4851a93a3a47a8adf603b990f87dc34798ac4d5eb3` |
 | `docs/arquitetura/pagamentos-manuais.md` | `e339cdfa2d97a69e29f5548e85e1105d511cceb5b58249f3c698a3718c80c695` |
 | `docs/arquitetura/painel-administrativo.md` | `53cfd923a7207505638a3ee4826f906a5cb6cafc8a820cb6e9adc8a7fcc2d945` |
-| `docs/arquitetura/preparacao-gate-08.md` | `1e0c11ad05071a163701d5ec01e18cf62f53499bec9fad4c0a2dc224f8ac03b4` |
+| `docs/arquitetura/preparacao-gate-08.md` | `c591eea95fd8f0784e20b780c3f1fe413dd6f4674db2577a1ff7917d108d8aea` |
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `ad30475e87b4f0ec4064e49d7d067883d83b8b8b032fc310de35ad5867d5fd30` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
-| `docs/arquitetura/rastreabilidade.md` | `0b4e13ec0b28174323f454cc7987366a46485620f19f5480c0d786c0623a3127` |
+| `docs/arquitetura/rastreabilidade.md` | `7a1f4269141cbdf5cc4a1e3b3e4ce5f13a2e9989d58b51457abf828541b5360d` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `4e636ae714918fbac7d37de018a1f7b98599c528d2eab501013fb8d13d38eab4` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
@@ -20970,8 +20976,8 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
-| `docs/requisitos/regras-de-negocio.md` | `e84e8c7ffea08d6f4756c98d96fecc9fe94030846822e00cd2d8cb7ae103eff0` |
-| `docs/requisitos/requisitos-funcionais.md` | `04993c2adff52056a1394f089084e6305e52154785e85101cca4d7fdc8e7c6fb` |
+| `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |
+| `docs/requisitos/requisitos-funcionais.md` | `539d3445c13abd779ef9166ae89dddc0a0be6aa779cd019e1f804e46ae9376a5` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

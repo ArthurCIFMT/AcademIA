@@ -88,7 +88,9 @@ necessária para sua entrega.
   rejeitada, excluir o conteúdo da rejeitada anterior e manter a nova; preservar
   metadados de auditoria e registros de treinos já executados (RF-35).
 - O atendente autorizado pode matricular e renovar o cliente sem pagamento
-  confirmado. Matrícula e acesso acadêmico não dependem do módulo financeiro.
+  confirmado. O plano define a duração em dias e a data do próximo ciclo é o dia
+  posterior ao término inclusivo da matrícula. A vigência habilita o acesso à
+  academia, com os limites de entrada. O registro de pagamento permanece manual.
 - Reconhecimento facial usa CompreFace. Na **Biometria catraca**, a entrada
   acadêmica se vincula ao cliente reconhecido, a saída é anônima e há uma janela
   de 12 horas por cliente. A API fictícia externa fica disponível para ensaios legados.

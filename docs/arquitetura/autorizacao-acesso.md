@@ -13,15 +13,15 @@ vincula uma confirmação manual auditada à falha facial e usa o mesmo motor.
 | `POST /api/v1/acesso/catraca/passagens` | Recebe retorno autenticado do simulador. Uma confirmação válida retorna 201. O mesmo evento e conteúdo retornam 200, e conflito de chave, corpo ou direção retorna 409. |
 
 O recibo de autorização expõe ALLOW/DENY, motivo, matrícula consultada,
-regra e instante aplicados, além do estado e UUID do comando. O ponto de acesso
-usa a modalidade local configurada, inicialmente **Musculação**. Cada
-identificação deve ser recente, com janela inicial de 60 segundos.
+regra e instante aplicados, além do estado e UUID do comando. Cada identificação
+precisa ser recente, com janela inicial de 60 segundos. Qualquer plano com
+matrícula vigente habilita a avaliação de entrada pelo mesmo motor.
 
 ## Regras e concorrência
 
 - Entrada exige identificação positiva, conta e perfil de cliente ativos,
-  matrícula vigente e modalidade compatível. O financeiro não faz parte
-  dessa decisão no modelo acadêmico.
+  matrícula vigente e respeito aos limites de entrada. O financeiro segue
+  o fluxo manual do modelo acadêmico.
 - O limite usa entradas confirmadas mais reservas ainda válidas daquele
   cliente no dia civil de São Paulo. Uma autorização de entrada vence em até
   30 segundos ou na virada do dia, o que ocorrer primeiro. Saída exige uma
@@ -46,6 +46,6 @@ identificação deve ser recente, com janela inicial de 60 segundos.
 O backend reutiliza as chaves privadas `ACADEMIA_TURNSTILE_COMMAND_TOKEN`
 e `ACADEMIA_TURNSTILE_CALLBACK_TOKEN`, uma por sentido. O destino de
 comandos usa `ACADEMIA_TURNSTILE_URL` e só aceita loopback. A configuração
-de modalidade, janela, validade e timeout está no `.env.example`.
+de janela, validade e timeout está no `.env.example`.
 O [guia da catraca](../instalacao/catraca-ficticia.md) descreve a operação
 nativa com o iniciador e como provocar uma passagem simulada.

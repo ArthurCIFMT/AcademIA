@@ -8,10 +8,10 @@ MEM-01 e ACS-07. Os testes integrados de cada módulo pertencem ao seu cartão.
 
 - O atendente autorizado matricula e renova com plano ativo, sem exigir
   confirmação de pagamento. A validade começa e termina em datas civis
-  inclusivas no fuso de São Paulo. Alterações no plano preservam a modalidade
+  inclusivas no fuso de São Paulo. Alterações no plano preservam a vigência
   e os limites já contratados na matrícula.
 - CompreFace realiza reconhecimento real. A identidade reconhecida entra
-  no motor de acesso do AcademIA, que avalia conta, matrícula, modalidade e
+  no motor de acesso do AcademIA, que avalia conta, vigência da matrícula e
   limites. O limiar inicial é 0,95 de similaridade.
 - A catraca acadêmica é uma API fictícia separada. A confirmação do comando
   e a passagem simulada são eventos distintos. Frequência e lotação usam
@@ -33,13 +33,13 @@ Fontes do projeto: [fluxos de acesso](fluxos-atualizados.md),
 |---|---|---|
 | Janela e unidade | Limite de entradas confirmadas por cliente no dia civil de São Paulo, configurável no plano e congelado na matrícula. Limite ausente representa acesso sem teto diário. Renovar no mesmo dia conserva o uso já realizado. | MEM-01, ACS-03 |
 | Renovação | Evitar sobreposição de períodos de matrícula do cliente. Uma renovação antecipada pode começar no dia seguinte ao fim do período já contratado. Preservar o histórico. | MEM-01 |
-| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, matrícula, validade, modalidade e limite continuam obrigatórios. O registro distingue a origem manual. | ACS-04 |
+| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, vigência da matrícula e limite continuam obrigatórios. O registro distingue a origem manual. | ACS-04 |
 
 ## Contratos para a integração
 
 | Tema | Decisão técnica | Cartão |
 |---|---|---|
-| Validade e modalidade | A consulta retorna a matrícula ativa no intervalo civil e a modalidade contratada. Para a demonstração, comparar essa modalidade com a do ponto de entrada configurado no backend. | MEM-01, ACS-03 |
+| Validade | A consulta retorna a matrícula ativa no intervalo civil e os limites contratados. Todos os planos dão acesso ao ponto de entrada da academia durante a vigência. | MEM-01, ACS-03 |
 | Concorrência | Uma decisão de entrada pendente reserva uma unidade do limite aplicável até a passagem ou expiração do comando. A passagem confirmada consome a entrada. Repetição, negação, saída e autorização expirada não incrementam o uso. A reserva do limite e o registro da decisão são atômicos. | ACS-03, ACS-05 |
 | Serviço simulado | Serviço Python/FastAPI separado em `simulators/turnstile/`, executado nativamente. O AcademIA e a catraca trocam JSON versionado, com credenciais distintas por sentido e endereços fixados na configuração. | ACS-07, ACS-03 |
 
@@ -87,7 +87,7 @@ na instância. Comparar imagens não comprova prova de vida. Consultar a
 |---|---|
 | Prontidão do provedor no GATE-08 | Instância acessível e autorizada para teste, versão e modelo identificados, autenticação e chamadas reais de detecção/cadastro/comparação/exclusão em coleção isolada. |
 | Biometria no ACS-01/02 | Referência e nova captura da mesma identidade, rosto diferente, imagem sem rosto, múltiplos rostos, pontuação insuficiente, troca de referência e falha do provedor. |
-| Acesso no MEM-01 e ACS-03/04 | Matrícula sem pagamento, vencimento, modalidade incompatível, limite, falha facial e alternativa manual auditada. |
+| Acesso no MEM-01 e ACS-03/04 | Matrícula sem pagamento, vencimento, limite, falha facial e alternativa manual auditada. |
 | Catraca e frequência no ACS-07, ACS-03 e ACS-05 | Comando aceito sem passagem, passagem autorizada, negação, expiração, timeout e repetição. A lotação muda só após passagem confirmada. |
 
 Usar dados de teste sintéticos e capturas distintas. A evidência registra

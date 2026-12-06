@@ -2,7 +2,7 @@ import { requestApi } from "../../lib/api/auth";
 import type { Page, Plan } from "../memberships/api";
 
 const base = "/v1/cliente/compra-simulada";
-type Offer = Pick<Plan, "id" | "nome" | "modalidade" | "duracao_dias"> & { preco_base: string };
+type Offer = Pick<Plan, "id" | "nome" | "duracao_dias"> & { preco_base: string };
 
 export type Outcome = "CONFIRMADO" | "PENDENTE" | "RECUSADO";
 export type Receipt = {

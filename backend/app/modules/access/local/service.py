@@ -155,7 +155,6 @@ def enter(
         is_exit=False,
         enabled=enabled,
         membership=membership,
-        point=settings.access_modalidade_ponto,
         used=usage,
     )
     if reason not in ("ENTRADA_PERMITIDA", "LIMITE_DIARIO"):

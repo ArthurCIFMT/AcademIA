@@ -10,7 +10,7 @@ const denial: Record<string, string> = {
   IDENTIFICACAO_FORA_DA_JANELA: "A identificação expirou. Faça uma nova tentativa.",
   CLIENTE_INABILITADO: "A conta ou o perfil do cliente está inativo.",
   SEM_MATRICULA_VIGENTE: "O cliente precisa de uma matrícula vigente.",
-  MODALIDADE_INCOMPATIVEL: "A modalidade da matrícula é incompatível com este ponto de acesso.",
+  MODALIDADE_INCOMPATIVEL: "Entrada recusada pela regra anterior de modalidade.",
   LIMITE_DIARIO: "O limite diário de entradas foi atingido.",
 };
 

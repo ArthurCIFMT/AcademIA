@@ -8,7 +8,7 @@ import type { Receipt } from "./api";
 
 const route = "/area/cliente/compra-simulada";
 const api = "/api/v1/cliente/compra-simulada";
-const plan = { id: "plano-sintetico", nome: "Plano mensal", modalidade: "Musculação", duracao_dias: 30, preco_base: "129.90" };
+const plan = { id: "plano-sintetico", nome: "Plano mensal", duracao_dias: 30, preco_base: "129.90" };
 
 function session(role: string) {
   return Response.json({

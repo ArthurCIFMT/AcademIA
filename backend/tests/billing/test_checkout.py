@@ -27,7 +27,6 @@ REGISTER = "/api/v1/atendimento/clientes/{client}/pagamentos-plano"
 PLAN_FIELDS = {
     "nome": "Mensal",
     "duracao_dias": 30,
-    "modalidade": "Musculação",
     "ativo": True,
 }
 
