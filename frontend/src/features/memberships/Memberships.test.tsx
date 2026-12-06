@@ -61,6 +61,24 @@ test("administra plano e pode desativá-lo pela tela", async () => {
   }]);
 });
 
+test("admin recebe orientação ao tentar salvar uma duração fora do calendário civil", async () => {
+  const mockFetch = vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/session")) return session("ADMINISTRADOR");
+    if (url.startsWith("/api/v1/admin/planos?")) return page([plan]);
+    throw new Error("Rota inesperada: " + url);
+  });
+  vi.stubGlobal("fetch", mockFetch);
+  mount(paths.admin);
+  fireEvent.click(await screen.findByRole("button", { name: "Novo plano" }));
+  const form = screen.getByRole("form", { name: "Novo plano" });
+  const duration = within(form).getByLabelText<HTMLInputElement>("Duração em dias");
+  fireEvent.change(duration, { target: { value: "1000000000" } });
+  expect(duration.validity.rangeOverflow).toBe(true);
+  fireEvent.submit(form);
+  expect((await screen.findByRole("alert")).textContent).toMatch(/calcular o fim da matrícula/);
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+});
+
 test("atendente matricula cliente pelo plano ativo e consulta a renovação", async () => {
   const writes: Record<string, unknown>[] = [];
   let entries: Membership[] = [];
@@ -83,7 +101,9 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
     if (url.startsWith("/api/v1/clientes?")) return page([client]);
     if (url === "/api/v1/clientes/" + client.id) return Response.json(client);
     if (url.endsWith("/ultima-compra-simulada")) return Response.json(null);
-    if (url.startsWith("/api/v1/atendimento/planos?")) return page([plan]);
+    if (url.startsWith("/api/v1/atendimento/planos?")) return page([
+      plan, { ...plan, id: "plano-legado", nome: "Legado", duracao_dias: 1_000_000_000 },
+    ]);
     if (url.startsWith(historyPath + "?")) return page(entries);
     if (url.endsWith("/biometria")) {
       if (options.method === "POST") reference = true;
@@ -121,7 +141,10 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));
   expect(await screen.findByText("Referência cadastrada")).toBeTruthy();
   expect((selection as HTMLSelectElement).matches(":disabled")).toBe(false);
+  fireEvent.change(selection, { target: { value: "plano-legado" } });
   fireEvent.change(screen.getByLabelText("Início"), { target: { value: "2026-12-01" } });
+  expect((screen.getByRole("alert")).textContent).toMatch(/ultrapassa a última data válida/);
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: "Registrar matrícula" }).disabled).toBe(true);
   fireEvent.change(selection, { target: { value: plan.id } });
   expect(screen.getByText(/Válida até 30\/12\/2026, inclusive/)).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Registrar matrícula" }));

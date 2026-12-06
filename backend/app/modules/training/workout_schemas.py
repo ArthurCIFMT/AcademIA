@@ -1,8 +1,15 @@
+import re
 from decimal import Decimal
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
-from pydantic import BaseModel, Field, StringConstraints, field_validator
+from pydantic import (
+    BaseModel,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.contracts.time import UtcTimestamp
 from app.modules.onboarding.schemas import PrivateInput
@@ -13,6 +20,16 @@ ShortText = Annotated[
 ]
 Order = Annotated[int, Field(strict=True, ge=1)]
 MoneyWeight = Annotated[Decimal, Field(ge=0, le=Decimal("999999.99"), decimal_places=2)]
+
+
+_REPETITIONS = re.compile(
+    r"\s*([1-9][0-9]?|100)(?:\s*(?:-|–|a)\s*([1-9][0-9]?|100))?\s*"
+)
+
+
+def valid_repetitions(value: str) -> bool:
+    match = _REPETITIONS.fullmatch(value)
+    return match is not None and (match[2] is None or int(match[1]) <= int(match[2]))
 
 
 class WorkoutItemInput(PrivateInput):
@@ -62,12 +79,24 @@ class WorkoutContent(PrivateInput):
     dias: Annotated[list[WorkoutDayInput], Field(max_length=7)]
 
 
-class CreateWorkout(WorkoutContent):
+class WorkoutWrite(WorkoutContent):
+    @model_validator(mode="after")
+    def check_repetitions(self) -> Self:
+        if any(
+            not valid_repetitions(item.repeticoes)
+            for day in self.dias
+            for item in day.itens
+        ):
+            raise ValueError("Informe de 1 a 100 repetições ou uma faixa crescente.")
+        return self
+
+
+class CreateWorkout(WorkoutWrite):
     solicitacao_id: UUID
     versao_base_id: UUID | None
 
 
-class UpdateWorkout(WorkoutContent):
+class UpdateWorkout(WorkoutWrite):
     revisao: Order
 
 

@@ -25,7 +25,7 @@ from app.modules.identity.models import AccountState, Role, UserRole
 from app.modules.identity.passwords import Passwords
 from app.modules.identity.settings import AuthSettings
 from app.modules.memberships.models import Membership, Plan
-from app.modules.memberships.schemas import CreateMembership
+from app.modules.memberships.schemas import CreateMembership, CreatePlan, UpdatePlan
 from app.modules.memberships.service import membership_situation, valid_membership
 from app.modules.people.profiles import ClientProfile, EmployeeProfile
 from tests.dashboard.test_dashboard import PASSWORD as DASHBOARD_PASSWORD
@@ -100,6 +100,28 @@ def test_input_requires_an_iso_civil_date(value: str | int) -> None:
                 solicitacao_id=uuid4(), plano_id=uuid4(), plano_revisao=1, inicio=value
             )
         )
+
+
+@pytest.mark.parametrize("schema", [CreatePlan, UpdatePlan])
+def test_plan_duration_must_fit_civil_calendar(
+    schema: type[CreatePlan] | type[UpdatePlan], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    today = date(2026, 11, 27)
+    monkeypatch.setattr("app.modules.memberships.schemas.academy_date", lambda _: today)
+    limit = (date.max - today).days + 1
+    fields: dict[str, object] = {
+        "nome": "Plano",
+        "ativo": True,
+    }
+    fields.update(
+        {"solicitacao_id": uuid4()} if schema is CreatePlan else {"revisao": 1}
+    )
+    assert (
+        schema.model_validate({**fields, "duracao_dias": limit}).duracao_dias == limit
+    )
+    for invalid in (0, limit + 1, 1_000_000_000):
+        with pytest.raises(ValueError):
+            schema.model_validate({**fields, "duracao_dias": invalid})
 
 
 def test_openapi_contract(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -229,9 +251,21 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
 
         admin = await _login(api, Role.ADMINISTRADOR)
         assert (await api.post(_PLANS, json=plan_data)).status_code == 403
+        invalid = await api.post(
+            _PLANS, json={**plan_data, "duracao_dias": 1_000_000_000}, headers=admin
+        )
+        assert invalid.status_code == 422
+        assert (await api.get(_PLANS)).json()["itens"] == []
         plan = await api.post(_PLANS, json=plan_data, headers=admin)
         assert plan.status_code == 201, plan.text
         plan_url = _PLANS + "/" + plan.json()["id"]
+        invalid = await api.put(
+            plan_url,
+            json={**plan_fields, "duracao_dias": 1_000_000_000, "revisao": 1},
+            headers=admin,
+        )
+        assert invalid.status_code == 422
+        assert (await api.get(_PLANS)).json()["itens"] == [plan.json()]
         if financial_state is not None:
             charge_id = uuid4()
             connection.execute(

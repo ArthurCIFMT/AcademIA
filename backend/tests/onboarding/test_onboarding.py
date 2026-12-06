@@ -524,6 +524,78 @@ async def _login(browser: httpx.AsyncClient, email: str) -> dict[str, str]:
 
 @pytest.mark.integration
 @pytest.mark.anyio
+async def test_blank_health_text_does_not_change_drafts_or_completed_versions(
+    sessions: sessionmaker[Session], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    people = _seed(sessions)
+    api = _api(sessions, monkeypatch)
+    invalid = {
+        **_FORM,
+        "possui_condicoes_saude": "SIM",
+        "condicoes_saude": [
+            {"categoria": "OUTRA", "descricao": "   ", "gravidade_declarada": "NAO_SEI"}
+        ],
+    }
+    own_draft = {"versao_base": None, "revisao": None}
+    with sessions.begin() as db:
+        _, invitation = issue_invitation(db, people.other, people.attendant, uuid4())
+        assert invitation is not None
+
+    async with _browser(api) as own, _browser(api) as guest:
+        headers = await _login(own, "cliente@example.test")
+        rejected = await own.patch(
+            _API + "/rascunho", json={**own_draft, "dados": invalid}, headers=headers
+        )
+        assert rejected.status_code == 422
+        assert (await own.get(_API)).json()["rascunho"] is None
+        saved = await own.patch(
+            _API + "/rascunho", json={**own_draft, "dados": _FORM}, headers=headers
+        )
+        assert saved.status_code == 200
+        completed = await own.post(
+            _API + "/conclusao",
+            json={"versao_base": None, "revisao": saved.json()["revisao"]},
+            headers=headers,
+        )
+        assert completed.status_code == 200
+        rejected_update = await own.post(
+            _API + "/atualizacoes",
+            json={
+                "versao_base": completed.json()["id"],
+                "confirmado": True,
+                "dados": invalid,
+            },
+            headers=headers,
+        )
+        assert rejected_update.status_code == 422
+        status = (await own.get(_API)).json()
+        assert status["rascunho"] is None
+        assert status["concluido"] == completed.json()
+
+        assert (
+            await guest.post(_TRADE, json={"token": invitation.token})
+        ).status_code == 200
+        draft = (await guest.get(_DRAFT)).json()
+        patch = {"revisao": draft["revisao"], "dados": invalid}
+        assert (await guest.patch(_DRAFT, json=patch)).status_code == 422
+        assert (await guest.get(_DRAFT)).json() == draft
+        with sessions.begin() as db:
+            row = db.get(OnboardingVersion, UUID(draft["id"]))
+            assert row is not None
+            row.dados = invalid
+        assert (await guest.get(_DRAFT)).status_code == 200
+        assert (
+            await guest.post(_COMPLETE, json={"revisao": draft["revisao"]})
+        ).status_code == 422
+        saved_guest = await guest.patch(_DRAFT, json={**patch, "dados": _FORM})
+        assert saved_guest.status_code == 200
+        assert (
+            await guest.post(_COMPLETE, json={"revisao": saved_guest.json()["revisao"]})
+        ).status_code == 204
+
+
+@pytest.mark.integration
+@pytest.mark.anyio
 async def test_invite_from_mailpit_resumes_and_completes_only_the_linked_draft(
     sessions: sessionmaker[Session],
     monkeypatch: pytest.MonkeyPatch,

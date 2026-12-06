@@ -1,4 +1,5 @@
 from datetime import date, datetime
+from itertools import chain
 from uuid import UUID, uuid4
 
 from pydantic import ValidationError
@@ -195,12 +196,24 @@ def start_initial_draft(
     )
 
 
+def _validate_health_text(data: DraftData | OnboardingData) -> None:
+    fields = chain(
+        (condition.descricao for condition in data.condicoes_saude or ()),
+        (medicine.nome for medicine in data.medicamentos or ()),
+        (limitation.regiao for limitation in data.limitacoes or ()),
+        (limitation.descricao for limitation in data.limitacoes or ()),
+    )
+    if any(value is not None and not value.strip() for value in fields):
+        raise OnboardingError(422)
+
+
 def save_draft(
     session: Session, client_id: UUID, author_id: UUID, change: DraftChange
 ) -> DraftView:
     birth, draft, completed = _editing(
         session, client_id, change.versao_base, change.revisao
     )
+    _validate_health_text(change.dados)
     patch = change.dados.model_dump(mode="json", exclude_unset=True)
     if draft is None:
         original = completed.dados if completed else {}
@@ -218,6 +231,7 @@ def save_draft(
 def _finalize(
     row: OnboardingVersion, data: OnboardingData, birth: date, author_id: UUID
 ) -> SnapshotView:
+    _validate_health_text(data)
     now = utc_now()
     age = client_age_at(birth, academy_date(now))
     if age is None:

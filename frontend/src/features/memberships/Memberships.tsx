@@ -61,6 +61,9 @@ function accessLimit(limit: number | null) {
   return limit === null ? "Sem limite diário" : limit === 1 ? "1 entrada por dia" : limit + " entradas por dia";
 }
 
+const LAST_CIVIL_DATE = "9999-12-31";
+const ACADEMY_DATE_FORMAT = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/Sao_Paulo" });
+
 function PlanForm({ plan, csrf, close, saved }: {
   plan?: Plan; csrf: string; close: () => void; saved: () => void;
 }) {
@@ -69,18 +72,28 @@ function PlanForm({ plan, csrf, close, saved }: {
   const [error, setError] = useState("");
   const [requestId, setRequestId] = useState(() => crypto.randomUUID());
 
+  function maxDuration() {
+    const today = ACADEMY_DATE_FORMAT.format(new Date());
+    return (Date.parse(LAST_CIVIL_DATE) - Date.parse(today)) / 86_400_000 + 1;
+  }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (locked.current) return;
     const data = new FormData(event.currentTarget);
+    const duration = Number(data.get("duracao"));
     const limit = data.get("limite");
+    if (!Number.isInteger(duration) || duration < 1 || duration > maxDuration()) {
+      setError("Informe uma duração em dias que permita calcular o fim da matrícula.");
+      return;
+    }
     locked.current = true;
     setBusy(true);
     setError("");
     try {
       await savePlan({
         nome: String(data.get("nome")).trim(),
-        duracao_dias: Number(data.get("duracao")), limite_acessos: limit ? Number(limit) : null,
+        duracao_dias: duration, limite_acessos: limit ? Number(limit) : null,
         preco_base: String(data.get("preco") ?? "").trim().replace(",", ".") || null,
         ativo: data.has("ativo"),
       }, csrf, requestId, plan);
@@ -100,7 +113,7 @@ function PlanForm({ plan, csrf, close, saved }: {
     <fieldset className="directory-group" disabled={busy}>
       <legend>{plan ? "Editar plano" : "Novo plano"}</legend>
       <label>Nome <input name="nome" defaultValue={plan?.nome} required maxLength={100} /></label>
-      <label>Duração em dias <input name="duracao" type="number" required min={1} max={2147483647} defaultValue={plan?.duracao_dias} /></label>
+      <label>Duração em dias <input name="duracao" type="number" required min={1} max={maxDuration()} defaultValue={plan?.duracao_dias} /></label>
       <label>Entradas por dia <input name="limite" type="number" min={1} max={2147483647} defaultValue={plan?.limite_acessos ?? ""} /></label>
       <p className="directory-meta">Deixe as entradas por dia em branco para acesso sem limite diário.</p>
       <label>Preço simulado em reais <input name="preco" inputMode="decimal"
@@ -208,9 +221,11 @@ function EnrollForm({ client, csrf, latestEnd, confirmed, onConflict, saved }: {
           {items.map(item => <option key={item.id} value={item.id}>{item.nome} · {item.duracao_dias} dias</option>)}
         </select></label>}
       </PageResult>
-      <label>Início <input type="date" required value={start} min={earliest || undefined} max="9999-12-31"
+      <label>Início <input type="date" required value={start} min={earliest || undefined} max={LAST_CIVIL_DATE}
         onChange={event => setStart(event.target.value)} /></label>
       {plan && <p>{accessLimit(plan.limite_acessos)}. {end && "Válida até " + civilLabel(end) + ", inclusive."}</p>}
+      {plan && start && !end && <StatusMessage state="error"
+        title="A duração do plano ultrapassa a última data válida para este início. Escolha outro plano ou uma data anterior." />}
       <Button type="submit" disabled={!plan || !end}>{busy ? "Registrando…" : "Registrar matrícula"}</Button>
     </fieldset>
     {error && <StatusMessage state="error" title={error} />}

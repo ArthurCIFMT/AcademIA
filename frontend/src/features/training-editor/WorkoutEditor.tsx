@@ -10,6 +10,13 @@ import { loadWorkspace, loadWorkout, saveWorkout, type Context, type Content, ty
 import "./training-editor.css";
 
 const DEFAULT_REST_SECONDS = 60;
+const REPETITIONS_PATTERN = /^\s*([1-9][0-9]?|100)(?:\s*(?:-|–|a)\s*([1-9][0-9]?|100))?\s*$/;
+const REPETITIONS_HINT = "Informe de 1 a 100 repetições ou uma faixa crescente, como 8 a 12.";
+
+function validRepetitions(value: string) {
+  const match = REPETITIONS_PATTERN.exec(value);
+  return match !== null && (match[2] === undefined || Number(match[1]) <= Number(match[2]));
+}
 const publicationLabels = {
   RASCUNHO: "Rascunho", PUBLICADO: "Ficha vigente", SUBSTITUIDO: "Ficha histórica", CONTEUDO_EXPIRADO: "Conteúdo expirado",
 };
@@ -53,6 +60,10 @@ function Editor({ context, clientId, csrf, initial, onSaved, reload, onOpenRevis
     if (!onboardingId) { setError("O cliente precisa concluir o onboarding."); return; }
     if (days.some((day) => day.itens.some((item) => item.equipamento_ids === null))) {
       setError("Selecione uma alternativa de equipamentos para cada exercício.");
+      return;
+    }
+    if (days.some(day => day.itens.some(item => !validRepetitions(item.repeticoes)))) {
+      setError(REPETITIONS_HINT);
       return;
     }
     const content: Content = {
@@ -152,7 +163,8 @@ function Editor({ context, clientId, csrf, initial, onSaved, reload, onOpenRevis
                   <div className="training-numbers">
                   <label>Séries<input required type="number" min={1} max={100} step={1} value={item.series}
                     onChange={(event) => updateItem(dayIndex, itemIndex, { ...item, series: event.target.value })} /></label>
-                  <label>Repetições<input required maxLength={40} value={item.repeticoes}
+                  <label>Repetições<input required maxLength={40} pattern={REPETITIONS_PATTERN.source}
+                    title={REPETITIONS_HINT} value={item.repeticoes}
                     onChange={(event) => updateItem(dayIndex, itemIndex, { ...item, repeticoes: event.target.value })} /></label>
                   <label>Carga (kg)<input type="number" min={0} max={999999.99} step="0.01" value={item.carga_kg ?? ""}
                     onChange={(event) => updateItem(dayIndex, itemIndex, { ...item, carga_kg: event.target.value })} /></label>

@@ -553,6 +553,45 @@ def test_workout_json_contract(monkeypatch: pytest.MonkeyPatch) -> None:
             WorkoutItemInput.model_validate({**_MANUAL_ITEM, **invalid})
 
 
+@pytest.mark.parametrize(
+    ("repetitions", "valid"),
+    [
+        ("1", True),
+        ("100", True),
+        ("8 a 12", True),
+        ("8-12", True),
+        ("0", False),
+        ("-1", False),
+        ("1000000000", False),
+        ("12 a 8", False),
+        ("8 a 101", False),
+    ],
+)
+def test_manual_repetitions_in_creation_and_edit(repetitions: str, valid: bool) -> None:
+    data = {
+        "onboarding_id": str(uuid4()),
+        "dias": [
+            {"titulo": "Dia A", "itens": [{**_MANUAL_ITEM, "repeticoes": repetitions}]}
+        ],
+    }
+    inputs = (
+        (
+            CreateWorkout,
+            {**data, "versao_base_id": None, "solicitacao_id": str(uuid4())},
+        ),
+        (UpdateWorkout, {**data, "revisao": 1}),
+    )
+    for schema, payload in inputs:
+        if valid:
+            assert (
+                schema.model_validate(payload).dias[0].itens[0].repeticoes
+                == repetitions
+            )
+        else:
+            with pytest.raises(ValueError):
+                schema.model_validate(payload)
+
+
 @pytest.mark.integration
 @pytest.mark.anyio
 async def test_manual_draft_replay_snapshots_and_scope(
@@ -1353,6 +1392,28 @@ async def test_publication_api_permissions_mail_failure_replay_and_reassignment(
         ).status_code == 403
         assert (await admin.get(path + "/revisao")).status_code == 403
         assert (await trainer.post(path + "/publicacao", json=data)).status_code == 403
+        with sessions.begin() as db:
+            item = db.scalar(
+                select(WorkoutItem)
+                .join(WorkoutDay)
+                .where(WorkoutDay.versao_id == draft.id)
+            )
+            assert item is not None
+            item.repeticoes = "-1"
+        legacy = await trainer.get(path + "/revisao")
+        assert legacy.status_code == 200
+        assert legacy.json()["ficha"]["dias"][0]["itens"][0]["repeticoes"] == "-1"
+        blocked = await trainer.post(path + "/publicacao", headers=headers, json=data)
+        assert blocked.status_code == 422
+        assert (await own.get(root + "/atual")).json() is None
+        with sessions.begin() as db:
+            item = db.scalar(
+                select(WorkoutItem)
+                .join(WorkoutDay)
+                .where(WorkoutDay.versao_id == draft.id)
+            )
+            assert item is not None
+            item.repeticoes = "8 a 12"
         publication = await trainer.post(
             path + "/publicacao", headers=headers, json=data
         )

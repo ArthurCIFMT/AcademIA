@@ -34,6 +34,7 @@ from app.modules.training.workout_models import (
     WorkoutValidation,
     WorkoutVersion,
 )
+from app.modules.training.workout_schemas import valid_repetitions
 from app.modules.training.workouts import (
     WorkoutError,
     _authorize,
@@ -179,6 +180,12 @@ def _validate_manual(session: Session, row: WorkoutVersion) -> None:
     content = _content(row)
     _references(session, row.cliente_id, content)
     if not content.dias or any(not day.itens for day in content.dias):
+        raise WorkoutError(422)
+    if any(
+        not valid_repetitions(item.repeticoes)
+        for day in content.dias
+        for item in day.itens
+    ):
         raise WorkoutError(422)
     items = {
         (item.exercicio_id, tuple(item.equipamento_ids))

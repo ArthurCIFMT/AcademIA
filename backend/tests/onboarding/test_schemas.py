@@ -6,6 +6,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.modules.onboarding.schemas import DraftData, OnboardingData
+from app.modules.onboarding.service import OnboardingError, _validate_health_text
 
 _ROOT = Path(__file__).resolve().parents[3]
 _CASES = json.loads(
@@ -60,6 +61,27 @@ def test_draft_rejects_values_outside_field_type_and_precision(
 ) -> None:
     with pytest.raises(ValidationError):
         DraftData.model_validate({field: value})
+
+
+@pytest.mark.parametrize(
+    ("group", "field"),
+    [
+        ("condicoes_saude", "descricao"),
+        ("medicamentos", "nome"),
+        ("limitacoes", "regiao"),
+        ("limitacoes", "descricao"),
+    ],
+)
+def test_required_health_text_in_draft_rejects_only_whitespace(
+    group: str, field: str
+) -> None:
+    with pytest.raises(OnboardingError) as rejected:
+        _validate_health_text(DraftData.model_validate({group: [{field: " \t \n"}]}))
+    assert rejected.value.status == 422
+    _validate_health_text(DraftData.model_validate({group: [{field: None}]}))
+    _validate_health_text(
+        DraftData.model_validate({group: [{field: " Informação válida "}]})
+    )
 
 
 def test_draft_distinguishes_absence_null_and_explicit_unknown() -> None:

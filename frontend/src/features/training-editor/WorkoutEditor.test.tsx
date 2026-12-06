@@ -80,6 +80,25 @@ test("salva um rascunho por dias e retém a edição em falha de rede", async ()
   expect(writes[0][1].headers).toMatchObject({ "X-CSRF-Token": "csrf-sintetico" });
 });
 
+test("rejeita repetições negativas, excessivas e faixas invertidas sem enviar o rascunho", async () => {
+  const request = mount(session(), Response.json(context), history());
+  await screen.findByText("Cliente sintético");
+  click("Novo rascunho manual");
+  click("Adicionar dia");
+  click("Adicionar exercício");
+  fill("Exercício", "exercicio-sintetico");
+  fill("Séries", "3");
+  const field = screen.getByLabelText<HTMLInputElement>("Repetições");
+  const form = field.form!;
+  for (const repetitions of ["-1", "1000000000", "12 a 8"]) {
+    fill("Repetições", repetitions);
+    fireEvent.submit(form);
+    expect((await screen.findByRole("alert")).textContent).toMatch(/1 a 100 repetições/);
+    expect(field.value).toBe(repetitions);
+  }
+  expect(request.mock.calls.filter(([, options]) => options.method)).toEqual([]);
+});
+
 test("editar conteúdo publicado cria outro rascunho com a base atual", async () => {
   const published: Workout = { ...workout, estado_publicacao: "PUBLICADO" };
   const current = { ...context, versao_atual_id: published.id };

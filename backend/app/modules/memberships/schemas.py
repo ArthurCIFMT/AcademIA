@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Annotated, Literal
 from uuid import UUID
@@ -12,6 +12,7 @@ from pydantic import (
     model_validator,
 )
 
+from app.contracts.time import academy_date
 from app.modules.billing.money import Amount
 
 PositiveInt = Annotated[int, Field(strict=True, ge=1, le=2_147_483_647)]
@@ -41,11 +42,21 @@ class PlanFields(MembershipInput):
         return value
 
 
-class CreatePlan(PlanFields):
+class PlanInput(PlanFields):
+    @field_validator("duracao_dias")
+    @classmethod
+    def fits_civil_calendar(cls, days: int) -> int:
+        today = academy_date(datetime.now(UTC))
+        if days > (date.max - today).days + 1:
+            raise ValueError("A duração ultrapassa a última data válida do calendário.")
+        return days
+
+
+class CreatePlan(PlanInput):
     solicitacao_id: UUID
 
 
-class UpdatePlan(PlanFields):
+class UpdatePlan(PlanInput):
     revisao: PositiveInt
 
 
