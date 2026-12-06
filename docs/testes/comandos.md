@@ -2483,3 +2483,11 @@ frequência do ACS-05 e ACS-06 em PostgreSQL de teste. A jornada
 [ACS-08 no Edge](#acs-08--biometria-catraca-e-lotação-acadêmica) verifica
 que as barras de dados reais do ensaio aparecem no espaço disponível em
 375 e 1280 px e que o registro anônimo de saída segue reduzindo a lotação.
+
+## VAL-02 — Aceitação e regressão final
+
+A [rodada de aceitação final](val02-aceitacao-final.md) registra a revisão do
+código, os comandos do ambiente de teste, os resultados e as pendências por
+requisito. A execução usa uma cópia do projeto, serviços locais e dados sintéticos.
+O ensaio de IA real e a conferência facial usam as respectivas configurações
+privadas do ambiente de teste. O PostgreSQL de desenvolvimento permanece separado.

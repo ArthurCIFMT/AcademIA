@@ -16,6 +16,10 @@ async function menu(page: Page, name: string) {
 
 const profilePhotoPath = "/api/v1/meu-perfil/foto";
 
+async function capture(page: Page, name: string) {
+  await page.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/" + name + ".png", fullPage: true });
+}
+
 async function openProfilePhotoChooser(page: Page) {
   const event = page.waitForEvent("filechooser");
   await page.getByLabel("Selecionar foto de perfil").click();
@@ -177,6 +181,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(staff.getByText(name, { exact: true })).toBeVisible();
     await client.getByRole("button", { name: "Atualizar lotação" }).click();
     await expect(client.getByRole("status")).toHaveText("1 pessoa presente");
+    await capture(client, "val02-lotacao-375");
     const aggregate = await client.request.get("/api/v1/acesso/lotacao");
     expect(await aggregate.json()).toEqual({ total_presentes: 1 });
     await menu(client, "Minha frequência");
@@ -204,12 +209,17 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     const entryGroup = staff.getByRole("group", { name: "Foto para a entrada" });
     for (const width of [1280, 375]) {
       await staff.setViewportSize({ width, height: 812 });
-      const [entryBox, exitBox] = await Promise.all([entryGroup.boundingBox(), exitPanel.boundingBox()]);
-      expect(exitBox!.y).toBeGreaterThan(entryBox!.y + entryBox!.height);
+      // Measure both rectangles in one layout after the viewport has settled.
+      await expect(entryGroup).toBeVisible();
+      await expect.poll(() => exitPanel.evaluate(panel => {
+        const entry = panel.previousElementSibling?.querySelector("fieldset");
+        return entry ? panel.getBoundingClientRect().top - entry.getBoundingClientRect().bottom : 0;
+      })).toBeGreaterThan(0);
       expect(await staff.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
     }
     await exitButton.focus();
     await expect(exitButton).toBeFocused();
+    await capture(staff, "val02-catraca-375");
     await exitButton.press("Enter");
     await expect(staff.getByText("Saída registrada.", { exact: true })).toBeVisible();
     await expect(staff.getByText("Lotação atual · 0", { exact: true })).toBeVisible();
@@ -308,6 +318,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(receipt.getByText("Confirmado", { exact: true })).toBeVisible();
     await expect(receipt.getByText(/Referência|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}/i)).toHaveCount(0);
     await expect(client.getByRole("link", { name: "Simular compra de plano" })).toHaveCount(0);
+    await capture(client, "val02-recibo-375");
     await staff.getByRole("link", { name: "Frequência", exact: true }).click();
     await expect(staff.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(1);
     await staff.getByRole("link", { name: "Voltar à lista de clientes" }).click();
@@ -328,6 +339,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
       expect(await admin.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
       expect((await plot.locator(".dashboard-chart-fill").boundingBox())!.height).toBeGreaterThan(0);
       expect((await received.locator(".dashboard-chart-fill").boundingBox())!.width).toBeGreaterThan(0);
+      await capture(admin, "val02-painel-" + width);
     }
   } finally {
     await Promise.all([adminContext.close(), staffContext.close(), clientContext.close()]);

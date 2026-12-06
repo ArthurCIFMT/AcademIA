@@ -18794,7 +18794,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
+| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | EM_EXECUCAO |
 | [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
 Após o teste manual, a ordem recomendada é
@@ -19801,9 +19801,9 @@ definido em modulos.md; participar de um requisito não transfere seu ownership.
 | Infraestrutura local | INF-01–INF-04 concluídos. PostgreSQL, Qdrant, Mailpit, arquivos persistentes e iniciador local exercitados no Windows. [Rede e persistência](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e restauração](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
 | Itens futuros | Reservas/capacidade ficam dispensadas nesta entrega, conforme RN-25 e o ADR-005. Pagamento real e containerização integral permanecem fora do escopo. [Decisão e limites](docs/requisitos/contexto-e-escopo.md#escopo-da-entrega-acadêmica-local). |
 
-PG-02 comprova prontidão para iniciar a validação final. A regressão do conjunto
-atual, incluindo a pendência da verificação histórica de migrations, fica em VAL-02.
-[Conferência e pendências encontradas](docs/testes/comandos.md#val-01--conferência-documental-e-do-modelo).
+PG-02 comprova prontidão para iniciar a validação final. A [revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations) corrigiu a
+asserção histórica de migrations. A regressão atual e seus resultados constam
+no [relatório de VAL-02](docs/testes/val02-aceitacao-final.md).
 
 #### Matriz de aceite do escopo selecionado
 
@@ -19898,7 +19898,7 @@ ou nas notas abaixo.
 | RNF-04 | FND-06 · REST, JSON e OpenAPI | [Contrato, API pelo proxy e regressão](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RNF-05 | RAG-02/05 · Qdrant local e porta vetorial | [Persistência e isolamento do índice](docs/testes/comandos.md#conexão-vetorial-local). [Relatório RAG-05](docs/testes/rag05-avaliacao.json). | Entregue |
 | RNF-06 | FND-06/ACS-07/AI-02 · JSON nas fronteiras | [Comando e callback](docs/testes/comandos.md#acs-07--simulador-de-catraca). [Schemas da IA](docs/testes/comandos.md#orquestrador-e-contratos-ai-02). | Entregue |
-| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção histórica de migration pendente de atualização em VAL-02](docs/testes/comandos.md#val-01--conferência-documental-e-do-modelo). | Evidência com pendência |
+| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](docs/testes/val02-aceitacao-final.md). | Evidência em verificação final |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](docs/testes/comandos.md#notificações). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
 | RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais | [Loopback e firewall](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e reinício](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). | Entregue |
@@ -24929,7 +24929,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
-| `docs/arquitetura/rastreabilidade.md` | `7a1f4269141cbdf5cc4a1e3b3e4ce5f13a2e9989d58b51457abf828541b5360d` |
+| `docs/arquitetura/rastreabilidade.md` | `5141c3dbdc3fd069fc715a4f7fabe14e335544ac104c2fbe3bc459434b9c2520` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `4e636ae714918fbac7d37de018a1f7b98599c528d2eab501013fb8d13d38eab4` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
@@ -24951,7 +24951,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `5f658643d6683ecfd5f27c0eb1010180998c7274066a8cc130283fb20f0faf12` |
+| `docs/prompts/README.md` | `2ef79ec181665dabebd39d2405b109a7c8c1440e510b22b499b7790feb3f537f` |
 | `docs/requisitos/configuracao-ia-rag.md` | `3807d58b44aa2abab14f85ee21b820cb9b8bb0b03d7eb343ae1868ee543c7f4a` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `794e8ca0d0916a4011361017f14602dbd6326a5c776e3159e3f02175d572898b` |

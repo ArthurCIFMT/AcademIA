@@ -78,6 +78,7 @@ módulos antes de INF-01, conforme orientação do professor.
 | INF-02 | CONCLUIDO | Abertura e encerramento reais pelo iniciador, com proxy, PostgreSQL, Mailpit e simulador local. [Comandos e evidência](../testes/comandos.md#inf-02--comunicação-e-prontidão-dos-serviços-locais) de 59 testes de backend e 16 do iniciador. |
 | INF-03 | CONCLUIDO | PostgreSQL limitado ao loopback e diagnóstico de prontidão protegido. Persistência verificada em dois reinícios. [Comandos e evidência](../testes/comandos.md#inf-03--segurança-e-persistência-locais) dos 56 testes de backend e 20 do iniciador. |
 | INF-04 | CONCLUIDO | Instalação isolada, migrations repetidas, dois ciclos do iniciador, restauração de backups sintéticos e jornadas no Edge. [Comandos e evidências](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
+| VAL-02 | EM_EXECUCAO | [Relatório de aceitação final](../testes/val02-aceitacao-final.md) com os comandos, testes, evidências e pendências. |
 | VAL-01 | CONCLUIDO | [Matriz final](../arquitetura/rastreabilidade.md) com escopo acadêmico e [conferência do modelo](../testes/comandos.md#val-01--conferência-documental-e-do-modelo). A asserção antiga foi corrigida e revalidada na [revisão 10](../testes/comandos.md#revisão-10--ida-e-volta-das-migrations). |
 | MEM-00 | CONCLUIDO | [Pagamentos manuais](../arquitetura/pagamentos-manuais.md). 95 testes de backend, 148 de frontend, jornada no Edge e 16 testes do iniciador. [Comandos e evidência](../testes/comandos.md#mem-00--pagamentos-manuais). |
 | DSH-01 | CONCLUIDO | [Painel administrativo](../arquitetura/painel-administrativo.md). 83 testes de backend, 143 de frontend, jornada no Edge e 16 testes do iniciador. [Comandos e evidência](../testes/comandos.md#dsh-01--painel-administrativo). |
@@ -418,7 +419,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
+| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | EM_EXECUCAO |
 | [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
 Após o teste manual, a ordem recomendada é

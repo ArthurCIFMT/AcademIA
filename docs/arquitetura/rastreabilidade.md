@@ -36,9 +36,9 @@ definido em modulos.md; participar de um requisito não transfere seu ownership.
 | Infraestrutura local | INF-01–INF-04 concluídos. PostgreSQL, Qdrant, Mailpit, arquivos persistentes e iniciador local exercitados no Windows. [Rede e persistência](../testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e restauração](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
 | Itens futuros | Reservas/capacidade ficam dispensadas nesta entrega, conforme RN-25 e o ADR-005. Pagamento real e containerização integral permanecem fora do escopo. [Decisão e limites](../requisitos/contexto-e-escopo.md#escopo-da-entrega-acadêmica-local). |
 
-PG-02 comprova prontidão para iniciar a validação final. A regressão do conjunto
-atual, incluindo a pendência da verificação histórica de migrations, fica em VAL-02.
-[Conferência e pendências encontradas](../testes/comandos.md#val-01--conferência-documental-e-do-modelo).
+PG-02 comprova prontidão para iniciar a validação final. A [revisão 10](../testes/comandos.md#revisão-10--ida-e-volta-das-migrations) corrigiu a
+asserção histórica de migrations. A regressão atual e seus resultados constam
+no [relatório de VAL-02](../testes/val02-aceitacao-final.md).
 
 ## Matriz de aceite do escopo selecionado
 
@@ -133,7 +133,7 @@ ou nas notas abaixo.
 | RNF-04 | FND-06 · REST, JSON e OpenAPI | [Contrato, API pelo proxy e regressão](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RNF-05 | RAG-02/05 · Qdrant local e porta vetorial | [Persistência e isolamento do índice](../testes/comandos.md#conexão-vetorial-local). [Relatório RAG-05](../testes/rag05-avaliacao.json). | Entregue |
 | RNF-06 | FND-06/ACS-07/AI-02 · JSON nas fronteiras | [Comando e callback](../testes/comandos.md#acs-07--simulador-de-catraca). [Schemas da IA](../testes/comandos.md#orquestrador-e-contratos-ai-02). | Entregue |
-| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção histórica de migration pendente de atualização em VAL-02](../testes/comandos.md#val-01--conferência-documental-e-do-modelo). | Evidência com pendência |
+| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](../testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](../testes/val02-aceitacao-final.md). | Evidência em verificação final |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](../testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](../testes/comandos.md#notificações). [Jornadas do MVP](../testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
 | RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais | [Loopback e firewall](../testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e reinício](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](preparacao-gate-08.md). | Entregue |

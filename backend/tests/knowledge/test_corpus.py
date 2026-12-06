@@ -317,24 +317,28 @@ def test_real_initial_catalog_import_is_idempotent_and_keeps_revocation(
     sessions: sessionmaker[Session],
     tmp_path: Path,
 ) -> None:
+    materials = ROOT / "materiais" / "rag"
+    catalog = json.loads((materials / "catalogo.json").read_text(encoding="utf-8"))
+    selection = json.loads(
+        (materials / "corpus-inicial.json").read_text(encoding="utf-8")
+    )
+    catalog_size = len(catalog["documentos"])
+    approved_size = len(selection["documentos"])
+    assert 0 < approved_size <= catalog_size
     admin = people(sessions)[Role.ADMINISTRADOR]
     storage = CorpusStorage(tmp_path)
     with sessions.begin() as session:
-        first = import_initial(
-            session, admin, storage, uuid4(), ROOT / "materiais" / "rag"
-        )
+        first = import_initial(session, admin, storage, uuid4(), materials)
         assert (
             first.documentos,
             first.versoes_novas,
             first.aprovadas,
             first.pendentes,
-        ) == (19, 19, 9, 10)
-        again = import_initial(
-            session, admin, storage, uuid4(), ROOT / "materiais" / "rag"
-        )
+        ) == (catalog_size, catalog_size, approved_size, catalog_size - approved_size)
+        again = import_initial(session, admin, storage, uuid4(), materials)
         assert again.versoes_novas == 0
         approved = approved_references(session)
-        assert len(approved) == 9
+        assert len(approved) == approved_size
         current = approved[0]
         decide(
             session,
@@ -345,13 +349,12 @@ def test_real_initial_catalog_import_is_idempotent_and_keeps_revocation(
             uuid4(),
         )
         assert (
-            import_initial(
-                session, admin, storage, uuid4(), ROOT / "materiais" / "rag"
-            ).revogadas
-            == 1
+            import_initial(session, admin, storage, uuid4(), materials).revogadas == 1
         )
-        assert len(approved_references(session)) == 8
-        assert session.scalar(select(func.count()).select_from(Document)) == 19
+        assert len(approved_references(session)) == approved_size - 1
+        assert (
+            session.scalar(select(func.count()).select_from(Document)) == catalog_size
+        )
 
 
 @pytest.mark.database
