@@ -503,7 +503,8 @@ Permitir que usuários administrativos localizem e consultem clientes.
 
 - CA-02.1: usuário autorizado lista clientes.
   A lista e o detalhe exibem a idade atual em anos completos, derivada do
-  nascimento pela data civil de São Paulo a cada consulta.
+  nascimento pela data civil de São Paulo a cada consulta. Data fora da faixa
+  aparece como pendência para correção no cadastro.
 - CA-02.2: pesquisa por nome ou e-mail retorna correspondências.
 - CA-02.3: usuário sem autorização não consulta dados de terceiros.
   CPF é exibido somente no detalhe cadastral autorizado.
@@ -626,6 +627,7 @@ Concluir o formulário somente após o preenchimento obrigatório.
 - CA-13.2: conclusão registra estado e data/hora.
   O backend também calcula a idade em anos completos a partir do cadastro
   e registra esse valor na versão concluída, sem campo de idade no formulário.
+  Data cadastral fora da faixa mantém o rascunho e impede a conclusão.
 - CA-13.3: instrutor e orquestrador identificam snapshot concluído; geração usa resumo
   versionado que preserva alertas relevantes; chat geral não exige onboarding.
 - CA-13.4: NAO_SEI pode concluir o formulário estruturalmente válido, mas mantém estado DADOS_INSUFICIENTES na triagem quando a informação for necessária; conclusão não equivale a autorização de geração.
@@ -12477,7 +12479,9 @@ necessário, sem lembrete permanente sobre idade. O telefone é opcional. O e-ma
 identificador da conta e permanece fixo na edição cadastral deste módulo.
 A listagem e o detalhe retornam `idade` em anos completos, calculada a cada
 consulta pela data civil de São Paulo. A idade muda no aniversário, sem gravação
-periódica e sem mudar a revisão do cadastro. A data de nascimento fica no detalhe.
+periódica e sem mudar a revisão do cadastro. Datas antigas fora da faixa têm
+idade nula e aviso na interface. A data cadastrada permanece no detalhe para
+conferência e correção pelo atendente.
 A operação de vínculo exige indicação explícita, conta ativa ou convidada,
 perfil de funcionário existente e ausência de perfil de cliente. A criação
 normal recusa e-mail em uso em qualquer estado de conta. Duplicidade e
@@ -12708,9 +12712,11 @@ revisão. Uma base superada retorna 409. A conclusão grava data e responsável
 e congela em `idade_snapshot` os anos completos calculados automaticamente a
 partir do cadastro, pela data civil de São Paulo. A consulta própria exibe a
 idade registrada na conclusão. O editor autenticado e o editor por convite
-exibem `idade_atual` calculada a cada leitura, sem enviar o nascimento.
-Uma nova conclusão recalcula a idade para sua versão. A triagem usa o valor
-registrado, e o banco armazena o instante em UTC.
+exibem `idade_atual` calculada a cada leitura, sem enviar o nascimento. Se a
+data está fora da faixa cadastral, a idade atual fica nula e a conclusão fica
+pendente de correção pelo atendimento. Uma nova conclusão recalcula a idade.
+Versões históricas permanecem gravadas. A triagem recusa idade histórica fora
+da faixa para novas gerações. O instante é armazenado em UTC.
 
 A migration 0006 permite um rascunho por cliente. Os gatilhos protegem
 versões concluídas e avaliações de alteração ou exclusão. O serviço
@@ -20821,7 +20827,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/biometria.md` | `bc24d57e5184bb3c145f5e7e7a153c8ad31ec2b3848da8fc3b67d650fab5a180` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
-| `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |
+| `docs/arquitetura/clientes.md` | `66c2b3fb3fd3559b52827e446dbe9c14d165210443f6187891b5ff357b977213` |
 | `docs/arquitetura/cobrancas.md` | `bba43da6ac063f99ce038a3cadb81bba2def828cc1b84f3caa9a08fcbed2bc23` |
 | `docs/arquitetura/compra-simulada.md` | `2e71700223afbd190596b98e1a309746269769ba159cb61ccef63072479d370a` |
 | `docs/arquitetura/confirmacao-manual.md` | `bde88217918c55471d89a2ec24d7e8d5db25d9eca409513dee19d1c9cbba1120` |
@@ -20858,7 +20864,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md` | `4bd6d62ca9083fdeb546eb6c9c0fe8a177edfc15769959b7738501f47b7db2e1` |
 | `docs/arquitetura/modulos.md` | `567e4428c065e8f3c5aacb6c60791bcc21cbe582870acfe4b6c61e0b7a7915f3` |
 | `docs/arquitetura/notificacoes.md` | `77f3666708b92de685803ca6bd0bd479c28b5e1ecc0f756479d69973f2e81323` |
-| `docs/arquitetura/onboarding.md` | `1252838871ac8da2b320df8dd8762636d28033ed1d68aec7b17305d85f48935c` |
+| `docs/arquitetura/onboarding.md` | `7852cc9b8fb99da7f3ada6eb86eb524ee835799cd9be785d91b070498b78f351` |
 | `docs/arquitetura/orquestracao-ia.md` | `2cfc3ca6f3a54ba0005f8b4851a93a3a47a8adf603b990f87dc34798ac4d5eb3` |
 | `docs/arquitetura/pagamentos-manuais.md` | `e339cdfa2d97a69e29f5548e85e1105d511cceb5b58249f3c698a3718c80c695` |
 | `docs/arquitetura/painel-administrativo.md` | `53cfd923a7207505638a3ee4826f906a5cb6cafc8a820cb6e9adc8a7fcc2d945` |
@@ -20895,7 +20901,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `56795ab20f2ccb46bd0f0782f6b39ef74bc00157e347d69636f9c884421d170f` |
+| `docs/requisitos/requisitos-funcionais.md` | `6f3e123979b6173a204aab7837f50fe5ae93c346cb56c8f49159f0361a1ec5b6` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

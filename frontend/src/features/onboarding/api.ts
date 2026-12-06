@@ -3,7 +3,7 @@ import type { FormData } from "./form";
 
 export type Draft = { id: string; numero: number; revisao: number; dados: FormData; idade_atual?: number | null };
 export type Snapshot = Draft & { concluido_em: string; idade_snapshot: number };
-export type OwnOnboarding = { rascunho: Draft | null; concluido: Snapshot | null; idade_atual: number };
+export type OwnOnboarding = { rascunho: Draft | null; concluido: Snapshot | null; idade_atual: number | null };
 export type Scope = { kind: "invite"; draftId: string } | { kind: "own"; csrf: string; base: Snapshot | null };
 
 const invited = "/v1/onboarding/convite";

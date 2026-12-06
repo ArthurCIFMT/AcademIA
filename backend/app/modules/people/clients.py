@@ -15,7 +15,7 @@ from sqlalchemy import func, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
-from app.contracts.time import academy_date, age_at
+from app.contracts.time import academy_date, client_age_at
 from app.events.contracts import AuditEvent
 from app.modules.audit.service import record_audit
 from app.modules.identity.accounts import EmailAlreadyExists, validate_email
@@ -61,7 +61,7 @@ class ClientFields(BaseModel):
     @classmethod
     def valid_birth_date(cls, value: date) -> date:
         today = academy_date(utc_now())
-        if value > today or age_at(value, today) >= 100:
+        if client_age_at(value, today) is None:
             raise ValueError(
                 "Informe uma data de nascimento não futura e com menos de 100 anos."
             )
@@ -114,7 +114,7 @@ class ClientSummary(BaseModel):
     id: UUID
     nome: str
     email: str
-    idade: int
+    idade: int | None
     ativo: bool
     estado_conta: AccountState
     revisao: int
@@ -140,7 +140,7 @@ def _summary(profile: ClientProfile, user: User, today: date) -> ClientSummary:
         id=user.id,
         nome=profile.nome,
         email=user.email,
-        idade=age_at(profile.data_nascimento, today),
+        idade=client_age_at(profile.data_nascimento, today),
         ativo=profile.ativo,
         estado_conta=AccountState(user.estado),
         revisao=user.revision,

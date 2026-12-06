@@ -40,9 +40,11 @@ revisão. Uma base superada retorna 409. A conclusão grava data e responsável
 e congela em `idade_snapshot` os anos completos calculados automaticamente a
 partir do cadastro, pela data civil de São Paulo. A consulta própria exibe a
 idade registrada na conclusão. O editor autenticado e o editor por convite
-exibem `idade_atual` calculada a cada leitura, sem enviar o nascimento.
-Uma nova conclusão recalcula a idade para sua versão. A triagem usa o valor
-registrado, e o banco armazena o instante em UTC.
+exibem `idade_atual` calculada a cada leitura, sem enviar o nascimento. Se a
+data está fora da faixa cadastral, a idade atual fica nula e a conclusão fica
+pendente de correção pelo atendimento. Uma nova conclusão recalcula a idade.
+Versões históricas permanecem gravadas. A triagem recusa idade histórica fora
+da faixa para novas gerações. O instante é armazenado em UTC.
 
 A migration 0006 permite um rascunho por cliente. Os gatilhos protegem
 versões concluídas e avaliações de alteração ou exclusão. O serviço

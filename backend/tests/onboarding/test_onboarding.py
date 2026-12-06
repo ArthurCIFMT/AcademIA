@@ -235,6 +235,20 @@ async def test_own_draft_completion_and_version_confirmation(
             headers=headers,
         )
         assert saved.status_code == 200
+        with sessions.begin() as db:
+            db.get_one(ClientProfile, people.client).data_nascimento = date(1913, 1, 1)
+        assert (await client.get(_API)).json()["idade_atual"] is None
+        legacy = await client.post(
+            _API + "/conclusao",
+            json={"versao_base": None, "revisao": saved.json()["revisao"]},
+            headers=headers,
+        )
+        assert legacy.status_code == 409
+        pending = (await client.get(_API)).json()
+        assert pending["concluido"] is None
+        assert pending["rascunho"]["dados"] == saved.json()["dados"]
+        with sessions.begin() as db:
+            db.get_one(ClientProfile, people.client).data_nascimento = _BIRTH
         finished = await client.post(
             _API + "/conclusao",
             json={"versao_base": None, "revisao": saved.json()["revisao"]},

@@ -340,6 +340,12 @@ async def test_inactivation_preserves_employee_role_and_history(
         assert detail["idade"] == listing["idade"] == 36
         assert detail["revisao"] == listing["revisao"] == row["revisao"]
         assert "data_nascimento" not in listing
+    with sessions.begin() as db:
+        db.get_one(ClientProfile, UUID(row["id"])).data_nascimento = date(1913, 1, 1)
+    legacy = (await api.get(url)).json()
+    assert legacy["data_nascimento"] == "1913-01-01"
+    assert legacy["idade"] is None
+    assert (await api.get(_CLIENTS)).json()["itens"][0]["idade"] is None
     api.cookies.clear()
     headers = await _login(api, _ATTENDANT)
     assert (await api.get("/api/v1/auth/session")).json()["roles"] == [
@@ -359,6 +365,7 @@ async def test_inactivation_preserves_employee_role_and_history(
     assert denied.status_code == 422
     saved = await api.put(url, json=data, headers=headers)
     assert saved.status_code == 200 and saved.json()["ativo"] is False
+    assert isinstance(saved.json()["idade"], int)
     assert (await api.get(url)).json()["telefone"] == "555-0100"
     assert (await api.put(url, json=data, headers=headers)).status_code == 409
     assert (await api.get("/api/v1/auth/session")).json()["roles"] == ["ATENDENTE"]

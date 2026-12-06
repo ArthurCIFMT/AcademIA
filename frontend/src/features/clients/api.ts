@@ -4,7 +4,7 @@ export type ClientSummary = {
   id: string;
   nome: string;
   email: string;
-  idade: number;
+  idade: number | null;
   ativo: boolean;
   estado_conta: "CONVIDADO" | "ATIVO" | "INATIVO" | "BLOQUEADO";
   revisao: number;

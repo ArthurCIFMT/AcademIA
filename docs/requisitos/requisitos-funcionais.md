@@ -41,7 +41,8 @@ Permitir que usuários administrativos localizem e consultem clientes.
 
 - CA-02.1: usuário autorizado lista clientes.
   A lista e o detalhe exibem a idade atual em anos completos, derivada do
-  nascimento pela data civil de São Paulo a cada consulta.
+  nascimento pela data civil de São Paulo a cada consulta. Data fora da faixa
+  aparece como pendência para correção no cadastro.
 - CA-02.2: pesquisa por nome ou e-mail retorna correspondências.
 - CA-02.3: usuário sem autorização não consulta dados de terceiros.
   CPF é exibido somente no detalhe cadastral autorizado.
@@ -164,6 +165,7 @@ Concluir o formulário somente após o preenchimento obrigatório.
 - CA-13.2: conclusão registra estado e data/hora.
   O backend também calcula a idade em anos completos a partir do cadastro
   e registra esse valor na versão concluída, sem campo de idade no formulário.
+  Data cadastral fora da faixa mantém o rascunho e impede a conclusão.
 - CA-13.3: instrutor e orquestrador identificam snapshot concluído; geração usa resumo
   versionado que preserva alertas relevantes; chat geral não exige onboarding.
 - CA-13.4: NAO_SEI pode concluir o formulário estruturalmente válido, mas mantém estado DADOS_INSUFICIENTES na triagem quando a informação for necessária; conclusão não equivale a autorização de geração.

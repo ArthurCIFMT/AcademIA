@@ -46,7 +46,9 @@ necessário, sem lembrete permanente sobre idade. O telefone é opcional. O e-ma
 identificador da conta e permanece fixo na edição cadastral deste módulo.
 A listagem e o detalhe retornam `idade` em anos completos, calculada a cada
 consulta pela data civil de São Paulo. A idade muda no aniversário, sem gravação
-periódica e sem mudar a revisão do cadastro. A data de nascimento fica no detalhe.
+periódica e sem mudar a revisão do cadastro. Datas antigas fora da faixa têm
+idade nula e aviso na interface. A data cadastrada permanece no detalhe para
+conferência e correção pelo atendente.
 A operação de vínculo exige indicação explícita, conta ativa ou convidada,
 perfil de funcionário existente e ausência de perfil de cliente. A criação
 normal recusa e-mail em uso em qualquer estado de conta. Duplicidade e

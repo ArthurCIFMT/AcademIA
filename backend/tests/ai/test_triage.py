@@ -197,6 +197,16 @@ def test_late_output_does_not_become_eligible() -> None:
     assert result.estado is None and result.estado_tecnico == "TIMEOUT"
 
 
+@pytest.mark.parametrize("age", [100, 113])
+def test_legacy_age_outside_client_limit_never_reaches_analyzer(age: int) -> None:
+    double = Double()
+    result = evaluate(Engine(double), age=age)
+    assert result.estado == "DADOS_INSUFICIENTES"
+    assert result.motivos == ["DADOS_INVALIDOS"]
+    assert not result.geracao_permitida
+    assert double.received == []
+
+
 def test_missing_age_bool_age_and_no_equipment_are_distinct() -> None:
     assert evaluate(Engine(Double()), age=None).estado == "DADOS_INSUFICIENTES"
     assert evaluate(Engine(Double()), age=True).estado == "DADOS_INSUFICIENTES"

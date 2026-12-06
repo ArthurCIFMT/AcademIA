@@ -104,6 +104,22 @@ test("atendente cadastra, reenvia convite, pesquisa e inativa um cliente", async
   }));
 });
 
+test("sinaliza a data inválida na lista e deixa a data original disponível para correção", async () => {
+  const historic = { ...client, idade: null, data_nascimento: "1913-01-01" };
+  vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+    if (url.endsWith("/auth/session")) return session(["ATENDENTE"]);
+    if (url.startsWith(base + "?")) return Response.json({ itens: [historic], pagina: 1, limite: 20, total: 1 });
+    if (url === base + "/" + client.id) return Response.json(historic);
+    throw Error("Rota inesperada.");
+  }));
+  mount(attendantPath);
+  expect(await screen.findByText(/Data de nascimento a corrigir ·/)).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Consultar Cliente Sintético" }));
+  expect(await screen.findByText(/Confira a data com o cliente/)).toBeTruthy();
+  expect(screen.getByLabelText<HTMLInputElement>("Data de nascimento").value).toBe("1913-01-01");
+});
+
+
 test("cliente recebe acesso negado antes de a tela consultar dados administrativos", async () => {
   const request = vi.fn().mockResolvedValueOnce(session(["CLIENTE"]));
   vi.stubGlobal("fetch", request);

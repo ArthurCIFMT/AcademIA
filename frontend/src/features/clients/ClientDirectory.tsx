@@ -184,7 +184,7 @@ export function ClientDirectory({
                 {directory.itens.map(item => (
                   <li className="directory-card" key={item.id}>
                     <h4>{item.nome}</h4>
-                    <p className="directory-meta">{ageFormat.format(item.idade)} · {item.email}</p>
+                    <p className="directory-meta">{item.idade === null ? "Data de nascimento a corrigir" : ageFormat.format(item.idade)} · {item.email}</p>
                     <DirectoryTag tone={item.ativo ? "positive" : "attention"}>{item.ativo ? "Perfil ativo" : "Perfil inativo"}</DirectoryTag>
                     <div className="directory-actions"><Button variant="secondary" disabled={busy}
                       onClick={() => showClient(item.id, false)}>
@@ -217,7 +217,9 @@ export function ClientDirectory({
         <>
           {form && <div className="directory-card">
             <h4>{form.nome}</h4>
-            <p>Idade atual · {ageFormat.format(form.idade)}</p>
+            {form.idade === null
+              ? <p role="status">Data de nascimento a corrigir. Confira a data com o cliente.</p>
+              : <p>Idade atual · {ageFormat.format(form.idade)}</p>}
             <p className="directory-meta">{form.email} · {accountLabels[form.estado_conta]}</p>
             <p>Instrutor responsável: {form.instrutor_responsavel?.nome ?? (form.ativo ? "Aguardando designação" : "Sem designação")}</p>
             {membershipAccess && <nav className="directory-actions" aria-label="Dados do cliente em atendimento">

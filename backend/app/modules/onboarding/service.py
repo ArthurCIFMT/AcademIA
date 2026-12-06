@@ -6,7 +6,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 from sqlalchemy.sql.selectable import ScalarSelect
 
-from app.contracts.time import academy_date, age_at
+from app.contracts.time import academy_date, client_age_at
 from app.modules.identity.service import utc_now
 from app.modules.onboarding.models import Evaluation, OnboardingVersion
 from app.modules.onboarding.schemas import (
@@ -68,7 +68,7 @@ def _versions(
     return draft, completed
 
 
-def draft_view(row: OnboardingVersion, idade_atual: int) -> DraftView:
+def draft_view(row: OnboardingVersion, idade_atual: int | None) -> DraftView:
     return DraftView(
         id=row.id,
         numero=row.numero,
@@ -102,11 +102,11 @@ def _snapshot(row: OnboardingVersion) -> SnapshotView:
     )
 
 
-def read_current_age(session: Session, client_id: UUID) -> int:
+def read_current_age(session: Session, client_id: UUID) -> int | None:
     birth = onboarding_birth(session, client_id)
     if birth is None:
         raise OnboardingError(404)
-    return age_at(birth, academy_date(utc_now()))
+    return client_age_at(birth, academy_date(utc_now()))
 
 
 def get_own(session: Session, client_id: UUID) -> OwnOnboarding:
@@ -212,15 +212,15 @@ def save_draft(
         if merged != draft.dados:
             draft.dados = merged
             draft.revision += 1
-    return draft_view(draft, age_at(birth, academy_date(utc_now())))
+    return draft_view(draft, client_age_at(birth, academy_date(utc_now())))
 
 
 def _finalize(
     row: OnboardingVersion, data: OnboardingData, birth: date, author_id: UUID
 ) -> SnapshotView:
     now = utc_now()
-    age = age_at(birth, academy_date(now))
-    if age < 0:
+    age = client_age_at(birth, academy_date(now))
+    if age is None:
         raise OnboardingError(409)
     row.dados = data.model_dump(mode="json")
     row.estado = COMPLETED

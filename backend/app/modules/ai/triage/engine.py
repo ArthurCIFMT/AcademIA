@@ -6,6 +6,7 @@ from uuid import UUID
 
 from pydantic import ValidationError
 
+from app.contracts.time import CLIENT_AGE_LIMIT
 from app.modules.ai.policies.triage import Policy
 from app.modules.ai.triage.contracts import (
     AnalysisUnavailable,
@@ -104,6 +105,8 @@ class Engine:
             return result("DADOS_INSUFICIENTES", "DADOS_INVALIDOS")
         if type(age) is not int or age < 0:
             return result("DADOS_INSUFICIENTES", "IDADE_AUSENTE")
+        if age >= CLIENT_AGE_LIMIT:
+            return result("DADOS_INSUFICIENTES", "DADOS_INVALIDOS")
         content = SummaryData(idade=age, dados=parsed)
         raw = json.dumps(
             content.model_dump(mode="json"), ensure_ascii=False, separators=(",", ":")

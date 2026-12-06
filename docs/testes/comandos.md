@@ -2363,3 +2363,12 @@ Tipos, lint e build passaram.
 - A tabela de pagamento já comporta autoria, data e nome do plano registrado.
   O iniciador continua compatível, pois a entrega usa os serviços e schema atuais.
   M06–M10, incluindo M07, continuam no checklist manual pré-VAL-02.
+
+## Revisão da data de nascimento em cadastros antigos
+
+Os testes de cadastro, onboarding e triagem passaram com uma data sintética
+de 113 anos. A idade fica pendente na lista, o cadastro permanece disponível
+para correção e o onboarding mantém o rascunho até a data ser corrigida.
+A triagem recusa a idade legada em novas gerações antes de chamar o modelo.
+Passaram 65 testes de backend e 4 de frontend. Os dois ensaios opt-in de
+envio real ao Mailpit ficaram fora da rodada.

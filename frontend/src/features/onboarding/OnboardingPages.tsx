@@ -160,7 +160,7 @@ function Editor({ initial, scope, onSaved, onComplete, onReload, onBack, current
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (busy || candidate || step !== "revisao") return;
+    if (busy || candidate || step !== "revisao" || currentAge === null) return;
     const values = prepare(true);
     if (!values) return;
     if (base) setCandidate(values);
@@ -177,6 +177,7 @@ function Editor({ initial, scope, onSaved, onComplete, onReload, onBack, current
   return (
     <form ref={formRef} className="onboarding-form" autoComplete="off" noValidate onSubmit={handleSubmit}>
       {typeof currentAge === "number" && <p>Idade atual · {ageFormat.format(currentAge)}</p>}
+      {currentAge === null && <p role="status">Peça ao atendimento para corrigir sua data de nascimento antes de concluir.</p>}
       <p>
         {base && <>Versão vigente {base.numero}. </>}
         {draftNumber === null ? "Nenhum rascunho salvo." : `Rascunho da versão ${draftNumber} · revisão ${revision}.`}
@@ -239,7 +240,7 @@ function Editor({ initial, scope, onSaved, onComplete, onReload, onBack, current
             const values = prepare(false);
             if (values) void persist(values, false);
           }}>Salvar rascunho</button>
-          {step === "revisao" && <button type="submit" disabled={busy}>{base ? "Revisar atualização" : "Concluir onboarding"}</button>}
+          {step === "revisao" && <button type="submit" disabled={busy || currentAge === null}>{base ? "Revisar atualização" : "Concluir onboarding"}</button>}
           {onBack && <button type="button" disabled={busy} onClick={onBack}>
             Descartar alterações não salvas e voltar
           </button>}
@@ -253,7 +254,7 @@ function Editor({ initial, scope, onSaved, onComplete, onReload, onBack, current
 }
 
 function OwnForm({ initialDraft, initialSnapshot, csrf, reload, currentAge, openHealth }: {
-  initialDraft: Draft | null; initialSnapshot: Snapshot | null; csrf: string; reload: () => void; currentAge: number; openHealth: boolean;
+  initialDraft: Draft | null; initialSnapshot: Snapshot | null; csrf: string; reload: () => void; currentAge: number | null; openHealth: boolean;
 }) {
   const [snapshot, setSnapshot] = useState(initialSnapshot);
   const [draft, setDraft] = useState(initialDraft);
@@ -263,7 +264,11 @@ function OwnForm({ initialDraft, initialSnapshot, csrf, reload, currentAge, open
     return (
       <div className="onboarding-form">
         <p>Versão {snapshot.numero} concluída em {dateFormat.format(new Date(snapshot.concluido_em))}.</p>
-        <p>Idade na conclusão · {ageFormat.format(snapshot.idade_snapshot)}</p>
+        {snapshot.idade_snapshot < 100
+          ? <p>Idade na conclusão · {ageFormat.format(snapshot.idade_snapshot)}</p>
+          : <p role="status">{currentAge === null
+            ? "Peça ao atendimento para corrigir sua data de nascimento e depois atualize seu onboarding."
+            : "Atualize seu onboarding para registrar a idade corrigida."}</p>}
         <button type="button" onClick={() => setEditing(true)}>{draft ? "Continuar atualização" : "Atualizar meus dados"}</button>
         <OnboardingFields data={snapshot.dados} />
       </div>
