@@ -22,9 +22,9 @@ titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
 com origem identificável. O [UX-10](../prompts/11-experiencia-interface/UX-10.md)
-usa uma arte de academia vazia na página inicial e no acesso. As fotos
-licenciadas do catálogo público e do cliente mostram equipamentos sem
-pessoas. Os exemplos em WebP têm rótulo **Imagem ilustrativa** e dependem
+usa uma arte de academia vazia na página inicial e no acesso. Os 16 itens do
+catálogo inicial têm uma foto licenciada ou uma ilustração do aparelho, sem
+pessoas. Essas imagens em WebP têm rótulo **Imagem ilustrativa** e dependem
 do ID, nome e categoria originais do item sintético. A foto cadastrada tem
 prioridade. Sem correspondência, exibir **Foto não cadastrada**. Se a imagem
 selecionada falhar, exibir **Foto indisponível**. Os

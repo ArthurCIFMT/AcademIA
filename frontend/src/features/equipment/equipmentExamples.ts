@@ -1,4 +1,4 @@
-type EquipmentExample = { nome: string; categoria: string; src: string };
+type EquipmentExample = { nome: string; categoria: string; src: string; illustration?: true };
 
 // IDs do seed catalogo-demonstracao-v1, gerados pelo namespace de seed_catalog.py.
 export const equipmentExamples: Readonly<Record<string, EquipmentExample | undefined>> = {
@@ -51,5 +51,41 @@ export const equipmentExamples: Readonly<Record<string, EquipmentExample | undef
     "nome": "Leg press 45 graus",
     "categoria": "Musculação",
     "src": "/images/equipamento-leg-press.webp"
+  },
+  "7c39e199-7eaf-543a-bdea-a4bd43faee81": {
+    "nome": "Banco reto",
+    "categoria": "Apoio",
+    "src": "/images/equipamento-banco-reto.webp",
+    "illustration": true
+  },
+  "a7e628e2-603f-5df5-9804-7a906e8b0399": {
+    "nome": "Banco ajustável",
+    "categoria": "Apoio",
+    "src": "/images/equipamento-banco-ajustavel.webp",
+    "illustration": true
+  },
+  "7e51311b-d9a0-5f83-962f-c96e60efca52": {
+    "nome": "Suporte de agachamento",
+    "categoria": "Estrutura",
+    "src": "/images/equipamento-rack.webp",
+    "illustration": true
+  },
+  "b63682ea-a732-510b-8d22-d60da88b5fe5": {
+    "nome": "Cadeira extensora",
+    "categoria": "Musculação",
+    "src": "/images/equipamento-extensora.webp",
+    "illustration": true
+  },
+  "d08ac12c-32a2-5695-9571-86d6fcfa7e8b": {
+    "nome": "Mesa flexora",
+    "categoria": "Musculação",
+    "src": "/images/equipamento-flexora.webp",
+    "illustration": true
+  },
+  "4e379b63-ee1f-5772-a1f2-8b821efb1631": {
+    "nome": "Estação de polia alta e baixa",
+    "categoria": "Musculação",
+    "src": "/images/equipamento-polia.webp",
+    "illustration": true
   }
 };

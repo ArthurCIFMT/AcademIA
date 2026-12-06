@@ -1,4 +1,4 @@
-Créditos das fotos do AcademIA
+Créditos das imagens do AcademIA
 
 Adaptações: redimensionamento e conversão para WebP. As fotos do remo e do leg press também foram recortadas.
 
@@ -51,3 +51,11 @@ equipamento-leg-press.webp (Leg press 45 graus)
 Paulmcdonald
 Origem: https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg
 Licença: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+
+Ilustrações originais criadas para o AcademIA com ImageGen, sem pessoas.
+- equipamento-banco-reto.webp (Banco reto)
+- equipamento-banco-ajustavel.webp (Banco ajustável)
+- equipamento-rack.webp (Suporte de agachamento)
+- equipamento-extensora.webp (Cadeira extensora)
+- equipamento-flexora.webp (Mesa flexora)
+- equipamento-polia.webp (Estação de polia alta e baixa)

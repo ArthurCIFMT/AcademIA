@@ -1,4 +1,4 @@
-# Créditos das fotos do UX-10
+# Créditos das imagens do UX-10
 
 Fotografias ilustrativas servidas pelo próprio AcademIA. Os arquivos WebP foram
 redimensionados e convertidos. As licenças abaixo também se aplicam às
@@ -18,9 +18,8 @@ Cada link vai à ficha original do arquivo no Wikimedia Commons.
 | `equipamento-halteres.webp` | Conjunto de halteres | [Shixart1985](https://commons.wikimedia.org/wiki/File:A_close-up_view_of_a_set_of_heavy_dumbbells.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 20694 |
 | `equipamento-leg-press.webp` | Leg press 45 graus | [Paulmcdonald](https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 48076 |
 
-As fotos ilustrativas têm vínculo com os IDs dos equipamentos do seed acadêmico
-e aparecem quando nome e categoria
-correspondem e não há foto cadastrada.
+As imagens ilustrativas usam os IDs, nomes e categorias do seed acadêmico.
+A foto cadastrada tem prioridade.
 
 As fotos de remo e leg press receberam recorte para mostrar só o equipamento.
 A arte de fundo, sem pessoas, marcas ou texto, foi criada para o projeto com
@@ -34,4 +33,21 @@ usando rack de agachamento, barra, anilhas e banco à direita, com espaço
 escuro à esquerda para o texto da interface. Excluir pessoas, reflexos com
 pessoas, silhuetas, logotipos e texto da imagem.
 
-Tamanho total das imagens: 424986 bytes.
+## Ilustrações do catálogo
+
+Os seis desenhos foram criados para o AcademIA com a ferramenta integrada
+ImageGen. A instrução de geração pede uma vista tridimensional do equipamento,
+em aço grafite com detalhes verde-lima sobre fundo neutro, sem pessoas,
+marcas ou texto. Para diferenciar os aparelhos, foram especificados os
+apoios, o encosto, os roletes ou as polias relevantes para cada um.
+
+| Arquivo | Aparelho | Bytes |
+|---|---|---:|
+| `equipamento-banco-reto.webp` | Banco reto | 10154 |
+| `equipamento-banco-ajustavel.webp` | Banco ajustável | 11870 |
+| `equipamento-rack.webp` | Suporte de agachamento | 10188 |
+| `equipamento-extensora.webp` | Cadeira extensora | 14040 |
+| `equipamento-flexora.webp` | Mesa flexora | 18336 |
+| `equipamento-polia.webp` | Estação de polia alta e baixa | 10576 |
+
+Tamanho total das imagens: 500150 bytes.

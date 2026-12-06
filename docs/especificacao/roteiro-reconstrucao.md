@@ -103,8 +103,8 @@ migração das telas. No repositório atual, UX-09 já concluiu a trilha e o
 manifesto indica os próximos cartões elegíveis. Para reproduzir UX-10, use a
 [arte de fundo e as fotos licenciadas](../interface/creditos-de-imagens.md) incluídas
 com o frontend. As ilustrações de fundo não trazem pessoas nem texto. As fotos
-do catálogo mostram equipamentos e só servem como exemplo para itens
-sintéticos reconhecidos. Priorize sempre a foto cadastrada.
+e ilustrações do catálogo mostram os aparelhos e servem como exemplo para
+os 16 itens sintéticos reconhecidos. Priorize sempre a foto cadastrada.
 
 Cada entrega mantém componentes comuns, contratos, autorizações e estados reais.
 UX-09 comprova as telas existentes em navegador; telas de módulos posteriores

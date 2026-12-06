@@ -1,11 +1,13 @@
 /* Abre a SPA e o mostruário React com fixtures, sem iniciar backend ou LLM. */
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
 const fs = require("node:fs/promises");
 const http = require("node:http");
 const path = require("node:path");
 const { once } = require("node:events");
 const { pathToFileURL } = require("node:url");
 const { fixtures, cases } = require("./verificar-ux01.cjs");
+const demonstration = require("../../database/seeds/catalogo-demonstracao-v1.json");
 
 const frontend = path.resolve(__dirname, "../../frontend");
 const deps = path.join(frontend, "node_modules");
@@ -213,6 +215,41 @@ async function checkEnlargedNavigation(page, width) {
   assert.ok(await summary.evaluate(element => element === document.activeElement), "O foco deve voltar ao menu");
 }
 
+// Usa as mesmas chaves de demonstração e o UUIDv5 da rotina Python de seed.
+function demoId(key) {
+  const hash = createHash("sha1").update(Buffer.from("6ba7b8119dad11d180b400c04fd430c8", "hex"))
+    .update("seed.catalogo.demonstracao.v1/" + key).digest().subarray(0, 16);
+  hash[6] = (hash[6] & 0x0f) | 0x50;
+  hash[8] = (hash[8] & 0x3f) | 0x80;
+  const hex = hash.toString("hex");
+  return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join("-");
+}
+
+async function inspectDemonstrationCatalog(browser, origin, width, files) {
+  const items = demonstration.equipamentos.map(({ chave, ...item }) => ({
+    ...item, id: demoId(chave), imagem_url: null,
+  })).sort((first, second) => first.nome.localeCompare(second.nome, "pt-BR"));
+  await withPage(browser, origin, width, [], async page => {
+    await page.route(/\/api\/v1\/equipamentos\?pagina=1$/,
+      route => route.fulfill({ json: rows(...items) }));
+    await page.goto(origin + "/equipamentos");
+    const catalog = page.getByRole("list", { name: "Equipamentos disponíveis" });
+    await catalog.waitFor();
+    const images = catalog.getByRole("img");
+    assert.equal(await images.count(), items.length);
+    assert.equal(await catalog.getByText("Imagem ilustrativa", { exact: true }).count(), items.length);
+    assert.equal(await catalog.getByRole("img", { name: /^Ilustração de / }).count(), 6);
+    for (const image of await images.all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(element => element.decode());
+      assert.ok(await image.evaluate(element => element.naturalWidth > 0));
+    }
+    await assertReflow(page, width, "catálogo de demonstração");
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await capture(page, "catalogo-publico-" + width + ".png", files);
+  });
+}
+
 async function inspectCatalog(page) {
   const real = page.getByRole("img", { name: "Foto de Remo de exemplo" });
   const example = page.getByRole("img", { name: "Foto de Esteira ergométrica" });
@@ -226,7 +263,7 @@ async function inspectCatalog(page) {
   await page.getByRole("heading", { name: "Bicicleta de exemplo" }).scrollIntoViewIfNeeded();
   await page.getByText("Foto indisponível", { exact: true }).waitFor();
   await page.getByText("Foto não cadastrada", { exact: true }).waitFor();
-  const credits = page.getByRole("link", { name: "Créditos das fotos" });
+  const credits = page.getByRole("link", { name: "Créditos das imagens" });
   const response = await page.request.get(await credits.evaluate(element => element.href));
   assert.equal(response.status(), 200);
   assert.match(await response.text(), /Wikimedia Commons|commons\.wikimedia\.org/);
@@ -354,7 +391,7 @@ async function inspectApp(browser, origin, width, sample, files, artContrast) {
       }
       await assertReflow(page, width, "editor com dia e exercício");
     }
-    if ((width === 390 || width === 1440) && (cases.some(([key]) => key === name) || name === "editor" || name.startsWith("agenda-") || catalog || illustrated)) {
+    if ((width === 390 || width === 1440) && (cases.some(([key]) => key === name) || name === "editor" || name.startsWith("agenda-") || name === "catalogo-cliente" || illustrated)) {
       await capture(page, name + "-" + width + ".png", files);
     }
     if (width === 320 || width === 390) {
@@ -468,6 +505,9 @@ async function main() {
     try {
       for (const width of widths) {
         for (const sample of samples) await inspectApp(browser, origin, width, sample, files, artContrast);
+        if (width === 390 || width === 1440) {
+          await inspectDemonstrationCatalog(browser, origin, width, files);
+        }
         contrast = (await inspectExamples(browser, origin, width, files)) ?? contrast;
       }
       const report = { navegador: "Microsoft Edge " + browser.version(), larguras_px: widths,

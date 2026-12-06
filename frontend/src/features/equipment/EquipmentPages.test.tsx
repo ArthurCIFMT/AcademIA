@@ -80,6 +80,13 @@ test("a foto cadastrada do equipamento de demonstração tem prioridade e falha 
   expect(screen.queryByText("Imagem ilustrativa")).toBeNull();
 });
 
+test("identifica o desenho do aparelho como ilustração no catálogo", async () => {
+  mount("/equipamentos", page({ ...demoItem, id: "7c39e199-7eaf-543a-bdea-a4bd43faee81", nome: "Banco reto", categoria: "Apoio" }));
+  const image = await screen.findByRole("img", { name: "Ilustração de Banco reto" });
+  expect(image.getAttribute("src")).toBe("/images/equipamento-banco-reto.webp");
+  expect(screen.getByText("Imagem ilustrativa")).toBeTruthy();
+});
+
 test("o administrador cadastra com imagem e pode inativar o mesmo equipamento", async () => {
   const saved = { ...item, imagem_url: inventory + "/" + id + "/imagem" };
   const inactive = { ...saved, ativo: false, revisao: 2 };

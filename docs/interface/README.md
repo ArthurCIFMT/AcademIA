@@ -11,7 +11,7 @@ em negrito marcam a seção selecionada. No celular, o menu compactado indica a
 seção atual e mantém o mesmo estilo ao abrir.
 Veja o [CSS dos menus e da entrada](../../frontend/src/app/frames.css).
 A entrada e o login usam uma ilustração de academia vazia. O catálogo
-mostra fotos de equipamento com rótulo quando forem exemplos. Consulte os
+mostra fotos e ilustrações dos aparelhos, com rótulo quando forem exemplos. Consulte os
 [créditos e licenças dos ativos do UX-10](creditos-de-imagens.md).
 
 ## UX-01 · Protótipo original em tema claro

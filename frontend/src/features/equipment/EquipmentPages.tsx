@@ -41,7 +41,8 @@ function EquipmentPhoto({ item, showExample = false }: { item: Equipment; showEx
     return <p className="equipment-photo-fallback">{source ? "Foto indisponível" : "Foto não cadastrada"}</p>;
   }
 
-  const image = <img className="equipment-photo" src={source} alt={"Foto de " + item.nome}
+  const altPrefix = !item.imagem_url && example?.illustration ? "Ilustração de " : "Foto de ";
+  const image = <img className="equipment-photo" src={source} alt={altPrefix + item.nome}
     loading="lazy" decoding="async" onError={() => setFailed(source)} />;
   return item.imagem_url ? image : (
     <figure className="equipment-example">
@@ -79,7 +80,7 @@ export function EquipmentCatalogPage({ inClientArea = false }: { inClientArea?: 
           <Button variant="secondary" onClick={() => reload()}>Tentar novamente</Button>
         </>
       ) : <StatusMessage state="loading" title="Carregando equipamentos…" />}
-      <a className="site-image-credits" href="/images/creditos.txt">Créditos das fotos</a>
+      <a className="site-image-credits" href="/images/creditos.txt">Créditos das imagens</a>
     </section>
   );
 }
