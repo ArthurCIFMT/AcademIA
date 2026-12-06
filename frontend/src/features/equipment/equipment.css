@@ -15,3 +15,22 @@
   background: var(--ac-background);
   border-radius: var(--ac-radius-control);
 }
+
+.equipment-example {
+  position: relative;
+  margin: 0;
+  max-inline-size: 24rem;
+}
+
+.equipment-example figcaption {
+  position: absolute;
+  inset-inline-start: var(--ac-space-2);
+  inset-block-end: var(--ac-space-2);
+  padding: var(--ac-space-1) var(--ac-space-2);
+  max-inline-size: calc(100% - 2 * var(--ac-space-2));
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-control);
+  background: var(--ac-chrome);
+  color: var(--ac-muted);
+  font-size: .8125rem;
+}

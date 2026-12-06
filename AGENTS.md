@@ -31,9 +31,10 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 ## Estágio atual
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
-concluído. VAL-02 aprovou a instalação nativa. A próxima sequência é
-UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
-do manifesto para escolher o próximo cartão elegível.
+concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
+sem pessoas e as fotos dos equipamentos de demonstração. A próxima sequência
+é TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os
+estados do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos

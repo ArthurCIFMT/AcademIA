@@ -13,10 +13,12 @@ const { chromium } = require(path.join(deps, "playwright"));
 const [dist, output] = process.argv.slice(2).map(value => path.resolve(value));
 const preview = "/src/ui/preview/index.html";
 const widths = [320, 390, 768, 1440];
-const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css" };
+const mime = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css",
+  ".webp": "image/webp", ".txt": "text/plain" };
 const admin = ["ADMINISTRADOR"];
 const samples = [
   ...cases,
+  ["inicio", "/", [], "AcademIA"],
   ["editor", "/area/instrutor/clientes/cliente/treinos", ["INSTRUTOR"], "Cliente de exemplo"],
   ["atendimento", "/area/atendimento/clientes", ["ATENDENTE"], "cliente@example.test"],
   ["funcionarios", "/area/administracao/funcionarios", admin, "Atendente de exemplo"],
@@ -24,6 +26,7 @@ const samples = [
   ["inventario", "/area/administracao/equipamentos", admin, "Remo de exemplo"],
   ["exercicios", "/area/administracao/exercicios", admin, "Remada de exemplo"],
   ["catalogo-publico", "/equipamentos", [], "Remo de exemplo"],
+  ["catalogo-cliente", "/area/cliente/equipamentos", ["CLIENTE"], "Remo de exemplo"],
   ["agenda-publica", "/aulas", [], "Pilates de exemplo"],
   ["agenda-cliente", "/area/cliente/aulas", ["CLIENTE"], "Pilates de exemplo"],
   ["agenda-administracao", "/area/administracao/aulas", admin, "Pilates de exemplo"],
@@ -40,6 +43,10 @@ const actions = {
 const rows = (...itens) => ({ itens, pagina: 1, limite: 20, total: itens.length });
 const equipment = { id: "remo", nome: "Remo de exemplo", categoria: "Cardio",
   descricao: "Equipamento sintético", imagem_url: null, ativo: true, operacional: true, revisao: 1 };
+const seedEquipment = { ...equipment, id: "c53f067e-e818-50b2-bbcd-779e99453bed",
+  nome: "Esteira ergométrica", categoria: "Cardiorrespiratório" };
+const uploadedPhotoPath = "/api/v1/equipamentos/remo/imagem";
+const unavailablePhotoPath = "/api/v1/equipamentos/bicicleta/imagem";
 const resource = { id: equipment.id, nome: equipment.nome, disponivel: true };
 const scheduledClass = { id: "aula", nome: "Pilates de exemplo",
   inicio: "2030-02-02T02:30:00Z", fim: "2030-02-02T03:15:00Z",
@@ -55,7 +62,10 @@ const directoryFixtures = {
     cliente_elegivel: true, vigente: null, instrutor_ativo: false, historico: rows() },
   "/api/v1/designacoes/instrutores": rows({ id: "instrutor", nome: "Instrutor de exemplo", email: "instrutor@example.test" }),
   "/api/v1/admin/equipamentos": rows(equipment),
-  "/api/v1/equipamentos": rows(equipment),
+  "/api/health": { status: "ok" },
+  "/api/v1/equipamentos": rows({ ...equipment, imagem_url: uploadedPhotoPath }, seedEquipment,
+    { ...equipment, id: "bicicleta", nome: "Bicicleta de exemplo", imagem_url: unavailablePhotoPath },
+    { ...equipment, id: "banco", nome: "Banco de exemplo" }),
   "/api/v1/exercicios": rows({ id: "remada", nome: "Remada de exemplo", descricao: "Exercício sintético",
     grupo_muscular: "Costas", ativo: true, elegivel: true, dispensa_equipamento: false, combinacoes: [[resource]] }),
   "/api/v1/exercicios/recursos": [resource],
@@ -115,6 +125,10 @@ async function withPage(browser, origin, width, roles, inspect) {
     if (pathname === "/api/v1/auth/session") return roles.length
       ? route.fulfill({ json: { user_id: "cliente", roles, csrf_token: "sintetico", expires_at: "2099-01-01T00:00:00Z" } })
       : route.fulfill({ status: 401, json: {} });
+    if (pathname === uploadedPhotoPath) return route.fulfill({
+      path: path.join(dist, "images/equipamento-remo.webp"), contentType: "image/webp",
+    });
+    if (pathname === unavailablePhotoPath) return route.fulfill({ status: 404 });
     if (Object.hasOwn(directoryFixtures, pathname)) return route.fulfill({ json: directoryFixtures[pathname] });
     if (Object.hasOwn(fixtures, pathname)) return route.fulfill({ json: fixtures[pathname] });
     unexpected.push(pathname);
@@ -199,7 +213,93 @@ async function checkEnlargedNavigation(page, width) {
   assert.ok(await summary.evaluate(element => element === document.activeElement), "O foco deve voltar ao menu");
 }
 
-async function inspectApp(browser, origin, width, sample, files) {
+async function inspectCatalog(page) {
+  const real = page.getByRole("img", { name: "Foto de Remo de exemplo" });
+  const example = page.getByRole("img", { name: "Foto de Esteira ergométrica" });
+  for (const [image, src] of [[real, uploadedPhotoPath], [example, "/images/equipamento-esteira.webp"]]) {
+    await image.scrollIntoViewIfNeeded();
+    assert.equal(await image.getAttribute("src"), src);
+    await image.evaluate(element => element.decode());
+    assert.ok(await image.evaluate(element => element.naturalWidth > 0));
+  }
+  assert.equal(await page.getByText("Imagem ilustrativa", { exact: true }).count(), 1);
+  await page.getByRole("heading", { name: "Bicicleta de exemplo" }).scrollIntoViewIfNeeded();
+  await page.getByText("Foto indisponível", { exact: true }).waitFor();
+  await page.getByText("Foto não cadastrada", { exact: true }).waitFor();
+  const credits = page.getByRole("link", { name: "Créditos das fotos" });
+  const response = await page.request.get(await credits.evaluate(element => element.href));
+  assert.equal(response.status(), 200);
+  assert.match(await response.text(), /Wikimedia Commons|commons\.wikimedia\.org/);
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+async function checkIllustrationContrast(page, width) {
+  const selector = ".site-welcome h1, .site-welcome > p, .site-entry-links a:not(:first-child), .site-service-status p";
+  const text = page.locator(selector);
+  const labels = await text.evaluateAll(elements => elements.map(element => {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+    const areas = Array.from(range.getClientRects(), rect => ({
+      x: rect.x + scrollX, y: rect.y + scrollY, width: rect.width, height: rect.height,
+    }));
+    const { color } = getComputedStyle(element);
+    element.style.visibility = "hidden";
+    return { name: element.textContent.trim(), color, areas };
+  }));
+  try {
+    const screenshot = await page.screenshot({ fullPage: true });
+    return await page.evaluate(async ({ labels, screenshot, width }) => {
+      const png = await createImageBitmap(new Blob([new Uint8Array(screenshot)], { type: "image/png" }));
+      const canvas = document.createElement("canvas");
+      canvas.width = png.width;
+      canvas.height = png.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(png, 0, 0);
+      const brightness = (red, green, blue) => [red, green, blue]
+        .map(channel => channel / 255)
+        .map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4)
+        .reduce((total, channel, index) => total + channel * [.2126, .7152, .0722][index], 0);
+      let minimum = Infinity;
+      for (const label of labels) {
+        const channels = label.color.match(/\d+/g).slice(0, 3).map(Number);
+        const foreground = brightness(...channels);
+        for (const area of label.areas) {
+          const pixels = ctx.getImageData(Math.ceil(area.x), Math.ceil(area.y),
+            Math.max(1, Math.floor(area.width)), Math.max(1, Math.floor(area.height))).data;
+          for (let i = 0; i < pixels.length; i += 4) {
+            const background = brightness(pixels[i], pixels[i + 1], pixels[i + 2]);
+            const ratio = (Math.max(foreground, background) + .05) / (Math.min(foreground, background) + .05);
+            if (ratio < 4.5) throw new Error("Contraste de " + label.name + " a " + width + " px: " + ratio.toFixed(2));
+            minimum = Math.min(minimum, ratio);
+          }
+        }
+      }
+      return Number(minimum.toFixed(2));
+    }, { labels, screenshot: [...screenshot], width });
+  } finally {
+    await text.evaluateAll(elements => elements.forEach(element => element.style.removeProperty("visibility")));
+  }
+}
+
+async function inspectIllustration(page, width, name) {
+  const surface = page.locator(name === "inicio" ? ".site-welcome" : ".site-login .access-intro");
+  const expected = name === "inicio" && width >= 768 ? "/images/academia.webp" : "/images/academia-mobile.webp";
+  const actual = await surface.evaluate(element => {
+    const [, href] = getComputedStyle(element).backgroundImage.match(/url\("([^"]+)"\)/);
+    return new URL(href).pathname;
+  });
+  assert.equal(actual, expected);
+  assert.equal(await surface.evaluate(async (_, source) => {
+    const asset = new Image();
+    asset.src = source;
+    await asset.decode();
+    return asset.naturalWidth > 0;
+  }, actual), true);
+  assert.equal(await surface.getByRole("img").count(), 0);
+  if (name === "inicio") await page.getByText("Sistema disponível.").waitFor();
+}
+
+async function inspectApp(browser, origin, width, sample, files, artContrast) {
   const [name, url, roles, marker] = sample;
   await withPage(browser, origin, width, roles, async page => {
     await page.goto(origin + url);
@@ -215,8 +315,14 @@ async function inspectApp(browser, origin, width, sample, files) {
       }
     }
     const content = name === "entrada" ? page.getByLabel(marker, { exact: true }) : name === "onboarding"
-      ? page.getByText("Altura (cm)", { exact: true }) : page.getByText(marker).first();
+      ? page.getByText("Altura (cm)", { exact: true }) : name === "inicio"
+        ? page.getByRole("heading", { name: marker, exact: true }) : page.getByText(marker).first();
     await content.waitFor({ timeout: 8000 });
+    const catalog = name.startsWith("catalogo-");
+    const illustrated = name === "inicio" || name === "entrada";
+    if (catalog) await inspectCatalog(page);
+    if (illustrated) await inspectIllustration(page, width, name);
+    if (name === "inicio") artContrast[width] = await checkIllustrationContrast(page, width);
     await assertReflow(page, width, name);
     if (width === 390) await checkSkipLink(page);
     const action = actions[name] ? page.getByRole("button", { name: actions[name], exact: true }) : null;
@@ -248,12 +354,20 @@ async function inspectApp(browser, origin, width, sample, files) {
       }
       await assertReflow(page, width, "editor com dia e exercício");
     }
-    if ((width === 390 || width === 1440) && (cases.some(([key]) => key === name) || name === "editor" || name.startsWith("agenda-"))) {
+    if ((width === 390 || width === 1440) && (cases.some(([key]) => key === name) || name === "editor" || name.startsWith("agenda-") || catalog || illustrated)) {
       await capture(page, name + "-" + width + ".png", files);
     }
     if (width === 320 || width === 390) {
       await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
       await assertReflow(page, width, name + " com texto a 200%");
+      if (illustrated && width === 320) {
+        await page.route("**/images/academia*.webp", route => route.abort());
+        await page.reload();
+        await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
+        await content.waitFor();
+        await assertReflow(page, width, name + " sem arte e com texto a 200%");
+        await capture(page, name + "-sem-arte-320.png", files);
+      }
       if (name === "ficha") {
         await checkEnlargedNavigation(page, width);
         await capture(page, "ficha-" + width + "-ampliada.png", files);
@@ -350,9 +464,10 @@ async function main() {
     const browser = await chromium.launch({ channel: "msedge" });
     const files = [];
     let contrast;
+    const artContrast = {};
     try {
       for (const width of widths) {
-        for (const sample of samples) await inspectApp(browser, origin, width, sample, files);
+        for (const sample of samples) await inspectApp(browser, origin, width, sample, files, artContrast);
         contrast = (await inspectExamples(browser, origin, width, files)) ?? contrast;
       }
       const report = { navegador: "Microsoft Edge " + browser.version(), larguras_px: widths,
@@ -360,8 +475,9 @@ async function main() {
         interacoes: ["Validação e mensagens", "Abertura por teclado e toque", "Escape e devolução do foco",
           "Atalho para o conteúdo com foco visível em todas as rotas a 390 px",
           "Rolagem da tabela local por teclado a 320 px", "Texto a 200% em 320 e 390 px na SPA",
-          "Rótulos inteiros, Tab com foco visível e Escape no menu cliente a 200%"],
-        contraste: contrast, capturas: files };
+          "Rótulos inteiros, Tab com foco visível e Escape no menu cliente a 200%",
+          "Arte local responsiva e leitura sem arte", "Catálogo com foto cadastrada, ilustração, ausência e falha"],
+        contraste: contrast, contraste_minimo_sobre_arte: artContrast, capturas: files };
       await fs.writeFile(path.join(output, "resultado.json"), JSON.stringify(report, null, 2) + "\n");
       console.log(JSON.stringify(report, null, 2));
     } finally {

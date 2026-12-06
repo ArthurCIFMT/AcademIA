@@ -282,9 +282,11 @@ das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
 O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a validação nativa.
-O próximo cartão é [UX-10](docs/prompts/11-experiencia-interface/UX-10.md),
-seguido de [TRN-05](docs/prompts/04-treinos/TRN-05.md) para registrar sessões
-realizadas. INF-05–INF-07 empacotam, integram e validam Docker Compose.
+O [UX-10](docs/testes/ux10-fotografias.md) entregou a ilustração sem pessoas
+na página inicial e no login, além das fotos licenciadas de equipamentos de
+demonstração. O próximo cartão é [TRN-05](docs/prompts/04-treinos/TRN-05.md)
+para registrar sessões realizadas. INF-05–INF-07 empacotam, integram e
+validam Docker Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
@@ -1245,9 +1247,14 @@ titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
 com origem identificável. O [UX-10](docs/prompts/11-experiencia-interface/UX-10.md)
-planeja fundos fotográficos licenciados e imagens de exemplo para equipamentos
-do catálogo sintético, com indicação de imagem ilustrativa e prioridade à foto
-cadastrada. Preservar estatísticas, disponibilidade e progresso reais.
+usa uma arte de academia vazia na página inicial e no acesso. As fotos
+licenciadas do catálogo público e do cliente mostram equipamentos sem
+pessoas. Os exemplos em WebP têm rótulo **Imagem ilustrativa** e dependem
+do ID, nome e categoria originais do item sintético. A foto cadastrada tem
+prioridade. Sem correspondência, exibir **Foto não cadastrada**. Se a imagem
+selecionada falhar, exibir **Foto indisponível**. Os
+[créditos e licenças](docs/interface/creditos-de-imagens.md) acompanham a distribuição.
+Essas imagens não alteram a disponibilidade dos equipamentos.
 
 #### Direção visual e arquitetura de informação
 
@@ -1266,8 +1273,9 @@ avisos, catálogos, indicadores e telas de IA. O navegador usa
 | Campos e foco | Bordas decorativas `#304336`, bordas de controles `#738b78` e foco `#d3ff86` com contorno de 3 px e afastamento de 3 px. |
 | Estados | Sucesso usa verde-lima em `#253818`. Aviso e conflito usam `#ffd68a` em `#342815`. Erro e ação destrutiva usam `#ffb9b8` em `#371e22`. Estados incluem rótulos ou mensagens. |
 
-A entrada pública tem título amplo, um painel de fundo escuro com grafismo
-diagonal em CSS e **Entrar** como ação principal. A área logada usa separação
+A entrada pública tem título amplo, arte sem texto sobre fundo escuro e
+**Entrar** como ação principal. No celular, use o recorte compacto da mesma
+ilustração. Na tela de login, mantenha a arte fora do formulário. A área logada usa separação
 visual entre navegação e conteúdo, com espaçamento em múltiplos de 4 px,
 raios de 0,6–1 rem e largura de conteúdo de até 72 rem.
 Os [tokens CSS](frontend/src/styles/tokens.css) centralizam a paleta, sem
@@ -1357,6 +1365,45 @@ testes e revisão visual. A validação final do projeto considera esse acabamen
 [protótipos e a linha de base de UX-01](docs/testes/ux01-referencia-visual.md).
 Atualizações entram nesta fonte, nos cartões afetados e no SPEC gerado,
 preservando RF/RN/MRF e o MER.
+### 3. Origens, licenças e reprodução dos ativos visuais
+
+Fonte versionada: [docs/interface/creditos-de-imagens.md](docs/interface/creditos-de-imagens.md).
+
+Fotografias ilustrativas servidas pelo próprio AcademIA. Os arquivos WebP foram
+redimensionados e convertidos. As licenças abaixo também se aplicam às
+cópias das imagens incluídas no projeto, inclusive as adaptações com CC BY-SA.
+Cada link vai à ficha original do arquivo no Wikimedia Commons.
+
+| Arquivo | Uso | Autor e origem | Licença | Bytes |
+|---|---|---|---|---:|
+| `equipamento-esteira.webp` | Esteira ergométrica | [Wikideas1](https://commons.wikimedia.org/wiki/File:Treadmills.webp) | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) | 49310 |
+| `equipamento-bicicleta.webp` | Bicicleta ergométrica | [KeepActive Australia from Melbourne, VIC, Australia](https://commons.wikimedia.org/wiki/File:Stationary_bikes_at_a_gym.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 44994 |
+| `equipamento-eliptico.webp` | Elíptico | [No machine-readable author provided. Cpetro45 assumed (based on copyright claims).](https://commons.wikimedia.org/wiki/File:Elliptical_machine.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | 17122 |
+| `equipamento-remo.webp` | Remo ergométrico | [Autor indicado na ficha original](https://commons.wikimedia.org/wiki/File:Concept_2_Indoor_Rowers.JPG) | [Public domain](https://commons.wikimedia.org/wiki/File:Concept_2_Indoor_Rowers.JPG) | 18792 |
+| `equipamento-barra.webp` | Barra olímpica | [Tomáš Pilík](https://commons.wikimedia.org/wiki/File:Olympic_barbell.jpg) | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | 17724 |
+| `equipamento-anilhas.webp` | Conjunto de anilhas | [Santeri Viinamäki](https://commons.wikimedia.org/wiki/File:Weight_plates_in_gym_20180112.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 90846 |
+| `equipamento-colchonete.webp` | Colchonete | [Femivaco](https://commons.wikimedia.org/wiki/File:Yoga_mat_and_water_bottle_in_a_living_room.jpg) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) | 28086 |
+| `equipamento-elastico.webp` | Faixas elásticas | [Tiia Monto](https://commons.wikimedia.org/wiki/File:Strength_band.png) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 10752 |
+| `equipamento-halteres.webp` | Conjunto de halteres | [Shixart1985](https://commons.wikimedia.org/wiki/File:A_close-up_view_of_a_set_of_heavy_dumbbells.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | 20694 |
+| `equipamento-leg-press.webp` | Leg press 45 graus | [Paulmcdonald](https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | 48076 |
+
+As fotos ilustrativas têm vínculo com os IDs dos equipamentos do seed acadêmico
+e aparecem quando nome e categoria
+correspondem e não há foto cadastrada.
+
+As fotos de remo e leg press receberam recorte para mostrar só o equipamento.
+A arte de fundo, sem pessoas, marcas ou texto, foi criada para o projeto com
+a ferramenta integrada ImageGen. A mesma ilustração tem dois recortes WebP.
+
+- academia.webp (45686 bytes)
+- academia-mobile.webp (32904 bytes)
+
+Instrução de geração: ilustrar uma academia vazia em carvão e verde-lima,
+usando rack de agachamento, barra, anilhas e banco à direita, com espaço
+escuro à esquerda para o texto da interface. Excluir pessoas, reflexos com
+pessoas, silhuetas, logotipos e texto da imagem.
+
+Tamanho total das imagens: 424986 bytes.
 
 ## 15. Macrorequisitos de IA e RAG completos
 
@@ -18741,9 +18788,11 @@ cartões incorporados. Não tratar CSS/acabamento como consequência automática
 outros prompts. A especificação de experiência traz RNF-19/RNF-20, jornadas,
 limites e critérios mensuráveis; UX-01 materializa a referência visual antes da
 migração das telas. No repositório atual, UX-09 já concluiu a trilha e o
-manifesto indica os próximos cartões elegíveis. UX-10 acrescenta fotos
-licenciadas e exemplos para o catálogo sintético, preservando a navegação e
-as imagens reais cadastradas.
+manifesto indica os próximos cartões elegíveis. Para reproduzir UX-10, use a
+[arte de fundo e as fotos licenciadas](docs/interface/creditos-de-imagens.md) incluídas
+com o frontend. As ilustrações de fundo não trazem pessoas nem texto. As fotos
+do catálogo mostram equipamentos e só servem como exemplo para itens
+sintéticos reconhecidos. Priorize sempre a foto cadastrada.
 
 Cada entrega mantém componentes comuns, contratos, autorizações e estados reais.
 UX-09 comprova as telas existentes em navegador; telas de módulos posteriores
@@ -18969,8 +19018,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
-| [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | Fundos fotográficos e equipamentos de demonstração | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | PRONTO |
-| [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | BLOQUEADO |
+| [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | [Arte de fundo e fotos de equipamentos](docs/testes/ux10-fotografias.md) | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | CONCLUIDO |
+| [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | PRONTO |
 | [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | BLOQUEADO |
 | [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | BLOQUEADO |
 | [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | BLOQUEADO |
@@ -19789,8 +19838,9 @@ Fonte versionada: [docs/prompts/11-experiencia-interface/UX-10.md](docs/prompts/
 
 #### Tarefa e referências
 
-Refinar a apresentação pública e a consulta aos equipamentos com fotografias
-reais licenciadas. Leia [AGENTS.md](AGENTS.md), [SPEC](SPEC.md),
+Refinar a apresentação pública com arte original e a consulta aos equipamentos
+com fotografias licenciadas dos itens de demonstração. Leia
+[AGENTS.md](AGENTS.md), [SPEC](SPEC.md),
 [o contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
 a [especificação visual](docs/requisitos/experiencia-e-interface.md),
 [EQP-01](docs/prompts/07-complementares/EQP-01.md) e o
@@ -19806,9 +19856,9 @@ Use a [matriz visual](docs/testes/reformulacao-visual.md) e o
 - Preservar contratos REST, rotas, permissões, formulários, comportamento de
   upload, dados, disponibilidade operacional e regras de IA. O refinamento
   preserva o tema escuro com verde-lima e a navegação responsiva já validada.
-- Fotos de academia entram em superfícies delimitadas, como a apresentação
-  pública e a tela de acesso, com tratamento que mantenha texto e foco legíveis.
-  Evite imagens atrás de campos, tabelas ou dados de saúde.
+- Usar arte decorativa sem pessoas, marcas ou texto na apresentação pública
+  e na tela de acesso. Manter títulos, ações e avisos necessários, com contraste
+  e foco legíveis. Evitar imagens atrás de campos, tabelas ou dados de saúde.
 - Escolher imagens em fontes oficiais. Consultar a
   [licença do Pexels](https://www.pexels.com/license/) e, para outras fontes, a
   licença do arquivo específico, como orienta o
@@ -19816,23 +19866,23 @@ Use a [matriz visual](docs/testes/reformulacao-visual.md) e o
   Usar somente fotos com termos compatíveis com o site e a distribuição do
   ativo no GitHub e na imagem Docker. Créditos, autor, URL de origem, licença
   e adaptações ficam documentados em `docs/interface/creditos-de-imagens.md`.
-  Usar preferencialmente fotos sem pessoas identificáveis, logotipos ou marcas
-  que simulem a academia real. A fotografia é ilustrativa.
+  Incluir somente fotos ilustrativas dos equipamentos, sem pessoas na imagem
+  ou em reflexos. Preservar as fotos próprias autorizadas nos fluxos de cadastro.
 - Salvar e otimizar as imagens localmente. Sem hotlink, rastreamento de terceiros,
   credenciais ou fotos de clientes/biometria em ativos públicos.
 
 #### Entregáveis e critérios de aceite
 
-1. Fundos originais para o projeto a partir de fotografias licenciadas, em
-   tamanhos adequados ao celular e ao desktop. A página continua legível sem
-   imagem, com carregamento lento e a 200% de tamanho de texto.
+1. Fundos ilustrados originais, sem pessoas e sem texto embutido, em tamanhos
+   adequados ao celular e ao desktop. A página continua legível sem imagem,
+   com carregamento lento e a 200% de tamanho de texto.
 2. A imagem cadastrada do equipamento tem prioridade. Para itens do catálogo
    sintético com correspondência verificada (identidade estável do seed e
    equipamento ainda compatível), mostrar foto de exemplo com rótulo
    **Imagem ilustrativa**. Para os demais registros sem imagem, preservar o
    estado vazio. Imagem cadastrada que falhar mantém aviso de indisponibilidade.
    A presença de uma imagem no frontend não altera cadastro ou disponibilidade.
-3. Fotografias decorativas ficam fora da leitura de acessibilidade. Fotos de
+3. Ilustrações decorativas ficam fora da leitura de acessibilidade. Fotos de
    equipamento têm texto alternativo útil, proporção reservada e carregamento
    tardio quando fora da tela. Relate tamanho dos ativos e contraste medido.
 4. À largura de 320 e 390 px, menu permanece legível a 200%, foco visível e
@@ -20676,9 +20726,10 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 #### Estágio atual
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
-concluído. VAL-02 aprovou a instalação nativa. A próxima sequência é
-UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
-do manifesto para escolher o próximo cartão elegível.
+concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
+sem pessoas e as fotos dos equipamentos de demonstração. A próxima sequência
+é TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os
+estados do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos
@@ -23960,7 +24011,42 @@ UX-09 concluído com falha obrigatória ou somente com mockups/testes unitários
 Relatórios AI-06/TST-01 históricos conservam seus hashes; não são alterados para
 parecer que exercitaram uma interface nova. Falhas de API ou requisito novo
 descobertos são registrados para uma entrega funcional própria.
-### 23. Correção do histórico e regressão completa de unitários/integração do MVP
+### 23. Validação de ilustração, catálogo e upload de equipamento
+
+Fonte versionada: [docs/testes/ux10-fotografias.md](docs/testes/ux10-fotografias.md).
+
+Verificação em 06/12/2026 no Microsoft Edge 158.0.4370.61, com dados e contas sintéticos.
+Os ativos são dois recortes da mesma ilustração original de academia vazia
+e dez fotos licenciadas que mostram apenas equipamentos. Em seis dos
+dezesseis itens do seed permanece o estado de foto ausente até cadastro.
+O conjunto ocupa 424.986 bytes, antes da contagem dos créditos. Confira
+[origens, licenças, adaptações e instrução de geração](docs/interface/creditos-de-imagens.md).
+
+| Verificação | Resultado |
+|---|---|
+| Matriz visual | 19 rotas em 320, 390, 768 e 1440 px. Revisados teclado, toque, reflow e texto a 200% em 320 e 390 px. Entrada e login permanecem utilizáveis com a arte indisponível. |
+| Contraste | Relação mínima medida nos textos sobre o fundo da entrada, com limiar de 4,5:1. 320 px (9,14:1) · 390 px (9,47:1) · 768 px (4,76:1) · 1440 px (9,69:1). No mostruário, textos, controles e foco cumpriram seus limiares. |
+| Catálogo | Foto cadastrada carregada da API, foto de exemplo com rótulo, foto ausente e aviso de indisponibilidade exercitados também na área do cliente. Fixtures HTTP na matriz visual. |
+| Envio e persistência | E2E-01 abriu o seletor da tela, cancelou, selecionou PNG sintético com revalidação de sessão pendente, confirmou a rota e salvou. Após recarregar, conferiu a imagem persistida no inventário e no catálogo. JPG inválido retornou 422 e preservou os bytes da foto anterior. |
+| Regressão integrada | Oito jornadas E2E passaram com PostgreSQL, API e Mailpit reais, IA controlada e rollback do banco de teste confirmado. A verificação do cabeçalho em E2E-04 voltou ao topo antes de medir a visibilidade após a seleção de um dia. |
+| Regressão do frontend | 173 testes em 33 arquivos passaram. Lint, tipos e build passaram. O Vite avisou que o pacote JavaScript principal tem 506,42 kB antes da compressão. |
+| Iniciador local | O frontend continua usando os mesmos serviços, portas, caminhos de execução e healthchecks. Nenhum ajuste necessário. |
+
+Capturas do build com fixtures:
+[entrada em 390 px](docs/interface/evidencias-ux10/inicio-390.png),
+[login em 1440 px](docs/interface/evidencias-ux10/entrada-1440.png) e
+[catálogo em 390 px](docs/interface/evidencias-ux10/catalogo-publico-390.png).
+
+Para reproduzir a matriz, execute a partir da raiz:
+
+    node docs/interface/verificar-ux02.cjs <build> <capturas>
+
+Em frontend/, use os comandos de teste, lint, tipos e build do
+[guia de testes](docs/testes/comandos.md). No ensaio local, foram chamados os binários
+das dependências instaladas pelo Node 24. Para repetir o envio integrado,
+use a [suíte E2E](docs/testes/aceitacao-mvp.md), com banco de teste vazio e uma pasta
+isolada para os arquivos indicada por ACADEMIA_EQUIPMENT_IMAGES_DIR.
+### 24. Correção do histórico e regressão completa de unitários/integração do MVP
 
 Fonte versionada: [docs/testes/historico-chat-mvp-20261119.md](docs/testes/historico-chat-mvp-20261119.md).
 
@@ -24064,7 +24150,7 @@ entidades conceituais, 43 tabelas planejadas e 32 implementadas. O schema é
 justificável pelo escopo; propostas de reduzir duplicação de triagem/consumo,
 FK redundante e tabela conversa não foram aplicadas. A imagem original,
 DBML/JSON lógico e migrations permanecem intactos.
-### 24. Backup, migração com dados legados e regressão da normalização 0016
+### 25. Backup, migração com dados legados e regressão da normalização 0016
 
 Fonte versionada: [docs/testes/otimizacao-modelagem-20261119.md](docs/testes/otimizacao-modelagem-20261119.md).
 
@@ -24205,7 +24291,7 @@ Na raiz verificar documentação/SPEC com os comandos de AGENTS.md.
 [Recibo estruturado](docs/testes/otimizacao-modelagem-20261119.json): contagens, hashes dos
 relatórios/fontes, limites e backup sem conteúdo privado. Artefatos brutos,
 dumps, pesos, chaves, logs e scripts temporários continuam fora do Git.
-### 25. Verificação do iniciador Windows e seus limites
+### 26. Verificação do iniciador Windows e seus limites
 
 Fonte versionada: [docs/testes/iniciador-local-20261120.md](docs/testes/iniciador-local-20261120.md).
 
@@ -25454,7 +25540,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `e562361d3f54d1cd6cffb4d1962bc8150b4a16744a7fca947a8c2dc3009fda8d` |
+| `AGENTS.md` | `6d167d847fc0aa3df5a9df7ac562b17b105d9e94ef742e71b4c6d5b5b4321ec8` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `62e681eb228d6475853672a46f4b101b5703fff47eb29c3937ebb85adf00082b` |
@@ -25520,14 +25606,15 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
-| `docs/especificacao/compilacao-spec.json` | `c5f0fd81374c70ef5123be02936174cb3c3348d573c7aedc09f082d132be7a71` |
-| `docs/especificacao/roteiro-reconstrucao.md` | `ef29303c139a827d043a2fd4e3b5efc22cae5323c729e7ff6e565e2871d13da7` |
-| `docs/especificacao/visao-geral.md` | `508f84703bfea91b3651319cd614a3bf19860408cd992c85eb70af40456fd25a` |
+| `docs/especificacao/compilacao-spec.json` | `ce63ed602b0bbcc3773e655f3afddbfca92ebf733c59bd9bc3fd28bbc41faf21` |
+| `docs/especificacao/roteiro-reconstrucao.md` | `60f75c0045909a6285b97bf34ffefaab1c7e7b671f65944efff58eca83911ac6` |
+| `docs/especificacao/visao-geral.md` | `09fdcafadf737300d39dddaafa983cf25dd5947be8062506a5f2a49084043bbf` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `c43f0ae0635245b2a640588a4578c632cefcc6e72ade9b650a4cd13cddb17e7b` |
 | `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
+| `docs/interface/creditos-de-imagens.md` | `6fa47a4ef5070e5ccace08b58426aa78907de28f97a9617bf69c6d9cf1c0281a` |
 | `docs/prompts/04-treinos/TRN-05.md` | `eccb8a890b84b4fbd9afd3af1a796a3b2d2adc298c033deba487b4b2a088f2fd` |
 | `docs/prompts/09-infraestrutura/INF-05.md` | `950a568587a37810adc82821dc4bde1e344fdaad661a061dab9cfc64795cc523` |
 | `docs/prompts/09-infraestrutura/INF-06.md` | `b08ca1252518fa5666e62d89f787503b5f83467314b3ce6b1e94519562a0b6ff` |
@@ -25541,11 +25628,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/11-experiencia-interface/UX-10.md` | `c6ce62719b1347ab69cf3f96dd77145863a1c31685508cde0cf07e813d436b71` |
-| `docs/prompts/README.md` | `9c3e74b05285d035cb8b21f7acbc36d605f282488c659b3610ab1754e38ce5f1` |
+| `docs/prompts/11-experiencia-interface/UX-10.md` | `32000064f9a46a39a91663aded908933f1f81ec892a490f6c12297403bc4ff54` |
+| `docs/prompts/README.md` | `28eeb2f59fb8c70d994d5c5f08787061a15533fcb5b3d30cb807a38d364132d7` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
-| `docs/requisitos/experiencia-e-interface.md` | `8e68682206283d9a6c41cebfeeda5a7a1182b5b7d3467a18950820247fb45237` |
+| `docs/requisitos/experiencia-e-interface.md` | `d9c44e41deb1e3f3662824f3c196436c7afee6755eff3300babddd1437802841` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `0f5e1901e4c614bbcb0b464c44e4fc7b9944f96871dd8c55415722fe6724d9dd` |
 | `docs/requisitos/onboarding-e-triagem.md` | `702a7eb51155709cc854981f1ab6a3fdb08969a78f0abe3b6162cdf65510449f` |
 | `docs/requisitos/regras-de-negocio.md` | `b008948dc34e8aba3532119dcbc45b279444698c595ca953e6e6e65195f03ec3` |
@@ -25596,6 +25683,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/testes/tst01-consolidacao.json` | `4b46e18b37e3e229b552d0d5a2620cc4261941aec16c1a96593daf9a03aabe7a` |
 | `docs/testes/tst01-criticos.json` | `13d13d0252f3b8139e51be4229bcbd4e661a0ad1981f1410990a1255bafbd70d` |
 | `docs/testes/tst01-resultado.json` | `19a54af3f8b87b4635bd7833c34c72825258b0ebfa314231d129d5ec56f7e0cd` |
+| `docs/testes/ux10-fotografias.md` | `2143329b1e6a24bc8ee66ed4f80f014a09044f4ef6cd96f31e08d8c330b0959b` |
 | `frontend/.env.example` | `1695913ea062a97cbf0f01d4cb67b74b7ca4cc5c2b59f5388d9ba10af5085f91` |
 | `frontend/README.md` | `8087005537ccbba2929d2fb1c38341efd58fa7619ca2e04a6167f02e6e203f4c` |
 | `frontend/package.json` | `fb1b0c8f5bb6eddcda683e7b2186c496ee15e2481a49e9a4e173dc77b69b2537` |

@@ -34,8 +34,7 @@ export function ServiceStatus() {
   }, [attempt]);
 
   return (
-    <section className="status" aria-labelledby="status-title">
-      <h2 id="status-title">Conexão com o sistema</h2>
+    <section className="site-service-status" aria-label="Conexão com o sistema">
       {status === "loading" && <p role="status">Verificando conexão…</p>}
       {status === "online" && <p role="status">Sistema disponível.</p>}
       {status === "error" && (

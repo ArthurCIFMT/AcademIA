@@ -359,7 +359,7 @@ A validação final da instalação local requer PG-01 e PG-03. A IA não deve b
 e treino manual; matrícula pelo atendente e acesso acadêmico não dependem do
 financeiro, inclusive de confirmação manual de pagamento.
 A entrega final segue UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
-UX-10 refina a interface com fotografias licenciadas e exemplos de equipamentos.
+UX-10 usa arte de fundo sem pessoas e fotos licenciadas dos equipamentos de exemplo.
 TRN-05 registra o realizado por sessão para cliente e instrutor designado,
 separado de prescrição, parecer e histórico de versões.
 Os três cartões INF empacotam, integram e validam o modo Compose local sem

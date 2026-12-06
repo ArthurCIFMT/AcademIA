@@ -22,9 +22,14 @@ titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
 com origem identificável. O [UX-10](../prompts/11-experiencia-interface/UX-10.md)
-planeja fundos fotográficos licenciados e imagens de exemplo para equipamentos
-do catálogo sintético, com indicação de imagem ilustrativa e prioridade à foto
-cadastrada. Preservar estatísticas, disponibilidade e progresso reais.
+usa uma arte de academia vazia na página inicial e no acesso. As fotos
+licenciadas do catálogo público e do cliente mostram equipamentos sem
+pessoas. Os exemplos em WebP têm rótulo **Imagem ilustrativa** e dependem
+do ID, nome e categoria originais do item sintético. A foto cadastrada tem
+prioridade. Sem correspondência, exibir **Foto não cadastrada**. Se a imagem
+selecionada falhar, exibir **Foto indisponível**. Os
+[créditos e licenças](../interface/creditos-de-imagens.md) acompanham a distribuição.
+Essas imagens não alteram a disponibilidade dos equipamentos.
 
 ## Direção visual e arquitetura de informação
 
@@ -43,8 +48,9 @@ avisos, catálogos, indicadores e telas de IA. O navegador usa
 | Campos e foco | Bordas decorativas `#304336`, bordas de controles `#738b78` e foco `#d3ff86` com contorno de 3 px e afastamento de 3 px. |
 | Estados | Sucesso usa verde-lima em `#253818`. Aviso e conflito usam `#ffd68a` em `#342815`. Erro e ação destrutiva usam `#ffb9b8` em `#371e22`. Estados incluem rótulos ou mensagens. |
 
-A entrada pública tem título amplo, um painel de fundo escuro com grafismo
-diagonal em CSS e **Entrar** como ação principal. A área logada usa separação
+A entrada pública tem título amplo, arte sem texto sobre fundo escuro e
+**Entrar** como ação principal. No celular, use o recorte compacto da mesma
+ilustração. Na tela de login, mantenha a arte fora do formulário. A área logada usa separação
 visual entre navegação e conteúdo, com espaçamento em múltiplos de 4 px,
 raios de 0,6–1 rem e largura de conteúdo de até 72 rem.
 Os [tokens CSS](../../frontend/src/styles/tokens.css) centralizam a paleta, sem

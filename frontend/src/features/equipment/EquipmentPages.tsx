@@ -6,6 +6,7 @@ import { Button, StatusMessage } from "../../ui/primitives";
 import { DirectoryPager, DirectoryTag, useDirectoryFocus } from "../clients/directory-ui";
 import { equipmentCatalog, equipmentInventory, saveEquipment, type Equipment,
   type EquipmentFields, type InventoryItem, type Page } from "./api";
+import { equipmentExamples } from "./equipmentExamples";
 import "./equipment.css";
 
 function useEquipmentPage<T>(load: (page: number, signal: AbortSignal) => Promise<Page<T>>) {
@@ -30,12 +31,24 @@ function useEquipmentPage<T>(load: (page: number, signal: AbortSignal) => Promis
   return { page, error, reload };
 }
 
-function EquipmentPhoto({ item }: { item: Equipment }) {
+function EquipmentPhoto({ item, showExample = false }: { item: Equipment; showExample?: boolean }) {
   const [failed, setFailed] = useState<string | null>(null);
-  const source = item.imagem_url;
-  return source && source !== failed
-    ? <img className="equipment-photo" src={source} alt={"Foto de " + item.nome} loading="lazy" onError={() => setFailed(source)} />
-    : <p className="equipment-photo-fallback">{source ? "Foto indisponível" : "Foto não cadastrada"}</p>;
+  const example = showExample ? equipmentExamples[item.id] : undefined;
+  const exampleSource = example?.nome === item.nome && example.categoria === item.categoria
+    ? example.src : undefined;
+  const source = item.imagem_url ?? exampleSource;
+  if (!source || source === failed) {
+    return <p className="equipment-photo-fallback">{source ? "Foto indisponível" : "Foto não cadastrada"}</p>;
+  }
+
+  const image = <img className="equipment-photo" src={source} alt={"Foto de " + item.nome}
+    loading="lazy" decoding="async" onError={() => setFailed(source)} />;
+  return item.imagem_url ? image : (
+    <figure className="equipment-example">
+      {image}
+      <figcaption>Imagem ilustrativa</figcaption>
+    </figure>
+  );
 }
 
 export function EquipmentCatalogPage({ inClientArea = false }: { inClientArea?: boolean }) {
@@ -50,7 +63,7 @@ export function EquipmentCatalogPage({ inClientArea = false }: { inClientArea?: 
             <ul className="directory-cards" aria-label="Equipamentos disponíveis">
               {page.itens.map((item) => (
                 <li key={item.id} className="directory-card">
-                  <EquipmentPhoto item={item} />
+                  <EquipmentPhoto item={item} showExample />
                   <h3>{item.nome}</h3>
                   {item.categoria && <p>{item.categoria}</p>}
                   {item.descricao && <p>{item.descricao}</p>}
@@ -66,6 +79,7 @@ export function EquipmentCatalogPage({ inClientArea = false }: { inClientArea?: 
           <Button variant="secondary" onClick={() => reload()}>Tentar novamente</Button>
         </>
       ) : <StatusMessage state="loading" title="Carregando equipamentos…" />}
+      <a className="site-image-credits" href="/images/creditos.txt">Créditos das fotos</a>
     </section>
   );
 }

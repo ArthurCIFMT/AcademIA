@@ -57,6 +57,29 @@ test("foto ausente ou indisponível mantém o nome e a descrição do equipament
   expect(screen.queryByRole("img", { name: "Foto de Remo" })).toBeNull();
 });
 
+const demoId = "c53f067e-e818-50b2-bbcd-779e99453bed";
+const demoItem = { ...item, id: demoId, nome: "Esteira ergométrica",
+  categoria: "Cardiorrespiratório", imagem_url: null };
+
+test("a foto ilustrativa exige identidade e descrição compatíveis com o seed", async () => {
+  mount("/equipamentos", page(demoItem, { ...demoItem, id: "novo" },
+    { ...demoItem, id: "5780fa6a-3c37-5aba-b7d9-7fe47f352c1c", nome: "Bicicleta ergométrica", categoria: "Outro" }));
+  const image = await screen.findByRole("img", { name: "Foto de Esteira ergométrica" });
+  expect(image.getAttribute("src")).toBe("/images/equipamento-esteira.webp");
+  expect(screen.getAllByText("Imagem ilustrativa")).toHaveLength(1);
+  expect(screen.getAllByText("Foto não cadastrada")).toHaveLength(2);
+});
+
+test("a foto cadastrada do equipamento de demonstração tem prioridade e falha de forma explícita", async () => {
+  const uploaded = "/api/v1/equipamentos/" + demoId + "/imagem";
+  mount("/equipamentos", page({ ...demoItem, imagem_url: uploaded }));
+  const image = await screen.findByRole("img", { name: "Foto de Esteira ergométrica" });
+  expect(image.getAttribute("src")).toBe(uploaded);
+  fireEvent.error(image);
+  expect(screen.getByText("Foto indisponível")).toBeTruthy();
+  expect(screen.queryByText("Imagem ilustrativa")).toBeNull();
+});
+
 test("o administrador cadastra com imagem e pode inativar o mesmo equipamento", async () => {
   const saved = { ...item, imagem_url: inventory + "/" + id + "/imagem" };
   const inactive = { ...saved, ativo: false, revisao: 2 };

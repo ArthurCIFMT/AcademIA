@@ -32,6 +32,10 @@
         {
           "arquivo": "docs/requisitos/experiencia-e-interface.md",
           "titulo": "Experiência, navegação e critérios de apresentação"
+        },
+        {
+          "arquivo": "docs/interface/creditos-de-imagens.md",
+          "titulo": "Origens, licenças e reprodução dos ativos visuais"
         }
       ]
     },
@@ -793,6 +797,10 @@
         {
           "arquivo": "docs/testes/reformulacao-visual.md",
           "titulo": "Plano de validação visual e usabilidade"
+        },
+        {
+          "arquivo": "docs/testes/ux10-fotografias.md",
+          "titulo": "Validação de ilustração, catálogo e upload de equipamento"
         },
         {
           "arquivo": "docs/testes/historico-chat-mvp-20261119.md",

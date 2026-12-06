@@ -141,16 +141,39 @@
 
 .site-welcome {
   box-sizing: border-box;
-  max-width: 62rem;
+  display: grid;
+  align-content: end;
+  min-block-size: clamp(25rem, 54vw, 38rem);
   padding: clamp(1.25rem, 5vw, 4rem);
   border: 1px solid var(--ac-border);
   border-radius: var(--ac-radius-panel);
-  background: radial-gradient(ellipse at 94% 0%,
-      color-mix(in srgb, var(--ac-brand) 17%, transparent), transparent 61%),
-    repeating-linear-gradient(130deg, transparent 0 2.75rem,
-      color-mix(in srgb, var(--ac-brand) 5%, transparent) 2.75rem calc(2.75rem + 1px)),
+  background: linear-gradient(90deg, #0b100d 5%, #0b100dee 49%, #0b100d08 100%),
+    url("/images/academia.webp") right center / cover no-repeat,
     var(--ac-surface);
   box-shadow: var(--ac-shadow);
+}
+
+.site-login {
+  max-inline-size: 62rem;
+  margin-inline: auto;
+}
+
+.site-image-credits {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--ac-touch-target);
+  color: var(--ac-muted);
+  font-size: .875rem;
+}
+
+@media (max-width: 47rem) {
+  .site-welcome {
+    min-block-size: clamp(25rem, 100vw, 34rem);
+    padding-block-start: clamp(9rem, 40vw, 13rem);
+    background-image: linear-gradient(0deg, #0b100d 12%, #0b100df5 65%, #0b100d0a 95%),
+      url("/images/academia-mobile.webp");
+  }
 }
 
 .site-welcome h1 {
@@ -164,6 +187,20 @@
   max-width: 42ch;
   color: var(--ac-muted);
   font-size: clamp(1rem, .9rem + .45vw, 1.25rem);
+}
+
+.site-service-status {
+  margin-block-start: var(--ac-space-4);
+  color: var(--ac-muted);
+}
+
+.site-service-status p {
+  margin: 0;
+}
+
+.site-service-status button {
+  min-block-size: var(--ac-touch-target);
+  margin-block-start: var(--ac-space-2);
 }
 
 .site-entry-links {

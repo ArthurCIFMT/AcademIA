@@ -1,0 +1,53 @@
+Créditos das fotos do AcademIA
+
+Adaptações: redimensionamento e conversão para WebP. As fotos do remo e do leg press também foram recortadas.
+
+equipamento-esteira.webp (Esteira ergométrica)
+Wikideas1
+Origem: https://commons.wikimedia.org/wiki/File:Treadmills.webp
+Licença: CC0 — http://creativecommons.org/publicdomain/zero/1.0/deed.en
+
+equipamento-bicicleta.webp (Bicicleta ergométrica)
+KeepActive Australia from Melbourne, VIC, Australia
+Origem: https://commons.wikimedia.org/wiki/File:Stationary_bikes_at_a_gym.jpg
+Licença: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+
+equipamento-eliptico.webp (Elíptico)
+No machine-readable author provided. Cpetro45 assumed (based on copyright claims).
+Origem: https://commons.wikimedia.org/wiki/File:Elliptical_machine.jpg
+Licença: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+
+equipamento-remo.webp (Remo ergométrico)
+Autor indicado na ficha original
+Origem: https://commons.wikimedia.org/wiki/File:Concept_2_Indoor_Rowers.JPG
+Licença: Public domain — https://commons.wikimedia.org/wiki/File:Concept_2_Indoor_Rowers.JPG
+
+equipamento-barra.webp (Barra olímpica)
+Tomáš Pilík
+Origem: https://commons.wikimedia.org/wiki/File:Olympic_barbell.jpg
+Licença: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0
+
+equipamento-anilhas.webp (Conjunto de anilhas)
+Santeri Viinamäki
+Origem: https://commons.wikimedia.org/wiki/File:Weight_plates_in_gym_20180112.jpg
+Licença: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+
+equipamento-colchonete.webp (Colchonete)
+Femivaco
+Origem: https://commons.wikimedia.org/wiki/File:Yoga_mat_and_water_bottle_in_a_living_room.jpg
+Licença: CC BY 4.0 — https://creativecommons.org/licenses/by/4.0
+
+equipamento-elastico.webp (Faixas elásticas)
+Tiia Monto
+Origem: https://commons.wikimedia.org/wiki/File:Strength_band.png
+Licença: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0
+
+equipamento-halteres.webp (Conjunto de halteres)
+Shixart1985
+Origem: https://commons.wikimedia.org/wiki/File:A_close-up_view_of_a_set_of_heavy_dumbbells.jpg
+Licença: CC BY 2.0 — https://creativecommons.org/licenses/by/2.0
+
+equipamento-leg-press.webp (Leg press 45 graus)
+Paulmcdonald
+Origem: https://commons.wikimedia.org/wiki/File:Leg_Press_Machine.jpg
+Licença: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0

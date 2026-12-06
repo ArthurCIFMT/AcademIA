@@ -264,9 +264,11 @@ das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](../../docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
 O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a validação nativa.
-O próximo cartão é [UX-10](../prompts/11-experiencia-interface/UX-10.md),
-seguido de [TRN-05](../prompts/04-treinos/TRN-05.md) para registrar sessões
-realizadas. INF-05–INF-07 empacotam, integram e validam Docker Compose.
+O [UX-10](../testes/ux10-fotografias.md) entregou a ilustração sem pessoas
+na página inicial e no login, além das fotos licenciadas de equipamentos de
+demonstração. O próximo cartão é [TRN-05](../prompts/04-treinos/TRN-05.md)
+para registrar sessões realizadas. INF-05–INF-07 empacotam, integram e
+validam Docker Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é

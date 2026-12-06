@@ -23,6 +23,13 @@
     linear-gradient(140deg, var(--ac-surface-raised), var(--ac-chrome));
 }
 
+.site-login .access-intro {
+  background: linear-gradient(0deg, #0b100db8, transparent 72%),
+    url("/images/academia-mobile.webp") right center / cover no-repeat,
+    var(--ac-surface);
+  min-block-size: clamp(8rem, 32vw, 24rem);
+}
+
 .access-intro p, .access-card h1, .access-card > p {
   margin: 0;
 }

@@ -108,8 +108,67 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
   await page.goto("/area/administracao/equipamentos");
   await page.getByRole("button", { name: "Cadastrar equipamento", exact: true }).click();
   await page.getByLabel("Nome", { exact: true }).fill("Halteres Jornada");
+  const picker = page.getByLabel("Foto (JPG ou PNG)", { exact: true });
+  const openPhotoPicker = async () => {
+    const chosen = page.waitForEvent("filechooser");
+    await picker.click();
+    return chosen;
+  };
+  const cancelled = await openPhotoPicker();
+  await cancelled.setFiles([]);
+  await expect(picker).toHaveValue("");
+  await expect(page.getByRole("heading", { name: "Novo equipamento" })).toBeVisible();
+
+  const photo = await page.evaluate(() => {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 96;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "#467354";
+    context.fillRect(0, 0, 96, 96);
+    return canvas.toDataURL("image/png").split(",")[1];
+  });
+  const chooser = await openPhotoPicker();
+  let release = () => {};
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/v1/auth/session", async route => {
+    await held;
+    await route.continue();
+  }, { times: 1 });
+  const focusRequest = page.waitForRequest(request => request.url().endsWith("/auth/session"));
+  const focusFinished = page.waitForResponse(response => response.url().endsWith("/auth/session"));
+  try {
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await focusRequest;
+    await chooser.setFiles({ name: "equipamento-sintetico.png", mimeType: "image/png", buffer: Buffer.from(photo, "base64") });
+    await expect(picker).toHaveValue(/equipamento-sintetico\.png$/);
+  } finally {
+    release();
+  }
+  expect((await focusFinished).status()).toBe(200);
+  await expect(picker).toHaveValue(/equipamento-sintetico\.png$/);
+  await expect(page).toHaveURL(/\/area\/administracao\/equipamentos$/);
   await page.getByRole("button", { name: "Salvar equipamento", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Halteres Jornada", exact: true })).toBeVisible();
+  const savedPhoto = page.getByRole("img", { name: "Foto de Halteres Jornada" });
+  await expect(savedPhoto).toBeVisible();
+  const source = await savedPhoto.getAttribute("src");
+  expect(source).toBeTruthy();
+
+  await page.reload();
+  await expect(savedPhoto).toBeVisible();
+  await expect.poll(() => savedPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
+  const persistedPhoto = await (await page.request.get(source!)).body();
+  await page.getByRole("button", { name: "Editar Halteres Jornada", exact: true }).click();
+  const invalid = await openPhotoPicker();
+  await invalid.setFiles({ name: "invalida.jpg", mimeType: "image/jpeg", buffer: Buffer.from("imagem inválida") });
+  const rejected = page.waitForResponse(response =>
+    response.request().method() === "PUT" && response.url().includes("/admin/equipamentos/"));
+  await page.getByRole("button", { name: "Salvar equipamento", exact: true }).click();
+  expect((await rejected).status()).toBe(422);
+  await expect(page.getByRole("alert")).toContainText("use uma imagem JPG ou PNG válida");
+  expect(await (await page.request.get(source!)).body()).toEqual(persistedPhoto);
+  await page.goto("/equipamentos");
+  await expect(savedPhoto).toBeVisible();
+  await expect.poll(() => savedPhoto.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(96);
   await page.goto("/area/administracao/exercicios");
   await page.getByRole("button", { name: "Cadastrar exercício", exact: true }).click();
   await page.getByLabel("Nome", { exact: true }).fill("Rosca Jornada");
@@ -373,6 +432,7 @@ test("E2E-04 geração única, confirmação do onboarding e adaptação version
   await page.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/ux06-dias.png", fullPage: true });
   await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.getByRole("link", { name: "AcademIA", exact: true })).toBeInViewport();
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

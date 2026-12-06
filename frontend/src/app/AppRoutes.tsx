@@ -81,10 +81,12 @@ function LoginPage() {
   if (state.status === "active") return <Navigate to="/area" replace />;
   return (
     <PublicFrame>
-      <LoginForm onLogin={signIn} notice={state.status === "expired"
-        ? <p role="status">Sua sessão expirou. Entre novamente.</p>
-        : state.status === "denied"
-          ? <StatusMessage state="error" title="Acesso não permitido. Entre novamente." /> : null} />
+      <div className="site-login">
+        <LoginForm onLogin={signIn} notice={state.status === "expired"
+          ? <p role="status">Sua sessão expirou. Entre novamente.</p>
+          : state.status === "denied"
+            ? <StatusMessage state="error" title="Acesso não permitido. Entre novamente." /> : null} />
+      </div>
     </PublicFrame>
   );
 }

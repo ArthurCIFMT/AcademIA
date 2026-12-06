@@ -49,7 +49,7 @@ export function LoginForm({ onLogin, notice }: {
   }
 
   return (
-    <AccessPanel title="Entrar" introduction="Acesse sua área na academia.">
+    <AccessPanel title="Entrar">
       {notice}
       <form className="login-form" onSubmit={handleSubmit}>
         <FormField label="E-mail">

@@ -47,19 +47,6 @@ body {
   min-inline-size: 0;
 }
 
-.status {
-  margin-top: var(--ac-space-6);
-  padding: var(--ac-space-5);
-  border: 1px solid var(--ac-border);
-  border-radius: var(--ac-radius-panel);
-  background: var(--ac-surface);
-}
-
-.status h2 {
-  margin-top: 0;
-  font-size: var(--ac-subheading);
-}
-
 :where(button) {
   padding: var(--ac-space-2) var(--ac-space-4);
   min-height: var(--ac-touch-target);
