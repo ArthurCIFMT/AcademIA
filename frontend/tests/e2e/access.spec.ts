@@ -72,6 +72,11 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     const chooser = await chooserPromise;
     await chooser.setFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
     await expect(staff.getByText(/Foto selecionada para envio/)).toBeVisible();
+    const revalidated = staff.waitForResponse(response => response.url().endsWith("/auth/session"));
+    await staff.evaluate(() => window.dispatchEvent(new Event("focus")));
+    expect((await revalidated).status()).toBe(200);
+    await expect(staff.getByRole("heading", { name: "Matrícula e acesso" })).toBeVisible();
+    await expect(staff.getByText(/Foto selecionada para envio/)).toBeVisible();
     const preview = staff.getByRole("img", { name: "Prévia da foto selecionada" });
     await expect(preview).toBeVisible();
     await expect(preview).toHaveJSProperty("complete", true);

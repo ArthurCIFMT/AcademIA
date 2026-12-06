@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -65,12 +65,21 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   const writes: Record<string, unknown>[] = [];
   let entries: Membership[] = [];
   let reference = false;
+  let sessionChecks = 0;
+  let finishSessionCheck: ((response: Response) => void) | undefined;
   const client = {
     id: "cliente-teste", nome: "Cliente de exemplo", email: "cliente@example.test",
     ativo: true, estado_conta: "CONVIDADO", idade: 32, revisao: 1,
   };
   const mockFetch = vi.fn(async (url: string, options: RequestInit) => {
-    if (url.endsWith("/auth/session")) return session("ATENDENTE");
+    if (url.endsWith("/auth/session")) {
+      sessionChecks += 1;
+      if (sessionChecks === 2) {
+        return new Promise<Response>(resolve => { finishSessionCheck = resolve; });
+      }
+      if (sessionChecks === 3) return new Response(null, { status: 401 });
+      return session("ATENDENTE");
+    }
     if (url.startsWith("/api/v1/clientes?")) return page([client]);
     if (url === "/api/v1/clientes/" + client.id) return Response.json(client);
     if (url.endsWith("/ultima-compra-simulada")) return Response.json(null);
@@ -104,6 +113,11 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   fireEvent.change(await screen.findByLabelText("Selecionar foto"), {
     target: { files: [new File(["foto"], "referencia.jpg", { type: "image/jpeg" })] },
   });
+  fireEvent(window, new Event("focus"));
+  expect(sessionChecks).toBe(2);
+  expect(screen.getByRole("heading", { name: "Matrícula e acesso" })).toBeTruthy();
+  expect(screen.getByText("Foto selecionada para envio · referencia.jpg")).toBeTruthy();
+  await act(async () => { finishSessionCheck?.(session("ATENDENTE")); });
   fireEvent.click(screen.getByRole("button", { name: "Cadastrar foto" }));
   expect(await screen.findByText("Referência cadastrada")).toBeTruthy();
   expect((selection as HTMLSelectElement).matches(":disabled")).toBe(false);
@@ -119,6 +133,9 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   expect(writes).toEqual([{
     solicitacao_id: expect.any(String), plano_id: plan.id, plano_revisao: 1, inicio: "2026-12-01",
   }]);
+
+  fireEvent(window, new Event("focus"));
+  expect(await screen.findByText("Sua sessão expirou. Entre novamente.")).toBeTruthy();
 });
 
 test.each([paths.admin, paths.attendant])("cliente não carrega a tela protegida %s", async (path) => {

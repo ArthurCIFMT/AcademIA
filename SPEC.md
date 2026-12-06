@@ -13193,6 +13193,8 @@ Fonte versionada: [docs/arquitetura/biometria.md](docs/arquitetura/biometria.md)
 O cadastro fica em **Clientes e convites → Matrícula e acesso**. O botão
 **Escolher foto** abre um único seletor do dispositivo. A interface mostra a
 imagem e o nome do arquivo antes do envio, depois o estado da confirmação.
+Quando o seletor devolve o foco ao navegador, a sessão é revalidada de forma
+que o cliente selecionado e a foto permaneçam na ficha enquanto o acesso for válido.
 A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de
@@ -20816,7 +20818,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/autorizacao-acesso.md` | `941024e9506a7a88989341df936c1f58ff8ec7d09d0e0cbdb85d7bd1de7bd40f` |
 | `docs/arquitetura/autorizacao.md` | `ecc640ca56100298a626e00eda9e1be020812bd70b27a1c854c1e7700c1ff7fe` |
 | `docs/arquitetura/banco-vetorial.md` | `2caddf1c7bb22d36abeaff819e3c4fdb01f938062248dd3d4b9d986b274d4ef5` |
-| `docs/arquitetura/biometria.md` | `f8408d718acd701dcd3b0aa0a8865bb4fffc25b259189118e3e7d2dce0bc1d39` |
+| `docs/arquitetura/biometria.md` | `bc24d57e5184bb3c145f5e7e7a153c8ad31ec2b3848da8fc3b67d650fab5a180` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
 | `docs/arquitetura/clientes.md` | `1cbb17ebe21bda6b250f385dcd7095eec446ecba7904bd57fbc97c370ad37bf6` |

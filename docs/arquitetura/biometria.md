@@ -3,6 +3,8 @@
 O cadastro fica em **Clientes e convites → Matrícula e acesso**. O botão
 **Escolher foto** abre um único seletor do dispositivo. A interface mostra a
 imagem e o nome do arquivo antes do envio, depois o estado da confirmação.
+Quando o seletor devolve o foco ao navegador, a sessão é revalidada de forma
+que o cliente selecionado e a foto permaneçam na ficha enquanto o acesso for válido.
 A consulta exibe a data registrada
 na API. A referência exige JPG ou PNG de até 4 MB, com lado de até 4096 px.
 CompreFace configurado indica que o adaptador está habilitado. Uma falha de

@@ -36,6 +36,7 @@ function SessionBoundary() {
   const isEquipmentAdmin = useMatch(paths.equipment) !== null;
   const isClassesAdmin = useMatch(paths.adminClasses) !== null;
   const isPlans = useMatch(paths.adminPlans) !== null;
+  const isAttendantClients = useMatch(paths.attendantClients) !== null;
   const isFacialRecognition = useMatch(paths.attendantRecognition) !== null;
   const isAdminExercises = useMatch(paths.adminExercises) !== null;
   const isInstructorExercises = useMatch(paths.instructorExercises) !== null;
@@ -45,7 +46,11 @@ function SessionBoundary() {
   const isCorpus = useMatch("/area/administracao/corpus") !== null || isTechnicalCorpus;
   const isAIGeneration = useMatch(paths.clientGeneration) !== null;
   const isChat = useMatch(paths.clientAssistant) !== null;
-  const session = useSession(isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin || isPlans || isFacialRecognition || isAdminExercises || isInstructorExercises || isWorkoutEditor || isTrainingReview);
+  const session = useSession(
+    isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin
+    || isPlans || isAttendantClients || isFacialRecognition || isAdminExercises
+    || isInstructorExercises || isWorkoutEditor || isTrainingReview,
+  );
   const { state } = session;
 
   if (state.status === "checking") return <PublicFrame><StatusMessage state="loading" title="Verificando sessão…" /></PublicFrame>;

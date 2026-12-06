@@ -2345,6 +2345,11 @@ decodificada antes do envio, em larguras de desktop e de 375 px. A jornada mante
 a confirmação após recarga e a matrícula. A suíte completa do frontend passou
 com 166 testes, incluindo o encaminhamento da rota antiga de matrículas.
 
+A regressão de retorno do seletor reproduziu a perda da ficha ao receber foco.
+Após a correção, 16 testes de interface e a jornada no Edge passaram, incluindo
+revalidação da sessão com a prévia aberta e saída ao receber sessão expirada.
+Tipos, lint e build passaram.
+
 ## Revisão 19 — Pagamento de plano no atendimento
 
 - **Backend:** 38 testes aprovados em cobrança, plano pago, pagamento manual,

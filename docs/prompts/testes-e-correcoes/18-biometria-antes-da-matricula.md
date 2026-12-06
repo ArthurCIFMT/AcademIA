@@ -43,7 +43,7 @@ Este cartão muda a regra anterior de cadastrar a referência depois da matrícu
 
 | Cenário | Resultado esperado |
 |---|---|
-| Seletor de foto | Há um único local para cadastrar a referência e um único seletor, que mostra o nome do arquivo e a imagem legível no computador e no celular. O envio só mostra confirmação após a resposta da API e a referência continua confirmada depois de recarregar. Cancelar a seleção ou receber erro de formato, tamanho ou rosto produz estado claro. |
+| Seletor de foto | Há um único local para cadastrar a referência e um único seletor, que mostra o nome do arquivo e a imagem legível no computador e no celular. O retorno do foco preserva a ficha e a prévia durante a revalidação da sessão. O envio só mostra confirmação após a resposta da API e a referência continua confirmada depois de recarregar. Cancelar a seleção ou receber erro de formato, tamanho ou rosto produz estado claro. |
 | Primeira matrícula | O atendente confirma a referência do cliente elegível ainda sem matrícula. Após essa confirmação, registra a matrícula no plano ativo. O backend rejeita a criação sem referência confirmada, inclusive por chamada direta à API. |
 | Falha ou indisponibilidade | Rejeição, pendência ou falha do CompreFace ao cadastrar a primeira referência impede efetivar a matrícula. Retomar a operação não duplica foto nem matrícula. Uma substituição malsucedida preserva a referência válida anterior. |
 | Renovação e cadastros antigos | Renova com referência válida já registrada. Matrículas anteriores sem foto e seus históricos continuam consultáveis, com pendência de regularização visível. Uma nova matrícula ou renovação desse cliente exige regularizar a referência. |
