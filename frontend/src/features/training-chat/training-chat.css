@@ -37,8 +37,10 @@
 }
 
 .assistant-actions a[aria-current="page"] {
-  color: var(--ac-surface);
+  color: var(--ac-on-brand);
   background: var(--ac-brand);
+  border-color: var(--ac-brand);
+  text-decoration: none;
 }
 
 .assistant-panel {

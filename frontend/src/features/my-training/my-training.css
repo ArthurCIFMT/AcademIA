@@ -40,7 +40,7 @@
   max-width: 100%;
   min-block-size: var(--ac-touch-target);
   align-content: center;
-  color: var(--ac-brand-dark);
+  color: var(--ac-brand);
   font-weight: 650;
 }
 
@@ -93,7 +93,7 @@
 }
 
 .my-training-item::marker {
-  color: var(--ac-brand-dark);
+  color: var(--ac-brand);
   font-weight: 650;
 }
 

@@ -29,8 +29,9 @@
 }
 
 .onboarding-steps button[aria-current="step"] {
-  color: var(--ac-surface);
+  color: var(--ac-on-brand);
   background: var(--ac-brand);
+  border-color: var(--ac-brand);
 }
 
 .onboarding-editor > section:first-child {
@@ -85,7 +86,7 @@
   padding: 0.45rem;
   font: inherit;
   color: inherit;
-  background: var(--ac-surface);
+  background: var(--ac-field-bg);
   border: 1px solid var(--ac-control-border);
   border-radius: 0.4rem;
 }
@@ -102,7 +103,7 @@
 .onboarding-entry {
   margin-block: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid #cadbd4;
+  border-top: 1px solid var(--ac-border);
 }
 
 .onboarding-form section button {

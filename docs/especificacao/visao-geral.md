@@ -257,6 +257,11 @@ interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](../../docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
 A validação final do conjunto segue no VAL-02.
 
+A direção visual vigente, atualizada em 2026-12-03, é
+[tema escuro com verde-lima](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
+A paleta vale para áreas públicas e autenticadas, com menus por papel e
+realce da seção ativa. Os protótipos claros de UX-01 registram a etapa inicial.
+
 A sequência cobre plano/protótipos, componentes, navegação, onboarding, assistente,
 fichas do cliente, instrutor, cadastros e
 [validação visual](../testes/reformulacao-visual.md). Papéis, dados, contratos e

@@ -1,4 +1,17 @@
-# UX-01 · Referência visual do AcademIA
+# Referência visual do AcademIA
+
+## Interface vigente — tema escuro
+
+A [especificação de experiência](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação)
+define a interface a reproduzir. O frontend usa
+[fundos grafite e verde-lima](../../frontend/src/styles/tokens.css) nas páginas
+públicas, nos painéis por papel, nos formulários e nos avisos. A entrada pública
+destaca o acesso com um botão verde. Na área autenticada, a faixa verde e o texto
+em negrito marcam a seção selecionada. No celular, o menu compactado indica a
+seção atual e mantém o mesmo estilo ao abrir.
+Veja o [CSS dos menus e da entrada](../../frontend/src/app/frames.css).
+
+## UX-01 · Protótipo original em tema claro
 
 [Abrir o protótipo local](prototipo/index.html) ·
 [Resultados da verificação](../testes/ux01-referencia-visual.md) ·
@@ -55,7 +68,7 @@ a partir do build atual com respostas HTTP sintéticas.
 - Ficha, parecer e cadastro já exibem os dados principais. Cards e linhas de
   dados agrupam leitura e ações sem exigir tabela horizontal no celular.
 
-## Tokens e componentes para UX-02
+## Tokens históricos do protótipo e da entrega inicial de UX-02
 
 | Uso | Valores e decisão |
 |---|---|

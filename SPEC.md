@@ -275,6 +275,11 @@ interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
 A validação final do conjunto segue no VAL-02.
 
+A direção visual vigente, atualizada em 2026-12-03, é
+[tema escuro com verde-lima](docs/requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
+A paleta vale para áreas públicas e autenticadas, com menus por papel e
+realce da seção ativa. Os protótipos claros de UX-01 registram a etapa inicial.
+
 A sequência cobre plano/protótipos, componentes, navegação, onboarding, assistente,
 fichas do cliente, instrutor, cadastros e
 [validação visual](docs/testes/reformulacao-visual.md). Papéis, dados, contratos e
@@ -1194,12 +1199,28 @@ com origem identificável; não mostrar estatísticas, fotos ou progresso fictí
 
 #### Direção visual e arquitetura de informação
 
-Adotar inicialmente tema claro, superfícies neutras, textos escuros e acentos
-em azul-petróleo/verde. UX-01 define cores concretas com contraste medido,
-tipografia, escala de espaçamento, bordas, estados e componentes. Preferir fontes
-do sistema e CSS existente; novos pacotes ou recursos externos exigem justificativa.
-Não carregar rastreadores, fontes remotas ou conteúdo de terceiros no onboarding.
-A direção pode ser refinada pela revisão, mantendo uma única referência visual.
+A interface vigente usa tema escuro único nas áreas públicas e autenticadas.
+O fundo é quase preto com tonalidade verde, os painéis são grafite e o verde-lima
+destaca ações e navegação. Os mesmos tokens dão cor aos menus, formulários,
+avisos, catálogos, indicadores e telas de IA. O navegador usa
+`color-scheme: dark` e o verde de marca nos controles nativos.
+
+| Elemento | Especificação visual vigente |
+|---|---|
+| Fundo e superfícies | Fundo `#0b100d`, cabeçalho e menu `#0e1611`, painéis `#141e17`, superfície elevada `#1b2a20`, campos `#0f1712`. Degradês discretos valorizam a entrada pública, o painel de acesso e os indicadores administrativos. |
+| Texto e tipografia | Texto principal `#edf4ee`, secundário `#adbdb0`. Fonte do sistema com base de 16 px, altura de linha 1,55 e títulos responsivos em peso forte. |
+| Marca e ações | Verde-lima `#b5f53d`, hover `#cbfb70`, texto sobre o verde `#142008`. Ação principal preenchida, secundária neutra contornada e links de conteúdo sublinhados. |
+| Navegação | Seção ativa com texto verde-lima em negrito, faixa lateral de 3 px e fundo `#253818`. Papel ou perfil ativo usa sublinhado interno. Menu móvel recolhível preserva o mesmo destaque e a seção atual aparece no resumo. |
+| Campos e foco | Bordas decorativas `#304336`, bordas de controles `#738b78` e foco `#d3ff86` com contorno de 3 px e afastamento de 3 px. |
+| Estados | Sucesso usa verde-lima em `#253818`. Aviso e conflito usam `#ffd68a` em `#342815`. Erro e ação destrutiva usam `#ffb9b8` em `#371e22`. Estados incluem rótulos ou mensagens. |
+
+A entrada pública tem título amplo, um painel de fundo escuro com grafismo
+diagonal em CSS e **Entrar** como ação principal. A área logada usa separação
+visual entre navegação e conteúdo, com espaçamento em múltiplos de 4 px,
+raios de 0,6–1 rem e largura de conteúdo de até 72 rem.
+Os [tokens CSS](frontend/src/styles/tokens.css) centralizam a paleta, sem
+fontes remotas ou conteúdo de terceiros. A referência clara de UX-01 permanece
+como registro do protótipo original.
 
 No desktop, usar estrutura com navegação lateral, cabeçalho discreto e conteúdo
 principal; no celular, navegação compacta acessível sem cobrir conteúdo/ações.
@@ -20997,7 +21018,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
-| `docs/especificacao/visao-geral.md` | `a4de64b5eb936096262e493874a39f942502d3ef535bebfb4ccf19f16e79251b` |
+| `docs/especificacao/visao-geral.md` | `29cc82cbc6aaf3623240d9421c68376ae9cf8fe525705f475f0667f571798e80` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
@@ -21015,7 +21036,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/README.md` | `a58a80453ec040978e759b0d1e913e077d8da3e3057474cb2cef17fa2b950f24` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
-| `docs/requisitos/experiencia-e-interface.md` | `e4ed71cf15262eb8797e95bddeebefbfeb656c902605cfa5bcd5c494a6a26261` |
+| `docs/requisitos/experiencia-e-interface.md` | `794e8ca0d0916a4011361017f14602dbd6326a5c776e3159e3f02175d572898b` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |

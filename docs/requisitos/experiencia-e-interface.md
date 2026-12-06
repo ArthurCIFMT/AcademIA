@@ -25,12 +25,28 @@ com origem identificável; não mostrar estatísticas, fotos ou progresso fictí
 
 ## Direção visual e arquitetura de informação
 
-Adotar inicialmente tema claro, superfícies neutras, textos escuros e acentos
-em azul-petróleo/verde. UX-01 define cores concretas com contraste medido,
-tipografia, escala de espaçamento, bordas, estados e componentes. Preferir fontes
-do sistema e CSS existente; novos pacotes ou recursos externos exigem justificativa.
-Não carregar rastreadores, fontes remotas ou conteúdo de terceiros no onboarding.
-A direção pode ser refinada pela revisão, mantendo uma única referência visual.
+A interface vigente usa tema escuro único nas áreas públicas e autenticadas.
+O fundo é quase preto com tonalidade verde, os painéis são grafite e o verde-lima
+destaca ações e navegação. Os mesmos tokens dão cor aos menus, formulários,
+avisos, catálogos, indicadores e telas de IA. O navegador usa
+`color-scheme: dark` e o verde de marca nos controles nativos.
+
+| Elemento | Especificação visual vigente |
+|---|---|
+| Fundo e superfícies | Fundo `#0b100d`, cabeçalho e menu `#0e1611`, painéis `#141e17`, superfície elevada `#1b2a20`, campos `#0f1712`. Degradês discretos valorizam a entrada pública, o painel de acesso e os indicadores administrativos. |
+| Texto e tipografia | Texto principal `#edf4ee`, secundário `#adbdb0`. Fonte do sistema com base de 16 px, altura de linha 1,55 e títulos responsivos em peso forte. |
+| Marca e ações | Verde-lima `#b5f53d`, hover `#cbfb70`, texto sobre o verde `#142008`. Ação principal preenchida, secundária neutra contornada e links de conteúdo sublinhados. |
+| Navegação | Seção ativa com texto verde-lima em negrito, faixa lateral de 3 px e fundo `#253818`. Papel ou perfil ativo usa sublinhado interno. Menu móvel recolhível preserva o mesmo destaque e a seção atual aparece no resumo. |
+| Campos e foco | Bordas decorativas `#304336`, bordas de controles `#738b78` e foco `#d3ff86` com contorno de 3 px e afastamento de 3 px. |
+| Estados | Sucesso usa verde-lima em `#253818`. Aviso e conflito usam `#ffd68a` em `#342815`. Erro e ação destrutiva usam `#ffb9b8` em `#371e22`. Estados incluem rótulos ou mensagens. |
+
+A entrada pública tem título amplo, um painel de fundo escuro com grafismo
+diagonal em CSS e **Entrar** como ação principal. A área logada usa separação
+visual entre navegação e conteúdo, com espaçamento em múltiplos de 4 px,
+raios de 0,6–1 rem e largura de conteúdo de até 72 rem.
+Os [tokens CSS](../../frontend/src/styles/tokens.css) centralizam a paleta, sem
+fontes remotas ou conteúdo de terceiros. A referência clara de UX-01 permanece
+como registro do protótipo original.
 
 No desktop, usar estrutura com navegação lateral, cabeçalho discreto e conteúdo
 principal; no celular, navegação compacta acessível sem cobrir conteúdo/ações.

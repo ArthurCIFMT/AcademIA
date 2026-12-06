@@ -19,7 +19,7 @@
 }
 
 .instructor-actions a[aria-current] {
-  color: var(--ac-brand-dark);
+  color: var(--ac-brand);
   font-weight: 700;
 }
 
@@ -52,7 +52,7 @@
   cursor: pointer;
   min-block-size: var(--ac-touch-target);
   align-content: center;
-  color: var(--ac-brand-dark);
+  color: var(--ac-brand);
   font-weight: 650;
 }
 

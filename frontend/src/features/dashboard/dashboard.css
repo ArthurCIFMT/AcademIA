@@ -28,7 +28,12 @@
   margin: 0;
 }
 
+.dashboard-metric {
+  background: linear-gradient(150deg, var(--ac-surface-raised), var(--ac-surface));
+}
+
 .dashboard-metric dd {
+  color: var(--ac-brand);
   margin: var(--ac-space-2) 0 0;
   font-size: clamp(1.5rem, 1.15rem + 1vw, 2.25rem);
   line-height: 1.1;

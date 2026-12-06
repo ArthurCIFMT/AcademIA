@@ -7,17 +7,24 @@
 
 .ac-button[data-variant="secondary"]:not(:disabled) {
   background: var(--ac-surface);
-  border-color: var(--ac-brand);
-  color: var(--ac-brand);
+  border-color: var(--ac-control-border);
+  color: var(--ac-text);
 }
 
 .ac-button[data-variant="secondary"]:not(:disabled):hover {
-  background: var(--ac-brand-soft);
+  background: var(--ac-surface-raised);
+  border-color: var(--ac-brand);
 }
 
 .ac-button[data-variant="danger"]:not(:disabled) {
+  background: var(--ac-error-bg);
+  border-color: var(--ac-error-text);
+  color: var(--ac-error-text);
+}
+
+.ac-button[data-variant="danger"]:not(:disabled):hover {
   background: var(--ac-error-text);
-  color: var(--ac-surface);
+  color: var(--ac-background);
 }
 
 .ac-field {
@@ -38,7 +45,7 @@
   padding: var(--ac-space-2) var(--ac-space-3);
   border: 1px solid var(--ac-control-border);
   border-radius: var(--ac-radius-control);
-  background: var(--ac-surface);
+  background: var(--ac-field-bg);
   color: var(--ac-text);
   font: inherit;
 }
@@ -128,9 +135,15 @@
   padding: var(--ac-space-2) var(--ac-space-3);
   border: 1px solid var(--ac-control-border);
   border-radius: var(--ac-radius-control);
+  background: var(--ac-surface);
   color: var(--ac-brand);
   font-weight: 650;
   cursor: pointer;
+}
+
+.ac-disclosure[open] summary {
+  border-color: var(--ac-brand);
+  background: var(--ac-brand-soft);
 }
 
 .ac-disclosure nav {

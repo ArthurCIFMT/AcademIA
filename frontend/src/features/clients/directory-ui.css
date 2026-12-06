@@ -98,7 +98,7 @@
   padding: var(--ac-space-2);
   border: 1px solid var(--ac-control-border);
   border-radius: var(--ac-radius-control);
-  background: var(--ac-surface);
+  background: var(--ac-field-bg);
   color: var(--ac-text);
   font: inherit;
 }

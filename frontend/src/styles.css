@@ -3,10 +3,17 @@
 
 body {
   margin: 0;
+  min-block-size: 100vh;
   font-family: var(--ac-font);
   line-height: var(--ac-line-height);
   color: var(--ac-text);
-  background: var(--ac-background);
+  background: radial-gradient(ellipse 48rem 25rem at 92% 0%,
+    var(--ac-surface) 0%, transparent 100%) no-repeat, var(--ac-background);
+}
+
+::selection {
+  color: var(--ac-on-brand);
+  background: var(--ac-brand);
 }
 
 .shell {
@@ -56,7 +63,7 @@ body {
 :where(button) {
   padding: var(--ac-space-2) var(--ac-space-4);
   min-height: var(--ac-touch-target);
-  color: var(--ac-surface);
+  color: var(--ac-on-brand);
   background: var(--ac-brand);
   border: 1px solid transparent;
   border-radius: var(--ac-radius-control);
@@ -66,7 +73,7 @@ body {
 }
 
 :where(button:not(:disabled)):hover {
-  background: var(--ac-brand-dark);
+  background: var(--ac-brand-hover);
 }
 
 :where(button:disabled) {

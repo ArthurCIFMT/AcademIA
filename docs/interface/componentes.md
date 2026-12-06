@@ -1,15 +1,13 @@
 # UX-02 · Base visual e componentes
 
-A interface usa [tokens CSS](../../frontend/src/styles/tokens.css) derivados
-da [referência UX-01](README.md). Fundo, texto, paleta, tipografia, escala,
-raios, larguras e foco têm uma fonte no frontend. Regras de apresentação
-dos componentes ficam em [ui.css](../../frontend/src/styles/ui.css).
+A interface usa os [tokens CSS](../../frontend/src/styles/tokens.css) da
+[referência visual vigente](README.md#interface-vigente--tema-escuro). Fundo,
+texto, paleta, tipografia, escala, raios, larguras e foco têm uma fonte no
+frontend. A apresentação dos componentes fica em [ui.css](../../frontend/src/styles/ui.css).
 
-O CSS global já aplica tipografia, cores de fundo, links, foco, botões e a
-largura máxima dos controles ao aplicativo. As páginas continuam na
-estrutura estreita de 48 rem do MVP. O limite de 72 rem está disponível para
-o futuro layout por perfil. Seções, navegação, regras de formulário e
-envio de dados continuam sob responsabilidade de cada fluxo.
+O CSS global aplica o fundo grafite, ações verde-lima, foco e limites de
+largura dos controles. O conteúdo das áreas por perfil usa até 72 rem.
+Seções, navegação, regras de formulário e envio de dados pertencem a cada fluxo.
 
 ## Uso nos próximos cartões
 

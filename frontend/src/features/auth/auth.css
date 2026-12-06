@@ -16,8 +16,11 @@
   display: grid;
   align-content: center;
   gap: var(--ac-space-2);
-  color: var(--ac-surface);
-  background: linear-gradient(140deg, var(--ac-brand-dark), var(--ac-brand));
+  border: 1px solid var(--ac-border);
+  color: var(--ac-text);
+  background: radial-gradient(ellipse at 13% 3%,
+      color-mix(in srgb, var(--ac-brand) 21%, transparent), transparent 66%),
+    linear-gradient(140deg, var(--ac-surface-raised), var(--ac-chrome));
 }
 
 .access-intro p, .access-card h1, .access-card > p {
@@ -25,8 +28,9 @@
 }
 
 .access-intro p:first-child {
+  color: var(--ac-brand);
   font-size: .875rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .access-intro p:last-child {
@@ -42,6 +46,7 @@
   gap: var(--ac-space-4);
   background: var(--ac-surface);
   border: 1px solid var(--ac-border);
+  box-shadow: var(--ac-shadow);
 }
 
 .login-form {

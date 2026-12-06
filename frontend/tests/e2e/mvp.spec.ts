@@ -526,6 +526,8 @@ test("E2E-08 recuperação e perfis de cliente/funcionário independentes", asyn
   await staffPage.goto("/area/cliente/perfil");
   const address = staffPage.getByRole("textbox", { name: "Endereço (opcional)" });
   await expect(address).toBeEmpty();
+  expect(await staffPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await staffPage.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/cartao17-perfil-390px.png", fullPage: true });
   await address.fill("Endereço sintético E2E");
   await staffPage.getByRole("button", { name: "Salvar endereço" }).press("Enter");
   await expect(staffPage.getByText("Endereço salvo.")).toBeVisible();
@@ -545,8 +547,6 @@ test("E2E-08 recuperação e perfis de cliente/funcionário independentes", asyn
     && response.request().method() === "PUT");
   await page.getByRole("button", { name: "Salvar alterações", exact: true }).click();
   expect((await inactivated).status()).toBe(200);
-  expect(await staffPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  await staffPage.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/cartao17-perfil-390px.png", fullPage: true });
   await expect(page.getByText("Alterações salvas.", { exact: true })).toBeVisible();
   expect((await staffPage.request.get("/api/v1/clientes")).status()).toBe(200);
   expect((await staffPage.request.get("/api/v1/onboarding/meu")).status()).toBe(403);
