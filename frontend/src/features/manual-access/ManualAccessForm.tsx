@@ -3,10 +3,13 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ApiError, requestApi } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { AccessDecisionStatus, type Decision } from "../attendance/AccessDecisionStatus";
+import { submitTurnstile, type LocalReceipt } from "../biometrics/turnstileApi";
 import { listClients, type ClientPage, type ClientSummary } from "../clients/api";
 import { DirectoryPager } from "../clients/directory-ui";
 
-export function ManualAccessForm({ failureId, csrf }: { failureId: string; csrf: string }) {
+export function ManualAccessForm({ failureId, csrf, onLocalResult }: {
+  failureId: string; csrf: string; onLocalResult?: (receipt: LocalReceipt) => void;
+}) {
   const [opened, setOpened] = useState(false);
   const [query, setQuery] = useState<{ term: string; page: number }>();
   const [results, setResults] = useState<ClientPage>();
@@ -45,10 +48,18 @@ export function ManualAccessForm({ failureId, csrf }: { failureId: string; csrf:
     setBusy(true);
     setError("");
     try {
+      const payload = { cliente_id: client.id, motivo: reason.trim(), identidade_confirmada: true };
+      if (onLocalResult) {
+        const response = await submitTurnstile("entradas/" + encodeURIComponent(failureId) + "/manual",
+          payload, csrf, request.signal);
+        const local = await response.json() as LocalReceipt;
+        if (!request.signal.aborted) onLocalResult(local);
+        return;
+      }
       const response = await requestApi("/v1/atendimento/acessos/" + encodeURIComponent(failureId) + "/confirmacao-manual", {
         method: "POST", signal: request.signal,
         headers: { "Content-Type": "application/json", "X-CSRF-Token": csrf },
-        body: JSON.stringify({ cliente_id: client.id, motivo: reason.trim(), identidade_confirmada: true }),
+        body: JSON.stringify(payload),
       });
       const receipt = await response.json() as { decisao: Decision };
       if (!request.signal.aborted) setDecision(receipt.decisao);
@@ -111,7 +122,7 @@ export function ManualAccessForm({ failureId, csrf }: { failureId: string; csrf:
         </label>
       </fieldset>
       {(!decision || sendFailed) && <Button type="submit" pending={busy} disabled={!confirmed || !reason.trim()}>
-        {sendFailed ? "Reenviar comando" : "Solicitar autorização"}
+        {onLocalResult ? "Registrar entrada manual" : sendFailed ? "Reenviar comando" : "Solicitar autorização"}
       </Button>}
     </form>}
     {error && <StatusMessage state="error" title={error} />}

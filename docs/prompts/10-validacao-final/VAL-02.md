@@ -4,7 +4,7 @@
 
 - Fase: Entrega final.
 - Estado de execução inicial: BLOQUEADO até concluir dependências.
-- Dependências: VAL-01.
+- Dependências: VAL-01, ACS-08.
 - Requisitos: RNF-07, RNF-14, RNF-19, RNF-20 e critérios dos módulos selecionados.
 - Módulos: MOD-00–MOD-12 conforme escopo.
 
@@ -27,6 +27,7 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Implementação e entregáveis
 
 1. Executar suites dos módulos selecionados e comparar com matriz de aceite.
+   Inclua a jornada de lotação de [ACS-08](../06-acesso/ACS-08.md).
 2. Cobrir autorização direta, concorrência, idempotência, histórico e falhas de serviços pertinentes.
 3. Registrar defeitos, limites e resultados sem mascarar teste falho.
 

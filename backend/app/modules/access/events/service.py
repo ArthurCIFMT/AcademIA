@@ -71,13 +71,13 @@ class EventRequest:
     fingerprint: str
 
     @classmethod
-    def capture(cls, data: CaptureRequest, actor_id: UUID) -> EventRequest:
+    def capture(
+        cls, data: CaptureRequest, actor_id: UUID, *, origin: Origin = "ACADEMIA"
+    ) -> EventRequest:
         fingerprint = sha256(
             f"{actor_id}:{data.model_dump_json()}".encode()
         ).hexdigest()
-        return cls(
-            "ACADEMIA", data.evento_id, data.direcao, datetime.now(UTC), fingerprint
-        )
+        return cls(origin, data.evento_id, data.direcao, datetime.now(UTC), fingerprint)
 
     @classmethod
     def external(cls, data: ExternalIdentification) -> EventRequest:

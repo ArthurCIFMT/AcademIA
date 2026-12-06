@@ -17,7 +17,7 @@
 - [Revisão dos módulos](../arquitetura/revisao-modulos.md) e
   [análise do MER preservado](../arquitetura/revisao-mer.md).
 
-Foram redigidos 70 prompts operacionais: 61 anteriores e nove de reformulação visual. P00 representa a preparação Git já
+Foram redigidos 71 prompts operacionais, incluindo nove de reformulação visual e o ACS-08. P00 representa a preparação Git já
 concluída. Os cartões escritos são documentos revisáveis; nenhum módulo funcional
 foi implementado pela criação desses arquivos.
 
@@ -385,6 +385,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [ACS-04](06-acesso/ACS-04.md) | [Confirmação manual auditada](../arquitetura/confirmacao-manual.md) | MOD-07, MOD-12 | ACS-03, FND-08, IAM-04, GATE-08 | CONCLUIDO |
 | [ACS-05](06-acesso/ACS-05.md) | [Frequência e lotação consistentes](../arquitetura/frequencia-lotacao.md) | MOD-07 | ACS-03 | CONCLUIDO |
 | [ACS-06](06-acesso/ACS-06.md) | [Interfaces de acesso, frequência e lotação](../arquitetura/frequencia-lotacao.md#consultas-e-telas--acs-06) | MOD-07 | ACS-05, IAM-04 | CONCLUIDO |
+| [ACS-08](06-acesso/ACS-08.md) | Biometria catraca, saída anônima e janela de 12 horas | MOD-07, MOD-08 | ACS-06, ACS-07, MEM-01, IAM-04 | CONCLUIDO |
 
 ## Pós-MVP — complementares
 
@@ -417,7 +418,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01 | PRONTO |
+| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
 | [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](../testes/comandos.md#revisão-17--designação-automática-e-perfil).
@@ -425,6 +426,9 @@ Cartão 17 concluído com designação automática, transferência auditada e pe
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](../testes/comandos.md#revisão-18--foto-antes-da-matrícula).
 
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](../testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
+
+[ACS-08](06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](../testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
+Repita os cenários afetados, em especial M09, antes da regressão final de VAL-02.
 
 ## Fronteira do MVP
 

@@ -28,6 +28,7 @@ class VisitView(BaseModel):
     id: UUID
     entrada_em: UtcTimestamp
     saida_em: UtcTimestamp | None
+    saida_nao_identificada: bool = False
 
 
 class AttendanceView(BaseModel):
@@ -80,7 +81,10 @@ def access_queries_router(
             total=result.total,
             itens=[
                 VisitView(
-                    id=visit.id, entrada_em=visit.entered_at, saida_em=visit.exited_at
+                    id=visit.id,
+                    entrada_em=visit.entered_at,
+                    saida_em=visit.exited_at,
+                    saida_nao_identificada=visit.anonymous_exit,
                 )
                 for visit in result.visits
             ],
@@ -92,7 +96,7 @@ def access_queries_router(
         with get_sessions().begin() as db:
             return OccupancyView(total_presentes=current_occupancy(db))
 
-    @router.get("/api/v1/cliente/frequencia")
+    @router.get("/api/v1/cliente/frequencia", response_model_exclude_defaults=True)
     def own_attendance(
         actor: AuthenticatedActor,
         response: Response,
@@ -105,7 +109,9 @@ def access_queries_router(
             raise HTTPException(403)
         return history(actor.user_id, response, de, ate, pagina, limite)
 
-    @router.get("/api/v1/clientes/{client_id}/frequencia")
+    @router.get(
+        "/api/v1/clientes/{client_id}/frequencia", response_model_exclude_defaults=True
+    )
     def client_attendance(
         actor: AuthenticatedActor,
         response: Response,

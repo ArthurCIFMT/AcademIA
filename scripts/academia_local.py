@@ -111,7 +111,7 @@ class Controller:
         prefix = "ACADEMIA_TURNSTILE_"
         command_token = self.backend_env.get(prefix + "COMMAND_TOKEN")
         callback_token = self.backend_env.get(prefix + "CALLBACK_TOKEN")
-        if command_token or callback_token:
+        if self.backend_env.get("ACADEMIA_START_LEGACY_TURNSTILE") == "1":
             if (
                 not command_token
                 or not callback_token

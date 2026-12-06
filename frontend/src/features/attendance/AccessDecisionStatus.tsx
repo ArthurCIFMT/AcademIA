@@ -27,6 +27,6 @@ export function AccessDecisionStatus({ decision }: { decision: Decision }) {
           CRIADO: "Comando aguardando envio.",
         }[decision.comando.estado]}</span>
       {decision.resultado === "ALLOW" && decision.comando.estado === "ACEITO" &&
-        <p>A lotação é atualizada quando a catraca simulada confirma a passagem.</p>}
+        <><br /><span>A lotação é atualizada quando a catraca simulada confirma a passagem.</span></>}
   </StatusMessage>;
 }

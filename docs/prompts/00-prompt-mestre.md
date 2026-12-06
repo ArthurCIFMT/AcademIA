@@ -96,7 +96,7 @@ GitHub configurado quando sua execução/publicação estiver autorizada.
 | Infraestrutura final | Instalação local reproduzível, persistência e restrição a loopback | PG-01 e PG-03 |
 | Matrícula/financeiro | Atendente matricula de forma independente; financeiro simulado | GATE-08/GATE-09 |
 | Biometria | CompreFace 1.2.0, FaceNet e ensaio de prontidão concluído em instância local dedicada | GATE-08 |
-| Catraca acadêmica | Serviço externo fictício com comandos e passagem simulada | GATE-08 |
+| Catraca acadêmica | Registro de passagem local pelo atendimento. Serviço externo fictício disponível para ensaio legado | GATE-08, ACS-08 |
 
 FastAPI/Pydantic/SQLAlchemy/Alembic e Qdrant local foram aceitos; autenticação
 integrada substitui a recomendação de Keycloak. Uma academia, sem multitenancy.
@@ -210,16 +210,16 @@ Falha/timeout não muda vigente; dados de clientes diferentes nunca se misturam.
 Atendente confirma a foto de referência → registra ou renova a matrícula sem
 pagamento obrigatório → nova foto para identificação → API real de reconhecimento →
 identidade resolvida pelo backend → decisão por conta, matrícula, validade,
-modalidade e limites → comando autenticado à API externa fictícia de catraca →
-confirmação de passagem simulada → frequência/lotação.
+modalidade, limites e janela de 12 horas → passagem acadêmica confirmada no
+backend → frequência/lotação. A saída local é anônima e reduz total positivo.
 
 O cadastro da referência ocorre em **Atendimento → Clientes e convites →
 Matrícula e acesso**, com um único seletor **Escolher foto**. Mostre a imagem
 e o nome do arquivo antes de enviar. A foto de chegada é usada em
-**Reconhecimento facial** para identificar o cliente.
+**Biometria catraca** para identificar o cliente e registrar a entrada.
 
-Reconhecimento é real; apenas o equipamento físico é substituído por um serviço
-fictício. Usar o contrato e a instância local do CompreFace definidos em GATE-08.
+O CompreFace faz o reconhecimento real. O registro acadêmico de passagem
+ocorre no sistema; o simulador separado fica disponível para ensaios legados. Usar o contrato e a instância local do CompreFace definidos em GATE-08.
 Foto válida exige um rosto; subjects[].similarity é diferente da confiança de
 detecção/qualidade. Limiar inicial 0,95 na escala 0–1 não é acurácia de 95%.
 Guardar subject/image_id e manter x-api-key somente no backend. A distribuição
@@ -430,7 +430,7 @@ Inclua usuários distintos, instrutor não designado, duplicidade, concorrência
 mudança de onboarding durante geração/revisão e falha de provedor/aviso.
 Na extensão de acesso, teste seletor único com prévia da imagem, confirmação da
 referência → matrícula sem pagamento → nova foto com provedor facial real →
-decisão → API fictícia → passagem simulada idempotente.
+entrada confirmada → saída anônima → lotação. Verifique o fluxo legado separadamente.
 IA requer casos sintéticos rotulados e políticas/fontes aceitas.
 Diferencie doubles de unitários, teste real de integração e avaliação do modelo.
 JSON válido não demonstra qualidade do treino ou da triagem resumida; teste com mock não comprova

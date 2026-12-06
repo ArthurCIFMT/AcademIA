@@ -68,7 +68,7 @@ executado. A redução de uma tarefa por contexto não elimina seus critérios.
 | Reserva de aulas | Agenda básica; capacidade só se reservas forem oferecidas | GATE-07: escopo opcional e regras de reserva/exceção |
 | Biometria | [GATE-08](../arquitetura/preparacao-gate-08.md) fechado com CompreFace 1.2.0 e FaceNet. Limiar inicial de similaridade 0,95 | Integração e ensaio do fluxo completo em ACS-01/02 |
 | Matrícula/acesso | Matrícula pelo atendente sem pagamento obrigatório, limite diário, renovação sem sobreposição e identificação manual sob as mesmas regras | MEM-01 implementa os planos e as matrículas. ACS-03/04 implementam autorização e alternativa manual |
-| Catraca | API externa fictícia com contrato de comando e passagem definido no GATE-08 | Implementação em ACS-07 e integração em ACS-03/05 |
+| Catraca | Entrada biométrica local, janela de 12 horas e saída anônima | ACS-08, com legado ACS-03/05/07 |
 | Financeiro simulado | GATE-09: simulação local independente da matrícula | Implementar compra simulada e indicadores em FIN-02/03 |
 | IA/RAG real | Modelos/configuração/corpus iniciais definidos | Provisionar recursos e executar avaliação de relevância, qualidade e latência nos cartões próprios |
 

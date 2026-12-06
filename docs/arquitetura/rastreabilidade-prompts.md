@@ -51,6 +51,7 @@ Metadados canônicos após a preparação delegada e a auditoria de 2026-11-06.
 | [ACS-05](../prompts/06-acesso/ACS-05.md) | MOD-07 | RF-23, RF-24; RN-32, RN-33; RNF-17 |
 | [ACS-06](../prompts/06-acesso/ACS-06.md) | MOD-07 | RF-23, RF-25; RN-04, RN-05, RN-28, RN-34; RNF-14 |
 | [ACS-07](../prompts/06-acesso/ACS-07.md) | MOD-07 | RF-37; RN-06, RN-09, RN-32; RNF-04, RNF-17 |
+| [ACS-08](../prompts/06-acesso/ACS-08.md) | MOD-07, MOD-08 | RF-20, RF-21, RF-23, RF-24, RF-25, RF-36, RF-37; RN-04, RN-06, RN-07, RN-08, RN-09, RN-10, RN-24, RN-32, RN-34, RN-35, RN-36; RNF-14, RNF-17 |
 | [MEM-00](../prompts/06-acesso/MEM-00.md) | MOD-08 | RF-26 parcialmente; RN-04, RN-27, RN-33 |
 | [MEM-01](../prompts/06-acesso/MEM-01.md) | MOD-08 | RF-31 parcialmente; RN-22, RN-35, RN-36 |
 | [AUL-01](../prompts/07-complementares/AUL-01.md) | MOD-09 | RF-30; RN-04, RN-32, RN-33; RNF-14 |

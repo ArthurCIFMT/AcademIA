@@ -83,8 +83,9 @@ permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consu
 - Reconhecimento facial por API real é separado da autorização e da catraca fictícia.
 - Referência confirmada pelo atendente em **Matrícula e acesso**, com um seletor
   e prévia → matrícula ou renovação sem pagamento obrigatório → nova foto em
-  **Reconhecimento facial** → decisão → simulador externo. Financeiro continua
-  tardio e não bloqueia matrícula nem acesso acadêmico com matrícula válida.
+  **Biometria catraca** → autorização → entrada confirmada no cadastro reconhecido.
+  A saída anônima reduz a lotação, e nova entrada do cliente requer 12 horas.
+  O simulador externo fica reservado aos ensaios legados.
 - Consulte `docs/arquitetura/fluxos-atualizados.md` para os contratos e estados.
 - A instalação é local. Docker fica restrito à instância dedicada do CompreFace.
 - O financeiro usa simulação local e registros didáticos, sem gateway.

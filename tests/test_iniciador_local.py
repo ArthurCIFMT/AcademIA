@@ -278,6 +278,7 @@ def test_postgres_management_only_passes_app_secrets_to_readiness_probe(
 def enable_turnstile(prepared: Any, port: int = 8011) -> None:
     with (prepared.root / ".env").open("a", encoding="utf-8") as source:
         source.write(
+            "ACADEMIA_START_LEGACY_TURNSTILE=1\n"
             f"ACADEMIA_TURNSTILE_URL=http://127.0.0.1:{port}\n"
             "ACADEMIA_TURNSTILE_COMMAND_TOKEN=teste_sintetico_comando_1234567890\n"
             "ACADEMIA_TURNSTILE_CALLBACK_TOKEN=teste_sintetico_retorno_1234567890\n"
@@ -315,6 +316,14 @@ def test_turnstile_has_separate_environment_and_uses_project_root(
     simulator = prepared.processes["turnstile"]
     prepared.stop()
     assert simulator.terminated and not prepared.processes
+
+
+def test_default_start_does_not_require_legacy_turnstile(prepared: Any) -> None:
+    enable_turnstile(prepared, port=8000)
+    with (prepared.root / ".env").open("a", encoding="utf-8") as env:
+        env.write("ACADEMIA_START_LEGACY_TURNSTILE=0\n")
+    prepared.configure()
+    assert prepared.turnstile_port is None
 
 
 def test_turnstile_port_collision_is_rejected(

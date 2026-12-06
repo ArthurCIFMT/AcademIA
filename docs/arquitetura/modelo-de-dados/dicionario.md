@@ -540,6 +540,10 @@ Unicidade origem+event_id. Em identificações, somente IDENTIFICADO tem cliente
 
 Unicidades: origem+event_id_externo.
 
+A origem `CATRACA_LOCAL` registra as passagens acadêmicas. A entrada guarda o
+cliente resolvido pelo reconhecimento ou pela contingência auditada. A saída
+anônima deixa `cliente_id` nulo. O esquema de armazenamento é o mesmo.
+
 | Campo | Tipo | Regras | Referência |
 |---|---|---|---|
 | id | uuid | pk | — |

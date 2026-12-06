@@ -1,5 +1,4 @@
-import { randomUUID } from "node:crypto";
-import { expect, request, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 import { fixture, signIn } from "./helpers";
 
@@ -14,21 +13,10 @@ async function menu(page: Page, name: string) {
     .getByRole("link", { name, exact: true }).click();
 }
 
-async function authorize(page: Page, direction: "ENTRADA" | "SAIDA") {
-  await page.getByRole("combobox", { name: "Direção", exact: true }).selectOption(direction);
+async function enter(page: Page, outcome: string) {
   await page.getByLabel("Selecionar foto", { exact: true }).setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
-  await page.getByRole("button", { name: "Identificar cliente" }).click();
-  await expect(page.getByText("Cliente identificado.", { exact: true })).toBeVisible();
-  const authorized = page.waitForResponse(response =>
-    response.url().endsWith("/autorizacao") && response.request().method() === "POST");
-  await page.getByRole("button", { name: "Solicitar autorização" }).click();
-  const response = await authorized;
-  expect(response.status()).toBe(201);
-  const decision = await response.json();
-  expect(decision.resultado).toBe("ALLOW");
-  await expect(page.getByText("Comando aceito. Aguardando a passagem simulada.", { exact: true })).toBeVisible();
-  await expect(page.getByText(/A lotação é atualizada quando a catraca simulada confirma a passagem/)).toBeVisible();
-  return decision.comando.request_id as string;
+  await page.getByRole("button", { name: "Registrar entrada", exact: true }).click();
+  await expect(page.getByText(outcome, { exact: true })).toBeVisible();
 }
 
 test("cliente móvel, atendente e administrador conferem matrícula, passagem e frequência", async ({ browser, baseURL }) => {
@@ -36,10 +24,6 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
   const staffContext = await browser.newContext({ baseURL });
   const clientContext = await browser.newContext({
     baseURL, viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true,
-  });
-  const simulator = await request.newContext({
-    baseURL: process.env.ACADEMIA_E2E_ACCESS_SIMULATOR,
-    extraHTTPHeaders: { Authorization: "Bearer " + process.env.ACADEMIA_E2E_ACCESS_TOKEN },
   });
   const admin = await adminContext.newPage();
   const staff = await staffContext.newPage();
@@ -106,21 +90,16 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(client.getByRole("status")).toHaveText("0 pessoas presentes");
     expect(await client.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    await menu(staff, "Reconhecimento facial");
-    const entry = await authorize(staff, "ENTRADA");
-    await client.getByRole("button", { name: "Atualizar lotação" }).click();
-    await expect(client.getByRole("status")).toHaveText("0 pessoas presentes");
-    const payload = { schema_version: 1, event_id: randomUUID() };
-    expect((await simulator.post("/commands/" + entry + "/passages", { data: payload })).status()).toBe(201);
-    expect((await simulator.post("/commands/" + entry + "/passages", { data: payload })).status()).toBe(200);
+    await menu(staff, "Biometria catraca");
+    await enter(staff, "Entrada registrada.");
+    await expect(staff.getByText("Lotação atual · 1", { exact: true })).toBeVisible();
+    await expect(staff.getByText(name, { exact: true })).toBeVisible();
     await client.getByRole("button", { name: "Atualizar lotação" }).click();
     await expect(client.getByRole("status")).toHaveText("1 pessoa presente");
     const aggregate = await client.request.get("/api/v1/acesso/lotacao");
     expect(await aggregate.json()).toEqual({ total_presentes: 1 });
-    await staff.getByRole("button", { name: "Consultar passagem" }).click();
-    await expect(staff.getByText("Passagem simulada confirmada.", { exact: true })).toBeVisible();
     await menu(client, "Minha frequência");
-    await expect(client.getByText("Sem saída confirmada")).toBeVisible();
+    await expect(client.getByText("Saída sem identificação individual")).toBeVisible();
     expect(await client.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     await menu(admin, "Painel");
@@ -130,22 +109,25 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await menu(admin, "Gerenciar clientes");
     await admin.getByRole("link", { name: "Frequência de " + name, exact: true }).click();
     await expect(admin.getByRole("heading", { name })).toBeVisible();
-    await expect(admin.getByText("Sem saída confirmada")).toBeVisible();
+    await expect(admin.getByText("Saída sem identificação individual")).toBeVisible();
     await client.goto("/area/administracao/clientes/frequencia/" + person.id);
     await expect(client.getByRole("heading", { name: "Acesso não permitido" })).toBeVisible();
     expect((await client.request.get("/api/v1/clientes/" + fixture.usuarios.manual.id + "/frequencia")).status()).toBe(403);
 
-    const exit = await authorize(staff, "SAIDA");
-    expect((await simulator.post("/commands/" + exit + "/passages", {
-      data: { schema_version: 1, event_id: randomUUID() },
-    })).status()).toBe(201);
+    await staff.getByRole("button", { name: "Registrar saída", exact: true }).click();
+    await expect(staff.getByText("Saída registrada.", { exact: true })).toBeVisible();
+    await expect(staff.getByText("Lotação atual · 0", { exact: true })).toBeVisible();
+    await staff.getByRole("button", { name: "Registrar saída", exact: true }).click();
+    await expect(staff.getByText("Não há pessoas na academia para registrar uma saída.")).toBeVisible();
+    await enter(staff, "O cliente já entrou nas últimas 12 horas.");
+    await expect(staff.getByText("Lotação atual · 0", { exact: true })).toBeVisible();
     await menu(staff, "Clientes e convites");
     await staff.getByRole("link", { name: "Frequência de " + name, exact: true }).click();
     const visits = staff.getByRole("list", { name: "Visitas confirmadas" });
     await expect(visits.getByRole("listitem")).toHaveCount(1);
-    await expect(visits.locator("time")).toHaveCount(2);
+    await expect(visits.locator("time")).toHaveCount(1);
     await admin.getByRole("button", { name: "Consultar frequência" }).click();
-    await expect(admin.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(2);
+    await expect(admin.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(1);
     await menu(admin, "Lotação atual");
     await expect(admin.getByRole("status")).toHaveText("0 pessoas presentes");
     await menu(admin, "Painel");
@@ -230,7 +212,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(receipt.getByText("Confirmado", { exact: true })).toBeVisible();
     await expect(client.getByRole("link", { name: "Simular compra de plano" })).toHaveCount(0);
     await staff.getByRole("link", { name: "Frequência", exact: true }).click();
-    await expect(staff.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(2);
+    await expect(staff.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(1);
     await staff.getByRole("link", { name: "Voltar à lista de clientes" }).click();
     await expect(staff.getByRole("heading", { name: "Matrícula e acesso" })).toBeVisible();
     await staff.getByRole("button", { name: "Voltar à lista", exact: true }).click();
@@ -239,7 +221,6 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await menu(admin, "Painel");
     await expect(admin.getByRole("heading", { name: "Financeiro simulado" })).toBeVisible();
   } finally {
-    await simulator.dispose();
     await Promise.all([adminContext.close(), staffContext.close(), clientContext.close()]);
   }
 });

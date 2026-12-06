@@ -8,7 +8,13 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.contracts.time import academy_date
-from app.modules.access.attendance.service import reconcile_client
+from app.modules.access.attendance.service import (
+    LEGACY_ORIGIN,
+    LOCAL_ORIGIN,
+    local_passages_started,
+    lock_passages,
+    reconcile_client,
+)
 from app.modules.access.authorization.contracts import DecisionReason, DecisionView
 from app.modules.access.authorization.models import AccessDecision, TurnstileCommand
 from app.modules.access.events.models import AccessEvent
@@ -24,7 +30,7 @@ from app.modules.memberships.service import ValidMembership, valid_membership
 from app.modules.people.assignment_directory import AssignmentDirectory
 
 _ACADEMY_ZONE = ZoneInfo("America/Sao_Paulo")
-_PASSAGE_ORIGIN = "CATRACA_SIMULADA"
+_PASSAGE_ORIGIN = LEGACY_ORIGIN
 
 
 class AccessError(Exception):
@@ -70,7 +76,9 @@ def evaluate(
     return "ENTRADA_PERMITIDA"
 
 
-def entry_usage(db: Session, client_id: UUID, at: datetime) -> int:
+def entry_usage(
+    db: Session, client_id: UUID, at: datetime, *, include_pending: bool = True
+) -> int:
     day_start, day_end = academy_window(at)
     confirmed = (
         db.scalar(
@@ -78,7 +86,7 @@ def entry_usage(db: Session, client_id: UUID, at: datetime) -> int:
             .select_from(AccessEvent)
             .where(
                 AccessEvent.cliente_id == client_id,
-                AccessEvent.origem == _PASSAGE_ORIGIN,
+                AccessEvent.origem.in_((_PASSAGE_ORIGIN, LOCAL_ORIGIN)),
                 AccessEvent.tipo == "PASSAGEM_SIMULADA",
                 AccessEvent.direcao == "ENTRADA",
                 AccessEvent.ocorrido_em >= day_start,
@@ -87,6 +95,8 @@ def entry_usage(db: Session, client_id: UUID, at: datetime) -> int:
         )
         or 0
     )
+    if not include_pending:
+        return confirmed
     pending = (
         db.scalar(
             select(func.count())
@@ -124,6 +134,9 @@ def prepare_decision(
     )
     if previous is not None:
         return previous.id, False
+
+    if local_passages_started(db):
+        raise AccessError(409)
 
     client = identification.cliente_id
     is_exit = identification.direcao == "SAIDA"
@@ -258,6 +271,7 @@ def view_decision(db: Session, decision_id: UUID, now: datetime) -> DecisionView
 def record_passage(
     db: Session, passage: Passage, clock: Callable[[], datetime]
 ) -> bool:
+    lock_passages(db)
     key = str(passage.event_id)
     digest = sha256(passage.model_dump_json().encode()).hexdigest()
     db.execute(
@@ -273,6 +287,9 @@ def record_passage(
         if existing.tipo != "PASSAGEM_SIMULADA" or existing.payload_hash != digest:
             raise AccessError(409)
         return False
+
+    if local_passages_started(db):
+        raise AccessError(409)
 
     command = db.scalar(
         select(TurnstileCommand).where(

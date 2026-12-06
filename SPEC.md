@@ -184,7 +184,7 @@ complementares das pendências essenciais antes de chamar o LLM.
 | MOD-04 — Exercícios/fichas | [Catálogo](docs/arquitetura/catalogo-exercicios.md), [editor manual](docs/arquitetura/fichas-manuais.md), [publicação/parecer](docs/arquitetura/publicacao-e-parecer.md) e [consulta/exportação](docs/arquitetura/ficha-do-cliente.md) | Fluxo manual e [publicação de geração IA](docs/arquitetura/geracao-persistente.md) entregues; [interface de solicitação/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue |
 | MOD-05 — Conhecimento | [Curadoria e versões](docs/arquitetura/corpus.md), [conexão vetorial](docs/arquitetura/banco-vetorial.md), [extração](docs/arquitetura/extracao-documental.md), [ingestão e recuperação semântica](docs/arquitetura/rag-semantico.md) | Curadoria, extração, indexação e recuperação semântica com E5 CPU entregues; avaliação inicial delimitada; quatro fontes com revisão técnica pendente; livro Nahas com política/seleção explícitas de quatro páginas válidas, sem declarar extração integral |
 | MOD-06 — Orquestrador/IA | [Triagem resumida, geração, chat e adaptação](docs/arquitetura/funcionamento-ia-rag.md) | Triagem, API de preparação, [orquestrador fixo e adaptador Groq](docs/arquitetura/orquestracao-ia.md) entregues com schemas e portas; [persistência/publicação IA e API próprias](docs/arquitetura/geracao-persistente.md) entregues; [interface de geração/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue; [chat/adaptação públicos](docs/arquitetura/chat-e-adaptacao.md) entregues com confirmação de snapshot e comparação de versões |
-| MOD-07 — Biometria/acesso | [Referência facial](docs/arquitetura/biometria.md) e [identificação](docs/arquitetura/reconhecimento-facial.md) | Cadastro, troca, identificação e [catraca fictícia](docs/instalacao/catraca-ficticia.md) entregues. [Motor de autorização e retorno](docs/arquitetura/autorizacao-acesso.md) implementados pelo ACS-03. [Confirmação manual](docs/arquitetura/confirmacao-manual.md) entregue pelo ACS-04. [Projeção de frequência e lotação](docs/arquitetura/frequencia-lotacao.md) entregue pelo ACS-05. ACS-06 entrega as consultas protegidas, telas de frequência e lotação e autorização na tela de reconhecimento |
+| MOD-07 — Biometria/acesso | [Referência facial](docs/arquitetura/biometria.md) e [identificação](docs/arquitetura/reconhecimento-facial.md) | Cadastro, troca, identificação e [catraca fictícia](docs/instalacao/catraca-ficticia.md) entregues. [Motor de autorização e retorno](docs/arquitetura/autorizacao-acesso.md) implementados pelo ACS-03. [Confirmação manual](docs/arquitetura/confirmacao-manual.md) entregue pelo ACS-04. [Projeção de frequência e lotação](docs/arquitetura/frequencia-lotacao.md) entregue pelo ACS-05. ACS-06 entrega as consultas protegidas. ACS-08 registra a entrada biométrica vinculada ao cliente e a saída anônima no menu do atendimento. |
 | MOD-08 — Matrícula/financeiro | [Planos e matrícula independente de pagamento](docs/arquitetura/matriculas.md) | MEM-01, MEM-00, FIN-01 e [registro de pagamento de plano no atendimento](docs/arquitetura/compra-simulada.md) entregues. FIN-03 fornece a leitura dos agregados financeiros. |
 | MOD-09 — Agenda | [Agenda por ocorrência](docs/arquitetura/agenda.md) | AUL-01 entregue. Reserva depende do GATE-07 |
 | MOD-10 — Equipamentos | [Inventário e disponibilidade](docs/arquitetura/equipamentos.md) | Entregue |
@@ -304,8 +304,9 @@ Os detalhes e critérios completos estão nas fontes da seção 2.
    exige contexto confirmado/versionado, nova triagem e publicação de nova versão.
 6. **Acesso pós-MVP:** atendente confirma a referência facial pelo CompreFace →
    matricula ou renova sem pagamento obrigatório → nova captura identifica o cliente
-   → autorização por matrícula e regras de acesso → API de catraca fictícia
-   → passagem/frequência/lotação.
+   → autorização por matrícula, limites e janela de 12 horas → entrada no
+   histórico do cliente e atualização da lotação. [ACS-08](docs/prompts/06-acesso/ACS-08.md)
+   oferece saída anônima pelo atendimento e preserva o histórico legado.
 
 Preservar também os seguintes invariantes:
 
@@ -806,8 +807,8 @@ Persistir eventos de acesso utilizados como histórico de frequência.
 - CA-23.1: entrada válida cria registro de entrada.
 - CA-23.2: saída válida cria registro de saída.
 - CA-23.3: evento repetido não é contado duas vezes.
-- CA-23.4: registros possuem data/hora e cliente relacionados.
-- CA-23.5: Somente passagem simulada confirmada e correlacionada a uma autorização válida cria frequência/presença; tentativa de reconhecimento, decisão ALLOW ou confirmação de recebimento de comando não contam como entrada.
+- CA-23.4: registros possuem data/hora. Entrada identificada mantém o vínculo ao cliente. A saída anônima permite auditar o atendente sem vincular um cliente.
+- CA-23.5: frequência recebe apenas a passagem confirmada. No modo acadêmico, o backend registra a passagem vinculada ao cliente após autorizar a entrada. No fluxo legado, a decisão aguarda a confirmação da catraca.
 
 ##### RF-24 — Calcular lotação atual
 
@@ -817,7 +818,7 @@ Derivar a quantidade de pessoas presentes a partir dos eventos válidos.
 - CA-24.2: saída válida decrementa uma vez.
 - CA-24.3: evento duplicado não altera novamente o total.
 - CA-24.4: valor nunca é negativo.
-- CA-24.5: Entrada com presença já aberta e saída sem presença correspondente não alteram o total indevidamente; evento é classificado com motivo para reconciliação, sem contar duplicado ou exibir valor negativo.
+- CA-24.5: no fluxo legado, a reconciliação evita duplicar uma presença aberta. No modo acadêmico, aplica-se a janela de 12 horas por cliente e a saída anônima só reduz total positivo.
 
 ##### RF-25 — Exibir lotação atual
 
@@ -1002,7 +1003,7 @@ sem implementar algoritmo de reconhecimento no AcademIA.
 
 ##### RF-37 — Integrar API externa fictícia de catraca
 
-Enviar decisão de acesso a um serviço simulador separado, sem catraca física.
+Preservar a integração com o simulador separado para ensaios legados e demonstrar a passagem acadêmica diretamente no menu Biometria catraca.
 
 - CA-37.1: comando JSON autenticado identifica requisição, decisão, direção e validade.
 - CA-37.2: simulador recebe ALLOW/DENY e registra resultado sem movimento físico.
@@ -1010,6 +1011,7 @@ Enviar decisão de acesso a um serviço simulador separado, sem catraca física.
   somente esta última pode gerar frequência/lotação, conforme decisão válida.
 - CA-37.4: repetição, expiração, negação e falha não duplicam nem inventam entrada.
 - CA-37.5: evidências distinguem reconhecimento real e passagem simulada.
+- CA-37.6: no modo acadêmico, a entrada reconhecida e autorizada aumenta o total, e um clique de saída reduz o total positivo. A jornada funciona com o simulador externo desligado.
 
 #### Catálogo de exercícios
 
@@ -1075,7 +1077,7 @@ Fonte versionada: [docs/requisitos/regras-de-negocio.md](docs/requisitos/regras-
 | RN-33 | Exclusão/inativação não quebra relacionamentos históricos necessários. Nas exclusões de RF-17/RF-35, manter referência de auditoria e snapshots de execuções, sem expor novamente conteúdo excluído como ficha consultável. | Integridade |
 | RN-34 | Dados biométricos não são enviados para relatórios operacionais comuns. | Dados sensíveis |
 | RN-35 | Somente cliente habilitado com matrícula existente, ativa e vigente pode seguir à autorização. Matrícula ausente/futura/vencida/encerrada nega acesso; plano comprado ou rosto reconhecido sozinho não cria matrícula ou libera catraca. | Controle de acesso |
-| RN-36 | Liberação da catraca valida identidade, matrícula, validade, modalidade e limites de acesso. | Autorização de entrada |
+| RN-36 | Liberação da catraca valida identidade, matrícula, validade, modalidade e limites de acesso. No modo acadêmico, uma nova entrada só é elegível após 12 horas completas desde a última entrada confirmada do mesmo cliente. Uma saída anônima não altera essa janela. | Autorização de entrada |
 | RN-37 | Nova prescrição/adaptação só usa exercícios ativos cujos recursos obrigatórios ou alternativa completa cadastrada estão disponíveis na academia. Disponibilidade é cadastral e operacional, sem exigir controle de ocupação em tempo real. Dispensa de equipamento deve ser explícita. | Equipamentos/Treino |
 | RN-38 | Cada cliente mantém no máximo 15 versões publicadas completas, incluindo a vigente. Publicar excedente exclui conteúdo das mais antigas, independentemente do parecer, sem apagar auditoria/snapshots de treinos executados. A regra de rejeitadas também se aplica e pode reduzir esse total. | Fichas/Retenção |
 | RN-39 | Interface, prescrições, chat e explicações ao usuário são em português. Fontes estrangeiras são permitidas com original/idioma identificados e recuperação/tradução avaliadas; não há aprovação automática da fonte ou de uma tradução pela IA. | IA/Idioma |
@@ -3243,6 +3245,10 @@ Unicidade parcial por cliente para referência ATIVA e para candidata PREPARANDO
 Unicidade origem+event_id. Em identificações, somente IDENTIFICADO tem cliente
 
 Unicidades: origem+event_id_externo.
+
+A origem `CATRACA_LOCAL` registra as passagens acadêmicas. A entrada guarda o
+cliente resolvido pelo reconhecimento ou pela contingência auditada. A saída
+anônima deixa `cliente_id` nulo. O esquema de armazenamento é o mesmo.
 
 | Campo | Tipo | Regras | Referência |
 |---|---|---|---|
@@ -13484,7 +13490,39 @@ consultáveis tecnicamente no histórico vinculado.
 
 Fonte versionada: [docs/arquitetura/frequencia-lotacao.md](docs/arquitetura/frequencia-lotacao.md).
 
-Só entra na frequência um evento `PASSAGEM_SIMULADA` da origem
+#### Biometria catraca — ACS-08
+
+Em **Atendimento → Biometria catraca**, a entrada confirmada usa uma nova foto.
+O CompreFace identifica a referência e o backend associa o evento ao cliente,
+valida o acesso e registra a passagem. Uma entrada confirmada inicia uma janela
+de 12 horas para o mesmo cliente. Saída anônima reduz o total e mantém a janela.
+Modalidade, matrícula e limite diário do plano continuam válidos.
+
+| Rota `POST` sob `/api/v1/atendimento/catraca` | Operação |
+|---|---|
+| `/entradas` | Recebe `evento_id` e `imagem_base64`, identifica, autoriza e registra a entrada. |
+| `/entradas/{failure_id}/manual` | Confirma identidade por contingência com motivo e aplica as mesmas regras de entrada. |
+| `/saidas` | Recebe `evento_id` e registra uma saída anônima com total positivo. |
+
+A resposta informa `resultado`, `total_presentes` e `passagem_id` quando
+confirmada. Uma nova passagem confirmada retorna 201. Reenvios e recusas de
+domínio retornam 200 com resultado explícito, inclusive `LOTACAO_ZERO`
+e `INTERVALO_12_HORAS`. Sessão, CSRF, divergência de operação e erros
+técnicos seguem o contrato HTTP. A janela usa UTC no backend.
+
+A origem `CATRACA_LOCAL` reutiliza `evento_acesso`. Ela guarda cliente na
+entrada e mantém o cliente ausente na saída. A auditoria registra o atendente.
+O saldo combina as presenças abertas do legado com entradas menos saídas
+locais. A primeira passagem local encerra a aceitação de novas confirmações
+legadas. A projeção anterior permanece intacta e replays legados já confirmados
+continuam idempotentes. Um lock transacional serializa as operações locais e
+callbacks que tentam escrever simultaneamente. A frequência individual inclui
+a entrada local, com saída sem identificação individual. A consulta e o
+painel usam o mesmo total.
+
+#### Projeção de passagens legadas — ACS-05
+
+No fluxo legado, só entra na frequência um evento `PASSAGEM_SIMULADA` da origem
 `CATRACA_SIMULADA` associado a um comando `CONFIRMADO`. A confirmação e a
 reconciliação das presenças do cliente acontecem na mesma transação.
 A [autorização de acesso](docs/arquitetura/autorizacao-acesso.md) continua com seu próprio
@@ -13531,7 +13569,7 @@ Atendente e administrador usam **Frequência de …** na lista de clientes, com 
 O backend valida cada consulta. Exibição dos horários da academia, filtros,
 estado vazio e paginação usam a mesma interface em desktop e celular.
 
-Na área de atendimento, após **Cliente identificado**, o botão **Solicitar autorização**
+No fluxo legado, após **Cliente identificado**, o botão **Solicitar autorização**
 chama o motor existente. Enquanto o comando aguarda a passagem, a tela informa que a
 lotação depende da confirmação do simulador. **Consultar passagem** atualiza o estado do comando. Após
 a confirmação externa pela catraca fictícia, uma nova consulta ao histórico e à lotação
@@ -14213,7 +14251,7 @@ deve impedir saída. Registrar sempre quando o evento é simulado.
 
 Fluxo de demonstração: foto nova → API facial real → identidade local → motor
 valida conta/matrícula/modalidade/limites → comando à API fictícia → confirmação
-de passagem simulada → [frequência e lotação](docs/arquitetura/frequencia-lotacao.md).
+de passagem simulada → [frequência e lotação](docs/arquitetura/frequencia-lotacao.md). Na demonstração padrão, ACS-08 registra a entrada aprovada e a saída anônima diretamente no atendimento.
 A [confirmação manual](docs/arquitetura/confirmacao-manual.md)
 registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 
@@ -14605,7 +14643,7 @@ executado. A redução de uma tarefa por contexto não elimina seus critérios.
 | Reserva de aulas | Agenda básica; capacidade só se reservas forem oferecidas | GATE-07: escopo opcional e regras de reserva/exceção |
 | Biometria | [GATE-08](docs/arquitetura/preparacao-gate-08.md) fechado com CompreFace 1.2.0 e FaceNet. Limiar inicial de similaridade 0,95 | Integração e ensaio do fluxo completo em ACS-01/02 |
 | Matrícula/acesso | Matrícula pelo atendente sem pagamento obrigatório, limite diário, renovação sem sobreposição e identificação manual sob as mesmas regras | MEM-01 implementa os planos e as matrículas. ACS-03/04 implementam autorização e alternativa manual |
-| Catraca | API externa fictícia com contrato de comando e passagem definido no GATE-08 | Implementação em ACS-07 e integração em ACS-03/05 |
+| Catraca | Entrada biométrica local, janela de 12 horas e saída anônima | ACS-08, com legado ACS-03/05/07 |
 | Financeiro simulado | GATE-09: simulação local independente da matrícula | Implementar compra simulada e indicadores em FIN-02/03 |
 | IA/RAG real | Modelos/configuração/corpus iniciais definidos | Provisionar recursos e executar avaliação de relevância, qualidade e latência nos cartões próprios |
 
@@ -14819,6 +14857,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [ACS-04](docs/prompts/06-acesso/ACS-04.md) | [Confirmação manual auditada](docs/arquitetura/confirmacao-manual.md) | MOD-07, MOD-12 | ACS-03, FND-08, IAM-04, GATE-08 | CONCLUIDO |
 | [ACS-05](docs/prompts/06-acesso/ACS-05.md) | [Frequência e lotação consistentes](docs/arquitetura/frequencia-lotacao.md) | MOD-07 | ACS-03 | CONCLUIDO |
 | [ACS-06](docs/prompts/06-acesso/ACS-06.md) | [Interfaces de acesso, frequência e lotação](docs/arquitetura/frequencia-lotacao.md#consultas-e-telas--acs-06) | MOD-07 | ACS-05, IAM-04 | CONCLUIDO |
+| [ACS-08](docs/prompts/06-acesso/ACS-08.md) | Biometria catraca, saída anônima e janela de 12 horas | MOD-07, MOD-08 | ACS-06, ACS-07, MEM-01, IAM-04 | CONCLUIDO |
 
 #### Pós-MVP — complementares
 
@@ -14851,7 +14890,7 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01 | PRONTO |
+| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
 | [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
@@ -14859,6 +14898,9 @@ Cartão 17 concluído com designação automática, transferência auditada e pe
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](docs/testes/comandos.md#revisão-18--foto-antes-da-matrícula).
 
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](docs/testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
+
+[ACS-08](docs/prompts/06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](docs/testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
+Repita os cenários afetados, em especial M09, antes da regressão final de VAL-02.
 
 #### Fronteira do MVP
 
@@ -14927,6 +14969,7 @@ Metadados canônicos após a preparação delegada e a auditoria de 2026-11-06.
 | [ACS-05](docs/prompts/06-acesso/ACS-05.md) | MOD-07 | RF-23, RF-24; RN-32, RN-33; RNF-17 |
 | [ACS-06](docs/prompts/06-acesso/ACS-06.md) | MOD-07 | RF-23, RF-25; RN-04, RN-05, RN-28, RN-34; RNF-14 |
 | [ACS-07](docs/prompts/06-acesso/ACS-07.md) | MOD-07 | RF-37; RN-06, RN-09, RN-32; RNF-04, RNF-17 |
+| [ACS-08](docs/prompts/06-acesso/ACS-08.md) | MOD-07, MOD-08 | RF-20, RF-21, RF-23, RF-24, RF-25, RF-36, RF-37; RN-04, RN-06, RN-07, RN-08, RN-09, RN-10, RN-24, RN-32, RN-34, RN-35, RN-36; RNF-14, RNF-17 |
 | [MEM-00](docs/prompts/06-acesso/MEM-00.md) | MOD-08 | RF-26 parcialmente; RN-04, RN-27, RN-33 |
 | [MEM-01](docs/prompts/06-acesso/MEM-01.md) | MOD-08 | RF-31 parcialmente; RN-22, RN-35, RN-36 |
 | [AUL-01](docs/prompts/07-complementares/AUL-01.md) | MOD-09 | RF-30; RN-04, RN-32, RN-33; RNF-14 |
@@ -16201,7 +16244,9 @@ necessária para sua entrega.
   metadados de auditoria e registros de treinos já executados (RF-35).
 - O atendente autorizado pode matricular e renovar o cliente sem pagamento
   confirmado. Matrícula e acesso acadêmico não dependem do módulo financeiro.
-- Reconhecimento facial usa CompreFace; a catraca será uma API externa fictícia.
+- Reconhecimento facial usa CompreFace. Na **Biometria catraca**, a entrada
+  acadêmica se vincula ao cliente reconhecido, a saída é anônima e há uma janela
+  de 12 horas por cliente. A API fictícia externa fica disponível para ensaios legados.
 - Qdrant local persistente por qdrant-client (um processo, sem servidor separado);
   banco vetorial especializado separado do PostgreSQL. Embeddings locais E5-small
   multilíngue, 384 dimensões, prefixos query:/passage: e cosseno; ADR-004.
@@ -20334,7 +20379,9 @@ ACADEMIA_COMPREFACE_MAX_IMAGE_BYTES=4194304
 ACADEMIA_ACCESS_IDENTIFICATION_TOKEN=
 ACADEMIA_ACCESS_SIMILARITY_THRESHOLD=0.95
 
-# Catraca fictícia nativa. Configure os dois tokens para iniciar com o painel.
+# Simulador de catraca legado. Configure os dois tokens se for habilitá-lo.
+# O menu Biometria catraca usa passagem local. Habilite apenas para ensaios legados.
+ACADEMIA_START_LEGACY_TURNSTILE=0
 ACADEMIA_TURNSTILE_URL=http://127.0.0.1:8011
 ACADEMIA_TURNSTILE_COMMAND_TOKEN=
 ACADEMIA_TURNSTILE_CALLBACK_TOKEN=
@@ -20611,7 +20658,7 @@ Fonte versionada: [docs/instalacao/iniciar-com-dois-cliques.md](docs/instalacao/
 
 Na pasta do projeto, dê dois cliques em **Iniciar AcademIA.cmd**. Não é preciso
 digitar comandos nem abrir os PowerShells dos serviços. O pequeno painel inicia
-PostgreSQL, Mailpit, API, frontend e a [catraca fictícia quando configurada](docs/instalacao/catraca-ficticia.md). O navegador padrão abre quando os serviços respondem corretamente. A primeira inicialização pode demorar.
+PostgreSQL, Mailpit, API e frontend. O menu **Biometria catraca** registra passagens no backend. O navegador padrão abre quando os serviços respondem corretamente. A primeira inicialização pode demorar.
 
 #### Uso diário
 
@@ -20654,8 +20701,8 @@ encerre o painel. Depois da manutenção, abra novamente o iniciador.
 - A API recebe pedido de shutdown e tem tempo de encerramento antes de um
   eventual encerramento forçado apenas de sua árvore. O Qdrant continua local,
   aberto somente pelo único processo da API; não existe servidor Qdrant extra.
-- A catraca fictícia usa a porta local própria e o armazenamento previamente
-  preparado. Suas credenciais ficam no ambiente do simulador e do backend.
+- Com `ACADEMIA_START_LEGACY_TURNSTILE=1`, o simulador legado usa a porta local
+  própria e o armazenamento previamente preparado. Suas credenciais ficam no ambiente do simulador e do backend.
 - Usa a caixa persistente backend/data/mailpit.db, sem relay para e-mails externos.
   As configurações MP_* de relay do ambiente não são herdadas pelo Mailpit.
 
@@ -20754,9 +20801,10 @@ define o tráfego com o AcademIA. O simulador executa nativamente no Windows.
 
 #### Configuração e início
 
-- No `.env` privado, configure `ACADEMIA_TURNSTILE_COMMAND_TOKEN` e
+- Para ensaio legado, defina `ACADEMIA_START_LEGACY_TURNSTILE=1` no `.env`.
+  No mesmo arquivo, configure `ACADEMIA_TURNSTILE_COMMAND_TOKEN` e
   `ACADEMIA_TURNSTILE_CALLBACK_TOKEN`, com valores aleatórios distintos,
-  URL-safe, de 32 a 256 caracteres. Ambos habilitam o simulador no iniciador.
+  URL-safe, de 32 a 256 caracteres. O menu **Biometria catraca** funciona com a opção desligada.
 - `ACADEMIA_TURNSTILE_URL` define a origem HTTP de loopback. A porta deve ser
   distinta das portas do restante do sistema.
 - O retorno é fixado por `ACADEMIA_TURNSTILE_CALLBACK_URL`. O caminho aceito é
@@ -20834,8 +20882,8 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 
 | Fonte | SHA-256 |
 |---|---|
-| `.env.example` | `eabef37eb495472bf3da881d1082231dba2e7bb9715c75fc99969777e97c3027` |
-| `AGENTS.md` | `d3795706c90cf7cc1ef8110442a86ea29dcab45fb6070c1cfe964b7fc81d5f1a` |
+| `.env.example` | `36edea401353698b709f248eb489dac1ca21d380e1174c57bfe727536f269c50` |
+| `AGENTS.md` | `c39560b00f7b0a2372a9180647ce37421c719a8ab5233c98374a85ce824b09dc` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `4f9b03aca946846fb6add9b3b828a2ab59e8fa9b051365a537f719e23b614c69` |
@@ -20873,14 +20921,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
-| `docs/arquitetura/fluxos-atualizados.md` | `131082e6a215ae98ae32264a899be1dece34334dbaec19b584ba130d8a763192` |
-| `docs/arquitetura/frequencia-lotacao.md` | `5b756ce062961100581c73f5d762db6faf5b883d9d081ce203b3c11083c4c5ea` |
+| `docs/arquitetura/fluxos-atualizados.md` | `6b42adeec4e33b9c39a751bc9d94c39dcd568ac82c3befbacfc34e2b1f69849a` |
+| `docs/arquitetura/frequencia-lotacao.md` | `ae96935cfa193a2a5bff85cc9c5cc19900179a81bc27ba0e1ff76606dd519941` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
 | `docs/arquitetura/matriculas.md` | `38a3bc53159c326d33fa728f4a6ca48b8d319cc83424f99c2f95d7010d724bb8` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
-| `docs/arquitetura/modelo-de-dados/dicionario.md` | `46b22f6b27e8316322dccaef387b96443cf91f681d2a4085a3da9d8c1d105e03` |
+| `docs/arquitetura/modelo-de-dados/dicionario.md` | `9305350c2e4df48f520fe6df2d9f01f70005b0fb1902c234d42913ba17c2454e` |
 | `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
 | `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `f91e05a33f9216531e2734efb113870a544e2c483cc4646097e2e0ca2e7b748f` |
 | `docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md` | `4bd6d62ca9083fdeb546eb6c9c0fe8a177edfc15769959b7738501f47b7db2e1` |
@@ -20893,17 +20941,17 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/preparacao-gate-08.md` | `1e0c11ad05071a163701d5ec01e18cf62f53499bec9fad4c0a2dc224f8ac03b4` |
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `ad30475e87b4f0ec4064e49d7d067883d83b8b8b032fc310de35ad5867d5fd30` |
-| `docs/arquitetura/rastreabilidade-prompts.md` | `eedca2de2fc1cf8d20173bc8b0766a33589299cdd5cdb202ece4b14a7ef3ddca` |
+| `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
 | `docs/arquitetura/rastreabilidade.md` | `0b4e13ec0b28174323f454cc7987366a46485620f19f5480c0d786c0623a3127` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `4e636ae714918fbac7d37de018a1f7b98599c528d2eab501013fb8d13d38eab4` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
-| `docs/especificacao/roteiro-reconstrucao.md` | `c4bd979c2a323d12648d5f8185deadbb021f9b8a61caa25f8f1c4dfd6dbf3591` |
-| `docs/especificacao/visao-geral.md` | `7bd25b0271613f1f3f588162842f9247c964c85b64733f5239a88e26cf78f548` |
-| `docs/instalacao/catraca-ficticia.md` | `ef50f62fea629101ace34e0ccc8663c943fd1b97f1ee1b4d68db3260de194bc8` |
-| `docs/instalacao/iniciar-com-dois-cliques.md` | `4eabaa44ef6cfbc5c308522ced17c4ac2110f4cb3abd980d410092271099e524` |
+| `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
+| `docs/especificacao/visao-geral.md` | `05bfdbac3fb094af0b59f4360b8c7fc37e204c0c1bc0fc4f7b0688e7bebcc36a` |
+| `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
+| `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `fbcf734192b3b3ff1b040039da43a44214580d9fa6c050cfbff916e6481cac4c` |
 | `docs/instalacao/preparar-rag-local.md` | `84ca5c4e62a31328770afb9a3d50c265fbd1d25d901b5d1fb7417e77ecb1d7b4` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
@@ -20916,14 +20964,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `aab13fca6ff1d41a245c0590a62feee3e47e060822cd8feb6dcea491a5d91773` |
+| `docs/prompts/README.md` | `ced18726fa7e47729a92a4f10f6c48517eea7eeccb5e6153a4afc21d86d57aa5` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `1686b13a1948112efe64d7eb9292d8cdf1159a4e8d3941ef98ddf63b5357a694` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
-| `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `956cb93e953ddd190798a38e30930d6ba3f61630318e46bcc26b272ef511ee28` |
+| `docs/requisitos/regras-de-negocio.md` | `e84e8c7ffea08d6f4756c98d96fecc9fe94030846822e00cd2d8cb7ae103eff0` |
+| `docs/requisitos/requisitos-funcionais.md` | `04993c2adff52056a1394f089084e6305e52154785e85101cca4d7fdc8e7c6fb` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

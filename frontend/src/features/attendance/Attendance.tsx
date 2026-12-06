@@ -68,7 +68,7 @@ export function Attendance({ clientId, back }: { clientId?: string; back?: strin
                 <div><dt>Entrada</dt><dd><time dateTime={item.entrada_em}>{visitTime.format(new Date(item.entrada_em))}</time></dd></div>
                 <div><dt>Saída</dt><dd>{item.saida_em
                   ? <time dateTime={item.saida_em}>{visitTime.format(new Date(item.saida_em))}</time>
-                  : "Sem saída confirmada"}</dd></div>
+                  : item.saida_nao_identificada ? "Saída sem identificação individual" : "Sem saída confirmada"}</dd></div>
               </dl>
             </li>)}
           </ul>}

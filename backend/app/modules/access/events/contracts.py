@@ -16,7 +16,7 @@ from app.contracts.time import UtcTimestamp
 from app.modules.access.biometrics.images import PhotoUpload
 
 Direction = Literal["ENTRADA", "SAIDA"]
-Origin = Literal["ACADEMIA", "INTEGRACAO_FACIAL"]
+Origin = Literal["ACADEMIA", "INTEGRACAO_FACIAL", "ACADEMIA_CATRACA"]
 IdentificationStatus = Literal[
     "IDENTIFICADO",
     "DESCONHECIDO",

@@ -20,6 +20,7 @@ from app.modules.access.biometrics.service import read_profile_photo
 from app.modules.access.events.contracts import AccessEventsSettings
 from app.modules.access.events.http import identification_router
 from app.modules.access.integrations.turnstile.contracts import AccessSettings
+from app.modules.access.local.http import local_turnstile_router
 from app.modules.access.manual.http import manual_access_router
 from app.modules.access.queries.http import access_queries_router
 from app.modules.ai.chat.http import chat_router
@@ -126,6 +127,14 @@ def create_app(
         logging.getLogger(__name__).warning(
             "Configuração da autorização de acesso inválida."
         )
+    app.include_router(
+        local_turnstile_router(
+            get_sessions,
+            biometrics_provider,
+            access_events_settings,
+            access_settings,
+        )
+    )
     app.include_router(authorization_router(get_sessions, access_settings))
     app.include_router(manual_access_router(get_sessions, access_settings))
     app.include_router(access_queries_router(get_sessions))

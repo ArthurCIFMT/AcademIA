@@ -7,9 +7,10 @@ define o tráfego com o AcademIA. O simulador executa nativamente no Windows.
 
 ## Configuração e início
 
-- No `.env` privado, configure `ACADEMIA_TURNSTILE_COMMAND_TOKEN` e
+- Para ensaio legado, defina `ACADEMIA_START_LEGACY_TURNSTILE=1` no `.env`.
+  No mesmo arquivo, configure `ACADEMIA_TURNSTILE_COMMAND_TOKEN` e
   `ACADEMIA_TURNSTILE_CALLBACK_TOKEN`, com valores aleatórios distintos,
-  URL-safe, de 32 a 256 caracteres. Ambos habilitam o simulador no iniciador.
+  URL-safe, de 32 a 256 caracteres. O menu **Biometria catraca** funciona com a opção desligada.
 - `ACADEMIA_TURNSTILE_URL` define a origem HTTP de loopback. A porta deve ser
   distinta das portas do restante do sistema.
 - O retorno é fixado por `ACADEMIA_TURNSTILE_CALLBACK_URL`. O caminho aceito é

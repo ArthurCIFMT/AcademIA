@@ -89,7 +89,9 @@ necessária para sua entrega.
   metadados de auditoria e registros de treinos já executados (RF-35).
 - O atendente autorizado pode matricular e renovar o cliente sem pagamento
   confirmado. Matrícula e acesso acadêmico não dependem do módulo financeiro.
-- Reconhecimento facial usa CompreFace; a catraca será uma API externa fictícia.
+- Reconhecimento facial usa CompreFace. Na **Biometria catraca**, a entrada
+  acadêmica se vincula ao cliente reconhecido, a saída é anônima e há uma janela
+  de 12 horas por cliente. A API fictícia externa fica disponível para ensaios legados.
 - Qdrant local persistente por qdrant-client (um processo, sem servidor separado);
   banco vetorial especializado separado do PostgreSQL. Embeddings locais E5-small
   multilíngue, 384 dimensões, prefixos query:/passage: e cosseno; ADR-004.

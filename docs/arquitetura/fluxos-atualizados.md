@@ -138,7 +138,7 @@ deve impedir saída. Registrar sempre quando o evento é simulado.
 
 Fluxo de demonstração: foto nova → API facial real → identidade local → motor
 valida conta/matrícula/modalidade/limites → comando à API fictícia → confirmação
-de passagem simulada → [frequência e lotação](frequencia-lotacao.md).
+de passagem simulada → [frequência e lotação](frequencia-lotacao.md). Na demonstração padrão, ACS-08 registra a entrada aprovada e a saída anônima diretamente no atendimento.
 A [confirmação manual](confirmacao-manual.md)
 registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 

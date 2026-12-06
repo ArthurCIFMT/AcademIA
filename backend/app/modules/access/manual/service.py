@@ -26,16 +26,16 @@ FAILURE_STATUSES = frozenset(
 )
 
 
-def prepare_manual_decision(
+def confirm_manual_identity(
     db: Session,
     failure_id: UUID,
     payload: ManualConfirmation,
     *,
     actor_id: UUID,
     correlation_id: UUID,
-    settings: AccessSettings,
+    max_age_seconds: int,
     clock: Callable[[], datetime],
-) -> tuple[UUID, bool]:
+) -> UUID:
     source = db.get(AccessEvent, failure_id, with_for_update=True)
     if source is None or source.tipo != "IDENTIFICACAO":
         raise AccessError(404)
@@ -58,13 +58,13 @@ def prepare_manual_decision(
             or previous.motivo != payload.motivo
         ):
             raise AccessError(409)
-        return prepare_decision(db, event.id, settings, clock)
+        return event.id
 
     now = clock()
     if (
         not timedelta()
         <= now - source.ocorrido_em
-        <= timedelta(seconds=settings.access_identification_max_age_seconds)
+        <= timedelta(seconds=max_age_seconds)
     ):
         raise AccessError(410)
     if not directory.client_exists(payload.cliente_id):
@@ -105,5 +105,27 @@ def prepare_manual_decision(
             correlation_id=correlation_id,
             occurred_at=now,
         ),
+    )
+    return event_id
+
+
+def prepare_manual_decision(
+    db: Session,
+    failure_id: UUID,
+    payload: ManualConfirmation,
+    *,
+    actor_id: UUID,
+    correlation_id: UUID,
+    settings: AccessSettings,
+    clock: Callable[[], datetime],
+) -> tuple[UUID, bool]:
+    event_id = confirm_manual_identity(
+        db,
+        failure_id,
+        payload,
+        actor_id=actor_id,
+        correlation_id=correlation_id,
+        max_age_seconds=settings.access_identification_max_age_seconds,
+        clock=clock,
     )
     return prepare_decision(db, event_id, settings, clock)

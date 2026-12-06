@@ -1,6 +1,38 @@
 # Frequência e lotação — ACS-05
 
-Só entra na frequência um evento `PASSAGEM_SIMULADA` da origem
+## Biometria catraca — ACS-08
+
+Em **Atendimento → Biometria catraca**, a entrada confirmada usa uma nova foto.
+O CompreFace identifica a referência e o backend associa o evento ao cliente,
+valida o acesso e registra a passagem. Uma entrada confirmada inicia uma janela
+de 12 horas para o mesmo cliente. Saída anônima reduz o total e mantém a janela.
+Modalidade, matrícula e limite diário do plano continuam válidos.
+
+| Rota `POST` sob `/api/v1/atendimento/catraca` | Operação |
+|---|---|
+| `/entradas` | Recebe `evento_id` e `imagem_base64`, identifica, autoriza e registra a entrada. |
+| `/entradas/{failure_id}/manual` | Confirma identidade por contingência com motivo e aplica as mesmas regras de entrada. |
+| `/saidas` | Recebe `evento_id` e registra uma saída anônima com total positivo. |
+
+A resposta informa `resultado`, `total_presentes` e `passagem_id` quando
+confirmada. Uma nova passagem confirmada retorna 201. Reenvios e recusas de
+domínio retornam 200 com resultado explícito, inclusive `LOTACAO_ZERO`
+e `INTERVALO_12_HORAS`. Sessão, CSRF, divergência de operação e erros
+técnicos seguem o contrato HTTP. A janela usa UTC no backend.
+
+A origem `CATRACA_LOCAL` reutiliza `evento_acesso`. Ela guarda cliente na
+entrada e mantém o cliente ausente na saída. A auditoria registra o atendente.
+O saldo combina as presenças abertas do legado com entradas menos saídas
+locais. A primeira passagem local encerra a aceitação de novas confirmações
+legadas. A projeção anterior permanece intacta e replays legados já confirmados
+continuam idempotentes. Um lock transacional serializa as operações locais e
+callbacks que tentam escrever simultaneamente. A frequência individual inclui
+a entrada local, com saída sem identificação individual. A consulta e o
+painel usam o mesmo total.
+
+## Projeção de passagens legadas — ACS-05
+
+No fluxo legado, só entra na frequência um evento `PASSAGEM_SIMULADA` da origem
 `CATRACA_SIMULADA` associado a um comando `CONFIRMADO`. A confirmação e a
 reconciliação das presenças do cliente acontecem na mesma transação.
 A [autorização de acesso](autorizacao-acesso.md) continua com seu próprio
@@ -47,7 +79,7 @@ Atendente e administrador usam **Frequência de …** na lista de clientes, com 
 O backend valida cada consulta. Exibição dos horários da academia, filtros,
 estado vazio e paginação usam a mesma interface em desktop e celular.
 
-Na área de atendimento, após **Cliente identificado**, o botão **Solicitar autorização**
+No fluxo legado, após **Cliente identificado**, o botão **Solicitar autorização**
 chama o motor existente. Enquanto o comando aguarda a passagem, a tela informa que a
 lotação depende da confirmação do simulador. **Consultar passagem** atualiza o estado do comando. Após
 a confirmação externa pela catraca fictícia, uma nova consulta ao histórico e à lotação

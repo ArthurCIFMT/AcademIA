@@ -1,4 +1,4 @@
-"""Jornada de acesso com Edge, PostgreSQL e simulador HTTP isolados."""
+"""Jornada de acesso com Edge e PostgreSQL, sem processo separado de catraca."""
 
 import os
 import secrets
@@ -9,9 +9,6 @@ from pathlib import Path
 from socket import socket
 
 import pytest
-from simulators.turnstile.contracts import Settings
-from simulators.turnstile.http import create_app as create_simulator
-from simulators.turnstile.store import Store
 from sqlalchemy import Connection
 
 from app.database.connection import create_session_factory
@@ -20,7 +17,7 @@ from app.modules.access.biometrics.provider import FaceCandidate
 from app.modules.identity.settings import AuthSettings
 from tests.acceptance.__main__ import SerializedHTTP
 from tests.acceptance.fixtures import seed_people
-from tests.access.test_authorization import RETURN_URL, serve
+from tests.access.test_authorization import serve
 from tests.access.test_facial_reference import _solid
 from tests.access.test_identification import RecognitionDouble
 from tests.ai.evaluation.reporting import write_json
@@ -52,7 +49,6 @@ def test_edge_access_journey(
         origin = f"http://127.0.0.1:{probe.getsockname()[1]}"
 
     password, suffix = secrets.token_urlsafe(24), secrets.token_hex(4)
-    command_token, callback_token = secrets.token_urlsafe(32), secrets.token_urlsafe(32)
     sessions = create_session_factory(migration)
     _, users = seed_people(sessions, password, suffix)
     provider = EnrolledRecognitionDouble()
@@ -61,62 +57,52 @@ def test_edge_access_journey(
     photo = tmp_path / "sintetica.jpg"
     photo.write_bytes(b64decode(_solid()))
 
-    config = Settings.model_validate(
-        {
-            "store_path": tmp_path / "turnstile.sqlite3",
-            "command_token": command_token,
-            "callback_token": callback_token,
-            "callback_url": origin + RETURN_URL,
-        }
-    )
-    Store(config.store_path).prepare()
-    for key in ("GROQ_API_KEY", "GEMINI_API_KEY"):
+    for key in (
+        "GROQ_API_KEY",
+        "GEMINI_API_KEY",
+        "ACADEMIA_TURNSTILE_COMMAND_TOKEN",
+        "ACADEMIA_TURNSTILE_CALLBACK_TOKEN",
+        "ACADEMIA_TURNSTILE_URL",
+    ):
         monkeypatch.delenv(key, raising=False)
-    monkeypatch.setenv("ACADEMIA_TURNSTILE_COMMAND_TOKEN", command_token)
-    monkeypatch.setenv("ACADEMIA_TURNSTILE_CALLBACK_TOKEN", callback_token)
     monkeypatch.setenv("ACADEMIA_ACCESS_MODALIDADE_PONTO", "Musculação")
-    monkeypatch.setenv("ACADEMIA_ACCESS_COMMAND_TTL_SECONDS", "120")
-    with serve(lambda _: create_simulator(config)) as turnstile:
-        monkeypatch.setenv("ACADEMIA_TURNSTILE_URL", turnstile)
-        app = create_app(
-            identity_sessions=sessions,
-            auth_settings=AuthSettings(origin=origin, allow_local_http=True),
-            biometrics_provider=provider,
+    app = create_app(
+        identity_sessions=sessions,
+        auth_settings=AuthSettings(origin=origin, allow_local_http=True),
+        biometrics_provider=provider,
+    )
+    app.add_middleware(SerializedHTTP)
+    with serve(lambda _: app) as backend:
+        env = {
+            key: value
+            for key, value in os.environ.items()
+            if not key.startswith(("ACADEMIA_", "GROQ_", "GEMINI_", "MP_", "VITE_"))
+        } | {
+            "ACADEMIA_E2E_ORIGIN": origin,
+            "ACADEMIA_E2E_API": backend,
+            "ACADEMIA_E2E_FIXTURE": str(fixture),
+            "ACADEMIA_E2E_PASSWORD": password,
+            "ACADEMIA_E2E_CHANNEL": "msedge",
+            "ACADEMIA_E2E_OUTPUT": str(tmp_path),
+            "ACADEMIA_E2E_ACCESS_PHOTO": str(photo),
+            "VITE_API_BASE_URL": "/api",
+        }
+        env["PATH"] = (
+            str(Path(node).resolve().parent) + os.pathsep + env.get("PATH", "")
         )
-        app.add_middleware(SerializedHTTP)
-        with serve(lambda _: app) as backend:
-            env = {
-                key: value
-                for key, value in os.environ.items()
-                if not key.startswith(("ACADEMIA_", "GROQ_", "GEMINI_", "MP_", "VITE_"))
-            } | {
-                "ACADEMIA_E2E_ORIGIN": origin,
-                "ACADEMIA_E2E_API": backend,
-                "ACADEMIA_E2E_FIXTURE": str(fixture),
-                "ACADEMIA_E2E_PASSWORD": password,
-                "ACADEMIA_E2E_CHANNEL": "msedge",
-                "ACADEMIA_E2E_OUTPUT": str(tmp_path),
-                "ACADEMIA_E2E_ACCESS_PHOTO": str(photo),
-                "ACADEMIA_E2E_ACCESS_SIMULATOR": turnstile,
-                "ACADEMIA_E2E_ACCESS_TOKEN": command_token,
-                "VITE_API_BASE_URL": "/api",
-            }
-            env["PATH"] = (
-                str(Path(node).resolve().parent) + os.pathsep + env.get("PATH", "")
-            )
-            run = subprocess.run(
-                [
-                    node,
-                    "node_modules/@playwright/test/cli.js",
-                    "test",
-                    "--config",
-                    "tests/e2e/playwright.access.config.ts",
-                ],
-                cwd=ROOT / "frontend",
-                env=env,
-                capture_output=True,
-                timeout=160,
-            )
+        run = subprocess.run(
+            [
+                node,
+                "node_modules/@playwright/test/cli.js",
+                "test",
+                "--config",
+                "tests/e2e/playwright.access.config.ts",
+            ],
+            cwd=ROOT / "frontend",
+            env=env,
+            capture_output=True,
+            timeout=160,
+        )
     assert run.returncode == 0, run.stdout.decode("utf-8", errors="replace")
     assert provider.calls == 2
     print(run.stdout.decode("utf-8", errors="replace"))

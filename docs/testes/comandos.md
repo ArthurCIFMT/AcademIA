@@ -2381,3 +2381,30 @@ o estilo da ação de frequência e mostrou lotação inalterada com comando ape
 aceito, seguida de entrada e saída após retorno da catraca simulada. O ensaio
 integrado confirmou que a correção mantém o original, valida sobreposição e
 registra motivo e responsável. O iniciador não precisa de mudanças de ambiente.
+
+## ACS-08 — Biometria catraca e lotação acadêmica
+
+Em `backend/`, com o PostgreSQL de testes carregado pelo `.env` privado:
+
+```powershell
+uv run --locked --env-file ../.env pytest -o addopts='' tests/access -k 'not real and not edge_access'
+uv run --locked --env-file ../.env pytest -o addopts='' -s tests/access/test_browser_access.py::test_edge_access_journey
+uv run --locked --env-file ../.env pytest -o addopts='' tests/access/test_local_turnstile.py::test_real_local_entry_links_synthetic_face_to_its_client
+```
+
+A jornada usa `ACADEMIA_E2E_ACCESS=1`, Edge e dados sintéticos, com simulador
+externo desligado. O ensaio facial usa a coleção de reconhecimento dedicada
+do ACS-02 ou ACS-01, previamente vazia, com `ACADEMIA_TEST_COMPREFACE=1`. O teste remove a referência sintética ao fim
+do teste. Consulte [ACS-02](#acs-02--reconhecimento-facial-e-eventos) para
+preparar as variáveis locais da coleção. Não use a coleção de desenvolvimento.
+
+Em `frontend/`, rode os testes de componentes de biometria, lotação, frequência
+e contingência, mais lint, tipos e build. Na raiz, rode
+`backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py -o addopts=''`.
+
+A execução aprovou 50 testes de acesso, 14 testes de componentes e 21 testes do
+iniciador. A jornada no Edge confirmou entrada, atualização da lotação, saída
+anônima, recusa de nova entrada e leitura no painel. O ensaio adicional com
+CompreFace real confirmou o vínculo da entrada ao cliente sintético cadastrado.
+A passagem usa o esquema existente. O ciclo local de início e encerramento
+validou health, OpenAPI e operação sem o simulador separado.

@@ -9,7 +9,7 @@ import { RequestRecoveryPage, ResetPasswordPage } from "../features/auth/Recover
 import { useSession, type SessionController } from "../features/auth/useSession";
 import { AdminClassSchedule, PublicClassSchedule } from "../features/classes/ClassSchedule";
 import { AdminBilling, ClientBilling } from "../features/billing/Billing";
-import { FacialRecognition } from "../features/biometrics/FacialRecognition";
+import { AcademicTurnstile } from "../features/biometrics/AcademicTurnstile";
 import { PlansPage } from "../features/memberships/Memberships";
 import { EquipmentCatalogPage, EquipmentInventoryPage } from "../features/equipment/EquipmentPages";
 import { TrainingQueuePage, TrainingReviewPage } from "../features/training-review/TrainingReview";
@@ -116,7 +116,7 @@ function AreaContent({ feature, role, session, retrySession }: {
     case "admin-classes": return <AdminClassSchedule key={userId} csrf={csrf} />;
     case "client-classes": return <PublicClassSchedule inClientArea />;
     case "admin-plans": return <PlansPage key={userId} csrf={csrf} />;
-    case "facial-recognition": return <FacialRecognition key={userId} csrf={csrf} />;
+    case "facial-recognition": return <AcademicTurnstile key={userId} csrf={csrf} />;
     case "exercises": return <ExerciseCatalog key={userId} csrf={csrf} />;
     case "onboarding": return <OwnOnboardingPage key={userId} csrf={csrf} />;
     case "staff": return <StaffDirectory key={userId} session={session} onAccessChange={retrySession} />;

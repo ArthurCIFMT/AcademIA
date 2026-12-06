@@ -73,7 +73,7 @@ const tasks: Record<Role, MenuItem[]> = {
   ],
   ATENDENTE: [
     { path: paths.attendantClients, label: "Clientes e convites" },
-    { path: paths.attendantRecognition, label: "Reconhecimento facial" },
+    { path: paths.attendantRecognition, label: "Biometria catraca" },
   ],
   ADMINISTRADOR: [
     { path: paths.adminClients, label: "Gerenciar clientes" },

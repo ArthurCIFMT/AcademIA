@@ -344,8 +344,8 @@ Persistir eventos de acesso utilizados como histórico de frequência.
 - CA-23.1: entrada válida cria registro de entrada.
 - CA-23.2: saída válida cria registro de saída.
 - CA-23.3: evento repetido não é contado duas vezes.
-- CA-23.4: registros possuem data/hora e cliente relacionados.
-- CA-23.5: Somente passagem simulada confirmada e correlacionada a uma autorização válida cria frequência/presença; tentativa de reconhecimento, decisão ALLOW ou confirmação de recebimento de comando não contam como entrada.
+- CA-23.4: registros possuem data/hora. Entrada identificada mantém o vínculo ao cliente. A saída anônima permite auditar o atendente sem vincular um cliente.
+- CA-23.5: frequência recebe apenas a passagem confirmada. No modo acadêmico, o backend registra a passagem vinculada ao cliente após autorizar a entrada. No fluxo legado, a decisão aguarda a confirmação da catraca.
 
 ### RF-24 — Calcular lotação atual
 
@@ -355,7 +355,7 @@ Derivar a quantidade de pessoas presentes a partir dos eventos válidos.
 - CA-24.2: saída válida decrementa uma vez.
 - CA-24.3: evento duplicado não altera novamente o total.
 - CA-24.4: valor nunca é negativo.
-- CA-24.5: Entrada com presença já aberta e saída sem presença correspondente não alteram o total indevidamente; evento é classificado com motivo para reconciliação, sem contar duplicado ou exibir valor negativo.
+- CA-24.5: no fluxo legado, a reconciliação evita duplicar uma presença aberta. No modo acadêmico, aplica-se a janela de 12 horas por cliente e a saída anônima só reduz total positivo.
 
 ### RF-25 — Exibir lotação atual
 
@@ -540,7 +540,7 @@ sem implementar algoritmo de reconhecimento no AcademIA.
 
 ### RF-37 — Integrar API externa fictícia de catraca
 
-Enviar decisão de acesso a um serviço simulador separado, sem catraca física.
+Preservar a integração com o simulador separado para ensaios legados e demonstrar a passagem acadêmica diretamente no menu Biometria catraca.
 
 - CA-37.1: comando JSON autenticado identifica requisição, decisão, direção e validade.
 - CA-37.2: simulador recebe ALLOW/DENY e registra resultado sem movimento físico.
@@ -548,6 +548,7 @@ Enviar decisão de acesso a um serviço simulador separado, sem catraca física.
   somente esta última pode gerar frequência/lotação, conforme decisão válida.
 - CA-37.4: repetição, expiração, negação e falha não duplicam nem inventam entrada.
 - CA-37.5: evidências distinguem reconhecimento real e passagem simulada.
+- CA-37.6: no modo acadêmico, a entrada reconhecida e autorizada aumenta o total, e um clique de saída reduz o total positivo. A jornada funciona com o simulador externo desligado.
 
 ## Catálogo de exercícios
 
