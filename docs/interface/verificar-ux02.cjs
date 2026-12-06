@@ -159,6 +159,46 @@ async function capture(page, name, files) {
   files.push(name);
 }
 
+async function checkNavigationWords(locator, label) {
+  const broken = await locator.evaluateAll(links => links.flatMap(link => {
+    const node = link.firstChild;
+    if (!node || node.nodeType !== Node.TEXT_NODE) return [];
+    const bounds = link.getBoundingClientRect();
+    const range = document.createRange();
+    return [...node.textContent.matchAll(/\S+/gu)].flatMap(word => {
+      range.setStart(node, word.index);
+      range.setEnd(node, word.index + word[0].length);
+      const rects = [...range.getClientRects()];
+      return rects.length !== 1 || rects.some(rect => rect.left < bounds.left - 1 || rect.right > bounds.right + 1)
+        ? [word[0]] : [];
+    });
+  }));
+  assert.deepEqual(broken, [], `Rótulos partidos ou cortados: ${label}`);
+}
+
+async function checkEnlargedNavigation(page, width) {
+  const shortcuts = page.getByRole("navigation", { name: "Atalhos da área" });
+  const links = shortcuts.getByRole("link");
+  assert.ok(await links.count() >= 2, "Atalhos esperados na área do cliente");
+  await checkNavigationWords(links, `atalhos a ${width} px`);
+  const summary = page.locator(".site-mobile-menu summary");
+  await summary.press("Enter");
+  const area = page.getByRole("navigation", { name: "Seções da área" });
+  await area.waitFor();
+  await checkNavigationWords(area.getByRole("link"), `menu aberto a ${width} px`);
+  await assertReflow(page, width, "menu aberto com texto a 200%");
+  await page.keyboard.press("Tab");
+  const link = area.getByRole("link").first();
+  await link.waitFor();
+  assert.ok(await link.evaluate(element => {
+    const style = getComputedStyle(element);
+    return element === document.activeElement && style.outlineStyle !== "none" && parseFloat(style.outlineWidth) > 0;
+  }), "O teclado deve entrar no menu com foco visível");
+  await page.keyboard.press("Escape");
+  assert.ok(await area.isHidden(), "Escape deve recolher o menu");
+  assert.ok(await summary.evaluate(element => element === document.activeElement), "O foco deve voltar ao menu");
+}
+
 async function inspectApp(browser, origin, width, sample, files) {
   const [name, url, roles, marker] = sample;
   await withPage(browser, origin, width, roles, async page => {
@@ -214,7 +254,10 @@ async function inspectApp(browser, origin, width, sample, files) {
     if (width === 320 || width === 390) {
       await page.evaluate(() => { document.documentElement.style.fontSize = "200%"; });
       await assertReflow(page, width, name + " com texto a 200%");
-      if (width === 320 && name === "ficha") await capture(page, "ficha-320-ampliada.png", files);
+      if (name === "ficha") {
+        await checkEnlargedNavigation(page, width);
+        await capture(page, "ficha-" + width + "-ampliada.png", files);
+      }
     }
   });
 }
@@ -316,7 +359,8 @@ async function main() {
         rotas: samples.map(([nome, rota, papeis]) => ({ nome, rota, papeis })),
         interacoes: ["Validação e mensagens", "Abertura por teclado e toque", "Escape e devolução do foco",
           "Atalho para o conteúdo com foco visível em todas as rotas a 390 px",
-          "Rolagem da tabela local por teclado a 320 px", "Texto a 200% em 320 e 390 px na SPA"],
+          "Rolagem da tabela local por teclado a 320 px", "Texto a 200% em 320 e 390 px na SPA",
+          "Rótulos inteiros, Tab com foco visível e Escape no menu cliente a 200%"],
         contraste: contrast, capturas: files };
       await fs.writeFile(path.join(output, "resultado.json"), JSON.stringify(report, null, 2) + "\n");
       console.log(JSON.stringify(report, null, 2));

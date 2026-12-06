@@ -78,7 +78,7 @@ módulos antes de INF-01, conforme orientação do professor.
 | INF-02 | CONCLUIDO | Abertura e encerramento reais pelo iniciador, com proxy, PostgreSQL, Mailpit e simulador local. [Comandos e evidência](../testes/comandos.md#inf-02--comunicação-e-prontidão-dos-serviços-locais) de 59 testes de backend e 16 do iniciador. |
 | INF-03 | CONCLUIDO | PostgreSQL limitado ao loopback e diagnóstico de prontidão protegido. Persistência verificada em dois reinícios. [Comandos e evidência](../testes/comandos.md#inf-03--segurança-e-persistência-locais) dos 56 testes de backend e 20 do iniciador. |
 | INF-04 | CONCLUIDO | Instalação isolada, migrations repetidas, dois ciclos do iniciador, restauração de backups sintéticos e jornadas no Edge. [Comandos e evidências](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
-| VAL-02 | EM_EXECUCAO | [Relatório de aceitação final](../testes/val02-aceitacao-final.md) com os comandos, testes, evidências e pendências. |
+| VAL-02 | CONCLUIDO | [Relatório de aceitação final](../testes/val02-aceitacao-final.md) e [reteste do cartão 21](../testes/val02-aceitacao-final.md#reteste-do-cartão-21) aprovados. |
 | VAL-01 | CONCLUIDO | [Matriz final](../arquitetura/rastreabilidade.md) com escopo acadêmico e [conferência do modelo](../testes/comandos.md#val-01--conferência-documental-e-do-modelo). A asserção antiga foi corrigida e revalidada na [revisão 10](../testes/comandos.md#revisão-10--ida-e-volta-das-migrations). |
 | MEM-00 | CONCLUIDO | [Pagamentos manuais](../arquitetura/pagamentos-manuais.md). 95 testes de backend, 148 de frontend, jornada no Edge e 16 testes do iniciador. [Comandos e evidência](../testes/comandos.md#mem-00--pagamentos-manuais). |
 | DSH-01 | CONCLUIDO | [Painel administrativo](../arquitetura/painel-administrativo.md). 83 testes de backend, 143 de frontend, jornada no Edge e 16 testes do iniciador. [Comandos e evidência](../testes/comandos.md#dsh-01--painel-administrativo). |
@@ -419,8 +419,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | EM_EXECUCAO |
-| [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
+| [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
+| [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | PRONTO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](testes-e-correcoes/17-designacao-automatica-e-perfil.md),
@@ -428,7 +428,7 @@ Após o teste manual, a ordem recomendada é
 e [19 — registro de planos pagos pelo atendimento](testes-e-correcoes/19-planos-pagos-no-atendimento.md).
 [ACS-08](06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](../testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
 O [cartão 20](testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](../testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
-Repita M04, M08B e M09 na revisão manual de VAL-02.
+As jornadas do Edge no [VAL-02](../testes/val02-aceitacao-final.md) exercitaram M04, M08B e M09 com dados sintéticos.
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](../testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
@@ -470,7 +470,7 @@ simulação. A regressão final do escopo selecionado segue em VAL-02.
 
 ## Manutenção após revisão manual
 
-Os [cartões de testes e correções](testes-e-correcoes/README.md) orientam a execução pelo Codex. O índice registra as correções concluídas, os roteiros reutilizáveis e a auditoria de 27/11/2026. A aceitação integral permanece em VAL-02.
+Os [cartões de testes e correções](testes-e-correcoes/README.md) orientam a execução pelo Codex. O índice registra as correções concluídas, os roteiros reutilizáveis e a auditoria de 27/11/2026. O [VAL-02](../testes/val02-aceitacao-final.md) foi concluído com o [cartão 21](testes-e-correcoes/21-pertinencia-rag-menu-val02.md).
 
 O [cartão 12 de segurança básica](testes-e-correcoes/12-seguranca-basica.md) pode ser executado novamente após mudanças em autenticação, permissões, dados sensíveis, erros ou configuração.
 

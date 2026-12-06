@@ -102,7 +102,7 @@ revisão posterior, autoria, confirmação de publicação e tratamento de confl
 | Consistência | Mesmos tokens e componentes para botões, campos, avisos, cards e navegação; sem estilos locais contraditórios ou links repetidos substituindo estrutura. |
 | Hierarquia | Título e finalidade claros, ação principal identificável e ações destrutivas diferenciadas; rótulos descrevem o efeito da ação. |
 | Responsividade | Conferir larguras 320, 390, 768 e 1440 CSS px; sem perda de conteúdo/ações ou rolagem horizontal da página. Tabela genuinamente bidimensional pode usar região própria com acesso por teclado. |
-| Ampliação | Texto ampliado a 200% permanece utilizável; verificar também redistribuição a 320 CSS px. Não alegar que zoom 200% sozinho comprova reflow. |
+| Ampliação | Texto ampliado a 200% permanece utilizável; verificar também redistribuição a 320 CSS px. A grade móvel empilha atalhos e opções quando a largura é insuficiente para as colunas. Validar palavras inteiras, foco e ausência de rolagem horizontal no menu. Não alegar que zoom 200% sozinho comprova reflow. |
 | Contraste | Texto comum pelo menos 4,5:1; texto grande pelo menos 3:1. Estados não dependem só de cor e são identificáveis por texto/ícone acessível. |
 | Toque | Ações principais com alvo de pelo menos 44×44 CSS px, meta do projeto; outros controles respeitam 24×24 ou as exceções/espaçamentos da WCAG. Não confundir os dois critérios. |
 | Teclado | Ordem coerente, foco visível, rótulos associados, link para conteúdo; menus e diálogos fecham adequadamente e devolvem foco, sem aprisionamento indevido. |

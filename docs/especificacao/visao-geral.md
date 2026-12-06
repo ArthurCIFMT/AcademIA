@@ -260,7 +260,9 @@ UX-09 concluiu o [aceite visual e a regressão integrada](../testes/ux09-aceite-
 das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](../../docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
-A validação final do conjunto segue no VAL-02.
+O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a aceitação final do
+conjunto. O próximo cartão do roteiro é VAL-03, que prepara a documentação
+e o roteiro da demonstração acadêmica.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).

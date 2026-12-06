@@ -22,6 +22,9 @@ from app.modules.knowledge.retrieval.contracts import (
 from app.modules.knowledge.retrieval.ports import QueryEncoder, SearchIndex
 from app.modules.knowledge.vector.contracts import VectorError
 
+# Calibrated on the active corpus for general questions (VAL-02).
+_GENERAL_CHAT_MIN_SCORE = 0.845
+
 
 class Retriever:
     def __init__(
@@ -188,13 +191,16 @@ class Retriever:
                 return result("SERVICO_INDISPONIVEL", "ORCAMENTO_EXCEDIDO")
             if not verified:
                 return result("SEM_EVIDENCIAS", "SEM_RESULTADO_VIGENTE")
+            min_score = self.min_score
+            if request.finalidade == "DUVIDAS":
+                min_score = max(min_score, _GENERAL_CHAT_MIN_SCORE)
             candidates: list[tuple[Evidence, str]] = []
             seen: set[tuple[UUID, str]] = set()
             for evidence, sha in sorted(
                 verified, key=lambda pair: (-pair[0].score, str(pair[0].fragmento_id))
             ):
                 key = (evidence.documento_versao_id, evidence.texto_hash)
-                if evidence.score < self.min_score or key in seen:
+                if evidence.score < min_score or key in seen:
                     continue
                 seen.add(key)
                 candidates.append((evidence, sha))

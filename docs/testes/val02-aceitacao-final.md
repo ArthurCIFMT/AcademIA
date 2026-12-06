@@ -105,7 +105,7 @@ simulador externo de catraca desligado, com imagens JPEG e PNG sintéticas.
   a 1280 px. A inspeção visual confirmou a separação entre entrada e saída,
   a indicação de valores simulados e a leitura dos gráficos no celular.
 
-## Pendências de aceite
+## Pendências da rodada inicial
 
 - MRF02/RF-18: a recuperação com o acervo amplo tratou a consulta sobre
   compiladores como suportada. O limite e a seleção dos candidatos precisam
@@ -113,4 +113,47 @@ simulador externo de catraca desligado, com imagens JPEG e PNG sintéticas.
 - RNF-19/RNF-20: a navegação móvel perde legibilidade em 320 px com fonte
   a 200%, dividindo os rótulos “Meus treinos” e “Assistente” em fragmentos.
   O comportamento está registrado na captura `ficha-320-ampliada.png`.
-- VAL-02 permanece em execução. VAL-03 depende de seu aceite.
+Os dois achados ficaram pendentes na rodada inicial e foram verificados no reteste.
+
+## Reteste do cartão 21
+
+O [cartão 21](../prompts/testes-e-correcoes/21-pertinencia-rag-menu-val02.md)
+trata as duas pendências da rodada inicial. Na calibração com PostgreSQL,
+Qdrant e E5 local, o acervo de 190 trechos continha 173 para dúvidas.
+Foram medidas 50 perguntas e o maior score de cada pergunta teve as
+seguintes faixas: 0,766 a 0,832 nas 15 de outros domínios, e 0,858 a 0,929
+nas 35 cobertas. O chat passou a aplicar o piso 0,845, preservando limiares
+configurados mais altos. As faixas são evidência da amostra usada.
+A decisão usa a busca existente, sem chamada externa adicional.
+
+A regressão visual reproduziu a quebra dos atalhos a 320 px no layout
+anterior. A grade ajusta o número de colunas à largura e ao tamanho do
+texto. No menu aberto, o espaçamento lateral mantém mais área para os
+rótulos. O ensaio mede palavras inteiras e confere Tab, foco visível,
+Escape e ausência de rolagem horizontal, com texto a 200%.
+
+### Resultados do reteste
+
+- **79 testes de backend e integração passaram**, incluindo o acervo integral,
+  a comparação RAG-05, os contratos de chat e a jornada de imagens, matrícula,
+  catraca e lotação no Edge com backend real e reconhecimento controlado.
+  O seletor de perfil confirmou JPEG/PNG, cancelamento, retorno de foco,
+  persistência após recarga e recusa do arquivo inválido.
+- O acervo integral forneceu evidência nos 35 casos cobertos e se absteve nos
+  15 casos fora do domínio, incluindo três formulações sobre compiladores.
+  Rosca bíceps e sua paráfrase, esteira, leg press e as outras dúvidas da amostra
+  mantiveram fontes. No benchmark separado de sete trechos, recall@5 e abstenção
+  permaneceram em 100%, com p95 de busca de 3,07 ms nessa amostra.
+- **17 rotas no Edge 158.0.4370.61** passaram em 320, 390, 768 e 1440 px.
+  A verificação do menu ampliado passou em 320 e 390 px, incluindo atalhos,
+  rótulos longos, foco e retorno por Escape. A inspeção da captura de 320 px
+  confirmou a navegação em uma coluna. As 26 capturas ficaram locais.
+- **171 testes de frontend passaram** na repetição em série, após um timeout
+  transitório no teste de planos na rodada simultânea com o backend.
+  ESLint, TypeScript, build, Ruff, mypy, DOC, SPEC e diff passaram.
+
+A amostra com LLM real e a confirmação com CompreFace real são as evidências
+da rodada inicial. O reteste da correção não consumiu cota de LLM.
+O iniciador e os serviços seguem compatíveis com a configuração local.
+Os critérios pendentes foram atendidos. VAL-02 está concluído e VAL-03
+está pronto segundo o manifesto.

@@ -28,6 +28,7 @@ própria.
 | 18 | [Foto de referência antes da matrícula](18-biometria-antes-da-matricula.md) | CONCLUÍDO |
 | 19 | [Registro de planos pagos pelo atendimento](19-planos-pagos-no-atendimento.md) | CONCLUÍDO |
 | 20 | [Correções em Meu perfil, Minhas cobranças e Biometria catraca](20-ajustes-perfil-cobrancas-catraca.md) | CONCLUÍDO |
+| 21 | [Pertinência do RAG e menu móvel no VAL-02](21-pertinencia-rag-menu-val02.md) | CONCLUÍDO |
 
 O registro dos fluxos está em `docs/testes/comandos.md`, nas seções de revisão
 após VAL-01, Revisão 10 e Revisão 11. A [nota da auditoria](auditoria-2026-11-27.md)
@@ -39,6 +40,12 @@ A ordem recomendada após o teste manual é 17 → 18 → 19. Execute cada cart�
 em sua própria rodada. Depois, repita M06–M10 no checklist e use os resultados
 na regressão final de VAL-02. M07 deve ser verificado separadamente porque
 o relato manual não registrou o seu resultado específico.
+
+## Fechamento de VAL-02
+
+- [Cartão 21 · Pertinência do RAG e menu móvel](21-pertinencia-rag-menu-val02.md)
+  resolveu as pendências. O [reteste](../../testes/val02-aceitacao-final.md#reteste-do-cartão-21)
+  fecha o VAL-02 no manifesto operacional.
 
 ## Regras comuns de execução
 

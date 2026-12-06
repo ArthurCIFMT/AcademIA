@@ -278,7 +278,9 @@ UX-09 concluiu o [aceite visual e a regressão integrada](docs/testes/ux09-aceit
 das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
-A validação final do conjunto segue no VAL-02.
+O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a aceitação final do
+conjunto. O próximo cartão do roteiro é VAL-03, que prepara a documentação
+e o roteiro da demonstração acadêmica.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](docs/requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
@@ -1287,7 +1289,7 @@ revisão posterior, autoria, confirmação de publicação e tratamento de confl
 | Consistência | Mesmos tokens e componentes para botões, campos, avisos, cards e navegação; sem estilos locais contraditórios ou links repetidos substituindo estrutura. |
 | Hierarquia | Título e finalidade claros, ação principal identificável e ações destrutivas diferenciadas; rótulos descrevem o efeito da ação. |
 | Responsividade | Conferir larguras 320, 390, 768 e 1440 CSS px; sem perda de conteúdo/ações ou rolagem horizontal da página. Tabela genuinamente bidimensional pode usar região própria com acesso por teclado. |
-| Ampliação | Texto ampliado a 200% permanece utilizável; verificar também redistribuição a 320 CSS px. Não alegar que zoom 200% sozinho comprova reflow. |
+| Ampliação | Texto ampliado a 200% permanece utilizável; verificar também redistribuição a 320 CSS px. A grade móvel empilha atalhos e opções quando a largura é insuficiente para as colunas. Validar palavras inteiras, foco e ausência de rolagem horizontal no menu. Não alegar que zoom 200% sozinho comprova reflow. |
 | Contraste | Texto comum pelo menos 4,5:1; texto grande pelo menos 3:1. Estados não dependem só de cor e são identificáveis por texto/ícone acessível. |
 | Toque | Ações principais com alvo de pelo menos 44×44 CSS px, meta do projeto; outros controles respeitam 24×24 ou as exceções/espaçamentos da WCAG. Não confundir os dois critérios. |
 | Teclado | Ordem coerente, foco visível, rótulos associados, link para conteúdo; menus e diálogos fecham adequadamente e devolvem foco, sem aprisionamento indevido. |
@@ -6489,8 +6491,11 @@ Valores canônicos: [configuração v2](docs/requisitos/schemas/configuracao-ia-
 
 A configuração registra modelos, limites por rota, chunking/busca, retenção e
 metas. O backend usa `retrieval.top_k` e `retrieval.min_score_inicial` do perfil
-selecionado a partir da próxima inicialização. Os parâmetros de chunking e
+selecionado a partir da próxima inicialização. Em `DUVIDAS`, o piso de
+similaridade do chat é 0,845 e prevalece quando o valor configurado é menor.
+As demais finalidades usam o limiar configurado. Os parâmetros de chunking e
 os tetos permanecem fixados pelo contrato de ingestão e recuperação.
+[Calibração e reteste de VAL-02](docs/testes/val02-aceitacao-final.md#reteste-do-cartão-21).
 GROQ_API_KEY é credencial pessoal de ambiente, não criada/versionada por esta entrega.
 O perfil principal usa JSON Schema estrito (ADR-012); validar também no backend e encerrar
 erro sem segunda geração automática. No máximo uma análise + uma geração em ficha.
@@ -8702,9 +8707,13 @@ Arquivos __init__ dos testes permitem reutilizar fixtures sem duplicar módulos 
    também precisa constar dos metadados aprovados e da seleção imutável do PG,
    mesmo se o payload for adulterado com checksum recalculado. Payload e checksum
    incompatíveis geram falha técnica; não entregar fonte possivelmente adulterada.
-5. Aplicar limiar inicial 0,80, ordenar por score e ID para desempate, deduplicar por
-   versão/hash e retornar até top_k. Evidências são candidatas: similaridade não é
-   probabilidade clínica nem prova de que uma prescrição tem suporte.
+5. Aplicar o limiar configurado (0,80 por padrão). Para `DUVIDAS` no Assistente,
+   aplicar o maior valor entre o configurado e o mínimo 0,845 calibrado no
+   [VAL-02](docs/testes/val02-aceitacao-final.md#reteste-do-cartão-21). Abaixo
+   do limiar, a operação retorna evidência insuficiente e o chat se abstém
+   antes de chamar o LLM. Ordenar por score e ID para desempate, deduplicar por
+   versão/hash e retornar até top_k. A similaridade indica candidatos e não
+   comprova suporte para uma prescrição.
 
 Cada evidência identifica fragmento/ingestão/versão e aprovação, título, URL real,
 idioma documental, página PDF ou linhas TXT, seção, texto/hash e score. Não inventar
@@ -18794,8 +18803,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
-| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | EM_EXECUCAO |
-| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
+| [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
+| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | PRONTO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](docs/prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md),
@@ -18803,7 +18812,7 @@ Após o teste manual, a ordem recomendada é
 e [19 — registro de planos pagos pelo atendimento](docs/prompts/testes-e-correcoes/19-planos-pagos-no-atendimento.md).
 [ACS-08](docs/prompts/06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](docs/testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
 O [cartão 20](docs/prompts/testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](docs/testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
-Repita M04, M08B e M09 na revisão manual de VAL-02.
+As jornadas do Edge no [VAL-02](docs/testes/val02-aceitacao-final.md) exercitaram M04, M08B e M09 com dados sintéticos.
 
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
@@ -19898,7 +19907,7 @@ ou nas notas abaixo.
 | RNF-04 | FND-06 · REST, JSON e OpenAPI | [Contrato, API pelo proxy e regressão](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RNF-05 | RAG-02/05 · Qdrant local e porta vetorial | [Persistência e isolamento do índice](docs/testes/comandos.md#conexão-vetorial-local). [Relatório RAG-05](docs/testes/rag05-avaliacao.json). | Entregue |
 | RNF-06 | FND-06/ACS-07/AI-02 · JSON nas fronteiras | [Comando e callback](docs/testes/comandos.md#acs-07--simulador-de-catraca). [Schemas da IA](docs/testes/comandos.md#orquestrador-e-contratos-ai-02). | Entregue |
-| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](docs/testes/val02-aceitacao-final.md). | Evidência em verificação final |
+| RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](docs/testes/val02-aceitacao-final.md). | Entregue |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](docs/testes/comandos.md#notificações). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
 | RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais | [Loopback e firewall](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e reinício](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). | Entregue |
@@ -19908,7 +19917,7 @@ ou nas notas abaixo.
 | RNF-16 | FND-05/06 · UTC e ISO 8601 | [Fusos e intervalos](docs/testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Agregação em São Paulo](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). | Entregue |
 | RNF-17 | FND-08/AI-03/ACS-07/FIN-02 · idempotência | [Repetição de geração](docs/testes/comandos.md#geração-persistente-ai-03). [Reenvio e confirmação](docs/testes/comandos.md#acs-07--simulador-de-catraca). [Recibo sem duplicação](docs/testes/comandos.md#fin-02--compra-simulada-de-plano). | Entregue |
 | RNF-18 | AI-02/05/06 · orçamento, etapas fixas e medições | [Limites e chamadas](docs/testes/comandos.md#orquestrador-e-contratos-ai-02). [AI-06 v4](docs/testes/ai06-enxuto.md). Percentis da amostra real são descritivos. | Recorte medido |
-| RNF-19–RNF-20 | UX-01–UX-09 e interfaces posteriores · componentes e qualidade visual | [Aceite UX-09](docs/testes/ux09-aceite-visual.md). [Agenda](docs/testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Acesso móvel](docs/testes/comandos.md#acs-06--interface-de-frequência-e-lotação). [Painel financeiro](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). [Checkout no Edge](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Amostra de navegador |
+| RNF-19–RNF-20 | UX-01–UX-09 e interfaces posteriores · componentes e qualidade visual | [Aceite UX-09](docs/testes/ux09-aceite-visual.md). [Agenda](docs/testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Acesso móvel](docs/testes/comandos.md#acs-06--interface-de-frequência-e-lotação). [Painel financeiro](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). [Checkout no Edge](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Menu e texto ampliado no VAL-02](docs/testes/val02-aceitacao-final.md#reteste-do-cartão-21). | Amostra de navegador |
 
 ##### Macrorequisitos de IA e RAG
 
@@ -24929,14 +24938,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
-| `docs/arquitetura/rastreabilidade.md` | `5141c3dbdc3fd069fc715a4f7fabe14e335544ac104c2fbe3bc459434b9c2520` |
+| `docs/arquitetura/rastreabilidade.md` | `3d366196d25d80dfe105fae59dd6b794736b5ffb5be85fab673787119faeccb2` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
-| `docs/arquitetura/recuperacao-semantica.md` | `4e636ae714918fbac7d37de018a1f7b98599c528d2eab501013fb8d13d38eab4` |
+| `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `cf09be83dc4da2dbf0804f4bc81637dda921cff248b6dd76bcc52b2f3cf65be9` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
-| `docs/especificacao/visao-geral.md` | `20a1de5ca1851a0c280acef5f4506a1e1fbb585079545777b214b8813eb94947` |
+| `docs/especificacao/visao-geral.md` | `aa211f74eba4be8c099bb6f851612e8cbf95f8cbdc36bfdd6d2247ba0421f4fb` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
@@ -24951,10 +24960,10 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `2ef79ec181665dabebd39d2405b109a7c8c1440e510b22b499b7790feb3f537f` |
-| `docs/requisitos/configuracao-ia-rag.md` | `3807d58b44aa2abab14f85ee21b820cb9b8bb0b03d7eb343ae1868ee543c7f4a` |
+| `docs/prompts/README.md` | `d3db9dd6d8a7509ec22bd4b9407c4262f87ceb9a2c5b219810d1f11939e0d520` |
+| `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
-| `docs/requisitos/experiencia-e-interface.md` | `794e8ca0d0916a4011361017f14602dbd6326a5c776e3159e3f02175d572898b` |
+| `docs/requisitos/experiencia-e-interface.md` | `48dc09aa8186398110a95dac4015c5617ea208f7037c49c761b5005bf0b80cb2` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `0f5e1901e4c614bbcb0b464c44e4fc7b9944f96871dd8c55415722fe6724d9dd` |
 | `docs/requisitos/onboarding-e-triagem.md` | `702a7eb51155709cc854981f1ab6a3fdb08969a78f0abe3b6162cdf65510449f` |
 | `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |

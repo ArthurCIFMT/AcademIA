@@ -17,7 +17,7 @@ from app.modules.ai.orchestration.settings import Config
 from app.modules.ai.schemas.execution import RunRequest
 from app.modules.knowledge.embeddings.encoder import E5Encoder
 from app.modules.knowledge.preparation import prepare_corpus
-from app.modules.knowledge.retrieval.contracts import Request
+from app.modules.knowledge.retrieval.contracts import Request, Result
 from app.modules.knowledge.retrieval.service import Retriever
 from app.modules.knowledge.storage import CorpusStorage
 from app.modules.knowledge.vector.qdrant import QdrantStore
@@ -69,38 +69,72 @@ def live_corpus(
 @pytest.mark.integration
 def test_real_aerobic_coverage_and_out_of_scope(live_corpus: Scenario) -> None:
     people, retriever, _ = live_corpus
-    questions = [
-        QUESTION,
-        "Quantos minutos de caminhada moderada por semana para adultos?",
-        "Quanto tempo de corrida vigorosa por semana?",
-        "Posso dividir os exercícios em blocos durante o dia?",
+    context_id = people["cliente"].user_id
+
+    def query(question: str) -> Result:
+        return retriever.retrieve(
+            Request(contexto_id=context_id, finalidade="DUVIDAS", consulta=question)
+        )
+
+    supported = [
+        (QUESTION, "Guia de Atividade"),
+        (
+            "Quantos minutos de caminhada moderada por semana para adultos?",
+            "Guia de Atividade",
+        ),
+        ("Quanto tempo de corrida vigorosa por semana?", "Guia de Atividade"),
+        ("Posso dividir os exercícios em blocos durante o dia?", "Guia de Atividade"),
+        ("Como fazer rosca bíceps?", "Rosca de bíceps"),
+        ("Como executar a rosca de bíceps com halteres?", "Rosca de bíceps"),
+        (
+            "Como fazer o movimento de dobrar os braços com halteres "
+            "para treinar bíceps?",
+            "Rosca de bíceps",
+        ),
+        ("Como ajustar o leg press para fazer o movimento?", "Leg press"),
+        (
+            "Melhor fazer esteira antes ou depois da musculação?",
+            "Cardio antes ou depois da musculação",
+        ),
+        ("Por que meus músculos ficam doloridos no dia seguinte?", "dor muscular"),
+        ("Como iniciar a musculação depois dos 60 anos?", "pessoas idosas"),
     ]
-    for question in questions:
-        package = retriever.retrieve(
-            Request(
-                contexto_id=people["cliente"].user_id,
-                finalidade="DUVIDAS",
-                consulta=question,
-            )
-        )
+    for question, expected in supported:
+        package = query(question)
         assert package.estado == "EVIDENCIAS_ENCONTRADAS", (question, package.motivo)
-        assert any("Guia de Atividade" in e.titulo for e in package.evidencias), (
-            question
-        )
+        assert any(
+            expected.casefold() in f"{e.titulo} {e.secao or ''}".casefold()
+            for e in package.evidencias
+        ), question
         if question == QUESTION:
             assert "150" in " ".join(e.texto for e in package.evidencias)
+
+    outside = [
+        "Como criar um compilador do zero?",
+        "Como programar um compilador de Rust?",
+        "Como instalar o Linux no computador?",
+        "Quanto rende um investimento em renda fixa?",
+        "Como fazer um bolo de cenoura?",
+        "Quem ganhou o campeonato brasileiro de futebol em 1994?",
+        "Como cuidar de um cachorro filhote?",
+        "Qual o prazo para tirar um passaporte?",
+        "Qual é a previsão do tempo amanhã?",
+        "Como calcular o volume de uma caixa de papelão?",
+        "Como trocar um pneu do carro?",
+    ]
     cases = json.loads((ROOT / "docs/testes/rag05-consultas-v1.json").read_text("utf8"))
     for case in cases["consultas"]:
-        package = retriever.retrieve(
-            Request(
-                contexto_id=people["cliente"].user_id,
-                finalidade="DUVIDAS",
-                consulta=case["consulta"],
-            )
-        )
-        assert (package.estado != "EVIDENCIAS_ENCONTRADAS") == case["deve_abster"], (
-            case["id"]
-        )
+        if case["deve_abster"]:
+            outside.append(case["consulta"])
+        else:
+            assert query(case["consulta"]).estado == "EVIDENCIAS_ENCONTRADAS", case[
+                "id"
+            ]
+
+    for question in outside:
+        package = query(question)
+        assert package.estado == "EVIDENCIA_INSUFICIENTE", (question, package.motivo)
+        assert package.evidencias == []
 
 
 @pytest.mark.integration

@@ -6,8 +6,11 @@ Valores canônicos: [configuração v2](schemas/configuracao-ia-v2.json).
 
 A configuração registra modelos, limites por rota, chunking/busca, retenção e
 metas. O backend usa `retrieval.top_k` e `retrieval.min_score_inicial` do perfil
-selecionado a partir da próxima inicialização. Os parâmetros de chunking e
+selecionado a partir da próxima inicialização. Em `DUVIDAS`, o piso de
+similaridade do chat é 0,845 e prevalece quando o valor configurado é menor.
+As demais finalidades usam o limiar configurado. Os parâmetros de chunking e
 os tetos permanecem fixados pelo contrato de ingestão e recuperação.
+[Calibração e reteste de VAL-02](../testes/val02-aceitacao-final.md#reteste-do-cartão-21).
 GROQ_API_KEY é credencial pessoal de ambiente, não criada/versionada por esta entrega.
 O perfil principal usa JSON Schema estrito (ADR-012); validar também no backend e encerrar
 erro sem segunda geração automática. No máximo uma análise + uma geração em ficha.

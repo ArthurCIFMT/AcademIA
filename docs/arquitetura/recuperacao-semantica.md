@@ -35,9 +35,13 @@ Arquivos __init__ dos testes permitem reutilizar fixtures sem duplicar módulos 
    também precisa constar dos metadados aprovados e da seleção imutável do PG,
    mesmo se o payload for adulterado com checksum recalculado. Payload e checksum
    incompatíveis geram falha técnica; não entregar fonte possivelmente adulterada.
-5. Aplicar limiar inicial 0,80, ordenar por score e ID para desempate, deduplicar por
-   versão/hash e retornar até top_k. Evidências são candidatas: similaridade não é
-   probabilidade clínica nem prova de que uma prescrição tem suporte.
+5. Aplicar o limiar configurado (0,80 por padrão). Para `DUVIDAS` no Assistente,
+   aplicar o maior valor entre o configurado e o mínimo 0,845 calibrado no
+   [VAL-02](../testes/val02-aceitacao-final.md#reteste-do-cartão-21). Abaixo
+   do limiar, a operação retorna evidência insuficiente e o chat se abstém
+   antes de chamar o LLM. Ordenar por score e ID para desempate, deduplicar por
+   versão/hash e retornar até top_k. A similaridade indica candidatos e não
+   comprova suporte para uma prescrição.
 
 Cada evidência identifica fragmento/ingestão/versão e aprovação, título, URL real,
 idioma documental, página PDF ou linhas TXT, seção, texto/hash e score. Não inventar
