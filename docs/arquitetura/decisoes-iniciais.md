@@ -23,7 +23,7 @@
 | DEC-008 | Cliente deve ser designado a instrutor. | Vínculo histórico com responsável principal. |
 | DEC-009 | Cliente consulta treino e conversa com IA sem aceite prévio. | Parecer posterior do instrutor é separado da publicação tecnicamente validada. |
 | DEC-010 | Atendente matricula/renova sem exigir pagamento confirmado. | Financeiro tardio e independente da matrícula e do acesso acadêmico. |
-| DEC-011 | Instalação local acadêmica. | Docker é reservado ao CompreFace dedicado. |
+| DEC-011 | Instalação local acadêmica. | Modo Windows nativo validado com CompreFace dedicado. A alternativa Docker Compose segue o [ADR-014](decisoes/ADR-014-docker-compose-local.md). |
 | DEC-012 | Repositório remoto é `ArthurCIFMT/AcademIA`. | Entregas autorizadas devem ser sincronizadas. |
 | DEC-013 | Reconhecimento facial real e catraca fictícia por API externa. | Não há hardware; mocks isolados não comprovam reconhecimento. |
 | DEC-014 | Referência confirmada pelo atendente antes da matrícula ou renovação, conforme [Cartão 18](../prompts/testes-e-correcoes/18-biometria-antes-da-matricula.md). | Referência vinculada ao cliente e ao autor da operação. O Cartão 18 reviu a ordem inicial. |
@@ -70,7 +70,8 @@ Gates complementares no manifesto: GATE-07 (reservas), GATE-08 (API facial real,
 matrícula manual independente de pagamento, simulador de catraca, limites e alternativa de acesso), GATE-09 (simulação financeira local). São decisões da fase
 correspondente e não precisam bloquear a redação dos prompts.
 
-- A aplicação roda localmente. Docker fica restrito ao CompreFace dedicado.
+- A aplicação roda localmente. O modo nativo e o modo portátil em Compose
+  preservam as regras e as fronteiras do monólito modular.
 - Matrícula pelo atendente não exige pagamento nem registro financeiro, manual ou
   automatizado. O acesso acadêmico verifica matrícula e regras próprias; pagamento
   não é um pré-requisito. Eventual bloqueio financeiro futuro exige decisão explícita.

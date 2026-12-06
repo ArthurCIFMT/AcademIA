@@ -117,8 +117,11 @@ IA/RAG seguem [ADR-004](../../docs/arquitetura/decisoes/ADR-004-rag-llm-e-corpus
 Qdrant especializado separado do PostgreSQL, embeddings E5 multilíngues e
 adaptador do LLM gratuito configurado. São decisões aprovadas; os ensaios reais
 de qualidade/latência pertencem às entregas de RAG/IA.
-Execução local e Docker reservado ao CompreFace seguem
+A instalação nativa Windows validada segue o
 [ADR-005](../../docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md).
+A alternativa local portátil com Docker Compose segue o
+[ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) e aguarda
+implementação de INF-05–INF-07.
 
 O [guia de instalação local](../../docs/instalacao/instalacao-local.md) consolida
 pré-requisitos, lockfiles e o preparo explícito de schema, catálogo e corpus.
@@ -260,9 +263,10 @@ UX-09 concluiu o [aceite visual e a regressão integrada](../testes/ux09-aceite-
 das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](../../docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
-O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a aceitação final do
-conjunto. O próximo cartão do roteiro é VAL-03, que prepara a documentação
-e o roteiro da demonstração acadêmica.
+O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a validação nativa.
+O próximo cartão é [UX-10](../prompts/11-experiencia-interface/UX-10.md),
+seguido de INF-05, INF-06 e INF-07 para empacotar, integrar e validar Docker
+Compose. VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).

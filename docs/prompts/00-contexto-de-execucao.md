@@ -87,7 +87,9 @@ permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consu
   A saída anônima reduz a lotação, e nova entrada do cliente requer 12 horas.
   O simulador externo fica reservado aos ensaios legados.
 - Consulte `docs/arquitetura/fluxos-atualizados.md` para os contratos e estados.
-- A instalação é local. Docker fica restrito à instância dedicada do CompreFace.
+- A instalação validada no Windows usa serviços nativos e CompreFace dedicado.
+  INF-05–INF-07 acrescentam a instalação local com Docker Compose segundo
+  o [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 - O financeiro usa simulação local e registros didáticos, sem gateway.
 
 ### Arquitetura permanente

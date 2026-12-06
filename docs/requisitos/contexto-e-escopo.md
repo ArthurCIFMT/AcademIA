@@ -34,7 +34,8 @@
 - Interface e respostas ao usuário são em português; fontes estrangeiras são
   permitidas com recuperação e explicação/tradução em português avaliadas.
 - Cobranças, pagamentos e indicadores financeiros são registros de simulação acadêmica.
-- Execução no Windows, com serviços locais e Docker reservado ao CompreFace dedicado.
+- Execução local no Windows validada, com CompreFace dedicado. A instalação
+  local portátil com Docker Compose integra a etapa final (ADR-014).
 - O Git é usado para versionamento. Publicação no GitHub segue a autorização vigente.
 
 ## Identidade e papéis
@@ -84,7 +85,6 @@ Veja [fluxos e integração](../arquitetura/fluxos-atualizados.md).
 
 - Transação de dinheiro real, gateway, estorno bancário e conciliação financeira.
 - Implantação comercial, alta disponibilidade e escalabilidade distribuída.
-- Containerização completa da aplicação.
 - Diagnóstico médico realizado pela IA.
 - Laudos, atestados, aprovação médica formal, certificados ou validação jurídica externa.
 - Fluxos de desbloqueio da triagem por documento médico.
@@ -96,8 +96,11 @@ Veja [fluxos e integração](../arquitetura/fluxos-atualizados.md).
 A entrega inclui o MVP, as telas revisadas, planos e matrícula manual,
 biometria com CompreFace, catraca fictícia, frequência e lotação, agenda por
 ocorrências, painel administrativo e financeiro simulado. A matrícula continua
-independente de pagamento. A instalação é local no Windows, com Docker
-reservado ao CompreFace. [Evidências e rastreabilidade](../arquitetura/rastreabilidade.md).
+independente de pagamento. A instalação nativa no Windows usa CompreFace em
+Docker e já foi validada. O modo Docker Compose para uma instalação local
+portátil depende de INF-05–INF-07.
+[Evidências e rastreabilidade](../arquitetura/rastreabilidade.md) e
+[ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 Reserva e controle de capacidade ficam dispensados nesta entrega. A agenda de
 eventos permanece disponível conforme RF-30 e AUL-01. A condição de RN-25

@@ -18,7 +18,7 @@ recursos/serviços e ensaios reais são configurados nas implementações.
 | RNF-08 | Configurações e segredos devem vir de ambiente, sem valores sensíveis versionados. |
 | RNF-09 | Convites e recuperação devem usar adaptador de SMTP ou API de provedor de e-mail. |
 | RNF-10 | A aplicação acadêmica deve ser instalável e executável localmente no Windows. |
-| RNF-11 | A aplicação usa serviços locais nativos. Docker é reservado à instância local dedicada de CompreFace. |
+| RNF-11 | Preservar a instalação nativa no Windows com CompreFace dedicado e oferecer instalação local portátil com Docker Compose para os módulos entregues e seus serviços locais. A preparação e a execução devem ser reproduzíveis a partir do repositório nas plataformas validadas em INF-07. |
 | RNF-12 | A fase final de infraestrutura deve definir firewall/restrição de rede, exposição mínima de portas e isolamento dos serviços internos. |
 | RNF-13 | A busca vetorial deve alcançar latência p95 de até dois segundos no ambiente e volume de teste documentados. |
 | RNF-14 | Interfaces destinadas ao cliente devem ser responsivas para uso em celular. |

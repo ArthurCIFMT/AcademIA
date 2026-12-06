@@ -43,8 +43,8 @@ Leia, nesta ordem:
     parte da especificação de operação local durante toda a evolução.
 
 Inspecione arquivos, estado Git e evidências para distinguir textos escritos de
-tarefas executadas. Existem 70 cartões operacionais redigidos; isso, por si só,
-não demonstra módulos, migrations, testes ou integração funcionando.
+tarefas executadas. Consulte o manifesto para a contagem e os estados dos
+cartões operacionais. Cartão redigido ainda exige implementação e evidência.
 
 Priorize a solicitação atual do responsável e AGENTS.md. Requisitos e ADRs aceitos
 governam o planejamento; recomendações não são decisões aceitas. Se houver
@@ -75,7 +75,8 @@ GATE-08 e UX-09 estão concluídos.
 
 Priorize um fluxo funcional demonstrável antes de infraestrutura comercial.
 Planeje instalação e demonstração locais. A etapa financeira usa simulação
-acadêmica, com o CompreFace como único serviço em Docker local.
+acadêmica. Preserve a instalação nativa validada e planeje Docker Compose
+como modo portátil da etapa final, conforme o ADR-014.
 Toda implementação deve ser reproduzível localmente e sincronizada ao repositório
 GitHub configurado quando sua execução/publicação estiver autorizada.
 
@@ -93,7 +94,7 @@ GitHub configurado quando sua execução/publicação estiver autorizada.
 | Serviços de IA | Portas para LLM e embeddings | Groq/GPT-OSS 120B + E5-small local; ADRs 004/006/012 |
 | E-mail | SMTP por adaptador | Caixa local do Mailpit |
 | Execução local | Aplicação/dependências sem Compose inicial; início e encerramento com dois cliques mantidos por etapa | GATE-06; contrato do iniciador |
-| Infraestrutura final | Instalação local reproduzível, persistência e restrição a loopback | PG-01 e PG-03 |
+| Infraestrutura final | Instalação nativa validada e modo portátil em Compose; persistência e exposição mínima | INF-01–INF-04; [ADR-014 e INF-05–INF-07](../arquitetura/decisoes/ADR-014-docker-compose-local.md) |
 | Matrícula/financeiro | Atendente matricula de forma independente; financeiro simulado | GATE-08/GATE-09 |
 | Biometria | CompreFace 1.2.0, FaceNet e ensaio de prontidão concluído em instância local dedicada | GATE-08 |
 | Catraca acadêmica | Registro de passagem local pelo atendimento. Serviço externo fictício disponível para ensaio legado | GATE-08, ACS-08 |
@@ -356,7 +357,11 @@ multiacademia e sessões executadas de treino continuam condicionadas a confirma
 A validação final da instalação local requer PG-01 e PG-03. A IA não deve bloquear cadastro
 e treino manual; matrícula pelo atendente e acesso acadêmico não dependem do
 financeiro, inclusive de confirmação manual de pagamento.
-A entrega final ainda exige rastreabilidade, regressão e roteiro acadêmico.
+A entrega final segue UX-10 → INF-05 → INF-06 → INF-07 → VAL-03. UX-10
+refina a interface com fotografias licenciadas e exemplos de equipamentos.
+Os três cartões INF empacotam, integram e validam o modo Compose local sem
+subdividir o monólito modular. VAL-03 reúne o roteiro e as evidências dos
+modos validados. VAL-01 e VAL-02 conservam as evidências da rodada nativa.
 
 ## 11.1. Reformulação visual aprovada após o MVP
 

@@ -5,6 +5,10 @@ Data: 2026-11-04
 Origem: responsável delegou a seleção de frameworks, campos e regras técnicas;
 academia única foi escolhida expressamente. Escolhas registradas sem exigir nova aprovação.
 
+Esta decisão continua aplicável ao modo nativo Windows. O
+[ADR-014](ADR-014-docker-compose-local.md) acrescenta o modo Compose em
+uma etapa posterior, sem substituir esta instalação.
+
 Decisão: execução local nativa no Windows. PostgreSQL 17, host
 127.0.0.1:5432, bancos separados academia_dev e academia_test; usuário da aplicação
 não-superusuário e configuração por ambiente. FND-05 cria/aplica migrations e

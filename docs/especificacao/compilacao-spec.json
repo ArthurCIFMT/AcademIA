@@ -98,6 +98,10 @@
         {
           "arquivo": "docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md",
           "titulo": "Normalização de IA/chat, fontes canônicas, backup e reversão"
+        },
+        {
+          "arquivo": "docs/arquitetura/decisoes/ADR-014-docker-compose-local.md",
+          "titulo": "Instalação acadêmica portátil com Docker Compose"
         }
       ]
     },
@@ -654,6 +658,22 @@
         {
           "arquivo": "docs/prompts/11-experiencia-interface/UX-09.md",
           "titulo": "UX-09 — Aceitação visual, acessibilidade e regressão integrada"
+        },
+        {
+          "arquivo": "docs/prompts/11-experiencia-interface/UX-10.md",
+          "titulo": "UX-10 — Identidade visual com fotografias e catálogo de demonstração"
+        },
+        {
+          "arquivo": "docs/prompts/09-infraestrutura/INF-05.md",
+          "titulo": "INF-05 — Imagens portáteis do frontend e backend"
+        },
+        {
+          "arquivo": "docs/prompts/09-infraestrutura/INF-06.md",
+          "titulo": "INF-06 — Orquestração local de todos os serviços com Compose"
+        },
+        {
+          "arquivo": "docs/prompts/09-infraestrutura/INF-07.md",
+          "titulo": "INF-07 — Aceite da instalação Docker em ambiente limpo"
         }
       ]
     },

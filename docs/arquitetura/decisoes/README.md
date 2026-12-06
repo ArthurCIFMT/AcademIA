@@ -29,3 +29,5 @@ pela decisão de financeiro simulado. Consulte o manifesto para reservas e marco
 - [ADR-012 — Contrato estruturado, contexto compacto e cobertura aeróbica](ADR-012-estabilidade-ia-e-cobertura-aerobica.md).
 
 - [ADR-013 — Normalização da persistência de IA e chat](ADR-013-normalizacao-persistencia-ia-chat.md): revisão 0016, fontes canônicas, backup e reversão, preservando contratos e regras.
+
+- [ADR-014 — Instalação acadêmica portátil com Docker Compose](ADR-014-docker-compose-local.md): escopo aceito, implementação prevista em INF-05–INF-07.

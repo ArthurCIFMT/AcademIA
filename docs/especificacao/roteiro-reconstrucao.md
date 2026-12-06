@@ -100,7 +100,9 @@ cartões incorporados. Não tratar CSS/acabamento como consequência automática
 outros prompts. A especificação de experiência traz RNF-19/RNF-20, jornadas,
 limites e critérios mensuráveis; UX-01 materializa a referência visual antes da
 migração das telas. No repositório atual, UX-09 já concluiu a trilha e o
-manifesto indica os próximos cartões elegíveis.
+manifesto indica os próximos cartões elegíveis. UX-10 acrescenta fotos
+licenciadas e exemplos para o catálogo sintético, preservando a navegação e
+as imagens reais cadastradas.
 
 Cada entrega mantém componentes comuns, contratos, autorizações e estados reais.
 UX-09 comprova as telas existentes em navegador; telas de módulos posteriores
@@ -108,6 +110,15 @@ devem aplicar o mesmo padrão com evidência própria antes da validação final
 Não confundir representação gráfica, implementação e aprovação: reportar quais
 foram feitas, com fixtures sintéticas, resultados e limitações. Nenhuma mudança
 de MER, banco, políticas clínicas ou fornecedor de IA é exigida pelo redesenho.
+
+## Instalação portátil antes da documentação final
+
+A ordem após a validação nativa é UX-10 → INF-05 → INF-06 → INF-07 → VAL-03.
+O [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) define
+imagens separadas para entrega web e monólito Python, serviços/volumes privados,
+preparo explícito e validação em outra máquina ou VM limpa. Para reproduzir
+uma entrega anterior, o manifesto e suas evidências identificam o que já
+foi implementado e quais plataformas passaram no ensaio.
 
 ## Operação local reproduzível durante a evolução
 

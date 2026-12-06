@@ -31,7 +31,8 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 ## Estágio atual
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
-concluído. A evolução permanece incremental, uma entrega por vez. Use os estados
+concluído. VAL-02 aprovou a instalação nativa. A próxima sequência é
+UX-10 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
 do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
@@ -109,8 +110,10 @@ necessária para sua entrega.
   de testes, conforme o escopo da entrega de implementação.
 - Financeiro acadêmico simulado, com registros locais. Compra simulada e
   indicadores seguem os cartões financeiros, sem transação real ou gateway.
-- Executar a aplicação localmente no Windows. Docker fica restrito à instância
-  dedicada do CompreFace já autorizada. As integrações de IA mantêm seus contratos.
+- Preservar o modo nativo Windows com CompreFace dedicado e o iniciador de dois
+  cliques. O modo local portátil em Docker Compose segue o ADR-014 e é entregue
+  apenas por INF-05–INF-07. Manter configurações e volumes separados, os limites
+  entre módulos e os contratos de IA.
 
 ## Limites entre módulos
 

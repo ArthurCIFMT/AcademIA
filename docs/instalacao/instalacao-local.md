@@ -1,7 +1,10 @@
 # Instalação local do AcademIA no Windows
 
 Prepare o ambiente uma vez. Depois use [Iniciar AcademIA e Encerrar
-AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto.
+AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
+os comandos do modo nativo validado. O modo portátil com Docker Compose
+será entregue separadamente em INF-05–INF-07.
+[Decisão e sequência](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 ## Pré-requisitos
 

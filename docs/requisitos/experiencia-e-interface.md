@@ -21,7 +21,10 @@ A edição de endereço e foto própria está disponível em **Meu perfil** para
 titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
-com origem identificável; não mostrar estatísticas, fotos ou progresso fictícios.
+com origem identificável. O [UX-10](../prompts/11-experiencia-interface/UX-10.md)
+planeja fundos fotográficos licenciados e imagens de exemplo para equipamentos
+do catálogo sintético, com indicação de imagem ilustrativa e prioridade à foto
+cadastrada. Preservar estatísticas, disponibilidade e progresso reais.
 
 ## Direção visual e arquitetura de informação
 

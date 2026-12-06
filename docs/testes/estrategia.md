@@ -28,8 +28,10 @@ As suites disponíveis e seus comandos constam no [registro de comandos](comando
 - TST-01 configura/executa o roteiro E2E do MVP.
 - RAG-05 mede recuperação e AI-06 executa o conjunto de avaliação da IA.
 - VAL-02 reúne aceitação dos módulos finais, sem substituir testes anteriores.
-- Os testes acadêmicos usam serviços locais. A instância dedicada de CompreFace
-  do GATE-08 permanece como exceção em Docker.
+- Os testes nativos usam serviços locais e a instância Docker dedicada de
+  CompreFace do GATE-08. INF-05–INF-07 acrescentam ensaios independentes de
+  Compose, com volumes sintéticos e ambiente limpo. VAL-02 preserva a evidência
+  original nativa. [Escopo e roteiro](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 ## Banco e integrações
 

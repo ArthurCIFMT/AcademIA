@@ -135,8 +135,11 @@ IA/RAG seguem [ADR-004](docs/arquitetura/decisoes/ADR-004-rag-llm-e-corpus.md):
 Qdrant especializado separado do PostgreSQL, embeddings E5 multilíngues e
 adaptador do LLM gratuito configurado. São decisões aprovadas; os ensaios reais
 de qualidade/latência pertencem às entregas de RAG/IA.
-Execução local e Docker reservado ao CompreFace seguem
+A instalação nativa Windows validada segue o
 [ADR-005](docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md).
+A alternativa local portátil com Docker Compose segue o
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) e aguarda
+implementação de INF-05–INF-07.
 
 O [guia de instalação local](docs/instalacao/instalacao-local.md) consolida
 pré-requisitos, lockfiles e o preparo explícito de schema, catálogo e corpus.
@@ -278,9 +281,10 @@ UX-09 concluiu o [aceite visual e a regressão integrada](docs/testes/ux09-aceit
 das telas existentes. Entregas pós-MVP aplicam os mesmos critérios às suas
 interfaces, incluindo a matrícula e a biometria já entregues. PG-02 foi
 fechado após a revisão de [escopo e evidências](docs/arquitetura/rastreabilidade.md#escopo-de-admissão-do-pg-02).
-O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a aceitação final do
-conjunto. O próximo cartão do roteiro é VAL-03, que prepara a documentação
-e o roteiro da demonstração acadêmica.
+O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a validação nativa.
+O próximo cartão é [UX-10](docs/prompts/11-experiencia-interface/UX-10.md),
+seguido de INF-05, INF-06 e INF-07 para empacotar, integrar e validar Docker
+Compose. VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](docs/requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
@@ -1153,7 +1157,7 @@ recursos/serviços e ensaios reais são configurados nas implementações.
 | RNF-08 | Configurações e segredos devem vir de ambiente, sem valores sensíveis versionados. |
 | RNF-09 | Convites e recuperação devem usar adaptador de SMTP ou API de provedor de e-mail. |
 | RNF-10 | A aplicação acadêmica deve ser instalável e executável localmente no Windows. |
-| RNF-11 | A aplicação usa serviços locais nativos. Docker é reservado à instância local dedicada de CompreFace. |
+| RNF-11 | Preservar a instalação nativa no Windows com CompreFace dedicado e oferecer instalação local portátil com Docker Compose para os módulos entregues e seus serviços locais. A preparação e a execução devem ser reproduzíveis a partir do repositório nas plataformas validadas em INF-07. |
 | RNF-12 | A fase final de infraestrutura deve definir firewall/restrição de rede, exposição mínima de portas e isolamento dos serviços internos. |
 | RNF-13 | A busca vetorial deve alcançar latência p95 de até dois segundos no ambiente e volume de teste documentados. |
 | RNF-14 | Interfaces destinadas ao cliente devem ser responsivas para uso em celular. |
@@ -1208,7 +1212,10 @@ A edição de endereço e foto própria está disponível em **Meu perfil** para
 titular da conta.
 Matrícula, biometria, agenda, dashboard e financeiro só ganham navegação quando
 suas funcionalidades existirem. Dados demonstrativos vêm de fixtures sintéticas,
-com origem identificável; não mostrar estatísticas, fotos ou progresso fictícios.
+com origem identificável. O [UX-10](docs/prompts/11-experiencia-interface/UX-10.md)
+planeja fundos fotográficos licenciados e imagens de exemplo para equipamentos
+do catálogo sintético, com indicação de imagem ilustrativa e prioridade à foto
+cadastrada. Preservar estatísticas, disponibilidade e progresso reais.
 
 #### Direção visual e arquitetura de informação
 
@@ -1539,6 +1546,10 @@ Status: ACEITA
 Data: 2026-11-04
 Origem: responsável delegou a seleção de frameworks, campos e regras técnicas;
 academia única foi escolhida expressamente. Escolhas registradas sem exigir nova aprovação.
+
+Esta decisão continua aplicável ao modo nativo Windows. O
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) acrescenta o modo Compose em
+uma etapa posterior, sem substituir esta instalação.
 
 Decisão: execução local nativa no Windows. PostgreSQL 17, host
 127.0.0.1:5432, bancos separados academia_dev e academia_test; usuário da aplicação
@@ -2054,6 +2065,59 @@ MVP e checagens documentais com resultados atuais no relatório vinculado.
 Não herdar aprovação de testes antigos nem declarar nova qualificação AI-06/TST-01.
 Sem chamadas LLM extras, alteração de prompts enviados ao modelo, corpus, quotas,
 triagem, parecer posterior ou seleção de recursos disponíveis.
+### 14. Instalação acadêmica portátil com Docker Compose
+
+Fonte versionada: [docs/arquitetura/decisoes/ADR-014-docker-compose-local.md](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
+
+Status: ACEITA quanto ao escopo. Implementação e aceite aguardam INF-05–INF-07.
+Data: 2026-12-06.
+Origem: solicitação do responsável por uma instalação completa com Docker
+em outras máquinas, após o MVP e antes da documentação final.
+
+#### Decisão
+
+Manter o modo nativo Windows e acrescentar uma instalação local empacotada
+em Docker Compose. Esta decisão amplia a exclusividade de Docker para
+CompreFace do [ADR-005](docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md) no novo modo.
+A instalação acadêmica preserva o domínio, a arquitetura e o iniciador nativo.
+
+- Frontend React/TypeScript/Vite compilado e servido como arquivos estáticos.
+  O servidor web encaminha `/api` na mesma origem para o backend FastAPI.
+- O backend Python empacota os módulos do monólito modular em uma imagem.
+  Portas internas tipadas, propriedade dos dados e contratos REST/JSON/OpenAPI
+  seguem o [ADR-001](docs/arquitetura/decisoes/ADR-001-stack-e-arquitetura.md). Não criar um serviço de
+  rede por módulo nem permitir acesso direto ao repositório de outro módulo.
+- PostgreSQL 17 para o domínio, Mailpit para e-mail de teste, e CompreFace
+  1.2.0/FaceNet e seu banco isolado como no [GATE-08](docs/arquitetura/preparacao-gate-08.md).
+  A catraca principal continua na aplicação. O simulador externo é opcional
+  para ensaio legado.
+- Qdrant especializado permanece com armazenamento local persistente e um
+  único processo de abertura, inclusive quando executado em contêiner.
+  E5 mantém os pesos/revisão aprovados. Provedores de LLM continuam externos
+  e selecionados pelos adaptadores vigentes. As chaves pessoais são
+  opcionais para iniciar a aplicação e necessárias para os ensaios reais.
+- Apenas a interface web necessita de porta publicada na operação normal.
+  Portas administrativas abertas para preparação ficam em loopback. Usar
+  origens coerentes com sessões/CSRF, isolamento de redes e volumes privados.
+  Credenciais e dados pessoais ficam fora do Git, do build e dos logs.
+- A preparação explicita migrations, primeiro administrador, catálogo de
+  demonstração, corpus, pesos e credenciais biométricas. Volume nomeado
+  conserva os dados entre subidas. O procedimento de parada preserva os
+  volumes. Testes usam um projeto Compose independente e dados sintéticos.
+
+#### Implantação e validação
+
+A sequência é [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) →
+[INF-05](docs/prompts/09-infraestrutura/INF-05.md) →
+[INF-06](docs/prompts/09-infraestrutura/INF-06.md) →
+[INF-07](docs/prompts/09-infraestrutura/INF-07.md) →
+[VAL-03](docs/prompts/10-validacao-final/VAL-03.md).
+A rodada nativa de VAL-02 permanece associada à revisão que exercitou.
+O modo Docker será declarado utilizável apenas nas plataformas comprovadas.
+As imagens oficiais do CompreFace têm requisitos de CPU/arquitetura a conferir
+na entrega. Referências técnicas:
+[Docker Compose e prontidão](https://docs.docker.com/compose/how-tos/startup-order/) e
+[CompreFace 1.2.0](https://github.com/exadel-inc/CompreFace/releases/tag/v1.2.0).
 
 ## 17. Modelo de dados, relacionamentos e invariantes
 
@@ -18588,7 +18652,9 @@ cartões incorporados. Não tratar CSS/acabamento como consequência automática
 outros prompts. A especificação de experiência traz RNF-19/RNF-20, jornadas,
 limites e critérios mensuráveis; UX-01 materializa a referência visual antes da
 migração das telas. No repositório atual, UX-09 já concluiu a trilha e o
-manifesto indica os próximos cartões elegíveis.
+manifesto indica os próximos cartões elegíveis. UX-10 acrescenta fotos
+licenciadas e exemplos para o catálogo sintético, preservando a navegação e
+as imagens reais cadastradas.
 
 Cada entrega mantém componentes comuns, contratos, autorizações e estados reais.
 UX-09 comprova as telas existentes em navegador; telas de módulos posteriores
@@ -18596,6 +18662,15 @@ devem aplicar o mesmo padrão com evidência própria antes da validação final
 Não confundir representação gráfica, implementação e aprovação: reportar quais
 foram feitas, com fixtures sintéticas, resultados e limitações. Nenhuma mudança
 de MER, banco, políticas clínicas ou fornecedor de IA é exigida pelo redesenho.
+
+#### Instalação portátil antes da documentação final
+
+A ordem após a validação nativa é UX-10 → INF-05 → INF-06 → INF-07 → VAL-03.
+O [ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) define
+imagens separadas para entrega web e monólito Python, serviços/volumes privados,
+preparo explícito e validação em outra máquina ou VM limpa. Para reproduzir
+uma entrega anterior, o manifesto e suas evidências identificam o que já
+foi implementado e quais plataformas passaram no ensaio.
 
 #### Operação local reproduzível durante a evolução
 
@@ -18798,13 +18873,27 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [INF-03](docs/prompts/09-infraestrutura/INF-03.md) | Segurança e persistência locais | MOD-00 | INF-02 | CONCLUIDO |
 | [INF-04](docs/prompts/09-infraestrutura/INF-04.md) | Instalação local e teste integrado | MOD-00 | INF-03, TST-01 | CONCLUIDO |
 
+#### Aprimoramento visual e instalação portátil
+
+| ID / texto | Entrega | Módulos | Depende de | Estado |
+|---|---|---|---|---|
+| [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | Fundos fotográficos e equipamentos de demonstração | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | PRONTO |
+| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, UX-10 | BLOQUEADO |
+| [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | BLOQUEADO |
+| [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | BLOQUEADO |
+
+Ordem de execução: UX-10 → INF-05 → INF-06 → INF-07 → VAL-03.
+Os aceites nativos de VAL-01 e VAL-02 mantêm sua revisão e evidência. A
+instalação empacotada será validada por INF-07 antes do roteiro final.
+[Decisão de arquitetura](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
+
 #### Validação final
 
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
-| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | PRONTO |
+| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | BLOQUEADO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](docs/prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md),
@@ -18921,6 +19010,15 @@ representam execução de telas.
 | [UX-07](docs/prompts/11-experiencia-interface/UX-07.md) | MOD-02, MOD-03, MOD-04 | RF-34, RF-35, RF-38; RN-11, RN-14, RN-16, RN-18, RN-31; RNF-14, RNF-19, RNF-20 |
 | [UX-08](docs/prompts/11-experiencia-interface/UX-08.md) | MOD-01, MOD-02, MOD-04, MOD-10 | RF-01, RF-02, RF-03, RF-07, RF-08, RF-32, RF-33, RF-34, RF-38; RN-04, RN-11, RN-33, RN-37; RNF-14, RNF-19, RNF-20 |
 | [UX-09](docs/prompts/11-experiencia-interface/UX-09.md) | MOD-00, MOD-01, MOD-02, MOD-03, MOD-04, MOD-06, MOD-10, MOD-12 | RF-05, RF-10, RF-14, RF-15, RF-16, RF-18, RF-19, RF-35; RN-04, RN-05, RN-11, RN-29; RNF-07, RNF-14, RNF-19, RNF-20; MRF12, MRF14 |
+
+#### Aprimoramento visual e instalação portátil
+
+| Prompt | Módulos | Requisitos |
+|---|---|---|
+| [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | MOD-00, MOD-01, MOD-10 | RF-32, RF-33, RNF-01, RNF-14, RNF-19, RNF-20 |
+| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | MOD-00 | RNF-01, RNF-02, RNF-04, RNF-06, RNF-08, RNF-10, RNF-11, RNF-12 |
+| [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | RNF-03, RNF-05, RNF-06, RNF-07, RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-15, RNF-17 |
+| [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | MOD-00–MOD-12 conforme escopo entregue | RNF-04, RNF-07, RNF-08, RNF-10, RNF-11, RNF-12, RNF-14, RNF-15, RNF-17, RNF-19, RNF-20 |
 ### 5. UX-01 — Plano visual, mapa de navegação e protótipos
 
 Fonte versionada: [docs/prompts/11-experiencia-interface/UX-01.md](docs/prompts/11-experiencia-interface/UX-01.md).
@@ -19583,6 +19681,288 @@ manifesto, fonte especializada e SPEC gerado no mesmo commit quando afetados.
 Responder preferencialmente em até oito linhas: arquivos alterados, testes e
 resultados, evidência visual, pendências objetivas e próximo prompt desbloqueado.
 Não marcar a tarefa concluída somente por possuir capturas, CSS ou testes verdes.
+### 14. UX-10 — Identidade visual com fotografias e catálogo de demonstração
+
+Fonte versionada: [docs/prompts/11-experiencia-interface/UX-10.md](docs/prompts/11-experiencia-interface/UX-10.md).
+
+#### Metadados
+
+- Fase: Refinamento visual antes da instalação portátil.
+- Estado de execução inicial: PRONTO após as dependências.
+- Dependências: UX-09, EQP-01, VAL-02.
+- Requisitos: RF-32, RF-33, RNF-01, RNF-14, RNF-19, RNF-20.
+- Módulos: MOD-00, MOD-01, MOD-10.
+
+#### Tarefa e referências
+
+Refinar a apresentação pública e a consulta aos equipamentos com fotografias
+reais licenciadas. Leia [AGENTS.md](AGENTS.md), [SPEC](SPEC.md),
+[o contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
+a [especificação visual](docs/requisitos/experiencia-e-interface.md),
+[EQP-01](docs/prompts/07-complementares/EQP-01.md) e o
+[catálogo de demonstração](database/seeds/catalogo-demonstracao-v1.json).
+Use a [matriz visual](docs/testes/reformulacao-visual.md) e o
+[reteste do menu](docs/testes/val02-aceitacao-final.md#reteste-do-cartão-21) como referência.
+
+#### Escopo e restrições
+
+- Alterar a apresentação em `frontend/src/app/`, os estilos relacionados em
+  `frontend/src/`, `frontend/src/features/equipment/`, os ativos públicos em
+  `frontend/public/images/`, testes visuais/de componentes e documentação afetada.
+- Preservar contratos REST, rotas, permissões, formulários, comportamento de
+  upload, dados, disponibilidade operacional e regras de IA. O refinamento
+  preserva o tema escuro com verde-lima e a navegação responsiva já validada.
+- Fotos de academia entram em superfícies delimitadas, como a apresentação
+  pública e a tela de acesso, com tratamento que mantenha texto e foco legíveis.
+  Evite imagens atrás de campos, tabelas ou dados de saúde.
+- Escolher imagens em fontes oficiais. Consultar a
+  [licença do Pexels](https://www.pexels.com/license/) e, para outras fontes, a
+  licença do arquivo específico, como orienta o
+  [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia/en).
+  Usar somente fotos com termos compatíveis com o site e a distribuição do
+  ativo no GitHub e na imagem Docker. Créditos, autor, URL de origem, licença
+  e adaptações ficam documentados em `docs/interface/creditos-de-imagens.md`.
+  Usar preferencialmente fotos sem pessoas identificáveis, logotipos ou marcas
+  que simulem a academia real. A fotografia é ilustrativa.
+- Salvar e otimizar as imagens localmente. Sem hotlink, rastreamento de terceiros,
+  credenciais ou fotos de clientes/biometria em ativos públicos.
+
+#### Entregáveis e critérios de aceite
+
+1. Fundos originais para o projeto a partir de fotografias licenciadas, em
+   tamanhos adequados ao celular e ao desktop. A página continua legível sem
+   imagem, com carregamento lento e a 200% de tamanho de texto.
+2. A imagem cadastrada do equipamento tem prioridade. Para itens do catálogo
+   sintético com correspondência verificada (identidade estável do seed e
+   equipamento ainda compatível), mostrar foto de exemplo com rótulo
+   **Imagem ilustrativa**. Para os demais registros sem imagem, preservar o
+   estado vazio. Imagem cadastrada que falhar mantém aviso de indisponibilidade.
+   A presença de uma imagem no frontend não altera cadastro ou disponibilidade.
+3. Fotografias decorativas ficam fora da leitura de acessibilidade. Fotos de
+   equipamento têm texto alternativo útil, proporção reservada e carregamento
+   tardio quando fora da tela. Relate tamanho dos ativos e contraste medido.
+4. À largura de 320 e 390 px, menu permanece legível a 200%, foco visível e
+   sem rolagem horizontal. Compare também 768 e 1440 px e teste tema, teclado,
+   toques e estados sem imagem em navegador real.
+
+#### Testes e registro
+
+Em `frontend/`, rodar `npm test -- --maxWorkers=1`, `npm run lint`,
+`npm run typecheck` e `npm run build`. Na raiz, usar
+`node docs/interface/verificar-ux02.cjs <build> <capturas>` com saídas novas e
+cobrir foto cadastrada, exemplo, ausência e falha. Se a navegação ou o caminho
+de upload for afetado, aplicar o ensaio obrigatório de imagens do AGENTS.md
+com backend e Edge. Validar DOC, SPEC e diff. Registrar capturas sintéticas e
+evidências sem segredos. Seguir GATE-05 e informar resultados em até oito linhas.
+### 15. INF-05 — Imagens portáteis do frontend e backend
+
+Fonte versionada: [docs/prompts/09-infraestrutura/INF-05.md](docs/prompts/09-infraestrutura/INF-05.md).
+
+#### Metadados
+
+- Fase: Infraestrutura Docker após a validação nativa.
+- Estado de execução inicial: BLOQUEADO até concluir dependências.
+- Dependências: INF-04, UX-10.
+- Requisitos: RNF-01, RNF-02, RNF-04, RNF-06, RNF-08, RNF-10, RNF-11, RNF-12.
+- Módulos: MOD-00.
+
+#### Tarefa e referências
+
+Empacotar a SPA e a API em imagens distintas, preservando o monólito modular.
+Leia [AGENTS.md](AGENTS.md), [SPEC](SPEC.md), o
+[contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
+[ADR-001](docs/arquitetura/decisoes/ADR-001-stack-e-arquitetura.md),
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) e os guias
+do [frontend](frontend/README.md) e [backend](backend/README.md).
+
+#### Escopo e restrições
+
+- Criar `infra/docker/` para Dockerfiles e configuração do servidor estático/proxy.
+  Usar arquivos `.dockerignore` por Dockerfile ou na raiz do contexto de build.
+- Verificar `frontend/package-lock.json` e `backend/uv.lock`; manter os lockfiles
+  vigentes e a stack definida. Limitar adaptações a parâmetros de build e
+  inicialização relacionados e seus testes. Integrar os serviços no próximo cartão.
+- Preservar REST/OpenAPI e DTOs JSON nas fronteiras. Chamadas internas continuam
+  tipadas e o banco segue sob responsabilidade dos módulos existentes.
+- Não versionar chaves, arquivos privados, bancos, uploads ou diretórios do host.
+  Não incluir segredos em `ARG`, imagem, bundle, histórico ou logs. Não executar
+  migrations, seed, provisionamento biométrico ou preparo do RAG durante o build.
+
+#### Entregáveis e critérios de aceite
+
+1. Build por estágios a partir do repositório e lockfiles. Fixar bases e versões
+   justificadas; manter o runtime enxuto e sem privilégios elevados sempre que
+   o artefato permitir. Documentar a plataforma para a qual o build foi testado.
+2. A SPA usa arquivos estáticos, fallback de rotas React e proxy na mesma origem
+   em `/api`. Caminhos de API, imagens públicas autorizadas e erros genuínos
+   mantêm o contrato. Não devolver HTML por erro de API ou de ativo. Conferir
+   recarga de rota profunda, cache dos ativos versionados e origem de sessão.
+3. A API roda com um worker, configurável por ambiente, com logs saneados,
+   `/health` e `/openapi.json`. Os caminhos necessários a migrations, seeds
+   e CLIs existentes podem ser usados por um processo dedicado. Emenda de
+   compatibilidade do iniciador nativo somente se afetado.
+4. As imagens são construídas sem depender de binários, volumes de dados,
+   diretório `.git`, caminho absoluto ou configuração privada do host. As
+   referências de imagens de UX-10 acompanham a SPA.
+
+#### Testes e registro
+
+Registrar os comandos concretos de `docker build` e smoke test das duas imagens
+no [registro de comandos](docs/testes/comandos.md). Conferir saída de build,
+rotas profundas, proxy em teste, saúde e OpenAPI quando a API for provisionada
+no ensaio. Verificar lockfiles, exclusão de dados privados, lint/tipos/build
+afetados e DOC/SPEC/diff. A execução de Compose integrado fica em INF-06/07.
+Siga GATE-05. Informe resultados, pendências e o próximo ID em até oito linhas.
+### 16. INF-06 — Orquestração local de todos os serviços com Compose
+
+Fonte versionada: [docs/prompts/09-infraestrutura/INF-06.md](docs/prompts/09-infraestrutura/INF-06.md).
+
+#### Metadados
+
+- Fase: Infraestrutura Docker, serviços e preparação.
+- Estado de execução inicial: BLOQUEADO até concluir dependências.
+- Dependências: INF-05, GATE-08.
+- Requisitos: RNF-03, RNF-05, RNF-06, RNF-07, RNF-08, RNF-09, RNF-10, RNF-11, RNF-12, RNF-15, RNF-17.
+- Módulos: MOD-00, MOD-05, MOD-06, MOD-07, MOD-12.
+
+#### Tarefa e referências
+
+Orquestrar o AcademIA e suas dependências locais com Docker Compose.
+Leia [AGENTS.md](AGENTS.md), [SPEC](SPEC.md), o
+[contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md),
+[primeiro administrador](docs/instalacao/primeiro-administrador.md),
+[preparo local do RAG](docs/instalacao/preparar-rag-local.md),
+[preparação do CompreFace](docs/arquitetura/preparacao-gate-08.md) e a
+[ordem de inicialização no Compose](https://docs.docker.com/compose/how-tos/startup-order/).
+
+#### Escopo e restrições
+
+- `compose.yaml`, `infra/docker/`, exemplo de configuração Compose e regras
+  de exclusão, testes de configuração/integração e guias afetados.
+- Backend somente para parâmetros e composição dos adaptadores existentes,
+  como origem HTTP local, bind e SMTP, se necessário. Preservar o modo nativo
+  com checagem de regressão. Sem mudar regras de domínio, REST/DTOs, schema,
+  corpus, embeddings, contratos de IA ou regras de biometria.
+- Nenhum segredo ou configuração de desenvolvimento pode ser requisito do
+  clone. Usar arquivo de ambiente de Compose separado e ignorado no Git, com
+  exemplo versionado e sem credenciais. Proteger a interface da aplicação,
+  SMTP, Postgres e administração do CompreFace. Proibir `latest`, modo
+  privilegiado, socket do Docker, rede do host e comandos que removam volumes
+  como procedimento padrão.
+
+#### Entregáveis e critérios de aceite
+
+1. Um projeto Compose sobe frontend, backend Python com os módulos entregues,
+   PostgreSQL 17, Mailpit e CompreFace dedicado com seu banco isolado. O simulador
+   HTTP legado pode ser iniciado por perfil explícito de ensaio. A catraca
+   padrão funciona na aplicação. Qdrant local persistente fica sob um único
+   processo no backend, separado do PostgreSQL. E5 local usa pesos fixados e
+   previamente verificados. LLMs gratuitos continuam pelos adaptadores existentes.
+2. Rede interna usa DNS de serviço e portas privadas. Preservar saída de rede
+   para as integrações externas autorizadas e para o provisionamento explícito.
+   A SPA é publicada
+   em loopback por padrão e faz proxy `/api` na mesma origem. Interfaces de
+   manutenção abrem em loopback somente quando explicitamente necessárias.
+   Adapte o transporte SMTP em Compose apenas para o Mailpit interno permitido,
+   sem relay externo. Mantenha CSRF, cookies, limites de upload e autorização.
+3. Preparação explícita e reproduzível, em etapas ou comandos de administração:
+   criar schema via Alembic, cadastrar primeiro administrador, carregar seeds
+   sintéticos quando selecionados, provisionar pesos/preparar RAG e configurar
+   a coleção/aplicativo CompreFace. Reusar os comandos e hashes existentes.
+   Manter exclusão mútua entre a API e a CLI que abre o diretório Qdrant.
+   Repetir a preparação sem duplicar dados ou apagar cadastros.
+4. Usar healthchecks e ordem de prontidão sem sleeps arbitrários. Volumes
+   nomeados preservam PostgreSQL, Qdrant, corpus/extrações, uploads privados e
+   públicos, caixa de teste e banco facial. Manter pares de backup de referências
+   biométricas e CompreFace. Segredos, dados do host e volumes nativos ficam
+   separados. Ausência de chave de LLM ou indisponibilidade externa se traduz
+   em estado controlado e preserva cadastro, treino manual e operação geral.
+5. O guia começa em um clone com Docker/Compose compatíveis, incluindo os
+   passos explícitos de configuração e primeiro acesso. Iniciar, consultar
+   saúde, encerrar e reabrir são operações documentadas e previsíveis.
+   Especificar CPU/arquitetura e pré-requisitos comprovados, sem prometer
+   suporte a plataformas ainda não testadas.
+
+#### Testes e registro
+
+Usar `docker compose config --quiet` e projeto/volumes sintéticos isolados.
+Conferir build, rede, prontidão, migrations idempotentes, visibilidade das
+portas, repetição da preparação, persistência ao recriar serviços, falha
+controlada sem chave e paridade do modo nativo afetado. Registrar as versões e
+comandos reais em [testes](docs/testes/comandos.md). DOC/SPEC/diff e lint/tipos
+afetados são obrigatórios. O aceite ponta a ponta em outra máquina fica em
+INF-07. Siga GATE-05 e o relatório de até oito linhas.
+### 17. INF-07 — Aceite da instalação Docker em ambiente limpo
+
+Fonte versionada: [docs/prompts/09-infraestrutura/INF-07.md](docs/prompts/09-infraestrutura/INF-07.md).
+
+#### Metadados
+
+- Fase: Validação da instalação portátil antes de VAL-03.
+- Estado de execução inicial: BLOQUEADO até concluir dependências.
+- Dependências: INF-06, VAL-02.
+- Requisitos: RNF-04, RNF-07, RNF-08, RNF-10, RNF-11, RNF-12, RNF-14, RNF-15, RNF-17, RNF-19, RNF-20.
+- Módulos: MOD-00–MOD-12 conforme escopo entregue.
+
+#### Tarefa e referências
+
+Reproduzir o sistema completo a partir de um clone limpo e comprovar o uso
+em outra máquina ou VM limpa compatível com a stack. Leia
+[AGENTS.md](AGENTS.md), [SPEC](SPEC.md), o
+[contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md),
+[aceitação de VAL-02](docs/testes/val02-aceitacao-final.md), a
+[estratégia de testes](docs/testes/estrategia.md) e os
+[comandos](docs/testes/comandos.md). Preserve a identificação da revisão nativa
+testada em VAL-01 e VAL-02. A evidência em Compose é desta rodada.
+
+#### Escopo e restrições
+
+- Guias de instalação, documentação de evidências, testes em
+  `backend/tests/`, `frontend/tests/e2e/` e configuração Compose de teste.
+  Ajustes de empacotamento/Compose só quando indispensáveis à reprodução e
+  dentro do que INF-05/06 definiram. Defeitos de domínio retornam ao cartão
+  responsável.
+- Usar exclusivamente contas, fotos, chaves de teste e volumes identificados
+  da rodada. Não usar dados/credenciais preexistentes, gateway real nem
+  instalar a aplicação por fora do Compose para contornar a validação.
+- Distinguir serviços reais, dublês, simulador e LLM externo em cada evidência.
+  Não refazer AI-06 integral por empacotamento. Se credencial gratuita estiver
+  disponível, fazer ensaio curto de chat e ficha e registrar modelo/cota sem
+  segredos. A instalação deve passar também sem credenciais externas, com
+  limitação de IA explícita. Biometria usa CompreFace real para o aceite.
+  Plataformas sem ensaio ficam identificadas como não verificadas.
+
+#### Entregáveis e critérios de aceite
+
+1. Uma pessoa segue o README em ambiente limpo, a partir de clone ou arquivo
+   da revisão no GitHub, com navegador e Docker/Compose compatíveis no host.
+   Confirme passos executados, revisão,
+   versões do Docker/Compose, arquitetura, pré-requisitos e resultado do
+   primeiro acesso. Registre qual máquina/VM foi de fato usada.
+2. Smoke e jornada integrada exercitam login/permissões, convites no Mailpit,
+   onboarding, equipamentos/imagens, ficha manual, Assistente/RAG, geração
+   controlada, consulta antes do parecer, revisão do instrutor, matrícula,
+   referência e reconhecimento sintéticos no CompreFace, entrada/saída e
+   lotação, agenda e painel/financeiro simulado. Conferir isolamento, falha
+   de provedor, REST/OpenAPI e caminhos móveis afetados.
+3. Recriar serviços preserva volumes, schema, registros, índice e fotos.
+   Repetir migrations/seeds quando aplicável e verificar recuperação a partir
+   de backup sintético em volumes novos. Rotas privadas e portas internas
+   continuam restritas. Encerrar preserva o modo nativo e seus dados.
+4. Documentar comandos de início/encerramento, preparação, backup/restauração,
+   configuração e credenciais fornecidas pela própria instalação. Informar
+   resultados efetivos, limites de plataforma e defeitos remanescentes.
+   Liberar VAL-03 somente quando os critérios obrigatórios passarem.
+
+#### Testes e registro
+
+INF, BE/INT/API/FE afetados, E2E apontado para serviços Compose de teste,
+Qdrant/E5 e CompreFace reais, mais DOC/SPEC/diff. Validar os mecanismos
+atuais de envio de foto no navegador com dados sintéticos e registrar
+formatos, persistência e rejeição. Não contar suíte nativa como teste
+do Compose. Seguir GATE-05 e responder em até oito linhas.
 
 ## 22. Critérios globais de teste e trabalho dos agentes
 
@@ -19618,8 +19998,10 @@ As suites disponíveis e seus comandos constam no [registro de comandos](docs/te
 - TST-01 configura/executa o roteiro E2E do MVP.
 - RAG-05 mede recuperação e AI-06 executa o conjunto de avaliação da IA.
 - VAL-02 reúne aceitação dos módulos finais, sem substituir testes anteriores.
-- Os testes acadêmicos usam serviços locais. A instância dedicada de CompreFace
-  do GATE-08 permanece como exceção em Docker.
+- Os testes nativos usam serviços locais e a instância Docker dedicada de
+  CompreFace do GATE-08. INF-05–INF-07 acrescentam ensaios independentes de
+  Compose, com volumes sintéticos e ambiente limpo. VAL-02 preserva a evidência
+  original nativa. [Escopo e roteiro](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 #### Banco e integrações
 
@@ -19808,7 +20190,7 @@ definido em modulos.md; participar de um requisito não transfere seu ownership.
 | Financeiro | Registro manual didático, cobranças, compra e indicadores simulados. Matrícula continua independente. [FIN-02](docs/testes/comandos.md#fin-02--compra-simulada-de-plano). [FIN-03](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). |
 | Qualidade visual | UX-09 concluído. Verificações de módulos posteriores constam nos cartões de agenda, acesso e financeiro, com a jornada de acesso/checkout em INF-04. [Aceite UX-09](docs/testes/ux09-aceite-visual.md). [Integração no Edge](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
 | Infraestrutura local | INF-01–INF-04 concluídos. PostgreSQL, Qdrant, Mailpit, arquivos persistentes e iniciador local exercitados no Windows. [Rede e persistência](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e restauração](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). |
-| Itens futuros | Reservas/capacidade ficam dispensadas nesta entrega, conforme RN-25 e o ADR-005. Pagamento real e containerização integral permanecem fora do escopo. [Decisão e limites](docs/requisitos/contexto-e-escopo.md#escopo-da-entrega-acadêmica-local). |
+| Itens futuros | Reservas/capacidade ficam dispensadas nesta entrega, conforme RN-25 e o ADR-005. Pagamento permanece simulado. Docker Compose integra a evolução posterior de INF-05–INF-07, fora do aceite nativo de PG-02. [ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md). |
 
 PG-02 comprova prontidão para iniciar a validação final. A [revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations) corrigiu a
 asserção histórica de migrations. A regressão atual e seus resultados constam
@@ -19910,7 +20292,7 @@ ou nas notas abaixo.
 | RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](docs/testes/val02-aceitacao-final.md). | Entregue |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](docs/testes/comandos.md#notificações). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
-| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais | [Loopback e firewall](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Instalação e reinício](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). | Entregue |
+| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais; INF-05–INF-07 · Compose | [Modo nativo](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). [Plano Compose](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md). | Nativo entregue; Compose planejado |
 | RNF-13 | RAG-05 · p95 da busca ≤ 2 s no conjunto fixado | [Relatório RAG-05](docs/testes/rag05-avaliacao.json). Busca p95 2,12 ms em 28 consultas com sete trechos. | Recorte medido |
 | RNF-14 | UX-09/ACS-06/AUL-01/FIN-03 · interface móvel | [Aceite UX-09](docs/testes/ux09-aceite-visual.md). [Agenda](docs/testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Visitas e lotação](docs/testes/comandos.md#acs-06--interface-de-frequência-e-lotação). [Painel financeiro](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). | Entregue |
 | RNF-15 | FND-06/NTF-01/INF-03 · diagnósticos com minimização | [Falha do PostgreSQL](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Entrega SMTP e proteção de links](docs/testes/comandos.md#notificações). | Entregue |
@@ -20110,7 +20492,8 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 #### Estágio atual
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
-concluído. A evolução permanece incremental, uma entrega por vez. Use os estados
+concluído. VAL-02 aprovou a instalação nativa. A próxima sequência é
+UX-10 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os estados
 do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
@@ -20188,8 +20571,10 @@ necessária para sua entrega.
   de testes, conforme o escopo da entrega de implementação.
 - Financeiro acadêmico simulado, com registros locais. Compra simulada e
   indicadores seguem os cartões financeiros, sem transação real ou gateway.
-- Executar a aplicação localmente no Windows. Docker fica restrito à instância
-  dedicada do CompreFace já autorizada. As integrações de IA mantêm seus contratos.
+- Preservar o modo nativo Windows com CompreFace dedicado e o iniciador de dois
+  cliques. O modo local portátil em Docker Compose segue o ADR-014 e é entregue
+  apenas por INF-05–INF-07. Manter configurações e volumes separados, os limites
+  entre módulos e os contratos de IA.
 
 #### Limites entre módulos
 
@@ -24410,7 +24795,10 @@ VITE_CORPUS_MAINTENANCE_ENABLED=false
 Fonte versionada: [docs/instalacao/instalacao-local.md](docs/instalacao/instalacao-local.md).
 
 Prepare o ambiente uma vez. Depois use [Iniciar AcademIA e Encerrar
-AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto.
+AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
+os comandos do modo nativo validado. O modo portátil com Docker Compose
+será entregue separadamente em INF-05–INF-07.
+[Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 #### Pré-requisitos
 
@@ -24879,7 +25267,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `dea8b371b17a8aa9e8995430fca9f07fca0c39e5e4707e021ea61e8e73292777` |
+| `AGENTS.md` | `7cef10381e1be22407cdb5f14e6b6a9539b719121cb3ad92650084f2a18a07b5` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `62e681eb228d6475853672a46f4b101b5703fff47eb29c3937ebb85adf00082b` |
@@ -24903,7 +25291,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-002-identidade-e-papeis.md` | `4ccbdc03d1def8c78173f8b4c380d57ad7835db83e501af6719285cb83085810` |
 | `docs/arquitetura/decisoes/ADR-003-academia-git-e-tempo.md` | `db91793bc6bf10d5e8f245a2a7a49eb8ecf537dd145fe1a0d2bdd8027f72d8d4` |
 | `docs/arquitetura/decisoes/ADR-004-rag-llm-e-corpus.md` | `a55216f12b0d294a56d826075d5ceae5b298f79b070bce68d7c0a1c275f77081` |
-| `docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md` | `0aa860ab0157114f6bf1d045d58c32b7312b25ab03534b4b209e620812627a16` |
+| `docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md` | `e4ad418345a0ed23ca65245bf282487c932efd709cfea16db1f42c541a168e60` |
 | `docs/arquitetura/decisoes/ADR-006-modelo-groq-vigente.md` | `8fed154fd5b1522a5f41b8b8919ef2dc44e210ad26ff946b6861af38f63632d7` |
 | `docs/arquitetura/decisoes/ADR-007-livro-e-fundamentacao.md` | `d60b68a1a88861712dba9f88ed2ef15c292f843ba4df9ff50a82e608521c9297` |
 | `docs/arquitetura/decisoes/ADR-008-reserva-llm-explicita.md` | `ffa5b5eb5becade03d313393ac7b76e27b42c61638b1af296142154c1d83429c` |
@@ -24912,6 +25300,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `fc2449367eb95ccfc713c7a1b03042e4e6849b07d97c5ebe48e4705d4b5f4445` |
 | `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `fdf74445df2e4ba27c3dae339916c45fd1495fb94f9ad9b5de5bdb7c1a2b0df1` |
 | `docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md` | `1d6fe210330d7ed97d4454fcef830c3a1664fc08b9d403f5b899d376c339d763` |
+| `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `0e1740989d5c5b8988f8cf4f643d0a9db70fd7fabc3aaa79ff44ab5951fbccea` |
 | `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
@@ -24937,20 +25326,23 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/preparacao-gate-08.md` | `c591eea95fd8f0784e20b780c3f1fe413dd6f4674db2577a1ff7917d108d8aea` |
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
-| `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
-| `docs/arquitetura/rastreabilidade.md` | `3d366196d25d80dfe105fae59dd6b794736b5ffb5be85fab673787119faeccb2` |
+| `docs/arquitetura/rastreabilidade-prompts.md` | `831d042386110dfffd3e6540a522661ed4b2f254dedeb8da68d4a6090a7e9a10` |
+| `docs/arquitetura/rastreabilidade.md` | `2c7dbd4b59da58b52ee91eebb1bd1a7fbdec75028730597d1bc6eb459c157548` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
-| `docs/especificacao/compilacao-spec.json` | `cf09be83dc4da2dbf0804f4bc81637dda921cff248b6dd76bcc52b2f3cf65be9` |
-| `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
-| `docs/especificacao/visao-geral.md` | `aa211f74eba4be8c099bb6f851612e8cbf95f8cbdc36bfdd6d2247ba0421f4fb` |
+| `docs/especificacao/compilacao-spec.json` | `7f5ff80fa48018456bac0f7724a9c640b77c1c56b447a5afc15c3d5ef6fbf310` |
+| `docs/especificacao/roteiro-reconstrucao.md` | `b6f3ed5790d689931add84b984e63efcc7fb392aaa8e1c91c1ec5d991991d181` |
+| `docs/especificacao/visao-geral.md` | `68d4af38dc0e01d94e1cd5bbb2ced4b52b0d0e4c481db942c10d07e07f791f0e` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
-| `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
+| `docs/instalacao/instalacao-local.md` | `c43f0ae0635245b2a640588a4578c632cefcc6e72ade9b650a4cd13cddb17e7b` |
 | `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
+| `docs/prompts/09-infraestrutura/INF-05.md` | `eae49da0450846ca9d46a93c0136a754231cac78139fc6a69872d8f9ebfa7411` |
+| `docs/prompts/09-infraestrutura/INF-06.md` | `b08ca1252518fa5666e62d89f787503b5f83467314b3ce6b1e94519562a0b6ff` |
+| `docs/prompts/09-infraestrutura/INF-07.md` | `03d67270e2ba29d9131a58365ffe1e84fd7ed3d5d03c142e20f5cd3890dd2c06` |
 | `docs/prompts/11-experiencia-interface/UX-01.md` | `0bc321c8654b85591b2e23829d2aee835e3023093a7d1a159fd277de9490a2fe` |
 | `docs/prompts/11-experiencia-interface/UX-02.md` | `450a9d31071288453e5d4e0eebbc32da50db36917aa624d0ee44540b7449f59c` |
 | `docs/prompts/11-experiencia-interface/UX-03.md` | `5e087b620c8e9b835dc9564247b330f6749ba419776cc303e9a21e162d85dcc9` |
@@ -24960,15 +25352,16 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `d3db9dd6d8a7509ec22bd4b9407c4262f87ceb9a2c5b219810d1f11939e0d520` |
+| `docs/prompts/11-experiencia-interface/UX-10.md` | `c6ce62719b1347ab69cf3f96dd77145863a1c31685508cde0cf07e813d436b71` |
+| `docs/prompts/README.md` | `930a0dc2bbdde4721701f06f188fd163934e6008434ebd693632cfdee307768a` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
-| `docs/requisitos/experiencia-e-interface.md` | `48dc09aa8186398110a95dac4015c5617ea208f7037c49c761b5005bf0b80cb2` |
+| `docs/requisitos/experiencia-e-interface.md` | `8e68682206283d9a6c41cebfeeda5a7a1182b5b7d3467a18950820247fb45237` |
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `0f5e1901e4c614bbcb0b464c44e4fc7b9944f96871dd8c55415722fe6724d9dd` |
 | `docs/requisitos/onboarding-e-triagem.md` | `702a7eb51155709cc854981f1ab6a3fdb08969a78f0abe3b6162cdf65510449f` |
 | `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |
 | `docs/requisitos/requisitos-funcionais.md` | `ab88fb02006e7e670d19c62d8cf0ff164dc9dc978011159a9b30bcd570adc5ad` |
-| `docs/requisitos/requisitos-nao-funcionais.md` | `0f4b6136ac6e06cc9beca08681fc8215d359f058183ea274470b4bc4d1aea569` |
+| `docs/requisitos/requisitos-nao-funcionais.md` | `563d6edaab708f5be141d08f3f97b83d2759a10094d76a1d78e3a2ec11c3e81d` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `d3ec43fe44f18440a9d8a896d65b4eb5f5e80519e715aca55cb0b641355a02e9` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `c433d23a8cb335bbccfee2858760f392a560305846a73298c1dfd48b1b0040db` |
 | `docs/requisitos/schemas/configuracao-ia-reserva-cloudflare-v2.json` | `96d09a12f5c59e101e9912c8a344c95951851f62c8d601528534db7c5bc5418b` |
@@ -24997,7 +25390,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/testes/ai06-resumo.json` | `db11e31c9651991709836cfdbe9afd2a839fb7f20cd10d4d9d57c0b2a6e01b14` |
 | `docs/testes/avaliacao-ia.md` | `dc67123da576fc26623c402e2d01d45951b11ee9886689dcd1b0b36cbfdf5951` |
 | `docs/testes/casos-triagem-v1.json` | `e033aaff8185d061b3025b44896e541cec8ffba9e378d963daea63909d3671ce` |
-| `docs/testes/estrategia.md` | `df8cc8e9a12fb06284be9f581d9df28da78a9b2e0411a9907501900a8b695083` |
+| `docs/testes/estrategia.md` | `2ebe1219e609ff96b41f83705bcccb792a66cf0c58ad15ead301e14d8d4a22c1` |
 | `docs/testes/extracao-corpus-rag03.json` | `62668dfb030b0ea6d43487e8a64204d4ab40cb072407157c93023f2f16e7d154` |
 | `docs/testes/historico-chat-mvp-20261119.md` | `efa4a40fe2e6dce5254a3abd5d09f7e72fefe1ec416088088c1a587e3d4566b0` |
 | `docs/testes/iniciador-local-20261120.md` | `6fed6a3e6ea1cfbc30b2da181e118b326699ce915dc4d6e0cc75b632199fec61` |
