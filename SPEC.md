@@ -12455,7 +12455,9 @@ Fonte versionada: [docs/arquitetura/clientes.md](docs/arquitetura/clientes.md).
 dos seus perfis ativos. `PATCH /api/v1/meu-perfil/endereco` recebe apenas
 `endereco`, um endereço em texto de até 300 caracteres. O campo é opcional
 na conta e pode ser limpo com `null`. A escrita exige sessão e CSRF e
-usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados.
+usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados. A tela mostra o endereço
+salvo em leitura e oferece **Alterar endereço**. Em uma conta sem endereço,
+mostra **Adicionar endereço**. Cancelar descarta o rascunho.
 As respostas usam `Cache-Control: no-store`.
 `GET /api/v1/meu-perfil/foto` devolve JPEG ao titular, com a foto própria como
 primeira opção. Para um cliente sem foto própria, pode exibir a miniatura da
@@ -12466,7 +12468,8 @@ administradores atualizam a própria imagem. O `POST /api/v1/meu-perfil/foto`
 recebe JSON com apenas `imagem_base64` e retorna 204 após salvar. A sessão
 e o CSRF são obrigatórios. O servidor determina a conta, sem receber ID,
 caminho, URL externa ou dados do provedor. A foto acompanha a identidade ao
-trocar de papel. A API usa `Cache-Control: no-store` e serve o conteúdo como
+trocar de papel. Ao voltar do seletor de arquivos, a tela mantém a foto
+escolhida enquanto a sessão é revalidada. A API usa `Cache-Control: no-store` e serve o conteúdo como
 `image/jpeg`.
 
 Aceitam-se JPEG e PNG estáticos de até 4 MiB e até 4096 px por lado. O backend
@@ -13215,7 +13218,9 @@ identificadores do plano, cliente e responsável. O valor recebido deve ser
 positivo, com até duas casas decimais. A data não pode ser futura no horário de
 São Paulo. O nome do plano e o valor recebido ficam no histórico.
 
-**Minhas cobranças** mostra ao titular os próprios recibos. O endereço antigo
+**Minhas cobranças** mostra ao titular plano, valor, datas e situação dos
+próprios recibos. O UUID permanece nos contratos internos e no comprovante
+do atendimento. O endereço antigo
 da compra aponta para essa tela. Os recibos anteriores, inclusive pendentes
 e recusados, continuam consultáveis. A matrícula ou renovação exige referência
 facial confirmada e é registrada separadamente pelo atendente.
@@ -13519,7 +13524,8 @@ Fonte versionada: [docs/arquitetura/frequencia-lotacao.md](docs/arquitetura/freq
 Em **Atendimento → Biometria catraca**, a entrada confirmada usa uma nova foto.
 O CompreFace identifica a referência e o backend associa o evento ao cliente,
 valida o acesso e registra a passagem. Uma entrada confirmada inicia uma janela
-de 12 horas para o mesmo cliente. Saída anônima reduz o total e mantém a janela.
+de 12 horas para o mesmo cliente. A seção **Saída da academia** reúne a ação
+**Registrar saída**. A saída anônima reduz o total e mantém a janela.
 A entrada vale durante a vigência da matrícula e respeita o limite diário contratado.
 
 | Rota `POST` sob `/api/v1/atendimento/catraca` | Operação |
@@ -14924,7 +14930,8 @@ Cartão 18 concluído com confirmação da referência facial antes da matrícul
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](docs/testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
 
 [ACS-08](docs/prompts/06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](docs/testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
-Repita os cenários afetados, em especial M09, antes da regressão final de VAL-02.
+O [cartão 20](docs/prompts/testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](docs/testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
+Repita M04, M08B e M09 na revisão manual de VAL-02.
 
 #### Fronteira do MVP
 
@@ -16444,6 +16451,16 @@ necessária para sua entrega.
 - Fluxos entre banco e API devem possuir testes de integração quando aplicável.
 - Contratos REST e JSON devem ser validados.
 - Correções devem incluir teste de regressão quando possível.
+- Qualquer entrega que altere seleção, captura, validação, envio ou exibição de
+  imagens, inclusive autenticação ou navegação que afete essas telas, exige
+  teste de regressão no navegador com o backend do ambiente de teste.
+  Abra o seletor pelo controle da tela. Confirme uma imagem sintética válida,
+  cubra cancelamento e retorno de foco com revalidação da sessão pendente,
+  confira rota e seleção, envie e valide o resultado. Para uploads persistidos,
+  recarregue e confirme a imagem exibida. Envie também uma imagem inválida e
+  confira o erro e a preservação da imagem já gravada ou do estado anterior.
+  Em integrações, identifique se o provedor foi real ou dublê. Registre o
+  navegador, os formatos exercitados e qualquer etapa que ficou pendente.
 - Execute os testes relacionados antes de finalizar.
 - Se um teste não puder ser executado, informe o motivo e o risco.
 
@@ -20911,7 +20928,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `574d055d41b952decc86b65b373bd76a5e0cd1ddac65267c24ddfb5f210b6e7b` |
-| `AGENTS.md` | `75563a4b8bfdc75d7abfb72abc568ccd88f5ebfab86d31a9b4cc0978591a8deb` |
+| `AGENTS.md` | `0367eadb80a0cb154949a3aafd226bc03c201053a8984dcef45e0cd18ade476e` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `4f9b03aca946846fb6add9b3b828a2ab59e8fa9b051365a537f719e23b614c69` |
@@ -20925,9 +20942,9 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/biometria.md` | `e761a9f5691f5b5b9d83ea7317c48c3afdb957c3f5c5174ff91fa0a5f4a063c9` |
 | `docs/arquitetura/catalogo-exercicios.md` | `5890ceb1d06f7a4242974d48735a65d93b47f7c9dbb2c7132da10dfad96c74f4` |
 | `docs/arquitetura/chat-e-adaptacao.md` | `6fc01e490f47806403411dd9729f7040e9d569ef48a5c5f70228a8a01ee10e8d` |
-| `docs/arquitetura/clientes.md` | `fea207582b335b89f40ef44297ee9ab75a9dc0bfe3a029347ff54b1dbbbdf4d2` |
+| `docs/arquitetura/clientes.md` | `7dc229690dcc06a5967febd8fe25000a72dcca689fe5e80021a53dafae0f6f56` |
 | `docs/arquitetura/cobrancas.md` | `6708f4a671e0b1b9aa8c47f98f59372e80e94e794067c5e48cc411ca1f3fbec0` |
-| `docs/arquitetura/compra-simulada.md` | `2e71700223afbd190596b98e1a309746269769ba159cb61ccef63072479d370a` |
+| `docs/arquitetura/compra-simulada.md` | `a0a17cecbb4bebaba31b9e0549525cfc74a5e79c17a441dd79cbc224b9060a5e` |
 | `docs/arquitetura/confirmacao-manual.md` | `06f16122ac2cc58f7c30caf85979554924fb5357273e4d3a9fcf7f567cdc9096` |
 | `docs/arquitetura/contratos-rest.md` | `894d3aafcaec68a6c578b256800693e52eba23ee249579ba95782f34549b4e7b` |
 | `docs/arquitetura/corpus.md` | `3b4c1a245942ca90d5685ae1ca29965589fa506a55d059502b7b42519bb06202` |
@@ -20950,7 +20967,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
 | `docs/arquitetura/fluxos-atualizados.md` | `20ac61d8490bccce8e74e78620659314b7c7766831284f7aeb86bf4802dd8129` |
-| `docs/arquitetura/frequencia-lotacao.md` | `0a1caf7e04bdd23527713c8d5c30fb44e9f6590e5bd02149e499afb763b3f0aa` |
+| `docs/arquitetura/frequencia-lotacao.md` | `999b0189ebb826d858addea75813d6587433de2453b551860025c24fbd72829f` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
@@ -20992,7 +21009,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `ced18726fa7e47729a92a4f10f6c48517eea7eeccb5e6153a4afc21d86d57aa5` |
+| `docs/prompts/README.md` | `a58a80453ec040978e759b0d1e913e077d8da3e3057474cb2cef17fa2b950f24` |
 | `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `e4ed71cf15262eb8797e95bddeebefbfeb656c902605cfa5bcd5c494a6a26261` |

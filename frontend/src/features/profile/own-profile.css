@@ -73,7 +73,17 @@
   resize: vertical;
 }
 
-.profile-address-form button,
+.profile-address-value {
+  white-space: pre-wrap;
+}
+
+.profile-address-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ac-space-2);
+}
+
+.profile-action,
 .profile-photo-form button {
   justify-self: start;
 }

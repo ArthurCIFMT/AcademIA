@@ -105,8 +105,11 @@ export function AcademicTurnstile({ csrf }: { csrf: string }) {
         </Button>
       </fieldset>
     </form>
-    <Button variant="secondary" disabled={!!busy} pending={busy === "saida"}
-      onClick={() => void operate("saida")}>Registrar saída</Button>
+    <section className="academic-turnstile-exit" aria-labelledby="academic-turnstile-exit-title">
+      <h3 id="academic-turnstile-exit-title">Saída da academia</h3>
+      <Button variant="secondary" disabled={!!busy} pending={busy === "saida"}
+        onClick={() => void operate("saida")}>Registrar saída</Button>
+    </section>
     {error && <StatusMessage state="error" title={error} />}
     {receipt && <StatusMessage state={receipt.passagem_id ? "success" : "conflict"}
       title={messages[receipt.resultado] ?? "A entrada não atendeu às regras de acesso."}>

@@ -79,6 +79,8 @@ test("endereço antigo abre Minhas cobranças com recibo e sem opção de regist
   const list = await screen.findByRole("list", { name: "Pagamentos de planos" });
   expect(within(list).getByText(plan.nome)).toBeTruthy();
   expect(within(list).getByText("Confirmado")).toBeTruthy();
+  expect(within(list).queryByText(receipt.id)).toBeNull();
+  expect(within(list).queryByText(/Referência/)).toBeNull();
   expect(screen.queryByText("Simular compra de plano")).toBeNull();
   expect(screen.queryByRole("button", { name: /pagamento do plano/i })).toBeNull();
   expect(fetch.mock.calls.some(([url]) => url.includes("/pagamentos-plano"))).toBe(false);

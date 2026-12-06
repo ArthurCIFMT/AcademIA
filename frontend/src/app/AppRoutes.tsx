@@ -32,6 +32,7 @@ import { AssistantPage } from "./AssistantPage";
 import { AreaFrame, PublicFrame, PublicLayout } from "./Frames";
 
 function SessionBoundary() {
+  const isOwnProfile = useMatch("/area/:role/perfil") !== null;
   const isOnboarding = useMatch(paths.clientOnboarding) !== null;
   const isEquipmentAdmin = useMatch(paths.equipment) !== null;
   const isClassesAdmin = useMatch(paths.adminClasses) !== null;
@@ -47,7 +48,7 @@ function SessionBoundary() {
   const isAIGeneration = useMatch(paths.clientGeneration) !== null;
   const isChat = useMatch(paths.clientAssistant) !== null;
   const session = useSession(
-    isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin
+    isOwnProfile || isChat || isAIGeneration || isCorpus || isOnboarding || isEquipmentAdmin || isClassesAdmin
     || isPlans || isAttendantClients || isFacialRecognition || isAdminExercises
     || isInstructorExercises || isWorkoutEditor || isTrainingReview,
   );

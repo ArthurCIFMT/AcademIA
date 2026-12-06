@@ -1,3 +1,4 @@
+import { basename } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
 
 import { fixture, signIn } from "./helpers";
@@ -11,6 +12,70 @@ async function menu(page: Page, name: string) {
   if (await disclosure.isVisible()) await disclosure.click();
   await page.getByRole("navigation", { name: "Seções da área", exact: true })
     .getByRole("link", { name, exact: true }).click();
+}
+
+const profilePhotoPath = "/api/v1/meu-perfil/foto";
+
+async function openProfilePhotoChooser(page: Page) {
+  const event = page.waitForEvent("filechooser");
+  await page.getByLabel("Selecionar foto de perfil").click();
+  return event;
+}
+
+async function submitProfilePhoto(page: Page, status: number) {
+  const response = page.waitForResponse(response =>
+    response.url().endsWith(profilePhotoPath) && response.request().method() === "POST");
+  await page.getByRole("button", { name: "Salvar foto", exact: true }).click();
+  expect((await response).status()).toBe(status);
+}
+
+async function verifyProfilePhoto(page: Page, file: string) {
+  await page.getByRole("link", { name: "Meu perfil", exact: true }).click();
+  const pathname = new URL(page.url()).pathname;
+  const input = page.getByLabel("Selecionar foto de perfil");
+  const heading = page.getByRole("heading", { name: "Meu perfil", exact: true });
+  const chooser = await openProfilePhotoChooser(page);
+  let release = () => {};
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/api/v1/auth/session", async route => {
+    await pending;
+    await route.continue();
+  }, { times: 1 });
+  const requested = page.waitForRequest(request => request.url().endsWith("/auth/session"));
+  const checked = page.waitForResponse(response => response.url().endsWith("/auth/session"));
+  try {
+    await page.evaluate(() => window.dispatchEvent(new Event("focus")));
+    await requested;
+    await expect(heading).toBeVisible();
+    await chooser.setFiles(file);
+    await expect(page.getByText(basename(file), { exact: true })).toBeVisible();
+    await expect(input).toBeVisible();
+  } finally {
+    release();
+  }
+  expect((await checked).status()).toBe(200);
+  await expect(heading).toBeVisible();
+  expect(new URL(page.url()).pathname).toBe(pathname);
+  await expect(page.getByRole("link", { name: "Meu perfil", exact: true })).toBeVisible();
+
+  const cancelled = await openProfilePhotoChooser(page);
+  await cancelled.setFiles([]);
+  await expect(page.getByText(basename(file), { exact: true })).toBeVisible();
+  await submitProfilePhoto(page, 204);
+  await expect(page.getByText("Foto salva.", { exact: true })).toBeVisible();
+  await page.reload();
+  const avatar = page.getByRole("img", { name: "Minha foto de perfil" });
+  await expect(avatar).toBeVisible();
+  await expect.poll(() => avatar.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+
+  const current = await page.request.get(profilePhotoPath);
+  expect(current.status()).toBe(200);
+  const invalid = await openProfilePhotoChooser(page);
+  await invalid.setFiles({ name: "invalida.jpg", mimeType: "image/jpeg", buffer: Buffer.from("imagem inválida") });
+  await submitProfilePhoto(page, 422);
+  await expect(page.getByRole("alert")).toContainText("Escolha uma foto JPEG ou PNG válida");
+  expect(await (await page.request.get(profilePhotoPath)).body()).toEqual(await current.body());
+  await expect(avatar).toBeVisible();
 }
 
 async function enter(page: Page, outcome: string) {
@@ -44,12 +109,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(admin.getByText("Plano salvo.", { exact: true })).toBeVisible();
 
     await signIn(staff, fixture.usuarios.atendente.email);
-    await staff.getByRole("link", { name: "Meu perfil" }).click();
-    await staff.getByLabel("Selecionar foto de perfil").setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
-    await staff.getByRole("button", { name: "Salvar foto" }).click();
-    await expect(staff.getByText("Foto salva.", { exact: true })).toBeVisible();
-    await staff.reload();
-    await expect(staff.getByRole("img", { name: "Minha foto de perfil" })).toBeVisible();
+    await verifyProfilePhoto(staff, process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
     await menu(staff, "Clientes e convites");
     await expect(staff.getByRole("link", { name: "Frequência de " + name, exact: true }))
       .toHaveAttribute("data-variant", "secondary");
@@ -90,11 +150,21 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(staff.getByText(/Próximo ciclo de cobrança em/)).toBeVisible();
 
     await signIn(client, person.email);
-    await client.getByRole("link", { name: "Meu perfil" }).click();
-    await client.getByLabel("Selecionar foto de perfil").setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
-    await client.getByRole("button", { name: "Salvar foto" }).click();
-    await expect(client.getByText("Foto salva.", { exact: true })).toBeVisible();
-    await expect(client.getByRole("img", { name: "Minha foto de perfil" })).toBeVisible();
+    await verifyProfilePhoto(client, process.env.ACADEMIA_E2E_PROFILE_PNG!);
+    const address = client.getByRole("region", { name: "Endereço", exact: true });
+    const addressField = address.getByRole("textbox", { name: "Endereço (opcional)" });
+    await expect(addressField).toHaveCount(0);
+    await address.getByRole("button", { name: "Adicionar endereço" }).click();
+    await addressField.fill("Rua de teste, 123");
+    await address.getByRole("button", { name: "Salvar endereço" }).click();
+    await expect(address.getByText("Rua de teste, 123", { exact: true })).toBeVisible();
+    await expect(addressField).toHaveCount(0);
+    await client.reload();
+    await address.getByRole("button", { name: "Alterar endereço" }).click();
+    await expect(addressField).toHaveValue("Rua de teste, 123");
+    await addressField.fill("Alteração cancelada");
+    await address.getByRole("button", { name: "Cancelar" }).click();
+    await expect(address.getByText("Rua de teste, 123", { exact: true })).toBeVisible();
     await menu(client, "Minha frequência");
     await expect(client.getByText("Nenhuma visita registrada neste período.")).toBeVisible();
     await menu(client, "Lotação atual");
@@ -125,7 +195,18 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(client.getByRole("heading", { name: "Acesso não permitido" })).toBeVisible();
     expect((await client.request.get("/api/v1/clientes/" + fixture.usuarios.manual.id + "/frequencia")).status()).toBe(403);
 
-    await staff.getByRole("button", { name: "Registrar saída", exact: true }).click();
+    const exitPanel = staff.getByRole("region", { name: "Saída da academia" });
+    const exitButton = exitPanel.getByRole("button", { name: "Registrar saída", exact: true });
+    const entryGroup = staff.getByRole("group", { name: "Foto para a entrada" });
+    for (const width of [1280, 375]) {
+      await staff.setViewportSize({ width, height: 812 });
+      const [entryBox, exitBox] = await Promise.all([entryGroup.boundingBox(), exitPanel.boundingBox()]);
+      expect(exitBox!.y).toBeGreaterThan(entryBox!.y + entryBox!.height);
+      expect(await staff.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    }
+    await exitButton.focus();
+    await expect(exitButton).toBeFocused();
+    await exitButton.press("Enter");
     await expect(staff.getByText("Saída registrada.", { exact: true })).toBeVisible();
     await expect(staff.getByText("Lotação atual · 0", { exact: true })).toBeVisible();
     await staff.getByRole("button", { name: "Registrar saída", exact: true }).click();
@@ -221,6 +302,7 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(receipt.getByText(/Valor simulado.*129,90/)).toBeVisible();
     await client.reload();
     await expect(receipt.getByText("Confirmado", { exact: true })).toBeVisible();
+    await expect(receipt.getByText(/Referência|[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}/i)).toHaveCount(0);
     await expect(client.getByRole("link", { name: "Simular compra de plano" })).toHaveCount(0);
     await staff.getByRole("link", { name: "Frequência", exact: true }).click();
     await expect(staff.getByRole("list", { name: "Visitas confirmadas" }).locator("time")).toHaveCount(1);

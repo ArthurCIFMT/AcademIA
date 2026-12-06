@@ -6,7 +6,9 @@
 dos seus perfis ativos. `PATCH /api/v1/meu-perfil/endereco` recebe apenas
 `endereco`, um endereço em texto de até 300 caracteres. O campo é opcional
 na conta e pode ser limpo com `null`. A escrita exige sessão e CSRF e
-usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados.
+usa o titular da sessão. O mesmo endereço acompanha os papéis acumulados. A tela mostra o endereço
+salvo em leitura e oferece **Alterar endereço**. Em uma conta sem endereço,
+mostra **Adicionar endereço**. Cancelar descarta o rascunho.
 As respostas usam `Cache-Control: no-store`.
 `GET /api/v1/meu-perfil/foto` devolve JPEG ao titular, com a foto própria como
 primeira opção. Para um cliente sem foto própria, pode exibir a miniatura da
@@ -17,7 +19,8 @@ administradores atualizam a própria imagem. O `POST /api/v1/meu-perfil/foto`
 recebe JSON com apenas `imagem_base64` e retorna 204 após salvar. A sessão
 e o CSRF são obrigatórios. O servidor determina a conta, sem receber ID,
 caminho, URL externa ou dados do provedor. A foto acompanha a identidade ao
-trocar de papel. A API usa `Cache-Control: no-store` e serve o conteúdo como
+trocar de papel. Ao voltar do seletor de arquivos, a tela mantém a foto
+escolhida enquanto a sessão é revalidada. A API usa `Cache-Control: no-store` e serve o conteúdo como
 `image/jpeg`.
 
 Aceitam-se JPEG e PNG estáticos de até 4 MiB e até 4096 px por lado. O backend

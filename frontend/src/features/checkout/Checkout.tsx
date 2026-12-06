@@ -142,7 +142,6 @@ export function PlanPaymentHistory() {
                 {timestamp.format(new Date(receipt.simulado_em))}
               </time></p>
               {receipt.pago_em && <p>Pago em {civilDate(receipt.pago_em)}</p>}
-              <p className="directory-meta">Referência <code>{receipt.id}</code></p>
             </li>)}</ul>}
         <DirectoryPager page={history.result} label="Páginas de pagamentos de planos" changePage={history.reload} />
       </>}

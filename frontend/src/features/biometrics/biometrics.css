@@ -34,3 +34,18 @@
   margin-block-start: var(--ac-space-2);
   border-radius: var(--ac-radius-control);
 }
+
+.academic-turnstile-exit {
+  display: grid;
+  gap: var(--ac-space-3);
+  justify-items: start;
+  margin-block-start: var(--ac-space-2);
+  padding: var(--ac-space-4);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-panel);
+  background: var(--ac-surface);
+}
+
+.academic-turnstile-exit h3 {
+  margin: 0;
+}

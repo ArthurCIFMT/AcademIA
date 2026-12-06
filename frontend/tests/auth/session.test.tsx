@@ -93,6 +93,7 @@ test("cliente abre o catálogo mantendo a navegação da conta", async () => {
 
 test("meu perfil guarda endereço na conta e confirma o envio", async () => {
   const profile = { email: "teste@example.test", endereco: null, nome_cliente: "Cliente sintético" };
+  let saves = 0;
   const api = vi.fn(async (url: string, options: RequestInit) => {
     if (url === base + "session") return session();
     if (url === "/api/v1/meu-perfil") return Response.json(profile);
@@ -100,6 +101,7 @@ test("meu perfil guarda endereço na conta e confirma o envio", async () => {
       expect(options.method).toBe("PATCH");
       expect(options.headers).toMatchObject({ "X-CSRF-Token": "csrf-sintetico" });
       expect(JSON.parse(String(options.body))).toEqual({ endereco: "Rua sintética" });
+      if (++saves === 1) return new Response(null, { status: 503 });
       return Response.json({ ...profile, endereco: "Rua sintética" });
     }
     return new Response(null, { status: 503 });
@@ -108,16 +110,35 @@ test("meu perfil guarda endereço na conta e confirma o envio", async () => {
   mount("/area/cliente");
   fireEvent.click(await screen.findByRole("link", { name: "Meu perfil" }));
   expect(await screen.findByText("teste@example.test")).toBeTruthy();
+  expect(screen.queryByLabelText("Endereço (opcional)")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Adicionar endereço" }));
   fireEvent.change(screen.getByLabelText("Endereço (opcional)"), { target: { value: "Rua sintética" } });
   fireEvent.click(screen.getByRole("button", { name: "Salvar endereço" }));
+  expect(await screen.findByText(/Não foi possível salvar o endereço/)).toBeTruthy();
+  expect((screen.getByLabelText("Endereço (opcional)") as HTMLTextAreaElement).value).toBe("Rua sintética");
+  fireEvent.click(screen.getByRole("button", { name: "Salvar endereço" }));
   expect(await screen.findByText("Endereço salvo.")).toBeTruthy();
+  expect(screen.getByText("Rua sintética")).toBeTruthy();
+  expect(screen.queryByLabelText("Endereço (opcional)")).toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Alterar endereço" }));
+  const address = screen.getByLabelText("Endereço (opcional)") as HTMLTextAreaElement;
+  expect(address.value).toBe("Rua sintética");
+  fireEvent.change(address, { target: { value: "Mudança descartada" } });
+  fireEvent.click(screen.getByRole("button", { name: "Cancelar" }));
+  expect(screen.getByText("Rua sintética")).toBeTruthy();
+  expect(screen.queryByText("Mudança descartada")).toBeNull();
 });
 
-test("funcionário atualiza a própria foto de perfil", async () => {
+test("funcionário atualiza a foto mesmo ao voltar do seletor com revalidação pendente", async () => {
   const received: unknown[] = [];
   const profile = { email: "atendente@example.test", foto_disponivel: false };
+  let sessionChecks = 0;
+  let finishSession: ((reply: Response) => void) | undefined;
   const api = vi.fn(async (url: string, options: RequestInit) => {
-    if (url === base + "session") return session(["ATENDENTE"]);
+    if (url === base + "session") {
+      if (++sessionChecks === 1) return session(["ATENDENTE"]);
+      return new Promise<Response>(resolve => { finishSession = resolve; });
+    }
     if (url === "/api/v1/meu-perfil") return Response.json(profile);
     if (url === "/api/v1/meu-perfil/foto" && options.method === "POST") {
       expect(options.headers).toMatchObject({ "X-CSRF-Token": "csrf-sintetico" });
@@ -135,10 +156,27 @@ test("funcionário atualiza a própria foto de perfil", async () => {
   fireEvent.change(input, { target: { files: [new File(["dados"], "x.svg", { type: "image/svg+xml" })] } });
   expect((await screen.findByRole("alert")).textContent).toContain("JPEG ou PNG");
   expect(save.disabled).toBe(true);
+  fireEvent(window, new Event("focus"));
+  expect(sessionChecks).toBe(2);
+  expect(screen.getByRole("heading", { name: "Meu perfil" })).toBeTruthy();
   fireEvent.change(input, { target: { files: [new File(["foto"], "x.jpg", { type: "image/jpeg" })] } });
+  expect(screen.getByText("x.jpg")).toBeTruthy();
+  fireEvent.change(input, { target: { files: [] } });
+  expect(screen.getByText("x.jpg")).toBeTruthy();
+  await act(async () => finishSession?.(session(["ATENDENTE"])));
+  expect(screen.getByLabelText("Selecionar foto de perfil")).toBe(input);
   fireEvent.click(save);
   expect(await screen.findByText("Foto salva.")).toBeTruthy();
   expect(received).toEqual([{ imagem_base64: "Zm90bw==" }]);
+
+  fireEvent.change(input, { target: { files: [new File(["foto"], "privada.png", { type: "image/png" })] } });
+  fireEvent(window, new Event("focus"));
+  expect(screen.getByText("privada.png")).toBeTruthy();
+  await act(async () => finishSession?.(new Response(null, { status: 401 })));
+  expect(await screen.findByText("Sua sessão expirou. Entre novamente.")).toBeTruthy();
+  expect(screen.queryByText("privada.png")).toBeNull();
+  expect(screen.queryByRole("button", { name: "Salvar foto" })).toBeNull();
+  expect(received).toHaveLength(1);
 });
 
 test("rejeita credenciais inválidas sem abrir sessão ou repetir a requisição", async () => {

@@ -428,7 +428,8 @@ Cartão 18 concluído com confirmação da referência facial antes da matrícul
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](../testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
 
 [ACS-08](06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](../testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
-Repita os cenários afetados, em especial M09, antes da regressão final de VAL-02.
+O [cartão 20](testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](../testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
+Repita M04, M08B e M09 na revisão manual de VAL-02.
 
 ## Fronteira do MVP
 

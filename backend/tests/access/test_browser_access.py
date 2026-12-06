@@ -9,6 +9,7 @@ from pathlib import Path
 from socket import socket
 
 import pytest
+from PIL import Image
 from sqlalchemy import Connection
 
 from app.database.connection import create_session_factory
@@ -56,6 +57,9 @@ def test_edge_access_journey(
     write_json(fixture, {"usuarios": users, "sufixo": suffix})
     photo = tmp_path / "sintetica.jpg"
     photo.write_bytes(b64decode(_solid()))
+    png = tmp_path / "perfil-sintetico.png"
+    with Image.new("RGB", (192, 192), "green") as image:
+        image.save(png, "PNG")
 
     for key in (
         "GROQ_API_KEY",
@@ -85,6 +89,7 @@ def test_edge_access_journey(
             "ACADEMIA_E2E_CHANNEL": "msedge",
             "ACADEMIA_E2E_OUTPUT": str(tmp_path),
             "ACADEMIA_E2E_ACCESS_PHOTO": str(photo),
+            "ACADEMIA_E2E_PROFILE_PNG": str(png),
             "VITE_API_BASE_URL": "/api",
         }
         env["PATH"] = (

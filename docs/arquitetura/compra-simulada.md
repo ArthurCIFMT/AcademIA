@@ -11,7 +11,9 @@ identificadores do plano, cliente e responsável. O valor recebido deve ser
 positivo, com até duas casas decimais. A data não pode ser futura no horário de
 São Paulo. O nome do plano e o valor recebido ficam no histórico.
 
-**Minhas cobranças** mostra ao titular os próprios recibos. O endereço antigo
+**Minhas cobranças** mostra ao titular plano, valor, datas e situação dos
+próprios recibos. O UUID permanece nos contratos internos e no comprovante
+do atendimento. O endereço antigo
 da compra aponta para essa tela. Os recibos anteriores, inclusive pendentes
 e recusados, continuam consultáveis. A matrícula ou renovação exige referência
 facial confirmada e é registrada separadamente pelo atendente.

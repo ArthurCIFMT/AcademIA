@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 import { AcademicTurnstile } from "./AcademicTurnstile";
@@ -32,7 +32,8 @@ test("vincula entrada à foto e registra a saída sem enviar foto nem cliente", 
   expect(await screen.findByText("Entrada registrada.")).toBeTruthy();
   expect(screen.getByText("Cliente sintético")).toBeTruthy();
   expect(screen.getByText("Lotação atual · 1")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Registrar saída" }));
+  const exit = screen.getByRole("region", { name: "Saída da academia" });
+  fireEvent.click(within(exit).getByRole("button", { name: "Registrar saída" }));
   expect(await screen.findByText("Saída registrada.")).toBeTruthy();
   expect(screen.getByText("Lotação atual · 0")).toBeTruthy();
   expect(writes).toEqual([

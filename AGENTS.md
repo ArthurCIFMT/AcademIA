@@ -265,6 +265,16 @@ necessária para sua entrega.
 - Fluxos entre banco e API devem possuir testes de integração quando aplicável.
 - Contratos REST e JSON devem ser validados.
 - Correções devem incluir teste de regressão quando possível.
+- Qualquer entrega que altere seleção, captura, validação, envio ou exibição de
+  imagens, inclusive autenticação ou navegação que afete essas telas, exige
+  teste de regressão no navegador com o backend do ambiente de teste.
+  Abra o seletor pelo controle da tela. Confirme uma imagem sintética válida,
+  cubra cancelamento e retorno de foco com revalidação da sessão pendente,
+  confira rota e seleção, envie e valide o resultado. Para uploads persistidos,
+  recarregue e confirme a imagem exibida. Envie também uma imagem inválida e
+  confira o erro e a preservação da imagem já gravada ou do estado anterior.
+  Em integrações, identifique se o provedor foi real ou dublê. Registre o
+  navegador, os formatos exercitados e qualquer etapa que ficou pendente.
 - Execute os testes relacionados antes de finalizar.
 - Se um teste não puder ser executado, informe o motivo e o risco.
 

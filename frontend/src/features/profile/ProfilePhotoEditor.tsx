@@ -45,12 +45,14 @@ export function ProfilePhotoEditor({ csrf, onSaved }: { csrf: string; onSaved: (
         <input className="ac-field-control" type="file" accept="image/jpeg,image/png"
           aria-describedby="profile-photo-help" disabled={busy} onChange={event => {
             const selected = event.currentTarget.files?.[0];
-            const valid = selected && supportedPhoto(selected);
+            if (!selected) return;
+            const valid = supportedPhoto(selected);
             setFile(valid ? selected : undefined);
-            setError(selected && !valid ? "Escolha uma foto JPEG ou PNG válida, de até 4 MB." : "");
+            setError(valid ? "" : "Escolha uma foto JPEG ou PNG válida, de até 4 MB.");
             setSaved(false);
           }} />
       </label>
+      {file && <p className="profile-selected-photo">Foto selecionada · <span>{file.name}</span></p>}
       <Button type="submit" pending={busy} disabled={!file}>Salvar foto</Button>
     </form>
     {saved && <StatusMessage state="success" title="Foto salva." />}

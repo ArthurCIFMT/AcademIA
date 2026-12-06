@@ -50,6 +50,7 @@ function ProfilePhoto({ name, available }: { name: string; available: boolean })
 export function OwnProfile({ csrf }: { csrf: string }) {
   const [profile, setProfile] = useState<Profile>();
   const [address, setAddress] = useState("");
+  const [editingAddress, setEditingAddress] = useState(false);
   const [photoRevision, setPhotoRevision] = useState(0);
   const [loadError, setLoadError] = useState(false);
   const [attempt, setAttempt] = useState(0);
@@ -63,10 +64,15 @@ export function OwnProfile({ csrf }: { csrf: string }) {
       .then(result => {
         if (request.signal.aborted) return;
         setProfile(result);
-        setAddress(result.endereco ?? "");
       }).catch(() => { if (!request.signal.aborted) setLoadError(true); });
     return () => request.abort();
   }, [attempt]);
+
+  function editAddress() {
+    setAddress(profile?.endereco ?? "");
+    setNotice(undefined);
+    setEditingAddress(true);
+  }
 
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -81,7 +87,7 @@ export function OwnProfile({ csrf }: { csrf: string }) {
       });
       const result = await response.json() as Profile;
       setProfile(result);
-      setAddress(result.endereco ?? "");
+      setEditingAddress(false);
       setNotice("saved");
     } catch {
       setNotice("error");
@@ -123,13 +129,26 @@ export function OwnProfile({ csrf }: { csrf: string }) {
         )}
         <section className="profile-card" aria-labelledby="profile-address">
           <h3 id="profile-address">Endereço</h3>
-          <form className="profile-address-form" onSubmit={event => void save(event)}>
-            <label className="ac-field">Endereço (opcional)
-              <textarea className="ac-field-control" autoComplete="street-address" rows={3} maxLength={300}
-                value={address} disabled={busy} onChange={event => { setAddress(event.target.value); setNotice(undefined); }} />
-            </label>
-            <Button type="submit" pending={busy}>Salvar endereço</Button>
-          </form>
+          {editingAddress ? (
+            <form className="profile-address-form" onSubmit={event => void save(event)}>
+              <label className="ac-field">Endereço (opcional)
+                <textarea className="ac-field-control" autoComplete="street-address" rows={3} maxLength={300}
+                  value={address} disabled={busy} onChange={event => { setAddress(event.target.value); setNotice(undefined); }} />
+              </label>
+              <div className="profile-address-actions">
+                <Button type="submit" pending={busy}>Salvar endereço</Button>
+                <Button variant="secondary" disabled={busy} onClick={() => {
+                  setEditingAddress(false);
+                  setNotice(undefined);
+                }}>Cancelar</Button>
+              </div>
+            </form>
+          ) : <>
+            <p className="profile-address-value">{profile.endereco ?? "Nenhum endereço cadastrado."}</p>
+            <Button variant="secondary" className="profile-action" onClick={editAddress}>
+              {profile.endereco ? "Alterar endereço" : "Adicionar endereço"}
+            </Button>
+          </>}
           {notice === "saved" && <StatusMessage state="success" title="Endereço salvo." />}
           {notice === "error" && <StatusMessage state="error" title="Não foi possível salvar o endereço. Tente novamente." />}
         </section>

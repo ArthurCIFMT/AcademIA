@@ -2433,3 +2433,25 @@ de teste. O caso comprova que a referência facial ativa permanece intacta.
 `frontend/tests/auth/session.test.tsx` verifica seleção, rejeição de formato e envio
 do perfil de atendente. A jornada de ACS-08 no Edge verifica também o novo avatar
 após recarga e o acesso à catraca depois que o cliente troca sua foto própria.
+
+## Revisão 20 — Perfil, recibos e saída da catraca
+
+A regressão de sessão em `frontend/tests/auth/session.test.tsx` mantém a
+validação pendente ao devolver o foco e verifica a remoção do rascunho após
+uma resposta 401. As suites de checkout e biometria conferem os recibos do
+titular e a ação de saída em uma seção própria.
+
+Na jornada do [ACS-08](#acs-08--biometria-catraca-e-lotação-acadêmica), abra
+o seletor pelo controle no Edge. O Playwright intercepta a escolha e reproduz
+o retorno do foco com revalidação pendente e o retorno sem arquivo. A API
+recebe JPEG para atendente e PNG para cliente. A regressão confirma a
+exibição após recarga e a recusa de um JPEG inválido, com preservação da
+imagem anterior. O ensaio usa PostgreSQL de teste, diretório temporário de
+fotos próprias e um dublê de reconhecimento facial.
+Em separado, o ensaio real do ACS-08 passou com uma referência sintética
+na coleção dedicada do CompreFace.
+
+A jornada confere ainda a exibição do endereço após recarga, cancelamento,
+recibo sem UUID no cliente, espaçamento no desktop e no celular e saída
+por teclado. Os contratos de API, o armazenamento e o iniciador são os
+mesmos usados antes da correção.
