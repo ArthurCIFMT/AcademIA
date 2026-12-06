@@ -9,8 +9,10 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from app.core.http import error_response
 from app.modules.memberships.schemas import (
+    CorrectMembership,
     CreateMembership,
     CreatePlan,
+    MembershipHistory,
     MembershipPage,
     MembershipView,
     PlanView,
@@ -19,6 +21,7 @@ from app.modules.memberships.schemas import (
 from app.modules.memberships.service import (
     MembershipError,
     ReferenceRequired,
+    correct_membership,
     create_plan,
     enroll,
     list_memberships,
@@ -98,7 +101,7 @@ def memberships_router(get_sessions: Callable[[], sessionmaker[Session]]) -> API
     @router.get("/atendimento/clientes/{client_id}/matriculas")
     def history(
         client_id: UUID, _actor: Attendant, pagina: Page = 1, limite: PageSize = 20
-    ) -> MembershipPage[MembershipView]:
+    ) -> MembershipHistory:
         with transaction() as db:
             return list_memberships(
                 db, client_id, now=datetime.now(UTC), page=pagina, limit=limite
@@ -117,6 +120,36 @@ def memberships_router(get_sessions: Callable[[], sessionmaker[Session]]) -> API
                 return enroll(
                     db,
                     client_id,
+                    data,
+                    attendant_id=actor.user_id,
+                    correlation=request.state.correlation_id,
+                    now=datetime.now(UTC),
+                )
+        except ReferenceRequired:
+            return error_response(
+                request,
+                409,
+                details=["referencia_facial"],
+                headers={"Cache-Control": "no-store"},
+            )
+
+    @router.post(
+        "/atendimento/clientes/{client_id}/matriculas/{membership_id}/correcao",
+        response_model=MembershipView,
+    )
+    def correct(
+        client_id: UUID,
+        membership_id: UUID,
+        data: CorrectMembership,
+        request: Request,
+        actor: Attendant,
+    ) -> MembershipView | Response:
+        try:
+            with transaction() as db:
+                return correct_membership(
+                    db,
+                    client_id,
+                    membership_id,
                     data,
                     attendant_id=actor.user_id,
                     correlation=request.state.correlation_id,

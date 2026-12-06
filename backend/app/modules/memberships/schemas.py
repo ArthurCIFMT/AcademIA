@@ -3,7 +3,14 @@ from decimal import Decimal
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    StringConstraints,
+    field_validator,
+    model_validator,
+)
 
 from app.modules.billing.money import Amount
 
@@ -57,10 +64,8 @@ class PlanView(PlanFields):
         return format(value, ".2f") if isinstance(value, Decimal) else value
 
 
-class CreateMembership(MembershipInput):
+class MembershipStart(MembershipInput):
     solicitacao_id: UUID
-    plano_id: UUID
-    plano_revisao: PositiveInt
     inicio: date
 
     @field_validator("inicio", mode="before")
@@ -75,6 +80,23 @@ class CreateMembership(MembershipInput):
         raise ValueError("Informe a data civil em AAAA-MM-DD.")
 
 
+class CreateMembership(MembershipStart):
+    plano_id: UUID
+    plano_revisao: PositiveInt
+
+
+class CorrectMembership(MembershipStart):
+    plano_id: UUID | None = None
+    plano_revisao: PositiveInt | None = None
+    motivo: Literal["plano_incorreto", "periodo_incorreto", "erro_de_registro"]
+
+    @model_validator(mode="after")
+    def paired_plan(self) -> "CorrectMembership":
+        if (self.plano_id is None) != (self.plano_revisao is None):
+            raise ValueError("Informe o plano e sua revisão juntos.")
+        return self
+
+
 class AccessLimits(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
@@ -86,6 +108,7 @@ class MembershipView(BaseModel):
     id: UUID
     cliente_id: UUID
     plano_id: UUID
+    plano_nome: str | None = None
     atendente_id: UUID
     inicio: date
     fim: date
@@ -100,3 +123,7 @@ class MembershipPage[Item](BaseModel):
     pagina: int
     limite: int
     total: int
+
+
+class MembershipHistory(MembershipPage[MembershipView]):
+    ultimo_fim: date | None

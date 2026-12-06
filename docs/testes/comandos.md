@@ -2372,3 +2372,12 @@ para correção e o onboarding mantém o rascunho até a data ser corrigida.
 A triagem recusa a idade legada em novas gerações antes de chamar o modelo.
 Passaram 65 testes de backend e 4 de frontend. Os dois ensaios opt-in de
 envio real ao Mailpit ficaram fora da rodada.
+
+## Revisão de histórico de matrículas e frequência
+
+O backend aprovou 41 testes de correção, renovação, autorização, acesso manual e
+financeiro. O frontend aprovou 20 testes e build. A jornada no Edge confirmou
+o estilo da ação de frequência e mostrou lotação inalterada com comando apenas
+aceito, seguida de entrada e saída após retorno da catraca simulada. O ensaio
+integrado confirmou que a correção mantém o original, valida sobreposição e
+registra motivo e responsável. O iniciador não precisa de mudanças de ambiente.

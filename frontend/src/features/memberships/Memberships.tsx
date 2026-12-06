@@ -8,17 +8,17 @@ import type { ClientSummary } from "../clients/api";
 import { RegisterPlanPayment } from "../checkout/Checkout";
 import { DirectoryPager, DirectoryTag } from "../clients/directory-ui";
 import {
-  listActivePlans, listManagedPlans, listMemberships, registerMembership, savePlan,
-  type Membership, type Page, type Plan,
+  correctMembership, listActivePlans, listManagedPlans, listMemberships, registerMembership, savePlan,
+  type CorrectionReason, type Membership, type Page, type Plan,
 } from "./api";
 import "./memberships.css";
 
-type Loader<Item> = (page: number, signal: AbortSignal) => Promise<Page<Item>>;
+type Loader<Result extends Page<unknown>> = (page: number, signal: AbortSignal) => Promise<Result>;
 
-function usePage<Item>(load: Loader<Item>) {
+function usePage<Result extends Page<unknown>>(load: Loader<Result>) {
   const [query, setQuery] = useState({ page: 1 });
   const [outcome, setOutcome] = useState<{
-    load: Loader<Item>; query: { page: number }; page: Page<Item> | null;
+    load: Loader<Result>; query: { page: number }; page: Result | null;
   }>();
   useEffect(() => {
     const controller = new AbortController();
@@ -36,7 +36,7 @@ function usePage<Item>(load: Loader<Item>) {
 }
 
 function PageResult<Item>({ result, labels, children }: {
-  result: ReturnType<typeof usePage<Item>>;
+  result: { page?: Page<Item> | null; reload: (page?: number) => void };
   labels: { loading: string; error: string; empty: string; pager: string };
   children: (items: Item[]) => ReactNode;
 }) {
@@ -218,6 +218,70 @@ function EnrollForm({ client, csrf, latestEnd, confirmed, onConflict, saved }: {
   </form>;
 }
 
+function CorrectionForm({ clientId, membership, csrf, close, saved }: {
+  clientId: string; membership: Membership; csrf: string; close: () => void; saved: () => void;
+}) {
+  const plans = usePage(listActivePlans);
+  const [plan, setPlan] = useState<Plan>();
+  const [start, setStart] = useState(membership.inicio);
+  const [reason, setReason] = useState<CorrectionReason | "">("");
+  const [requestId, setRequestId] = useState(() => crypto.randomUUID());
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const pending = useRef(false);
+  const changed = plan !== undefined || start !== membership.inicio;
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!changed || !start || !reason || pending.current) return;
+    pending.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      await correctMembership(clientId, membership.id, plan, start, reason, csrf, requestId);
+      saved();
+    } catch (failure) {
+      setError(failure instanceof ApiError && failure.status === 409
+        ? "Confira as datas, o plano, a foto de referência e as outras matrículas deste cliente. Um período vencido só pode ser corrigido para datas passadas."
+        : "Não foi possível salvar a correção. Confira os dados e tente novamente.");
+    } finally {
+      pending.current = false;
+      setBusy(false);
+    }
+  }
+
+  return <form className="directory-form membership-form" onSubmit={event => void submit(event)}
+    onChange={() => setRequestId(crypto.randomUUID())}>
+    <fieldset className="directory-group" disabled={busy}>
+      <legend>Corrigir matrícula</legend>
+      <p>Original · {membership.plano_nome ?? membership.modalidade_contratada} · {civilLabel(membership.inicio)} a {civilLabel(membership.fim)}</p>
+      <PageResult result={plans} labels={{ ...plansLabels, empty: "Nenhum outro plano ativo disponível." }}>
+        {items => <label>Plano corrigido <select value={plan?.id ?? ""}
+          onChange={event => setPlan(items.find(item => item.id === event.target.value))}>
+          <option value="">Manter plano registrado</option>
+          {plan && !items.some(item => item.id === plan.id) && <option value={plan.id}>{plan.nome}</option>}
+          {items.filter(item => item.id !== membership.plano_id).map(item =>
+            <option key={item.id} value={item.id}>{item.nome} · {item.modalidade}</option>)}
+        </select></label>}
+      </PageResult>
+      <label>Início corrigido <input type="date" required value={start} max="9999-12-31"
+        onChange={event => setStart(event.target.value)} /></label>
+      <label>Motivo da correção <select required value={reason}
+        onChange={event => setReason(event.target.value as CorrectionReason | "")}>
+        <option value="">Selecione o motivo</option>
+        <option value="plano_incorreto">Plano incorreto</option>
+        <option value="periodo_incorreto">Período incorreto</option>
+        <option value="erro_de_registro">Erro de registro</option>
+      </select></label>
+      <div className="directory-actions">
+        <Button type="submit" pending={busy} disabled={!changed || !start || !reason}>Salvar correção</Button>
+        <Button variant="secondary" onClick={close}>Cancelar correção</Button>
+      </div>
+    </fieldset>
+    {error && <StatusMessage state="error" title={error} />}
+  </form>;
+}
+
 type PurchaseSummary = { plano: string; estado: "CONFIRMADO" | "RECUSADO" | "PENDENTE"; simulado_em: string };
 const simulationLabels: Record<PurchaseSummary["estado"], string> = {
   CONFIRMADO: "Confirmada", RECUSADO: "Recusada", PENDENTE: "Pendente",
@@ -255,9 +319,11 @@ export function ClientMemberships({ client, csrf }: {
   const [refreshKey, setRefreshKey] = useState(0);
   const [purchaseRefresh, setPurchaseRefresh] = useState(0);
   const [showPayment, setShowPayment] = useState(false);
+  const [correction, setCorrection] = useState<Membership>();
   const eligible = client.ativo && ["ATIVO", "CONVIDADO"].includes(client.estado_conta);
   const firstPage = history.page?.pagina === 1 ? history.page : undefined;
-  const latestEnd = firstPage?.itens[0]?.fim;
+  const latestEnd = firstPage?.ultimo_fim
+    ?? firstPage?.itens.find(item => item.estado === "ATIVA")?.fim;
   return <>
     <h3>Matrículas de {client.nome}</h3>
     <LatestPurchase key={purchaseRefresh} clientId={client.id} />
@@ -272,7 +338,14 @@ export function ClientMemberships({ client, csrf }: {
       onConfirmation={setConfirmed} />
     {notice && <p role="status">{notice}</p>}
     {eligible && !confirmed && <p>Confirme a foto de referência para registrar ou renovar a matrícula.</p>}
-    {eligible && firstPage && <EnrollForm key={latestEnd ?? "first"} client={client} csrf={csrf} latestEnd={latestEnd}
+    {correction && <CorrectionForm key={correction.id} clientId={client.id} membership={correction} csrf={csrf}
+      close={() => setCorrection(undefined)}
+      saved={() => {
+        setCorrection(undefined);
+        setNotice("Matrícula corrigida. O registro original permanece no histórico.");
+        history.reload(1);
+      }} />}
+    {eligible && firstPage && !correction && <EnrollForm key={latestEnd ?? "first"} client={client} csrf={csrf} latestEnd={latestEnd}
       confirmed={confirmed} onConflict={() => { setConfirmed(false); setRefreshKey(key => key + 1); }}
       saved={message => { setNotice(message); history.reload(1); }} />}
     {!eligible && <StatusMessage state="empty" title="O cadastro do cliente está inabilitado para novas matrículas." />}
@@ -281,9 +354,12 @@ export function ClientMemberships({ client, csrf }: {
       empty: "Ainda não há matrículas para este cliente.", pager: "Páginas de matrículas",
     }}>{items => <ul className="directory-cards" aria-label="Histórico de matrículas">
       {items.map(item => <li className="directory-card" key={item.id}>
-        <h4>{item.modalidade_contratada}</h4>
+        <h4>{item.plano_nome ?? item.modalidade_contratada}</h4>
+        {item.plano_nome && <p>{item.modalidade_contratada}</p>}
         <p><time dateTime={item.inicio}>{civilLabel(item.inicio)}</time> a <time dateTime={item.fim}>{civilLabel(item.fim)}</time></p>
         <p>{labels[item.situacao]} · {accessLimit(item.limites_snapshot.limite_acessos)}</p>
+        {item.estado === "ATIVA" && <Button variant="secondary" disabled={correction !== undefined}
+          onClick={() => { setNotice(""); setCorrection(item); }}>Corrigir matrícula</Button>}
       </li>)}
     </ul>}</PageResult>
     <Button variant="secondary" onClick={() => history.reload(1)}>Atualizar histórico</Button>

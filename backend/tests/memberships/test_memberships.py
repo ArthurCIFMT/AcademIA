@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from datetime import UTC, date, datetime, time, timedelta
+from decimal import Decimal
 from pathlib import Path
 from uuid import UUID, uuid4
 
@@ -23,9 +24,12 @@ from app.modules.identity.accounts import create_account
 from app.modules.identity.models import AccountState, Role, UserRole
 from app.modules.identity.passwords import Passwords
 from app.modules.identity.settings import AuthSettings
+from app.modules.memberships.models import Membership, Plan
 from app.modules.memberships.schemas import CreateMembership
 from app.modules.memberships.service import membership_situation, valid_membership
 from app.modules.people.profiles import ClientProfile, EmployeeProfile
+from tests.dashboard.test_dashboard import PASSWORD as DASHBOARD_PASSWORD
+from tests.dashboard.test_dashboard import seed_people
 
 _PLANS = "/api/v1/admin/planos"
 _ACTIVE = "/api/v1/atendimento/planos"
@@ -403,6 +407,142 @@ async def test_attendant_enrolls_and_renews_without_financial_dependency(
             "matricula.renovada",
         }
         assert {event.ator_id for event in audit} == {ids[Role.ATENDENTE]}
+
+
+@pytest.mark.integration
+@pytest.mark.anyio
+async def test_attendant_corrects_past_membership_without_rewriting_original(
+    migration: tuple[Connection, Config],
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("ACADEMIA_APP_NAME", "AcademIA Teste")
+    connection, config = migration
+    command.upgrade(config, "head")
+    sessions = create_session_factory(connection)
+    past = academy_date(_NOW) - timedelta(days=12)
+    old_id, adjacent_id, old_plan, target_plan = uuid4(), uuid4(), uuid4(), uuid4()
+    with sessions.begin() as db:
+        ids = seed_people(db)
+        for key, name, active in (
+            (old_plan, "Plano antigo", False),
+            (target_plan, "Plano correto", True),
+        ):
+            db.add(
+                Plan(
+                    id=key,
+                    nome=name,
+                    modalidade="Musculação",
+                    duracao_dias=2,
+                    preco_base=Decimal("50"),
+                    revision=1,
+                    ativo=active,
+                )
+            )
+        db.flush()
+        for key, day in ((old_id, past), (adjacent_id, past + timedelta(days=6))):
+            db.add(
+                Membership(
+                    id=key,
+                    cliente_id=ids["cliente"],
+                    plano_id=old_plan,
+                    atendente_id=ids["atendente"],
+                    inicio=day,
+                    fim=day + timedelta(days=1),
+                    estado="ATIVA",
+                    modalidade_contratada="Aulas",
+                    limites_snapshot={"limite_acessos": None, "janela_limite": None},
+                )
+            )
+    app = create_app(
+        identity_sessions=sessions, auth_settings=AuthSettings(origin=_ORIGIN)
+    )
+    hist = _history(ids["cliente"])
+    correction = f"{hist}/{old_id}/correcao"
+    operation = uuid4()
+    data = {
+        "solicitacao_id": str(operation),
+        "inicio": (past + timedelta(days=1)).isoformat(),
+        "plano_id": str(target_plan),
+        "plano_revisao": 1,
+        "motivo": "plano_incorreto",
+    }
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app),
+        base_url=_ORIGIN,
+        headers={"Origin": _ORIGIN},
+    ) as api:
+
+        async def login(role: str) -> dict[str, str]:
+            api.cookies.clear()
+            response = await api.post(
+                "/api/v1/auth/login",
+                json={
+                    "email": f"{role}@example.test",
+                    "senha": DASHBOARD_PASSWORD,
+                },
+            )
+            assert response.status_code == 200
+            return {"X-CSRF-Token": response.json()["csrf_token"]}
+
+        assert (await api.post(correction, json=data)).status_code == 401
+        assert (
+            await api.post(correction, json=data, headers=await login("cliente"))
+        ).status_code == 403
+        attendant = await login("atendente")
+        assert (await api.post(correction, json=data)).status_code == 403
+        assert (
+            await api.post(correction, json={**data, "motivo": ""}, headers=attendant)
+        ).status_code == 422
+        assert (
+            await api.post(
+                correction,
+                json={**data, "inicio": (past + timedelta(days=6)).isoformat()},
+                headers=attendant,
+            )
+        ).status_code == 409
+        assert (
+            await api.post(
+                correction,
+                json={**data, "inicio": academy_date(_NOW).isoformat()},
+                headers=attendant,
+            )
+        ).status_code == 409
+        assert (
+            await api.post(
+                correction, json={**data, "plano_revisao": 2}, headers=attendant
+            )
+        ).status_code == 409
+        response = await api.post(correction, json=data, headers=attendant)
+        assert response.status_code == 200
+        replacement = response.json()
+        assert replacement["id"] == str(operation)
+        assert replacement["plano_nome"] == "Plano correto"
+        assert replacement["situacao"] == "VENCIDA"
+        assert (
+            await api.post(correction, json=data, headers=attendant)
+        ).json() == replacement
+        assert (
+            await api.post(
+                correction,
+                json={**data, "motivo": "periodo_incorreto"},
+                headers=attendant,
+            )
+        ).status_code == 409
+        history = (await api.get(hist)).json()
+        original = next(row for row in history["itens"] if row["id"] == str(old_id))
+        assert original["situacao"] == "ENCERRADA"
+        assert (
+            original["plano_nome"] == "Plano antigo"
+            and original["inicio"] == past.isoformat()
+        )
+        assert history["total"] == 3
+        assert history["ultimo_fim"] == (past + timedelta(days=7)).isoformat()
+    with sessions.begin() as db:
+        audit = db.scalars(
+            select(AuditRecord).where(AuditRecord.acao == "matricula.corrigida")
+        ).one()
+        assert audit.recurso_id == old_id and audit.motivo == "plano_incorreto"
+        assert audit.ator_id == ids["atendente"]
 
 
 @pytest.mark.database

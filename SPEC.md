@@ -876,6 +876,10 @@ matricular ou renovar de forma independente. Os registros são acadêmicos.
   para o cliente. Ausência de confirmação retorna 409. O histórico de
   matrículas anteriores permanece consultável e reenvio do mesmo registro
   preserva a resposta original.
+- CA-31.12: o atendente vê o plano e o período no histórico e pode corrigir
+  plano ou início de uma matrícula informando o motivo. O original encerrado
+  fica no histórico. A correção respeita os outros períodos, registra o
+  responsável e preserva cobranças, decisões e passagens já registradas.
 
 #### Dashboard, aulas e equipamentos
 
@@ -13001,7 +13005,18 @@ os papéis pode operar nas duas áreas.
   mesmo atendente, cliente, plano e início devolve a matrícula registrada.
 - O histórico expõe estado persistido (`ATIVA` ou `ENCERRADA`) e situação
   calculada (`FUTURA`, `VIGENTE`, `VENCIDA` ou `ENCERRADA`). O calendário
-  deriva a situação sem atualizar cada registro na virada do dia.
+  deriva a situação sem atualizar cada registro na virada do dia. A lista
+  exibe o nome atual do catálogo e a modalidade contratada, registrada no período.
+- **Corrigir matrícula** permite ajustar o plano ou o início, com término
+  derivado da duração. Mantendo o plano, a correção preserva a duração e
+  as condições registradas. O atendente seleciona um motivo. A operação
+  encerra o original e inclui o período corrigido, preservando o original,
+  seus vínculos de cobrança, decisões e passagens. A auditoria identifica
+  o responsável, a matrícula original e o motivo.
+- A correção verifica sobreposição com os outros períodos do cliente. Uma
+  matrícula vencida só admite substituição por outro período passado. Para
+  período vigente ou futuro, a referência facial confirmada continua exigida.
+  Renovações usam o último fim dos períodos que ainda não foram encerrados.
 
 #### REST e JSON
 
@@ -13016,6 +13031,7 @@ Rotas sob `/api/v1`. Operações de escrita exigem sessão e CSRF. Listas usam
 | `GET /atendimento/planos` | Atendente | Lista planos ativos |
 | `GET /atendimento/clientes/{client_id}/matriculas` | Atendente | Lista histórico, começando pelo último período |
 | `POST /atendimento/clientes/{client_id}/matriculas` | Atendente | Matricula ou renova (201) |
+| `POST /atendimento/clientes/{client_id}/matriculas/{membership_id}/correcao` | Atendente | Encerra o original e devolve a matrícula corrigida (200) |
 
 Planos recebem `nome`, `modalidade`, `duracao_dias`, `limite_acessos` e
 `ativo`, com `solicitacao_id` UUID na criação e `revisao` na edição.
@@ -13024,6 +13040,11 @@ O backend obtém o responsável da sessão e devolve a modalidade contratada e o
 objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
 limitada, a janela é `DIA_CIVIL`. Sem teto, os dois campos são nulos. Plano
 inativo, revisão superada e período conflitante retornam 409.
+
+O histórico também retorna `ultimo_fim` para a próxima renovação. A correção
+recebe `solicitacao_id`, `inicio` e `motivo`. Para mudar o plano, informe
+juntos `plano_id` e `plano_revisao` de um plano ativo. O mesmo registro é
+recuperado no reenvio da correção com os mesmos dados e responsável.
 
 #### Porta para acesso
 
@@ -13506,12 +13527,13 @@ O estado sem visitas retorna lista vazia e total zero.
 
 No menu da área, **Lotação atual** mostra o total e permite nova consulta por
 **Atualizar lotação**. **Minha frequência** abre o histórico do próprio cliente.
-Atendente e administrador usam o link **Frequência de …** na lista de clientes.
+Atendente e administrador usam **Frequência de …** na lista de clientes, com o mesmo estilo das demais ações.
 O backend valida cada consulta. Exibição dos horários da academia, filtros,
 estado vazio e paginação usam a mesma interface em desktop e celular.
 
 Na área de atendimento, após **Cliente identificado**, o botão **Solicitar autorização**
-chama o motor existente. **Consultar passagem** atualiza o estado do comando. Após
+chama o motor existente. Enquanto o comando aguarda a passagem, a tela informa que a
+lotação depende da confirmação do simulador. **Consultar passagem** atualiza o estado do comando. Após
 a confirmação externa pela catraca fictícia, uma nova consulta ao histórico e à lotação
 reflete o evento. A interface conserva o fluxo auditado de identificação manual.
 O [painel administrativo](docs/arquitetura/painel-administrativo.md) consome a lotação e a frequência por data e hora pelo contrato de leitura do MOD-07.
@@ -20852,11 +20874,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
 | `docs/arquitetura/fluxos-atualizados.md` | `131082e6a215ae98ae32264a899be1dece34334dbaec19b584ba130d8a763192` |
-| `docs/arquitetura/frequencia-lotacao.md` | `f5d92ddbdcfd7d60f54211e0bfd8f852fffab3b89375da7f336c6cabb724d767` |
+| `docs/arquitetura/frequencia-lotacao.md` | `5b756ce062961100581c73f5d762db6faf5b883d9d081ce203b3c11083c4c5ea` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
-| `docs/arquitetura/matriculas.md` | `9cefb74fbbaaef83a7844d73941696892bb8cf2f2a49483981d7c03c91395c4a` |
+| `docs/arquitetura/matriculas.md` | `38a3bc53159c326d33fa728f4a6ca48b8d319cc83424f99c2f95d7010d724bb8` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
 | `docs/arquitetura/modelo-de-dados/dicionario.md` | `46b22f6b27e8316322dccaef387b96443cf91f681d2a4085a3da9d8c1d105e03` |
 | `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
@@ -20901,7 +20923,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
 | `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
 | `docs/requisitos/regras-de-negocio.md` | `1a88c699df9dc58b054de8c2345f9c3fb88116123961e64ade58d0963db26dbc` |
-| `docs/requisitos/requisitos-funcionais.md` | `6f3e123979b6173a204aab7837f50fe5ae93c346cb56c8f49159f0361a1ec5b6` |
+| `docs/requisitos/requisitos-funcionais.md` | `956cb93e953ddd190798a38e30930d6ba3f61630318e46bcc26b272ef511ee28` |
 | `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |

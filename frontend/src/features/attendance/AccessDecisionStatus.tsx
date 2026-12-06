@@ -17,7 +17,7 @@ const denial: Record<string, string> = {
 export function AccessDecisionStatus({ decision }: { decision: Decision }) {
   return <StatusMessage state={decision.resultado === "ALLOW" && decision.comando.estado !== "FALHOU" ? "success" : "conflict"}
       title={decision.resultado === "DENY" ? "Acesso negado." : "Autorização registrada."}>
-      {decision.resultado === "DENY"
+      <span>{decision.resultado === "DENY"
         ? denial[decision.motivo] ?? "A solicitação não atendeu às regras de acesso."
         : {
           ACEITO: "Comando aceito. Aguardando a passagem simulada.",
@@ -25,6 +25,8 @@ export function AccessDecisionStatus({ decision }: { decision: Decision }) {
           FALHOU: "A catraca não confirmou o comando. Tente reenviar.",
           EXPIRADO: "O comando expirou. Faça uma nova captura.",
           CRIADO: "Comando aguardando envio.",
-        }[decision.comando.estado]}
+        }[decision.comando.estado]}</span>
+      {decision.resultado === "ALLOW" && decision.comando.estado === "ACEITO" &&
+        <p>A lotação é atualizada quando a catraca simulada confirma a passagem.</p>}
   </StatusMessage>;
 }

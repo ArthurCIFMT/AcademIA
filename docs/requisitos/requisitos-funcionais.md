@@ -414,6 +414,10 @@ matricular ou renovar de forma independente. Os registros são acadêmicos.
   para o cliente. Ausência de confirmação retorna 409. O histórico de
   matrículas anteriores permanece consultável e reenvio do mesmo registro
   preserva a resposta original.
+- CA-31.12: o atendente vê o plano e o período no histórico e pode corrigir
+  plano ou início de uma matrícula informando o motivo. O original encerrado
+  fica no histórico. A correção respeita os outros períodos, registra o
+  responsável e preserva cobranças, decisões e passagens já registradas.
 
 ## Dashboard, aulas e equipamentos
 

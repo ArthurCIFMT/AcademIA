@@ -24,6 +24,15 @@
   min-block-size: var(--ac-touch-target);
 }
 
+.directory-actions a.ac-button {
+  box-sizing: border-box;
+  border: 1px solid var(--ac-control-border);
+  border-radius: var(--ac-radius-control);
+  padding: var(--ac-space-2) var(--ac-space-4);
+  font-weight: 650;
+  text-decoration: none;
+}
+
 .directory-search {
   align-items: end;
 }

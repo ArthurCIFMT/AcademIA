@@ -45,7 +45,18 @@ os papéis pode operar nas duas áreas.
   mesmo atendente, cliente, plano e início devolve a matrícula registrada.
 - O histórico expõe estado persistido (`ATIVA` ou `ENCERRADA`) e situação
   calculada (`FUTURA`, `VIGENTE`, `VENCIDA` ou `ENCERRADA`). O calendário
-  deriva a situação sem atualizar cada registro na virada do dia.
+  deriva a situação sem atualizar cada registro na virada do dia. A lista
+  exibe o nome atual do catálogo e a modalidade contratada, registrada no período.
+- **Corrigir matrícula** permite ajustar o plano ou o início, com término
+  derivado da duração. Mantendo o plano, a correção preserva a duração e
+  as condições registradas. O atendente seleciona um motivo. A operação
+  encerra o original e inclui o período corrigido, preservando o original,
+  seus vínculos de cobrança, decisões e passagens. A auditoria identifica
+  o responsável, a matrícula original e o motivo.
+- A correção verifica sobreposição com os outros períodos do cliente. Uma
+  matrícula vencida só admite substituição por outro período passado. Para
+  período vigente ou futuro, a referência facial confirmada continua exigida.
+  Renovações usam o último fim dos períodos que ainda não foram encerrados.
 
 ## REST e JSON
 
@@ -60,6 +71,7 @@ Rotas sob `/api/v1`. Operações de escrita exigem sessão e CSRF. Listas usam
 | `GET /atendimento/planos` | Atendente | Lista planos ativos |
 | `GET /atendimento/clientes/{client_id}/matriculas` | Atendente | Lista histórico, começando pelo último período |
 | `POST /atendimento/clientes/{client_id}/matriculas` | Atendente | Matricula ou renova (201) |
+| `POST /atendimento/clientes/{client_id}/matriculas/{membership_id}/correcao` | Atendente | Encerra o original e devolve a matrícula corrigida (200) |
 
 Planos recebem `nome`, `modalidade`, `duracao_dias`, `limite_acessos` e
 `ativo`, com `solicitacao_id` UUID na criação e `revisao` na edição.
@@ -68,6 +80,11 @@ O backend obtém o responsável da sessão e devolve a modalidade contratada e o
 objeto `limites_snapshot` com `limite_acessos` e `janela_limite`. Quando
 limitada, a janela é `DIA_CIVIL`. Sem teto, os dois campos são nulos. Plano
 inativo, revisão superada e período conflitante retornam 409.
+
+O histórico também retorna `ultimo_fim` para a próxima renovação. A correção
+recebe `solicitacao_id`, `inicio` e `motivo`. Para mudar o plano, informe
+juntos `plano_id` e `plano_revisao` de um plano ativo. O mesmo registro é
+recuperado no reenvio da correção com os mesmos dados e responsável.
 
 ## Porta para acesso
 

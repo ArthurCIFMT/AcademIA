@@ -194,7 +194,8 @@ export function ClientDirectory({
                         onClick={() => showClient(item.id, true)} aria-label={"Matrícula e acesso de " + item.nome}>
                         Matrícula e acesso
                       </Button>}
-                      {attendanceBase && <Link to={attendanceBase + "/" + encodeURIComponent(item.id)}>Frequência de {item.nome}</Link>}
+                      {attendanceBase && <Link className="ac-button" data-variant="secondary"
+                        to={attendanceBase + "/" + encodeURIComponent(item.id)}>Frequência de {item.nome}</Link>}
                       {paymentsBase && <>
                         <Link to={paymentsBase + "/" + encodeURIComponent(item.id) + "/cobrancas"}>Cobranças de {item.nome}</Link>
                         <Link to={paymentsBase + "/" + encodeURIComponent(item.id) + "/pagamentos"}>Pagamentos de {item.nome}</Link>
@@ -225,7 +226,8 @@ export function ClientDirectory({
             {membershipAccess && <nav className="directory-actions" aria-label="Dados do cliente em atendimento">
               <Button variant="secondary" aria-pressed={!membershipTab} onClick={() => setMembershipTab(false)}>Cadastro</Button>
               <Button variant="secondary" aria-pressed={membershipTab} onClick={() => setMembershipTab(true)}>Matrícula e acesso</Button>
-              {attendanceBase && <Link to={attendanceBase + "/" + encodeURIComponent(form.id)
+              {attendanceBase && <Link className="ac-button" data-variant="secondary"
+                to={attendanceBase + "/" + encodeURIComponent(form.id)
                 + "?" + new URLSearchParams({ origem: "cliente", aba: membershipTab ? "matricula" : "cadastro",
                   busca: filter.term, pagina: String(filter.page) })}>Frequência</Link>}
             </nav>}

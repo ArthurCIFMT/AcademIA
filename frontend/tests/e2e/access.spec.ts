@@ -27,6 +27,7 @@ async function authorize(page: Page, direction: "ENTRADA" | "SAIDA") {
   const decision = await response.json();
   expect(decision.resultado).toBe("ALLOW");
   await expect(page.getByText("Comando aceito. Aguardando a passagem simulada.", { exact: true })).toBeVisible();
+  await expect(page.getByText(/A lotação é atualizada quando a catraca simulada confirma a passagem/)).toBeVisible();
   return decision.comando.request_id as string;
 }
 
@@ -61,6 +62,8 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
 
     await signIn(staff, fixture.usuarios.atendente.email);
     await menu(staff, "Clientes e convites");
+    await expect(staff.getByRole("link", { name: "Frequência de " + name, exact: true }))
+      .toHaveAttribute("data-variant", "secondary");
     await staff.getByRole("button", { name: "Matrícula e acesso de " + name, exact: true }).click();
     await expect(staff.getByText(/Nenhuma compra simulada registrada/)).toBeVisible();
     await expect(staff.getByRole("button", { name: "Registrar matrícula" })).toBeDisabled();

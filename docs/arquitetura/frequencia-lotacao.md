@@ -43,12 +43,13 @@ O estado sem visitas retorna lista vazia e total zero.
 
 No menu da área, **Lotação atual** mostra o total e permite nova consulta por
 **Atualizar lotação**. **Minha frequência** abre o histórico do próprio cliente.
-Atendente e administrador usam o link **Frequência de …** na lista de clientes.
+Atendente e administrador usam **Frequência de …** na lista de clientes, com o mesmo estilo das demais ações.
 O backend valida cada consulta. Exibição dos horários da academia, filtros,
 estado vazio e paginação usam a mesma interface em desktop e celular.
 
 Na área de atendimento, após **Cliente identificado**, o botão **Solicitar autorização**
-chama o motor existente. **Consultar passagem** atualiza o estado do comando. Após
+chama o motor existente. Enquanto o comando aguarda a passagem, a tela informa que a
+lotação depende da confirmação do simulador. **Consultar passagem** atualiza o estado do comando. Após
 a confirmação externa pela catraca fictícia, uma nova consulta ao histórico e à lotação
 reflete o evento. A interface conserva o fluxo auditado de identificação manual.
 O [painel administrativo](painel-administrativo.md) consome a lotação e a frequência por data e hora pelo contrato de leitura do MOD-07.

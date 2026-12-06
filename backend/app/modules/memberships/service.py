@@ -1,7 +1,7 @@
 from dataclasses import dataclass
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
-from uuid import UUID, uuid4
+from uuid import NAMESPACE_URL, UUID, uuid4, uuid5
 
 from sqlalchemy import ColumnElement, Select, func, select
 from sqlalchemy.dialects.postgresql import insert
@@ -10,12 +10,14 @@ from sqlalchemy.orm import Session
 from app.contracts.time import academy_date
 from app.events.contracts import AuditEvent
 from app.modules.access.biometrics.service import has_confirmed_reference
-from app.modules.audit.service import record_audit
+from app.modules.audit.service import audit_matches, record_audit
 from app.modules.memberships.models import Membership, Plan
 from app.modules.memberships.schemas import (
     AccessLimits,
+    CorrectMembership,
     CreateMembership,
     CreatePlan,
+    MembershipHistory,
     MembershipPage,
     MembershipSituation,
     MembershipView,
@@ -228,11 +230,14 @@ def update_plan(
     return PlanView.model_validate(row)
 
 
-def _membership_view(row: Membership, today: date) -> MembershipView:
+def _membership_view(
+    row: Membership, today: date, plan_name: str | None
+) -> MembershipView:
     return MembershipView(
         id=row.id,
         cliente_id=row.cliente_id,
         plano_id=row.plano_id,
+        plano_nome=plan_name,
         atendente_id=row.atendente_id,
         inicio=row.inicio,
         fim=row.fim,
@@ -245,9 +250,30 @@ def _membership_view(row: Membership, today: date) -> MembershipView:
     )
 
 
+def _latest_active_end(db: Session, client_id: UUID) -> date | None:
+    result = db.scalar(
+        select(func.max(Membership.fim)).where(
+            Membership.cliente_id == client_id,
+            Membership.estado == "ATIVA",
+        )
+    )
+    return result if isinstance(result, date) else None
+
+
+def _plan_name(db: Session, plan_id: UUID) -> str | None:
+    return db.scalar(select(Plan.nome).where(Plan.id == plan_id))
+
+
+def _end_date(start: date, duration: int) -> date:
+    try:
+        return start + timedelta(days=duration - 1)
+    except OverflowError:
+        raise MembershipError(422) from None
+
+
 def list_memberships(
     db: Session, client_id: UUID, *, now: datetime, page: int, limit: int
-) -> MembershipPage[MembershipView]:
+) -> MembershipHistory:
     if not MembershipDirectory(db).client_exists(client_id):
         raise MembershipError(404)
     query = (
@@ -257,11 +283,21 @@ def list_memberships(
     )
     items, total = _page(db, query, page, limit)
     today = academy_date(now)
-    return MembershipPage(
-        itens=[_membership_view(item, today) for item in items],
+    plan_ids = {item.plano_id for item in items}
+    names = {
+        plan_id: name
+        for plan_id, name in db.execute(
+            select(Plan.id, Plan.nome).where(Plan.id.in_(plan_ids))
+        )
+    }
+    return MembershipHistory(
+        itens=[
+            _membership_view(item, today, names.get(item.plano_id)) for item in items
+        ],
         pagina=page,
         limite=limit,
         total=total,
+        ultimo_fim=_latest_active_end(db, client_id),
     )
 
 
@@ -291,7 +327,7 @@ def enroll(
             or existing.inicio != data.inicio
         ):
             raise MembershipError(409)
-        return _membership_view(existing, today)
+        return _membership_view(existing, today, _plan_name(db, existing.plano_id))
 
     if not directory.client_is_eligible(client_id):
         raise MembershipError(409)
@@ -305,15 +341,10 @@ def enroll(
     if plan.revision != data.plano_revisao:
         raise MembershipError(409)
 
-    latest_end = db.scalar(
-        select(func.max(Membership.fim)).where(Membership.cliente_id == client_id)
-    )
+    latest_end = _latest_active_end(db, client_id)
     if latest_end is not None and data.inicio <= latest_end:
         raise MembershipError(409)
-    try:
-        end = data.inicio + timedelta(days=plan.duracao_dias - 1)
-    except OverflowError:
-        raise MembershipError(422) from None
+    end = _end_date(data.inicio, plan.duracao_dias)
 
     row = db.scalar(
         insert(Membership)
@@ -338,4 +369,118 @@ def enroll(
         raise MembershipError(409)
     action = "matricula.criada" if latest_end is None else "matricula.renovada"
     _audit(db, attendant_id, row.id, correlation, "matricula", action)
-    return _membership_view(row, today)
+    return _membership_view(row, today, plan.nome)
+
+
+def correct_membership(
+    db: Session,
+    client_id: UUID,
+    original_id: UUID,
+    data: CorrectMembership,
+    *,
+    attendant_id: UUID,
+    correlation: UUID,
+    now: datetime,
+) -> MembershipView:
+    directory = MembershipDirectory(db)
+    directory.lock_people(client_id, attendant_id)
+    if not directory.attendant_is_active(attendant_id):
+        raise MembershipError(403)
+    original = db.get(Membership, original_id, with_for_update=True)
+    if original is None or original.cliente_id != client_id:
+        raise MembershipError(404)
+    today = academy_date(now)
+    event_id = uuid5(
+        NAMESPACE_URL, f"academia:matricula:correcao:{data.solicitacao_id}"
+    )
+    action = "matricula.corrigida"
+    target_plan = data.plano_id or original.plano_id
+    existing = db.get(Membership, data.solicitacao_id)
+    if existing is not None:
+        if (
+            existing.cliente_id != client_id
+            or existing.plano_id != target_plan
+            or existing.inicio != data.inicio
+            or not audit_matches(
+                db,
+                event_id,
+                action=action,
+                actor_id=attendant_id,
+                resource_id=original_id,
+                reason_code=data.motivo,
+            )
+        ):
+            raise MembershipError(409)
+        return _membership_view(existing, today, _plan_name(db, target_plan))
+    if original.estado != "ATIVA":
+        raise MembershipError(409)
+    if target_plan == original.plano_id and data.inicio == original.inicio:
+        raise MembershipError(422)
+
+    duration = (original.fim - original.inicio).days + 1
+    modality = original.modalidade_contratada
+    limits = original.limites_snapshot
+    if target_plan != original.plano_id:
+        plan = db.get(Plan, target_plan, with_for_update={"read": True})
+        if plan is None or not plan.ativo or plan.revision != data.plano_revisao:
+            raise MembershipError(409)
+        duration = plan.duracao_dias
+        modality = plan.modalidade
+        limits = {
+            "limite_acessos": plan.limite_acessos,
+            "janela_limite": plan.janela_limite,
+        }
+    end = _end_date(data.inicio, duration)
+    if end >= today:
+        if original.fim < today or not directory.client_is_eligible(client_id):
+            raise MembershipError(409)
+        if not has_confirmed_reference(db, client_id):
+            raise ReferenceRequired
+    conflict = db.scalar(
+        select(
+            select(Membership.id)
+            .where(
+                Membership.cliente_id == client_id,
+                Membership.estado == "ATIVA",
+                Membership.id != original_id,
+                Membership.inicio <= end,
+                Membership.fim >= data.inicio,
+            )
+            .exists()
+        )
+    )
+    if conflict:
+        raise MembershipError(409)
+    row = db.scalar(
+        insert(Membership)
+        .values(
+            id=data.solicitacao_id,
+            cliente_id=client_id,
+            plano_id=target_plan,
+            atendente_id=attendant_id,
+            inicio=data.inicio,
+            fim=end,
+            estado="ATIVA",
+            modalidade_contratada=modality,
+            limites_snapshot=limits,
+        )
+        .on_conflict_do_nothing(index_elements=[Membership.id])
+        .returning(Membership)
+    )
+    if row is None:
+        raise MembershipError(409)
+    original.estado = "ENCERRADA"
+    record_audit(
+        db,
+        AuditEvent(
+            id=event_id,
+            actor_id=attendant_id,
+            correlation_id=correlation,
+            action=action,
+            resource_type="matricula",
+            resource_id=original_id,
+            reason_code=data.motivo,
+            occurred_at=now,
+        ),
+    )
+    return _membership_view(row, today, _plan_name(db, target_plan))

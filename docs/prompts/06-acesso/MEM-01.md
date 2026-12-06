@@ -50,6 +50,9 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
   em **Matrícula e acesso**, por um único seletor com prévia da imagem. A rota
   antiga de matrículas encaminha para a lista de clientes. O histórico
   anterior continua consultável.
+- O atendente pode corrigir plano ou início no histórico (CA-31.12), com
+  motivo e auditoria. Encerre o original e preserve seus vínculos. Uma
+  matrícula vencida só pode ser corrigida para um período passado.
 - Cliente errado ou funcionário sem permissão impede matrícula; cliente não se
   matricula sozinho. Validade e regras do plano continuam obrigatórias.
 

@@ -138,6 +138,50 @@ test("atendente matricula cliente pelo plano ativo e consulta a renovação", as
   expect(await screen.findByText("Sua sessão expirou. Entre novamente.")).toBeTruthy();
 });
 
+test("atendente corrige o início de um plano vencido e conserva os dois registros", async () => {
+  const client = {
+    id: "cliente-teste", nome: "Cliente de exemplo", email: "cliente@example.test",
+    ativo: true, estado_conta: "ATIVO", idade: 32, revisao: 1,
+  };
+  const past: Membership = {
+    id: "matricula-antiga", cliente_id: client.id, plano_id: plan.id, plano_nome: "Plano anterior",
+    atendente_id: "atendente-teste", inicio: "2025-01-01", fim: "2025-01-30",
+    estado: "ATIVA", situacao: "VENCIDA", modalidade_contratada: "Musculação",
+    limites_snapshot: { limite_acessos: 2, janela_limite: "DIA_CIVIL" },
+  };
+  const writes: Record<string, unknown>[] = [];
+  let entries = [past];
+  vi.stubGlobal("fetch", vi.fn(async (url: string, options: RequestInit) => {
+    if (url.endsWith("/auth/session")) return session("ATENDENTE");
+    if (url.startsWith("/api/v1/clientes?")) return page([client]);
+    if (url === "/api/v1/clientes/" + client.id) return Response.json(client);
+    if (url.endsWith("/ultima-compra-simulada")) return Response.json(null);
+    if (url.endsWith("/biometria")) return Response.json({ cadastrada: false, elegivel: true, disponivel: true });
+    if (url.startsWith("/api/v1/atendimento/planos?")) return page([plan]);
+    if (url.startsWith(historyPath + "?")) return page(entries);
+    if (url === historyPath + "/" + past.id + "/correcao" && options.method === "POST") {
+      const payload = JSON.parse(String(options.body));
+      writes.push(payload);
+      const replacement = { ...past, id: payload.solicitacao_id, inicio: payload.inicio, fim: "2025-01-31" };
+      entries = [replacement, { ...past, estado: "ENCERRADA", situacao: "ENCERRADA" }];
+      return Response.json(replacement);
+    }
+    throw Error("Rota inesperada: " + url);
+  }));
+  mount(paths.attendant);
+  fireEvent.click(await screen.findByRole("button", { name: "Matrícula e acesso de Cliente de exemplo" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Corrigir matrícula" }));
+  expect(screen.getByRole<HTMLButtonElement>("button", { name: "Salvar correção" }).disabled).toBe(true);
+  fireEvent.change(screen.getByLabelText("Início corrigido"), { target: { value: "2025-01-02" } });
+  fireEvent.change(screen.getByLabelText("Motivo da correção"), { target: { value: "periodo_incorreto" } });
+  fireEvent.click(screen.getByRole("button", { name: "Salvar correção" }));
+  expect(await screen.findByText(/Matrícula corrigida/)).toBeTruthy();
+  const history = await screen.findByRole("list", { name: "Histórico de matrículas" });
+  expect(within(history).getAllByText("Plano anterior")).toHaveLength(2);
+  expect(within(history).getByText(/Encerrada ·/)).toBeTruthy();
+  expect(writes).toEqual([{ solicitacao_id: expect.any(String), inicio: "2025-01-02", motivo: "periodo_incorreto" }]);
+});
+
 test.each([paths.admin, paths.attendant])("cliente não carrega a tela protegida %s", async (path) => {
   const mockFetch = vi.fn(async (url: string) => {
     if (url.endsWith("/auth/session")) return session("CLIENTE");
