@@ -29,7 +29,8 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Implementação e entregáveis
 
 1. Adicionar valores cobrados, recebidos, pendentes e vencidos por período.
-2. Exibir mensal, anual e total com regra temporal explícita.
+2. Exibir mensal, anual e total com regra temporal explícita. Use um seletor
+   do período para o gráfico e mantenha os quatro valores em reais legíveis.
 3. Exibir valores como simulados. Contar somente recebimentos confirmados
    e vigentes, com as correções do registro manual.
 

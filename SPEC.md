@@ -13546,8 +13546,8 @@ O saldo combina as presenças abertas do legado com entradas menos saídas
 locais. A primeira passagem local encerra a aceitação de novas confirmações
 legadas. A projeção anterior permanece intacta e replays legados já confirmados
 continuam idempotentes. Um lock transacional serializa as operações locais e
-callbacks que tentam escrever simultaneamente. A frequência individual inclui
-a entrada local, com saída sem identificação individual. A consulta e o
+callbacks que tentam escrever simultaneamente. A frequência individual mostra a entrada local. A tela exibe horário de saída
+apenas quando existe uma saída individual comprovada em registro legado. A consulta e o
 painel usam o mesmo total.
 
 #### Projeção de passagens legadas — ACS-05
@@ -13615,15 +13615,16 @@ Fonte versionada: [docs/arquitetura/painel-administrativo.md](docs/arquitetura/p
 
 O início da **Área administrativa** apresenta os indicadores da academia e
 mantém os avisos pendentes. O botão **Atualizar indicadores** faz uma nova
-consulta. As séries têm valores legíveis em texto e permitem escolher o dia
-para consultar as faixas de uma hora, inclusive em tela pequena.
+consulta. As visitas semanais e diárias aparecem em gráficos de colunas
+com contagens explícitas. O seletor de dia mostra as faixas de uma hora em
+barras horizontais. Os gráficos se ajustam a telas pequenas.
 
 | Indicador | Definição e origem |
 |---|---|
 | Clientes ativos | Conta e perfil ativos com papel efetivo de cliente, conforme MOD-01. |
 | Clientes com matrícula vigente | Pessoas distintas com matrícula ativa, no período contratado inclusivo, conforme MOD-08. A contagem inclui contas convidadas com matrícula vigente e independe do pagamento. |
 | Funcionários cadastrados | Total de perfis de funcionário mantidos pelo MOD-01, incluindo cadastros inativos. |
-| Pessoas presentes agora | Presenças abertas confirmadas pelo MOD-07. |
+| Pessoas presentes agora | Saldo de entradas e saídas confirmadas pelo MOD-07. |
 | Frequência semanal | Entradas de visitas confirmadas nas quatro semanas civis mais recentes, incluindo a atual. Cada semana começa na segunda-feira. |
 | Frequência por dia e hora | Totais dos últimos sete dias civis, incluindo hoje. Para cada dia, detalha a quantidade de visitas por hora de entrada. |
 
@@ -13651,15 +13652,17 @@ MOD-07 e MOD-08. O painel financeiro recebe somente os agregados do MOD-08.
 
 #### Financeiro simulado
 
-O painel mostra mês atual, ano atual e total registrado, com calendário de
-São Paulo. O total de cobrados e saldos inclui competências futuras já
+O seletor alterna o gráfico entre mês atual, ano atual e total registrado,
+com calendário de São Paulo. As barras mostram valores exatos e comparam
+cobranças lançadas, pagamentos recebidos e os dois saldos. O financeiro mede
+receita recebida; o sistema não cadastra despesas para calcular lucro. O total de cobrados e saldos inclui competências futuras já
 registradas. O mês e o ano comparam a competência da cobrança e a data civil
 do pagamento com o respectivo período.
 
 | Indicador | Regra |
 |---|---|
-| Cobrado | Valor das cobranças administrativas vigentes, pelo mês de competência. |
-| Recebido | Lançamentos manuais e compras simuladas confirmadas e vigentes, pela data de pagamento. Inclui confirmações sem cobrança vinculada e pagamentos preservados após cancelamento de cobrança. |
+| Cobranças lançadas | Valor das cobranças administrativas vigentes, pelo mês de competência. |
+| Pagamentos recebidos | Lançamentos manuais e compras simuladas confirmadas e vigentes, pela data de pagamento. Inclui confirmações sem cobrança vinculada e pagamentos preservados após cancelamento de cobrança. |
 | Saldo a vencer | Saldo das cobranças abertas com vencimento hoje ou depois, pela competência da cobrança. |
 | Saldo vencido | Saldo das cobranças abertas com vencimento anterior a hoje, pela competência da cobrança. |
 
@@ -20967,7 +20970,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
 | `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
 | `docs/arquitetura/fluxos-atualizados.md` | `20ac61d8490bccce8e74e78620659314b7c7766831284f7aeb86bf4802dd8129` |
-| `docs/arquitetura/frequencia-lotacao.md` | `999b0189ebb826d858addea75813d6587433de2453b551860025c24fbd72829f` |
+| `docs/arquitetura/frequencia-lotacao.md` | `926fa4aa14ddfc5324a0b62b7020f40b4d9f8c278f69a285263aa20dad47c59a` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
@@ -20982,7 +20985,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/onboarding.md` | `7852cc9b8fb99da7f3ada6eb86eb524ee835799cd9be785d91b070498b78f351` |
 | `docs/arquitetura/orquestracao-ia.md` | `2cfc3ca6f3a54ba0005f8b4851a93a3a47a8adf603b990f87dc34798ac4d5eb3` |
 | `docs/arquitetura/pagamentos-manuais.md` | `e339cdfa2d97a69e29f5548e85e1105d511cceb5b58249f3c698a3718c80c695` |
-| `docs/arquitetura/painel-administrativo.md` | `53cfd923a7207505638a3ee4826f906a5cb6cafc8a820cb6e9adc8a7fcc2d945` |
+| `docs/arquitetura/painel-administrativo.md` | `ef05f7ab89a1857195d315b62bb812e822d6d9a0949c43aea0d787ef5a4585b5` |
 | `docs/arquitetura/preparacao-gate-08.md` | `c591eea95fd8f0784e20b780c3f1fe413dd6f4674db2577a1ff7917d108d8aea` |
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `ad30475e87b4f0ec4064e49d7d067883d83b8b8b032fc310de35ad5867d5fd30` |

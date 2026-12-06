@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { afterEach, expect, test, vi } from "vitest";
 
@@ -51,7 +51,9 @@ test("cliente pesquisa o próprio histórico por data e vê o horário da academ
   expect(fetch.mock.calls.filter(([url]) => url.includes("/frequencia?"))).toHaveLength(1);
   change("Data inicial", "2026-11-23");
   fireEvent.click(submit);
-  expect(await screen.findByText("Sem saída confirmada")).toBeTruthy();
+  const ownVisits = await screen.findByRole("list", { name: "Visitas confirmadas" });
+  expect(within(ownVisits).getByText("Entrada")).toBeTruthy();
+  expect(within(ownVisits).queryByText("Saída", { exact: true })).toBeNull();
   expect(screen.getByText(/23\/11\/2026.*23:30/)).toBeTruthy();
 });
 
@@ -69,11 +71,18 @@ test("rotas de frequência de terceiros são restritas na interface", async () =
 test("atendente consulta o histórico de um cliente", async () => {
   vi.stubGlobal("fetch", vi.fn(async (url: string) => {
     if (url.endsWith("/auth/session")) return session("ATENDENTE");
-    if (url.includes("/v1/clientes/" + clientId + "/frequencia?")) return history([visit]);
+    if (url.includes("/v1/clientes/" + clientId + "/frequencia?")) return history([
+      { ...visit, saida_nao_identificada: true },
+      { ...visit, id: "legada", saida_em: "2026-11-24T02:50:00Z" },
+    ]);
     throw new Error("Rota inesperada: " + url);
   }));
   mount(staffPath);
   expect(await screen.findByRole("heading", { name: "Cliente sintético" })).toBeTruthy();
+  const [anonymous, legacy] = within(screen.getByRole("list", { name: "Visitas confirmadas" })).getAllByRole("listitem");
+  expect(within(anonymous).queryByText(/Saída/)).toBeNull();
+  expect(within(legacy).getByText("Saída", { exact: true })).toBeTruthy();
+  expect(within(legacy).getByText(/23:50/)).toBeTruthy();
   expect(screen.getByRole("link", { name: "Voltar à lista de clientes" }).getAttribute("href")).toBe("/area/atendimento/clientes");
 });
 

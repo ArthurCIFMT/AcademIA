@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import { Button, StatusMessage } from "../../ui/primitives";
 import { loadDashboard, type DashboardOverview, type Frequency, type Indicator } from "./api";
+import { DashboardChart } from "./DashboardChart";
 import { FinancialPanel } from "./FinancialPanel";
 import "./dashboard.css";
 
@@ -23,17 +24,8 @@ function Metric({ label, result }: { label: string; result: Indicator<number> })
   </div>;
 }
 
-function BarList({ rows, label }: { rows: { name: string; visits: number }[]; label: string }) {
-  const max = Math.max(1, ...rows.map(row => row.visits));
-  return <ul className="dashboard-bars" aria-label={label}>
-    {rows.map(row => <li key={row.name}>
-      <span>{row.name}</span>
-      <div className="dashboard-bar" aria-hidden="true">
-        <div style={{ inlineSize: 100 * row.visits / max + "%" }} />
-      </div>
-      <strong>{number.format(row.visits)}</strong>
-    </li>)}
-  </ul>;
+function visitPoint(label: string, value: number) {
+  return { label, value, formatted: number.format(value) };
 }
 
 function Activity({ data }: { data: Frequency }) {
@@ -43,16 +35,14 @@ function Activity({ data }: { data: Frequency }) {
     <section className="ac-card" aria-labelledby="dashboard-week">
       <h3 id="dashboard-week">Frequência semanal</h3>
       <p className="dashboard-hint">Visitas confirmadas nas últimas quatro semanas, incluindo a atual.</p>
-      <BarList label="Visitas por semana" rows={data.semanas.map(week => ({
-        name: "Semana de " + dateLabel(week.inicio), visits: week.visitas,
-      }))} />
+      <DashboardChart label="Visitas por semana" columns
+        points={data.semanas.map(week => visitPoint(dateLabel(week.inicio), week.visitas))} />
     </section>
     <section className="ac-card" aria-labelledby="dashboard-days">
       <h3 id="dashboard-days">Frequência por dia e hora</h3>
       <p className="dashboard-hint">Últimos sete dias, no horário de São Paulo.</p>
-      <BarList label="Visitas por dia" rows={data.dias.map(row => ({
-        name: dateLabel(row.data), visits: row.visitas,
-      }))} />
+      <DashboardChart label="Visitas por dia" columns
+        points={data.dias.map(row => visitPoint(dateLabel(row.data), row.visitas))} />
       {day && <div className="dashboard-hours">
         <label className="ac-field">Dia para detalhar
           <select className="ac-field-control" value={day.data} onChange={event => setSelectedDay(event.target.value)}>
@@ -60,9 +50,8 @@ function Activity({ data }: { data: Frequency }) {
           </select>
         </label>
         {day.por_hora.length > 0
-          ? <BarList label="Visitas por faixa de uma hora" rows={day.por_hora.map(row => ({
-            name: row.hora.toString().padStart(2, "0") + "h", visits: row.visitas,
-          }))} />
+          ? <DashboardChart label="Visitas por faixa de uma hora" points={day.por_hora.map(row =>
+            visitPoint(row.hora.toString().padStart(2, "0") + "h", row.visitas))} />
           : <StatusMessage state="empty" title="Nenhuma visita registrada neste dia." />}
       </div>}
     </section>

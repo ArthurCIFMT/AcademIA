@@ -33,6 +33,8 @@ Documentação, migrations e caminhos equivalentes seguem o contrato comum.
 ## Critérios de aceite
 
 - Indicadores conferem com fixtures conhecidas e intervalos temporais.
+  Exiba frequência semanal e diária em colunas e as faixas horárias em
+  barras para o dia escolhido, com os valores legíveis no celular.
 - Usuário não autorizado é recusado via API e tela.
 - Falha em um indicador não mostra dado alheio e não expõe biometria.
 

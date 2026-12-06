@@ -62,12 +62,17 @@ test("exibe os indicadores e permite escolher o dia do gráfico horário", async
   expect(within(screen.getByRole("list", { name: "Visitas por faixa de uma hora" })).getByText("18h")).toBeTruthy();
   expect(screen.getByRole("heading", { name: "Avisos pendentes" })).toBeTruthy();
   const finance = within(screen.getByRole("region", { name: "Financeiro simulado" }));
-  const month = within(finance.getByRole("region", { name: "Mês atual · novembro de 2026" }));
-  expect(month.getByText("Cobrado").nextElementSibling?.textContent?.replace(/\s/g, " ")).toBe("R$ 130,50");
-  expect(month.getByText("Recebido").nextElementSibling?.textContent?.replace(/\s/g, " ")).toBe("R$ 90,00");
-  expect(month.getByText("Saldo vencido").nextElementSibling?.textContent?.replace(/\s/g, " ")).toBe("R$ 10,00");
-  expect(within(finance.getByRole("region", { name: "Ano atual · 2026" })).getByText(/390,00/)).toBeTruthy();
-  expect(within(finance.getByRole("region", { name: "Total registrado" })).getByText(/590,00/)).toBeTruthy();
+  const chart = within(finance.getByRole("list", { name: "Valores financeiros do período" }));
+  const received = () => chart.getByText("Pagamentos recebidos").closest("li")?.querySelector("strong")?.textContent;
+  const period = finance.getByRole("combobox", { name: "Período financeiro" });
+  expect(chart.getByText("Cobranças lançadas")).toBeTruthy();
+  expect(chart.getByText(/130,50/)).toBeTruthy();
+  expect(received()).toMatch(/90,00/);
+  expect(chart.getByText(/10,00/)).toBeTruthy();
+  fireEvent.change(period, { target: { value: "ano" } });
+  expect(received()).toMatch(/390,00/);
+  fireEvent.change(period, { target: { value: "total" } });
+  expect(received()).toMatch(/590,00/);
 });
 
 test("preserva zeros e separa a falha de outros indicadores ao atualizar", async () => {

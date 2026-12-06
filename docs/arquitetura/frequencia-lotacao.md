@@ -27,8 +27,8 @@ O saldo combina as presenças abertas do legado com entradas menos saídas
 locais. A primeira passagem local encerra a aceitação de novas confirmações
 legadas. A projeção anterior permanece intacta e replays legados já confirmados
 continuam idempotentes. Um lock transacional serializa as operações locais e
-callbacks que tentam escrever simultaneamente. A frequência individual inclui
-a entrada local, com saída sem identificação individual. A consulta e o
+callbacks que tentam escrever simultaneamente. A frequência individual mostra a entrada local. A tela exibe horário de saída
+apenas quando existe uma saída individual comprovada em registro legado. A consulta e o
 painel usam o mesmo total.
 
 ## Projeção de passagens legadas — ACS-05

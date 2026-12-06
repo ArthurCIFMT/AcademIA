@@ -66,9 +66,9 @@ export function Attendance({ clientId, back }: { clientId?: string; back?: strin
             {data.itens.map(item => <li className="directory-card" key={item.id}>
               <dl className="attendance-visit">
                 <div><dt>Entrada</dt><dd><time dateTime={item.entrada_em}>{visitTime.format(new Date(item.entrada_em))}</time></dd></div>
-                <div><dt>Saída</dt><dd>{item.saida_em
-                  ? <time dateTime={item.saida_em}>{visitTime.format(new Date(item.saida_em))}</time>
-                  : item.saida_nao_identificada ? "Saída sem identificação individual" : "Sem saída confirmada"}</dd></div>
+                {item.saida_em && (
+                  <div><dt>Saída</dt><dd><time dateTime={item.saida_em}>{visitTime.format(new Date(item.saida_em))}</time></dd></div>
+                )}
               </dl>
             </li>)}
           </ul>}

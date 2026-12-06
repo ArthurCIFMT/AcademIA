@@ -2,15 +2,16 @@
 
 O início da **Área administrativa** apresenta os indicadores da academia e
 mantém os avisos pendentes. O botão **Atualizar indicadores** faz uma nova
-consulta. As séries têm valores legíveis em texto e permitem escolher o dia
-para consultar as faixas de uma hora, inclusive em tela pequena.
+consulta. As visitas semanais e diárias aparecem em gráficos de colunas
+com contagens explícitas. O seletor de dia mostra as faixas de uma hora em
+barras horizontais. Os gráficos se ajustam a telas pequenas.
 
 | Indicador | Definição e origem |
 |---|---|
 | Clientes ativos | Conta e perfil ativos com papel efetivo de cliente, conforme MOD-01. |
 | Clientes com matrícula vigente | Pessoas distintas com matrícula ativa, no período contratado inclusivo, conforme MOD-08. A contagem inclui contas convidadas com matrícula vigente e independe do pagamento. |
 | Funcionários cadastrados | Total de perfis de funcionário mantidos pelo MOD-01, incluindo cadastros inativos. |
-| Pessoas presentes agora | Presenças abertas confirmadas pelo MOD-07. |
+| Pessoas presentes agora | Saldo de entradas e saídas confirmadas pelo MOD-07. |
 | Frequência semanal | Entradas de visitas confirmadas nas quatro semanas civis mais recentes, incluindo a atual. Cada semana começa na segunda-feira. |
 | Frequência por dia e hora | Totais dos últimos sete dias civis, incluindo hoje. Para cada dia, detalha a quantidade de visitas por hora de entrada. |
 
@@ -38,15 +39,17 @@ MOD-07 e MOD-08. O painel financeiro recebe somente os agregados do MOD-08.
 
 ## Financeiro simulado
 
-O painel mostra mês atual, ano atual e total registrado, com calendário de
-São Paulo. O total de cobrados e saldos inclui competências futuras já
+O seletor alterna o gráfico entre mês atual, ano atual e total registrado,
+com calendário de São Paulo. As barras mostram valores exatos e comparam
+cobranças lançadas, pagamentos recebidos e os dois saldos. O financeiro mede
+receita recebida; o sistema não cadastra despesas para calcular lucro. O total de cobrados e saldos inclui competências futuras já
 registradas. O mês e o ano comparam a competência da cobrança e a data civil
 do pagamento com o respectivo período.
 
 | Indicador | Regra |
 |---|---|
-| Cobrado | Valor das cobranças administrativas vigentes, pelo mês de competência. |
-| Recebido | Lançamentos manuais e compras simuladas confirmadas e vigentes, pela data de pagamento. Inclui confirmações sem cobrança vinculada e pagamentos preservados após cancelamento de cobrança. |
+| Cobranças lançadas | Valor das cobranças administrativas vigentes, pelo mês de competência. |
+| Pagamentos recebidos | Lançamentos manuais e compras simuladas confirmadas e vigentes, pela data de pagamento. Inclui confirmações sem cobrança vinculada e pagamentos preservados após cancelamento de cobrança. |
 | Saldo a vencer | Saldo das cobranças abertas com vencimento hoje ou depois, pela competência da cobrança. |
 | Saldo vencido | Saldo das cobranças abertas com vencimento anterior a hoje, pela competência da cobrança. |
 

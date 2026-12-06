@@ -2455,3 +2455,17 @@ A jornada confere ainda a exibição do endereço após recarga, cancelamento,
 recibo sem UUID no cliente, espaçamento no desktop e no celular e saída
 por teclado. Os contratos de API, o armazenamento e o iniciador são os
 mesmos usados antes da correção.
+
+## Gráficos do painel e frequência individual
+
+Em `frontend/`, execute `npm test -- src/features/dashboard src/features/attendance`.
+Confira a seleção do mês, ano e total com valores conhecidos, troca de dia no
+gráfico horário, tratamento de indisponibilidade e exibição de um horário de
+saída legado. Visitas da catraca acadêmica apresentam apenas o horário de
+entrada na ficha individual.
+
+Execute também os testes de `backend/tests/dashboard` e os testes de
+frequência do ACS-05 e ACS-06 em PostgreSQL de teste. A jornada
+[ACS-08 no Edge](#acs-08--biometria-catraca-e-lotação-acadêmica) verifica
+que as barras de dados reais do ensaio aparecem no espaço disponível em
+375 e 1280 px e que o registro anônimo de saída segue reduzindo a lotação.

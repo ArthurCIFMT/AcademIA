@@ -180,7 +180,9 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     const aggregate = await client.request.get("/api/v1/acesso/lotacao");
     expect(await aggregate.json()).toEqual({ total_presentes: 1 });
     await menu(client, "Minha frequência");
-    await expect(client.getByText("Saída sem identificação individual")).toBeVisible();
+    const ownVisits = client.getByRole("list", { name: "Visitas confirmadas" });
+    await expect(ownVisits.locator("time")).toHaveCount(1);
+    await expect(ownVisits.getByText(/Saída/)).toHaveCount(0);
     expect(await client.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     await menu(admin, "Painel");
@@ -190,7 +192,9 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await menu(admin, "Gerenciar clientes");
     await admin.getByRole("link", { name: "Frequência de " + name, exact: true }).click();
     await expect(admin.getByRole("heading", { name })).toBeVisible();
-    await expect(admin.getByText("Saída sem identificação individual")).toBeVisible();
+    const adminVisits = admin.getByRole("list", { name: "Visitas confirmadas" });
+    await expect(adminVisits.locator("time")).toHaveCount(1);
+    await expect(adminVisits.getByText(/Saída/)).toHaveCount(0);
     await client.goto("/area/administracao/clientes/frequencia/" + person.id);
     await expect(client.getByRole("heading", { name: "Acesso não permitido" })).toBeVisible();
     expect((await client.request.get("/api/v1/clientes/" + fixture.usuarios.manual.id + "/frequencia")).status()).toBe(403);
@@ -313,6 +317,18 @@ test("cliente móvel, atendente e administrador conferem matrícula, passagem e 
     await expect(staff.getByRole("searchbox", { name: "Nome ou e-mail" })).toHaveValue(person.email);
     await menu(admin, "Painel");
     await expect(admin.getByRole("heading", { name: "Financeiro simulado" })).toBeVisible();
+    const finance = admin.getByRole("list", { name: "Valores financeiros do período" });
+    const received = finance.getByRole("listitem").filter({ hasText: "Pagamentos recebidos" });
+    const period = admin.getByRole("combobox", { name: "Período financeiro" });
+    await period.selectOption("total");
+    await expect(received.locator("strong")).not.toHaveText(/R\$\s*0,00/);
+    const plot = admin.getByRole("list", { name: "Visitas por semana" }).getByRole("listitem").last();
+    for (const width of [375, 1280]) {
+      await admin.setViewportSize({ width, height: 812 });
+      expect(await admin.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+      expect((await plot.locator(".dashboard-chart-fill").boundingBox())!.height).toBeGreaterThan(0);
+      expect((await received.locator(".dashboard-chart-fill").boundingBox())!.width).toBeGreaterThan(0);
+    }
   } finally {
     await Promise.all([adminContext.close(), staffContext.close(), clientContext.close()]);
   }
