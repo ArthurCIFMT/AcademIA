@@ -82,8 +82,128 @@
         "GERACAO_GERAL"
       ],
       "limites": "Aprovação somente dos trechos revisados das páginas físicas 83, 85, 132 e 133; não é extração integral válida. Sumário da página 8 segue ilegível. Livro não é atlas completo ou protocolo clínico; não inferir carga individual de exemplos."
+    },
+    {
+      "id": "BR-EDUCAPES-EX-001",
+      "sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Descrição dos movimentos nas estações 10, 13, 21 e 26. A rosca usa garrafas como pesos de mão. O agachamento usa cadeira como referência. Tempos, velocidades, regras do jogo e recomendações de dose ficam fora dos recortes."
+    },
+    {
+      "id": "BR-INCA-EX-001",
+      "sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Somente a descrição mecânica da flexão de braços na parede. As instruções clínicas, níveis, séries e repetições da cartilha ficam fora do recorte."
+    },
+    {
+      "id": "BR-ACADEMIA-EX-001",
+      "sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Redação e seleção de execução dos 30 movimentos do catálogo de demonstração em português. Sem informação clínica ou prescrição individual."
+    },
+    {
+      "id": "BR-ACADEMIA-EX-002",
+      "sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Redação e seleção de 58 variações, exercícios complementares e mobilidade. A presença nesta fonte não implica que a variação esteja cadastrada ou disponível na academia. Sem informação clínica ou prescrição individual."
+    },
+    {
+      "id": "BR-ACADEMIA-FUND-001",
+      "sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese identificada do artigo de Silva e Abreu, em três conceitos para dúvidas gerais. As páginas de citação do chat pertencem à síntese local. Sem informação clínica ou prescrição individual."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "sha256": "c789747cbf613d0f788e7ec58c5eb8124a4ed27f166cd2c088b3e47e2b89a2c6",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "sha256": "43e1ce5a6a227518e4101841267c7cbf1bfaf5c3755ecbb707dec8fca42101ab",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-GANHOS",
+      "sha256": "114bd590ef2b528e16401d940f90e5dbc669422970b17eb7b4da4029af4762aa",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "sha256": "70e34be87e12830c69aa231023768c1267285e9064c4b599ac661957e156a3cd",
+      "finalidades": [
+        "DUVIDAS"
+      ],
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
     }
   ],
-  "ativacao": "Aprovação técnica não é índice pronto. Ativar somente após extração válida, proveniência, escopo e testes de recuperação; demais 11 documentos permanecem reserva pendente.",
+  "ativacao": "Ativar somente após extração válida, conferência de proveniência, escopo e testes de recuperação. A coleção tem 24 fontes selecionadas e 13 em reserva. O guia preparar-rag-local.md registra a indexação e o ensaio.",
   "provedores_testados": false
 }

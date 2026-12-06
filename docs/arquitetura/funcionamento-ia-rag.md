@@ -21,6 +21,10 @@ publicadas geram versão; manter até 15 completas e a regra de rejeitadas.
 Falha da IA não impede o instrutor de criar/alterar treino manualmente.
 
 O [modelo de dados](modelo-de-dados/dados-rag-ia.md) é proposta para implementação,
-não alteração do MER original. [Testes](../testes/rag-ia-semantico.md) ainda serão
-implementados; [acervo](../../materiais/rag/README.md) tem nove documentos selecionados
-para ingestão, com extração/indexação e ensaio reais ainda por executar.
+derivada do MER original. O [acervo](../../materiais/rag/README.md) tem 24 documentos
+selecionados para ingestão. O [preparo local](../instalacao/preparar-rag-local.md)
+registra os recortes indexados e os resultados dos testes de recuperação e chat.
+Na ficha, as duas buscas de geração consultam GERACAO_GERAL sobre prescrição e
+descanso. Até cinco evidências fundamentam a proposta escrita pelo LLM. O chat
+consulta DUVIDAS, incluindo a curadoria educacional de saúde. Essa curadoria
+não serve de evidência automática para adaptar fichas por condições de saúde.

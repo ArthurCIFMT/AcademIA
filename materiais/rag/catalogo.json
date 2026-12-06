@@ -2,8 +2,8 @@
   "versao_catalogo": 4,
   "coletado_em": "2026-11-03",
   "finalidade": "Dezenove PDFs preservados; nove selecionados tecnicamente. Escopos de extração/ativação são explícitos e não equivalem a aprovação de qualidade do LLM.",
-  "quantidade_pdfs": 19,
-  "paginas_pdf_total": 1137,
+  "quantidade_pdfs": 37,
+  "paginas_pdf_total": 1332,
   "documentos": [
     {
       "id": "BR-MS-001",
@@ -883,7 +883,697 @@
         "data": "2026-11-12",
         "origem": "Solicitação expressa: usar livro em português para fundamentação e corrigir AI-06"
       }
+    },
+    {
+      "id": "BR-EDUCAPES-EX-001",
+      "file": "educapes-trilhando-saude-2020.pdf",
+      "titulo": "Trilhando Saúde",
+      "autores": [
+        "Cinthya Rafaella Magalhães da Nóbrega Novaes",
+        "Flávia Accioly Canuto Wanderley",
+        "Bárbara Marcelly Tavares de Gusmão",
+        "Maria Roseane Alves da Silva"
+      ],
+      "ano": 2020,
+      "edicao": "versão final do eduCAPES",
+      "tipo": "material didático",
+      "fonte": "Universidade Estadual de Ciências da Saúde de Alagoas / eduCAPES",
+      "url": "https://educapes.capes.gov.br/handle/capes/568343",
+      "download": "https://educapes.capes.gov.br/bitstream/capes/568343/2/TRILHANDO%20SA%C3%9ADE%20-%20VERS%C3%83O%20FINAL%20EDUCAPES.pdf",
+      "licenca": "CC-BY-NC-SA-3.0-BR",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/br/",
+      "evidencia_licenca": "Licença vinculada ao registro do item no eduCAPES.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas sobre execução dos movimentos selecionados.",
+      "limites": "Descrição dos movimentos nas estações 10, 13, 21 e 26. A rosca usa garrafas como pesos de mão. O agachamento usa cadeira como referência. Tempos, velocidades, regras do jogo e recomendações de dose ficam fora dos recortes.",
+      "arquivo": "documentos/educapes-trilhando-saude-2020.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 16,
+      "tamanho_bytes": 760995,
+      "sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+      "alteracoes_no_original": "nenhuma; cópia do PDF recebido com nome local descritivo",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Somente os recortes de técnica declarados para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-INCA-EX-001",
+      "file": "inca-atividade-fisica-2025.pdf",
+      "titulo": "Estilo de vida saudável durante e após o tratamento do câncer: atividade física",
+      "autores": [
+        "Instituto Nacional de Câncer"
+      ],
+      "ano": 2025,
+      "edicao": "2ª edição revista e atualizada",
+      "tipo": "material didático",
+      "fonte": "Instituto Nacional de Câncer / Ministério da Saúde",
+      "url": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17735/1/Cartilha_Atividades_Fisicas_web_300925.pdf",
+      "download": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17735/1/Cartilha_Atividades_Fisicas_web_300925.pdf",
+      "licenca": "CC-BY-NC-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "evidencia_licenca": "Expediente do PDF, segunda edição revista de 2025.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas sobre execução dos movimentos selecionados.",
+      "limites": "Somente a descrição mecânica da flexão de braços na parede. As instruções clínicas, níveis, séries e repetições da cartilha ficam fora do recorte.",
+      "arquivo": "documentos/inca-atividade-fisica-2025.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 32,
+      "tamanho_bytes": 2196326,
+      "sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+      "alteracoes_no_original": "nenhuma; cópia do PDF recebido com nome local descritivo",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Somente os recortes de técnica declarados para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-EX-001",
+      "file": "academia-guia-execucao-catalogo-ptbr-v1.pdf",
+      "titulo": "Guia de execução dos exercícios do catálogo",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+      "referencias": [
+        "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+        "https://tamadu.app/pt/usar-os-dados-de-exercicios/",
+        "https://wger.de/",
+        "https://educapes.capes.gov.br/handle/capes/568343",
+        "https://treinando.org/exercicios/agachamento-goblet"
+      ],
+      "licenca": "CC-BY-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Redação e seleção de execução dos 30 movimentos do catálogo de demonstração em português. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-guia-execucao-catalogo-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 11,
+      "tamanho_bytes": 17263,
+      "sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-EX-002",
+      "file": "academia-guia-variacoes-ptbr-v1.pdf",
+      "titulo": "Guia de variações de exercícios",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+      "referencias": [
+        "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+        "https://tamadu.app/pt/usar-os-dados-de-exercicios/",
+        "https://wger.de/"
+      ],
+      "licenca": "CC-BY-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Redação e seleção de 58 variações, exercícios complementares e mobilidade. A presença nesta fonte não implica que a variação esteja cadastrada ou disponível na academia. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-guia-variacoes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 21,
+      "tamanho_bytes": 29608,
+      "sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FUND-001",
+      "file": "academia-leitura-treino-iniciantes-ptbr-v1.pdf",
+      "titulo": "Princípios de treinamento resistido para iniciantes",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083",
+      "referencias": [
+        "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083"
+      ],
+      "licenca": "CC-BY-NC-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "progressão",
+        "especificidade",
+        "ordem de exercícios"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Síntese identificada do artigo de Silva e Abreu, em três conceitos para dúvidas gerais. As páginas de citação do chat pertencem à síntese local. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-leitura-treino-iniciantes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 3759,
+      "sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "file": "academia-saude-pressao-ptbr-v1.pdf",
+      "titulo": "Exercício e hipertensão arterial (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+      "url": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "hipertensão",
+        "exercício físico",
+        "risco cardiovascular",
+        "restrições"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-pressao-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4692,
+      "sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "file": "academia-saude-coluna-ptbr-v1.pdf",
+      "titulo": "Exercício e lombalgia crônica primária (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings",
+      "url": "https://www.who.int/publications/i/item/9789240081789",
+      "licenca": "CC-BY-NC-SA-3.0-IGO",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "lombalgia crônica primária",
+        "adultos",
+        "cuidados primários",
+        "exercício"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-coluna-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4841,
+      "sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "file": "academia-saude-joelho-ptbr-v1.pdf",
+      "titulo": "Exercício e dor patelofemoral (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Knee extensor training in patients with patellofemoral pain: a systematic review and synthesis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "joelho",
+        "dor patelofemoral",
+        "extensores do joelho"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-joelho-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4229,
+      "sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "file": "academia-saude-diabetes-ptbr-v1.pdf",
+      "titulo": "Exercício e diabetes tipo 2 (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "The Effectiveness of Clinician-Led Community-Based Group Exercise Interventions on Health Outcomes in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "diabetes tipo 2",
+        "exercício em grupo",
+        "ambiente comunitário"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-diabetes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4571,
+      "sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "file": "academia-saude-adultos-ptbr-v1.pdf",
+      "titulo": "Atividade física para adultos (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Atividade física para adultos: Guia de Atividade Física para a População Brasileira",
+      "url": "https://rbafs.org.br/RBAFS/article/view/14557",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "adultos",
+        "recomendações de atividade física",
+        "evidências do guia brasileiro"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-adultos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 2685,
+      "sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "file": "academia-saude-idosos-ptbr-v1.pdf",
+      "titulo": "Fortalecimento e equilíbrio em idosos (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Atividade física para idosos: Guia de Atividade Física para a População Brasileira",
+      "url": "https://rbafs.org.br/RBAFS/article/view/14565",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "idosos",
+        "funcionalidade",
+        "atividade física",
+        "evidências do guia brasileiro"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-idosos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 3182,
+      "sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "INT-SPMED-002",
+      "file": "sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "titulo": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Review with Meta-Analysis",
+      "autores": [
+        "Lee Eddens",
+        "Ken van Someren",
+        "Glyn Howatson"
+      ],
+      "ano": 2018,
+      "edicao": "Sports Medicine 48:177–188",
+      "tipo": "artigo acadêmico de acesso aberto",
+      "fonte": "Sports Medicine 48:177–188",
+      "url": "https://link.springer.com/article/10.1007/s40279-017-0784-1",
+      "download": "https://link.springer.com/content/pdf/10.1007/s40279-017-0784-1.pdf",
+      "identificador": {
+        "doi": "10.1007/s40279-017-0784-1"
+      },
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Declaração de licença Creative Commons Attribution no artigo original.",
+      "temas": [
+        "treinamento concorrente",
+        "ordem do aeróbico e resistência"
+      ],
+      "uso": "Original de referência das sínteses editoriais em português.",
+      "limites": "Meta-análise de intervenções de pelo menos cinco semanas em adultos saudáveis, com desfechos distintos por modalidade.",
+      "arquivo": "documentos/sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "idioma": "en",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 12,
+      "tamanho_bytes": 681812,
+      "sha256": "a66fd728411843197e3b85a116d6c0abb083d2ed1269434ccfd054bf18642013",
+      "alteracoes_no_original": "Nenhuma. Cópia integral do PDF de acesso aberto, com nome local descritivo.",
+      "situacao": "RESERVA_TECNICA",
+      "aprovado_para_rag": false
+    },
+    {
+      "id": "INT-JFMK-001",
+      "file": "jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "titulo": "Eccentric Exercise and Muscle Damage: An Introductory Guide",
+      "autores": [
+        "Vassilis Paschalis",
+        "Nikos V. Margaritelis",
+        "Panagiotis N. Chatzinikolaou",
+        "Anastasios A. Theodorou",
+        "Michalis G. Nikolaidis"
+      ],
+      "ano": 2026,
+      "edicao": "Journal of Functional Morphology and Kinesiology 11(2):139",
+      "tipo": "artigo acadêmico de acesso aberto",
+      "fonte": "Journal of Functional Morphology and Kinesiology 11(2):139",
+      "url": "https://www.mdpi.com/2411-5142/11/2/139",
+      "download": "https://mdpi-res.com/d_attachment/jfmk/jfmk-11-00139/article_deploy/jfmk-11-00139.pdf",
+      "identificador": {
+        "doi": "10.3390/jfmk11020139"
+      },
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Declaração de licença Creative Commons Attribution no artigo original.",
+      "temas": [
+        "dor muscular tardia",
+        "adaptação",
+        "treinamento excêntrico"
+      ],
+      "uso": "Original de referência das sínteses editoriais em português.",
+      "limites": "Revisão de mecanismos e marcadores; não determina a origem da dor de um aluno nem orienta reabilitação individual.",
+      "arquivo": "documentos/jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "idioma": "en",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 49,
+      "tamanho_bytes": 1926384,
+      "sha256": "2e4477ba000d260b327c254a827db93e2abf3255a979075489a4fd0075f22281",
+      "alteracoes_no_original": "Nenhuma. Cópia integral do PDF de acesso aberto, com nome local descritivo.",
+      "situacao": "RESERVA_TECNICA",
+      "aprovado_para_rag": false
+    },
+    {
+      "id": "INT-CELLS-001",
+      "file": "cells-hipertrofia-e-adaptacao-2026.pdf",
+      "titulo": "From Mechanical Loading to Human Skeletal Muscle Hypertrophy: Biosynthetic Scaling as an Integrative Model of Protein Accretion",
+      "autores": [
+        "Walter Krause Neto",
+        "Italo Lourenço",
+        "Ragami Chaves Alves",
+        "Eliane Florencio Gama"
+      ],
+      "ano": 2026,
+      "edicao": "Cells 15(23):2172",
+      "tipo": "artigo acadêmico de acesso aberto",
+      "fonte": "Cells 15(23):2172",
+      "url": "https://www.mdpi.com/2073-4409/15/23/2172",
+      "download": "https://mdpi-res.com/d_attachment/cells/cells-15-02172/article_deploy/cells-15-02172.pdf",
+      "identificador": {
+        "doi": "10.3390/cells15232172"
+      },
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Declaração de licença Creative Commons Attribution no artigo original.",
+      "temas": [
+        "adaptações ao treino",
+        "ganhos musculares",
+        "tempo de treino"
+      ],
+      "uso": "Original de referência das sínteses editoriais em português.",
+      "limites": "Revisão integrativa que propõe um modelo mecanístico; não fornece calendário de resultados perceptíveis para cada praticante.",
+      "arquivo": "documentos/cells-hipertrofia-e-adaptacao-2026.pdf",
+      "idioma": "en",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 35,
+      "tamanho_bytes": 10557885,
+      "sha256": "8c724eb1236d12ca59619b4ab5e96a00a95583b7b2f6f9be66a66c19b773d178",
+      "alteracoes_no_original": "Nenhuma. Cópia integral do PDF de acesso aberto, com nome local descritivo.",
+      "situacao": "RESERVA_TECNICA",
+      "aprovado_para_rag": false
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "file": "academia-musculacao-cardio-forca-ptbr-v1.pdf",
+      "titulo": "Cardio e musculação na mesma sessão (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Review with Meta-Analysis",
+      "url": "https://link.springer.com/article/10.1007/s40279-017-0784-1",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "treinamento concorrente",
+        "ordem do aeróbico e resistência"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-cardio-forca-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4684,
+      "sha256": "c789747cbf613d0f788e7ec58c5eb8124a4ed27f166cd2c088b3e47e2b89a2c6",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "file": "academia-musculacao-dor-muscular-ptbr-v1.pdf",
+      "titulo": "Dor muscular após o treino (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Eccentric Exercise and Muscle Damage: An Introductory Guide",
+      "url": "https://www.mdpi.com/2411-5142/11/2/139",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "dor muscular tardia",
+        "adaptação",
+        "treinamento excêntrico"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-dor-muscular-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4632,
+      "sha256": "43e1ce5a6a227518e4101841267c7cbf1bfaf5c3755ecbb707dec8fca42101ab",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-GANHOS",
+      "file": "academia-musculacao-ganhos-ptbr-v1.pdf",
+      "titulo": "Como acompanhar ganhos de força e músculo (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "From Mechanical Loading to Human Skeletal Muscle Hypertrophy: Biosynthetic Scaling as an Integrative Model of Protein Accretion",
+      "url": "https://www.mdpi.com/2073-4409/15/23/2172",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "adaptações ao treino",
+        "ganhos musculares",
+        "tempo de treino"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-ganhos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 3617,
+      "sha256": "114bd590ef2b528e16401d940f90e5dbc669422970b17eb7b4da4029af4762aa",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "file": "academia-musculacao-aquecimento-ptbr-v1.pdf",
+      "titulo": "Aquecimento e escolhas do treino (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "organização do treino",
+        "disponibilidade de tempo",
+        "força",
+        "hipertrofia"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-aquecimento-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4969,
+      "sha256": "70e34be87e12830c69aa231023768c1267285e9064c4b599ac661957e156a3cd",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
     }
   ],
-  "atualizado_em": "2026-11-12"
+  "atualizado_em": "2026-12-06"
 }

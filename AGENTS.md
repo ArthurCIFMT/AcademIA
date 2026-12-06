@@ -200,11 +200,12 @@ necessária para sua entrega.
   agentiva e a restrição de fichas exclusivamente manuais foram substituídas.
 - Não implementar planner LLM, ferramentas escolhidas pelo modelo, pesquisa iterativa
   ou cadeia de agentes biomecânico/periodização/revisor. Orquestrador controla estados.
-- Chat usa até uma geração; ficha/adaptação usa até uma análise de triagem e uma
-  geração, com validações em código. Cada etapa LLM admite uma tentativa por
-  execução, sem retry automático; repetição idempotente não faz nova chamada.
-  Ingestão/busca podem repetir transporte dentro do orçamento; falha/JSON inválido
-  não abre loop de reparo. Nova tentativa LLM exige ação explícita e nova execução.
+- Chat usa até uma etapa LLM; ficha/adaptação usa até uma triagem e uma geração.
+  O Cartão 16 permite uma troca em chat e ficha inicial quando o provedor
+  confirma cota e há reserva qualificada. Contando recusas, o máximo é de duas
+  chamadas no chat e três na ficha inicial. Adaptação mantém uma tentativa por
+  etapa. Replay não despacha e falha técnica ou JSON inválido não aciona troca.
+  Ingestão/busca podem repetir transporte dentro do orçamento.
 - Backend monta resumo estruturado e minimizado do onboarding, preservando todos os
   alertas relevantes e a versão de origem. Ausente não significa saudável/zero/média.
 - Bloqueios vêm de regras acadêmicas de triagem documentadas; o LLM sinaliza
@@ -231,23 +232,32 @@ necessária para sua entrega.
   json_schema estrito no perfil principal, com validação backend (ADR-012). Não contratar plano pago ou fazer fallback
   oculto. Qualidade/tempo só são aprovados no ensaio real de AI-06.
 - Perfil padrão principal mantém GPT-OSS 120B; reserva-groq20b seleciona
-  explicitamente o candidato GPT-OSS 20B (ADR-008), com a mesma chave. Não há
-  troca automática: qualificação exige AI-06 separado, sem misturar modelos.
+  explicitamente o candidato GPT-OSS 20B (ADR-008), com a mesma chave e sem
+  presunção de cota independente.
 - Perfil reserva-gemini seleciona explicitamente gemini-3.5-flash-lite por API
-  nativa (ADR-009), com GEMINI_API_KEY local separada. Nenhuma troca automática;
-  qualificação exige seu próprio AI-06 e pensamentos não são conteúdo público.
+  nativa (ADR-009), com GEMINI_API_KEY local separada. O roteamento automático
+  só habilita Gemini em ambiente sintético e nas etapas qualificadas pelo
+  próprio AI-06, que permanece fixado por ensaio. Pensamentos não são
+  conteúdo público. Registre modelo e cota saneada por tentativa.
+- A Cloudflare Workers Free oferece Llama 3.3 70B como segunda candidata de
+  reserva de CHAT em ambiente sintético. Exige credenciais próprias e aceite
+  do AI-06 para chat. A seleção ignora candidatos com cota já esgotada e
+  mantém uma troca por solicitação. Ficha e adaptação seguem os provedores
+  vigentes.
 - Campos e regras: docs/requisitos/onboarding-e-triagem.md e schemas versionados;
   parâmetros em docs/requisitos/configuracao-ia-rag.md. Não pedir novamente escolhas
   técnicas já delegadas/registradas. Seguir modelos e contratos aceitos.
-- Livro/conhecimento inicial: nove documentos selecionados em materiais/rag/corpus-inicial.json;
+- Livro/conhecimento inicial: 24 documentos selecionados em materiais/rag/corpus-inicial.json;
   ativação depende da extração/indexação válida, não de uma nova aprovação externa.
   Livro Nahas: escopo explícito de páginas na política v2; não tratar como extração integral.
 - Geração usa duas buscas semânticas fixas (prescrição e descanso) e contexto final
   de até cinco trechos; não acrescenta chamadas LLM ou pesquisa iterativa.
-- Prompt academia-ia-v5 mantém as regras de triagem de v4, sem exigir exames fora
-  do escopo. Negativas explícitas são válidas e relato contraditório continua
-  sinalizado. Em dúvidas, responder a parte sustentada pelos trechos e indicar
-  quando faltarem informações sobre o cliente ou a academia.
+- Prompt academia-ia-v6 aplica a política de triagem v3. Na geração inicial,
+  respostas de saúde desconhecidas não bloqueiam por si só. O backend preserva
+  as respostas, aplica os bloqueios por alerta/contradição e registra o aviso
+  da versão consultada pelo cliente e instrutor. A adaptação mantém seus
+  critérios próprios. Em dúvidas, responder a parte sustentada pelos trechos
+  e indicar quando faltarem informações sobre o cliente ou a academia.
 - Itens da ficha são gerados pelo LLM. Após validação, o backend monta títulos de
   geração e resumo factual; não publica justificativa livre do modelo (ADR-007).
 - Demonstração acadêmica reduzida segue ADR-011 e docs/requisitos/escopo-ia-academico.md:

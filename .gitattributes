@@ -1,2 +1,5 @@
 # Preserve os bytes dos PDFs sintéticos, inclusive os que contêm apenas ASCII.
 backend/tests/knowledge/fixtures/*.pdf binary
+
+# Preserve os bytes e hashes dos PDFs versionados do acervo RAG.
+materiais/rag/documentos/*.pdf binary

@@ -1,0 +1,53 @@
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-EDUCAPES-EX-001",
+      "arquivo_sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+      "politica_extracao": "materiais/rag/politica-trilhando-saude-v2.json",
+      "trechos": [
+        {
+          "pagina": 6,
+          "inicio": 821,
+          "fim": 1209,
+          "secao": "Flexão de braços na parede",
+          "texto_hash": "3d3955e8c219969b122795143f069f002e9690d9f99af1111053b531ac874db7"
+        },
+        {
+          "pagina": 7,
+          "inicio": 314,
+          "fim": 726,
+          "secao": "Agachamento com peso corporal, usando cadeira como referência",
+          "texto_hash": "b3de02f726512c26f7a7512b17472748efa4c1a42e776b9c6d6e2305ce0dc778"
+        },
+        {
+          "pagina": 10,
+          "inicio": 335,
+          "fim": 774,
+          "secao": "Rosca de bíceps em pé, flexão de cotovelos com halteres improvisados",
+          "texto_hash": "c3ff48c876dc02cb2bc854bc1fe11bc2c38a866bd212ca34e78362b6ea061c59"
+        },
+        {
+          "pagina": 11,
+          "inicio": 236,
+          "fim": 610,
+          "secao": "Elevação de panturrilhas em pé, subir na ponta dos pés",
+          "texto_hash": "b31399c3270aa39f9ef4fbd4479e412d7c832a212b5193bab897e5974d54aabc"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-INCA-EX-001",
+      "arquivo_sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+      "politica_extracao": "materiais/rag/politica-inca-flexao-v2.json",
+      "trechos": [
+        {
+          "pagina": 19,
+          "inicio": 12,
+          "fim": 233,
+          "secao": "Flexão de braços na parede, dobrar e estender os cotovelos",
+          "texto_hash": "c07253d5673b18c29be30bc472d72a5a5dfde6afe07fc3bca1e043f70eb31f3f"
+        }
+      ]
+    }
+  ]
+}

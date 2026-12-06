@@ -45,13 +45,51 @@ def test_plan_rejects_traversal_and_unauthorized_purpose(
     tmp_path: Path,
 ) -> None:
     selections = load_preparation(ROOT)
-    assert len(selections) == 6
+    assert len(selections) == 24
     assert {s.source.fonte_id for s in selections} == {
         "BR-RBCM-001",
         "BR-NAHAS-001",
         "INT-HEALTH-001",
         "BR-MS-001",
+        "BR-EDUCAPES-EX-001",
+        "BR-INCA-EX-001",
+        "BR-ACADEMIA-EX-001",
+        "BR-ACADEMIA-EX-002",
+        "BR-ACADEMIA-FUND-001",
+        "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+        "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+        "BR-ACADEMIA-FAQ-GANHOS",
+        "BR-ACADEMIA-FAQ-AQUECIMENTO",
+        "BR-ACADEMIA-SAUDE-PRESSAO",
+        "BR-ACADEMIA-SAUDE-COLUNA",
+        "BR-ACADEMIA-SAUDE-JOELHO",
+        "BR-ACADEMIA-SAUDE-DIABETES",
+        "BR-ACADEMIA-SAUDE-ADULTOS",
+        "BR-ACADEMIA-SAUDE-IDOSOS",
     }
+    technique = [
+        item
+        for item in selections
+        if "-EX-" in item.source.fonte_id
+        and not item.source.fonte_id.startswith("BR-ACADEMIA-")
+    ]
+    assert [item.selection.finalidade for item in technique] == ["DUVIDAS", "DUVIDAS"]
+    assert sum(len(item.selection.trechos) for item in technique) == 5
+    guides = [
+        item
+        for item in selections
+        if item.source.fonte_id.startswith("BR-ACADEMIA-")
+        and not item.source.fonte_id.startswith(
+            ("BR-ACADEMIA-SAUDE-", "BR-ACADEMIA-FAQ-")
+        )
+    ]
+    assert {item.selection.finalidade for item in guides} == {"DUVIDAS"}
+    assert [len(item.selection.trechos) for item in guides] == [30, 58, 3]
+    counts: dict[str, int] = {}
+    for item in selections:
+        purpose = item.selection.finalidade
+        counts[purpose] = counts.get(purpose, 0) + len(item.selection.trechos)
+    assert counts == {"DUVIDAS": 173, "GERACAO_GERAL": 15, "TRIAGEM": 2}
     plan = json.loads((ROOT / PLAN).read_text("utf-8"))
     plan["fontes"][0]["selecao"] = "../fora-do-repositorio.json"
     (tmp_path / PLAN).parent.mkdir(parents=True)
@@ -131,10 +169,10 @@ def test_prepare_real_sources_replays_and_does_not_revive_revoked_source(
             root=ROOT,
             artifacts=tmp_path / "artefatos",
         )
-        assert first.importacao.documentos == 19
-        assert first.importacao.aprovadas == 9
+        assert first.importacao.documentos == 37
+        assert first.importacao.aprovadas == 24
         assert all(item.indexacao.estado == "CONCLUIDA" for item in first.ingestoes)
-        assert len(first.ingestoes) == 6 and store.check().points == 28
+        assert len(first.ingestoes) == 24 and store.check().points == 190
         # Simula seleção antiga do mesmo preparo, retirada do manifesto atual.
         book = next(
             item
@@ -160,9 +198,9 @@ def test_prepare_real_sources_replays_and_does_not_revive_revoked_source(
         ).run(
             actor,
             extraction,
-            book.selection.model_copy(update={"finalidade": "DUVIDAS"}),
+            book.selection.model_copy(update={"trechos": book.selection.trechos[:1]}),
         )
-        assert store.check().points == 33
+        assert store.check().points == 191
         calls = len(encoder.calls)
         second = prepare_corpus(
             sessions,
@@ -176,7 +214,7 @@ def test_prepare_real_sources_replays_and_does_not_revive_revoked_source(
         assert second.importacao.versoes_novas == 0
         assert second.ingestoes == first.ingestoes and len(encoder.calls) == calls
         with sessions.begin() as session:
-            assert session.scalar(select(func.count()).select_from(Ingestion)) == 7
+            assert session.scalar(select(func.count()).select_from(Ingestion)) == 25
             retired = session.get(Ingestion, obsolete.id)
             assert retired is not None and retired.estado == "REVOGADA"
             assert obsolete.id not in available_ingestions(
@@ -205,7 +243,7 @@ def test_prepare_real_sources_replays_and_does_not_revive_revoked_source(
                 root=ROOT,
                 artifacts=tmp_path / "artefatos",
             )
-        assert store.check().points == 33
+        assert store.check().points == 191
     finally:
         store.close()
 

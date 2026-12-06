@@ -90,3 +90,9 @@ e variantes de duração/intensidade/distribuição aeróbica com fontes aprovad
 Selecionar recortes com páginas e hashes em docs/testes/rag-adultos-v1.json,
 sem declarar concluída a extração integral. Manter os casos fora do assunto e
 a ausência de suporte para adaptação clínica; não reduzir limiar só para responder.
+
+Ao revisar o acervo vigente, use o [plano local](../../../materiais/rag/preparacao-local-v1.json)
+e reproduza as consultas de [execução e saúde](../../testes/rag-saude-musculacao-v1.json)
+e [perguntas frequentes de musculação](../../testes/rag-duvidas-musculacao-v1.json).
+Confira a finalidade, o trecho esperado entre os cinco primeiros e a preservação
+das evidências da geração. Consulte os [resultados no guia de preparo](../../instalacao/preparar-rag-local.md#conteúdo-ativo-e-limites).

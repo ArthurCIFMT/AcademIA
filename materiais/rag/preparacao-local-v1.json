@@ -37,6 +37,132 @@
       "finalidades": [
         "DUVIDAS"
       ]
+    },
+    {
+      "fonte_id": "BR-EDUCAPES-EX-001",
+      "selecao": "docs/testes/rag-tecnica-exercicios-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-INCA-EX-001",
+      "selecao": "docs/testes/rag-tecnica-exercicios-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-001",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-002",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FUND-001",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-MS-001",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
     }
   ]
 }

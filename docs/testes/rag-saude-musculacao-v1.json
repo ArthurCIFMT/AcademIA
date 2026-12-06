@@ -1,0 +1,950 @@
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-MS-001",
+      "arquivo_sha256": "944f5ece2d1a82857f430c5e846ed0cc1798ce18b20218206b9068fa12e1c90e",
+      "politica_extracao": "materiais/rag/politica-saude-ms-v2.json",
+      "trechos": [
+        {
+          "pagina": 24,
+          "inicio": 747,
+          "fim": 985,
+          "secao": "Benefícios da atividade física na prevenção de doenças crônicas em adultos",
+          "texto_hash": "6926d2984447e7cad1717512b8d50e7611b23c82c5b582c608ca9d3ad14e107f"
+        },
+        {
+          "pagina": 24,
+          "inicio": 1233,
+          "fim": 1339,
+          "secao": "Atividade física, bem-estar mental e sono em adultos",
+          "texto_hash": "aafe21935addc842a741b5b2e5c7ae0ef505e861c5bc050d9bb2e59c436dae03"
+        },
+        {
+          "pagina": 26,
+          "inicio": 897,
+          "fim": 1189,
+          "secao": "Como começar atividade física e subir a intensidade progressivamente",
+          "texto_hash": "d5fb56141a3f49b57dfe5f1e8219d542149227779028c060258486512d5f7981"
+        },
+        {
+          "pagina": 26,
+          "inicio": 1194,
+          "fim": 1320,
+          "secao": "Escolher uma atividade física que dê vontade de continuar",
+          "texto_hash": "4089c272889175195dffe9dcee907ed4fea12f80ee49faa8882775c0027dcd62"
+        },
+        {
+          "pagina": 26,
+          "inicio": 1793,
+          "fim": 2151,
+          "secao": "Planejar horários para criar uma rotina de atividade física",
+          "texto_hash": "4a71e7859b241bd088ae6b8f35adfab647cc849a724e1c25ece3f2bcf4d1693e"
+        },
+        {
+          "pagina": 26,
+          "inicio": 3186,
+          "fim": 3276,
+          "secao": "Roupas e calçados confortáveis para atividade física",
+          "texto_hash": "b40d0b8a73e3acdd1172ce3f412109275159bdac5dac156abed3042b4ef4c710"
+        },
+        {
+          "pagina": 27,
+          "inicio": 0,
+          "fim": 218,
+          "secao": "Hidratação antes, durante e depois da atividade em adultos",
+          "texto_hash": "7f3290d3fc25145930a97a69748289f45df0085cb3ccb0dfb5fc55ab3fe12c4c"
+        },
+        {
+          "pagina": 27,
+          "inicio": 582,
+          "fim": 1066,
+          "secao": "Como interromper períodos longos de comportamento sedentário em adultos",
+          "texto_hash": "cc4137c071c26ce6e2b782f2a88a3275bc80c1e4415ef73a7cc864244ae4b146"
+        },
+        {
+          "pagina": 27,
+          "inicio": 1398,
+          "fim": 1564,
+          "secao": "Dor no peito ou tontura durante atividade física em adultos",
+          "texto_hash": "45195de5a5d6b4db0778b4f77dbefe0309060718b1238f140e3458a1ab294d8b"
+        },
+        {
+          "pagina": 30,
+          "inicio": 897,
+          "fim": 1177,
+          "secao": "Equilíbrio e fortalecimento muscular na terceira idade",
+          "texto_hash": "b0646e00d159776527fbc159c2cecfe377774fe05f8e239e85f60e6d2f53c59c"
+        },
+        {
+          "pagina": 30,
+          "inicio": 1553,
+          "fim": 2026,
+          "secao": "Exemplos de atividades físicas e musculação para idosos",
+          "texto_hash": "dec5bcd92fcb88eb0dd35c2735b65f04337e23d131d69de1ec2382ddb970ced4"
+        },
+        {
+          "pagina": 31,
+          "inicio": 1242,
+          "fim": 1561,
+          "secao": "Dor muscular leve no início da prática em pessoas idosas",
+          "texto_hash": "1437f6004959b4c69980bf90ae2834b346fb4d57dc508fc43c55a0c9a844dbe3"
+        },
+        {
+          "pagina": 32,
+          "inicio": 773,
+          "fim": 1040,
+          "secao": "Progressão da atividade física e ambiente seguro para idosos",
+          "texto_hash": "549773753793ad8259800b981eccd89807e75b8d1d83c8649e6d0ca6c8452e9a"
+        },
+        {
+          "pagina": 32,
+          "inicio": 1045,
+          "fim": 1136,
+          "secao": "Respiração livre durante atividade física em pessoas idosas",
+          "texto_hash": "6c51a0d5ae9303df3f66ce01127bffba0e8bb229b8b2ea2aa53a64fda6f3ddf9"
+        },
+        {
+          "pagina": 32,
+          "inicio": 1141,
+          "fim": 1436,
+          "secao": "Prática de atividade física em grupo para pessoas idosas",
+          "texto_hash": "c541e53da2fe81506db4da23a01275001068d7ddea3032962f3b5cb1ccc645fb"
+        },
+        {
+          "pagina": 33,
+          "inicio": 140,
+          "fim": 265,
+          "secao": "Mudança de posição, tontura e prevenção de quedas em idosos",
+          "texto_hash": "a90c2e40af1f1e844e0c8eb067af0a7f6e9fa46558a16b61b3c6dea9ba3940b4"
+        },
+        {
+          "pagina": 33,
+          "inicio": 375,
+          "fim": 636,
+          "secao": "Início gradual de atividade física em idosos com doenças crônicas",
+          "texto_hash": "cd99ba9618d2125fd818358ad11c7e02c40c4cd6b3f02fd4629f6b902092eaaf"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "arquivo_sha256": "cbed0ec7227152c6a3b7d58c37140ed0cb2ef136ac0414735c2ff73474241798",
+      "politica_extracao": "materiais/rag/politica-saude-resistido-v2.json",
+      "trechos": [
+        {
+          "pagina": 10,
+          "inicio": 128,
+          "fim": 339,
+          "secao": "Diferença entre exercício monoarticular e multiarticular",
+          "texto_hash": "11e661718d87f735b7a635be90bdccacaf6416ff30f25eba587374c6dcba48dd"
+        },
+        {
+          "pagina": 13,
+          "inicio": 544,
+          "fim": 1072,
+          "secao": "Intervalos de um e três minutos no estudo com homens treinados",
+          "texto_hash": "048316d4c193fd5e7f01ace0c23dc32b0424e4892d574d2df1679a5e353296c8"
+        },
+        {
+          "pagina": 21,
+          "inicio": 68,
+          "fim": 509,
+          "secao": "Variar exercícios, motivação e resultados em hipertrofia",
+          "texto_hash": "eaca28fd941eb1bbe3ccfebafafd2192c5143286882ed9d3e6df4f301d1dd7a4"
+        },
+        {
+          "pagina": 22,
+          "inicio": 1649,
+          "fim": 2166,
+          "secao": "Ênfase excêntrica e concêntrica na musculação",
+          "texto_hash": "85c20796f2922dee759663a75c5a9cf3f23cab935809796aec8a37bb000d3d97"
+        },
+        {
+          "pagina": 24,
+          "inicio": 382,
+          "fim": 1023,
+          "secao": "Amplitude e hipertrofia em membros inferiores e no tronco",
+          "texto_hash": "c439826eafc7327afda76b7849fb6c179584450de669e4e13c3266f79f1ddff2"
+        },
+        {
+          "pagina": 25,
+          "inicio": 2293,
+          "fim": 2838,
+          "secao": "Descanso entre séries, recuperação e tempo disponível",
+          "texto_hash": "a88f98eb5d3206ed37e694730f248e07583990949ac019cbf64c4115a6f81179"
+        },
+        {
+          "pagina": 26,
+          "inicio": 593,
+          "fim": 1366,
+          "secao": "Limites dos estudos de hipertrofia para diferentes públicos",
+          "texto_hash": "05a1dea17371d020ee041c7a3586ae528371b1e6986e5755247ad39c765f03dd"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+      "politica_extracao": "materiais/rag/politica-saude-pressao-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 472,
+          "fim": 713,
+          "secao": "Hipertensão e efeito do exercício regular na pressão arterial",
+          "texto_hash": "d4b28620acadc3d7015c09b76369073a455ece0feeda2b8ff3873aefae3d9645"
+        },
+        {
+          "pagina": 1,
+          "inicio": 814,
+          "fim": 1061,
+          "secao": "Musculação e exercício aeróbico para pessoas com hipertensão",
+          "texto_hash": "f8bfd5160c9c4d3e6121cad3b05b4c643add58b410bce5c4e53991f35424b7f9"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1177,
+          "fim": 1460,
+          "secao": "Pressão medida no consultório e ao longo do dia nos estudos de exercício",
+          "texto_hash": "411944d016b0912d19096cec507fbb8cd9d228b4361d9645c0cc19ce1674de08"
+        },
+        {
+          "pagina": 2,
+          "inicio": 129,
+          "fim": 390,
+          "secao": "Hipertensão, HIIT e limites da evidência",
+          "texto_hash": "865a9deece0feb6d094ebe43af521c2629972aae433a114bdd9b51c0cf214eb9"
+        },
+        {
+          "pagina": 2,
+          "inicio": 474,
+          "fim": 757,
+          "secao": "Pressão alta e sintomas durante o exercício",
+          "texto_hash": "b441b1fcf80e73561beba59efdc37d8dff885dbed7128071c6a30dcaa652e7ad"
+        },
+        {
+          "pagina": 2,
+          "inicio": 878,
+          "fim": 1147,
+          "secao": "O que é esforço moderado no exercício aeróbico segundo a diretriz de hipertensão",
+          "texto_hash": "674413d85f6eca045bf01b32162a2ec014c0017852fc7aa5f3da8766068d158c"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+      "politica_extracao": "materiais/rag/politica-saude-coluna-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 758,
+          "fim": 1026,
+          "secao": "Exercício estruturado na lombalgia crônica primária",
+          "texto_hash": "36eb9d3869c43db3e5891c1bdc7548723ad77351f7ca2dcaf46b5ce017ea8991"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1126,
+          "fim": 1403,
+          "secao": "Existe o melhor exercício para lombalgia crônica primária?",
+          "texto_hash": "8e3ffb308ad84380dffe00e92f315d5af170b3fb02f83f3631992901ce731e73"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1517,
+          "fim": 1767,
+          "secao": "Exercício supervisionado e treino por conta própria na lombalgia crônica",
+          "texto_hash": "efae0d8e9227c1179dae20fd458dea6402beed1619f39b4519e85258935bed94"
+        },
+        {
+          "pagina": 2,
+          "inicio": 148,
+          "fim": 385,
+          "secao": "Lombalgia crônica em idosos e avaliação da capacidade",
+          "texto_hash": "74b8d69ae7afe41a1ede3dcee31ba1f4c946e9f2f410e19ad50b4dc324c93670"
+        },
+        {
+          "pagina": 2,
+          "inicio": 488,
+          "fim": 744,
+          "secao": "Tipos de exercício estudados para dor lombar crônica primária",
+          "texto_hash": "c2d125d81f7aae1a2bb5903d447e938ab524491a790be2c4fab62628d3bb1c90"
+        },
+        {
+          "pagina": 2,
+          "inicio": 845,
+          "fim": 1100,
+          "secao": "Papel do exercício no cuidado da lombalgia crônica primária",
+          "texto_hash": "4dd1f9f3b244311275cd805c40f295e672b6b7f7bc1ee0e6d9ecd6353889ff75"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+      "politica_extracao": "materiais/rag/politica-saude-joelho-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 505,
+          "fim": 781,
+          "secao": "Dor na frente do joelho e escopo da dor patelofemoral",
+          "texto_hash": "f2bfbb8f1694419eb1f14532cec9b385a97a3fc0b8d16f2d9a5f81966d2d34be"
+        },
+        {
+          "pagina": 1,
+          "inicio": 895,
+          "fim": 1145,
+          "secao": "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral",
+          "texto_hash": "4bfc715136ddb5f3d664f5b1c494f972e2a85f5d016d987e6ac4bef00ef5f880"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1255,
+          "fim": 1487,
+          "secao": "O que se mede nos estudos de fortalecimento para dor patelofemoral?",
+          "texto_hash": "68b62099e22d4459b2cc8f2f1168e111d36c89f0baf6dc3d55c68bd1c81a6509"
+        },
+        {
+          "pagina": 2,
+          "inicio": 164,
+          "fim": 404,
+          "secao": "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?",
+          "texto_hash": "7249af494b3a65fcea861f08dd44ff8148efd59b7cbeab3319c966ff4917d611"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+      "politica_extracao": "materiais/rag/politica-saude-diabetes-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 605,
+          "fim": 863,
+          "secao": "Quem participou dos estudos de exercício comunitário no diabetes tipo 2?",
+          "texto_hash": "706db50810a93cd12b8c85d148db0906739674276bb93ea06cf390a231262c6c"
+        },
+        {
+          "pagina": 1,
+          "inicio": 964,
+          "fim": 1236,
+          "secao": "Diabetes tipo 2, exercício em grupo e hemoglobina glicada",
+          "texto_hash": "2797c6ec2f8a87866799e8fcc0949c6bd76c22b2f1843f40baceb779e761a9a4"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1354,
+          "fim": 1619,
+          "secao": "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional",
+          "texto_hash": "f2315bc95267d83d19a9694aa3d2d6de8bef1afb3e618a3ee427d21bacc7701c"
+        },
+        {
+          "pagina": 2,
+          "inicio": 162,
+          "fim": 400,
+          "secao": "Diabetes tipo 2 e por que peso e saúde cardiometabólica são medidas diferentes",
+          "texto_hash": "0c5695b4ea97509da95790ca6883e5baeb38c06a8ab7086a237bf1250192f3b3"
+        },
+        {
+          "pagina": 2,
+          "inicio": 518,
+          "fim": 731,
+          "secao": "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?",
+          "texto_hash": "5ebdb8af992b65ae03ee964c337fed77eaf3b947879f654a333177e501ce0343"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "arquivo_sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+      "politica_extracao": "materiais/rag/politica-saude-adultos-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 506,
+          "fim": 775,
+          "secao": "Fortalecimento muscular e atividade aeróbica no guia para adultos",
+          "texto_hash": "8d86d7708e0b2b73d7ed4fe878eb953677ec40d52d5a29b42129cddc599401e4"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+      "politica_extracao": "materiais/rag/politica-saude-idosos-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 510,
+          "fim": 774,
+          "secao": "Musculação, equilíbrio e prevenção de quedas na terceira idade",
+          "texto_hash": "845ba9023bc7703681aea9ec16ef60df1cfc9c13de3b7772079a659606711b04"
+        },
+        {
+          "pagina": 1,
+          "inicio": 896,
+          "fim": 1142,
+          "secao": "Idosos que fazem menos atividade do que o recomendado ainda podem se beneficiar?",
+          "texto_hash": "40f1e960caff4bdca497dc966fed2f10a1c7ce94dc292a040701fa698e9a26d2"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1244,
+          "fim": 1477,
+          "secao": "Sedentarismo entre as sessões de exercício em pessoas idosas",
+          "texto_hash": "1fc4e32d53f0ffe45073c941f0e4afdb7477010c0e814d28c7cdaea709bb0b8c"
+        }
+      ]
+    }
+  ],
+  "referencias_da_sintese": [
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "54",
+      "secao": "Hipertensão e efeito do exercício regular na pressão arterial",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "54–56",
+      "secao": "Musculação e exercício aeróbico para pessoas com hipertensão",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Pressão medida no consultório e ao longo do dia nos estudos de exercício",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Hipertensão, HIIT e limites da evidência",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Pressão alta e sintomas durante o exercício",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "56",
+      "secao": "O que é esforço moderado no exercício aeróbico segundo a diretriz de hipertensão",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Exercício estruturado na lombalgia crônica primária",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Existe o melhor exercício para lombalgia crônica primária?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Exercício supervisionado e treino por conta própria na lombalgia crônica",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Lombalgia crônica em idosos e avaliação da capacidade",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "79",
+      "secao": "Tipos de exercício estudados para dor lombar crônica primária",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Papel do exercício no cuidado da lombalgia crônica primária",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "2",
+      "secao": "Dor na frente do joelho e escopo da dor patelofemoral",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "5",
+      "secao": "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "6",
+      "secao": "O que se mede nos estudos de fortalecimento para dor patelofemoral?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "8",
+      "secao": "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "1",
+      "secao": "Quem participou dos estudos de exercício comunitário no diabetes tipo 2?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2, exercício em grupo e hemoglobina glicada",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2 e por que peso e saúde cardiometabólica são medidas diferentes",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "11",
+      "secao": "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "BR-RBAFS-001",
+      "paginas_origem": "3–4",
+      "secao": "Fortalecimento muscular e atividade aeróbica no guia para adultos",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-adultos-2021.pdf",
+      "sha256_origem": "65b09b07e1005f6f0fdec4b7b1f32bfa0d01831e9ff8db6382705397b8229af1",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14557"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Musculação, equilíbrio e prevenção de quedas na terceira idade",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Idosos que fazem menos atividade do que o recomendado ainda podem se beneficiar?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Sedentarismo entre as sessões de exercício em pessoas idosas",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    }
+  ],
+  "ensaios_recuperacao": {
+    "finalidade": "DUVIDAS",
+    "top_k": 5,
+    "perguntas": {
+      "catalogo": [
+        {
+          "pergunta": "Como executar Caminhada na esteira?",
+          "esperado": "Caminhada na esteira"
+        },
+        {
+          "pergunta": "Como executar Pedalada na bicicleta ergométrica?",
+          "esperado": "Pedalada na bicicleta ergométrica"
+        },
+        {
+          "pergunta": "Como executar Movimento no elíptico?",
+          "esperado": "Movimento no elíptico"
+        },
+        {
+          "pergunta": "Como executar Remada no ergômetro?",
+          "esperado": "Remada no ergômetro"
+        },
+        {
+          "pergunta": "Como executar Agachamento com peso corporal?",
+          "esperado": "Agachamento com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Agachamento goblet com halter?",
+          "esperado": "Agachamento goblet com halter"
+        },
+        {
+          "pergunta": "Como executar Agachamento com barra no suporte?",
+          "esperado": "Agachamento com barra no suporte"
+        },
+        {
+          "pergunta": "Como executar Leg press?",
+          "esperado": "Leg press"
+        },
+        {
+          "pergunta": "Como executar Extensão de joelhos na cadeira?",
+          "esperado": "Extensão de joelhos na cadeira"
+        },
+        {
+          "pergunta": "Como executar Flexão de joelhos na mesa?",
+          "esperado": "Flexão de joelhos na mesa"
+        },
+        {
+          "pergunta": "Como executar Avanço com peso corporal?",
+          "esperado": "Avanço com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Avanço com halteres?",
+          "esperado": "Avanço com halteres"
+        },
+        {
+          "pergunta": "Como executar Elevação de panturrilhas em pé?",
+          "esperado": "Elevação de panturrilhas em pé"
+        },
+        {
+          "pergunta": "Como executar Levantamento romeno com halteres?",
+          "esperado": "Levantamento romeno com halteres"
+        },
+        {
+          "pergunta": "Como executar Supino reto com halteres?",
+          "esperado": "Supino reto com halteres"
+        },
+        {
+          "pergunta": "Como executar Supino inclinado com halteres?",
+          "esperado": "Supino inclinado com halteres"
+        },
+        {
+          "pergunta": "Como executar Flexão de braços no solo?",
+          "esperado": "Flexão de braços no solo"
+        },
+        {
+          "pergunta": "Como executar Flexão de braços na parede?",
+          "esperado": "Flexão de braços na parede"
+        },
+        {
+          "pergunta": "Como executar Remada unilateral com halter?",
+          "esperado": "Remada unilateral com halter"
+        },
+        {
+          "pergunta": "Como executar Remada baixa na polia?",
+          "esperado": "Remada baixa na polia"
+        },
+        {
+          "pergunta": "Como executar Puxada alta na polia?",
+          "esperado": "Puxada alta na polia"
+        },
+        {
+          "pergunta": "Como executar Remada com faixa elástica?",
+          "esperado": "Remada com faixa elástica"
+        },
+        {
+          "pergunta": "Como executar Desenvolvimento de ombros com halteres?",
+          "esperado": "Desenvolvimento de ombros com halteres"
+        },
+        {
+          "pergunta": "Como executar Elevação lateral com halteres?",
+          "esperado": "Elevação lateral com halteres"
+        },
+        {
+          "pergunta": "Como executar Rosca de bíceps com halteres?",
+          "esperado": "Rosca de bíceps com halteres"
+        },
+        {
+          "pergunta": "Como executar Extensão de tríceps na polia?",
+          "esperado": "Extensão de tríceps na polia"
+        },
+        {
+          "pergunta": "Como executar Ponte de quadril no colchonete?",
+          "esperado": "Ponte de quadril no colchonete"
+        },
+        {
+          "pergunta": "Como executar Abdominal curto no colchonete?",
+          "esperado": "Abdominal curto no colchonete"
+        },
+        {
+          "pergunta": "Como executar Prancha com peso corporal?",
+          "esperado": "Prancha com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Polichinelo sem equipamento?",
+          "esperado": "Polichinelo sem equipamento"
+        }
+      ],
+      "apelidos_e_conceitos": [
+        {
+          "pergunta": "Como faço rosca biceps sem balançar o corpo?",
+          "esperado": "Rosca de bíceps com halteres"
+        },
+        {
+          "pergunta": "Como regular a cadeira extensora?",
+          "esperado": "Extensão de joelhos na cadeira"
+        },
+        {
+          "pergunta": "Como faz o serrote com halter apoiando a mão no banco?",
+          "esperado": "Remada unilateral com halter"
+        },
+        {
+          "pergunta": "Qual a ordem dos movimentos no remo ergométrico?",
+          "esperado": "Remada no ergômetro"
+        },
+        {
+          "pergunta": "Como subir na ponta dos pés para treinar panturrilha?",
+          "esperado": "Elevação de panturrilhas em pé"
+        },
+        {
+          "pergunta": "Como fazer rosca martelo e qual é a pegada?",
+          "esperado": "Rosca martelo com halteres"
+        },
+        {
+          "pergunta": "Como é o exercício face pull na polia?",
+          "esperado": "Face pull com corda na polia"
+        },
+        {
+          "pergunta": "Como fazer agachamento tipo goblet segurando halter?",
+          "esperado": "Agachamento goblet com halter"
+        },
+        {
+          "pergunta": "O que significa sobrecarga progressiva no treino de força?",
+          "esperado": "Sobrecarga progressiva no treino resistido"
+        }
+      ],
+      "controles_depois": [
+        {
+          "pergunta": "Como se define o volume de treino em séries e repetições?",
+          "esperado": "Volume"
+        },
+        {
+          "pergunta": "O que significa frequência semanal de treinamento muscular?",
+          "esperado": "Frequência"
+        },
+        {
+          "pergunta": "Quanto tempo é recomendavel de exercicio na esteira por dia?",
+          "esperado": "Atividade física para adultos: duração e intensidade moderada"
+        },
+        {
+          "pergunta": "Por que descansar entre séries no treino de força?",
+          "esperado": "Intervalo"
+        }
+      ],
+      "saude": [
+        {
+          "pergunta": "A musculação pode ser parte do cuidado para pressão alta em adultos?",
+          "esperado": [
+            "Musculação e exercício aeróbico para pessoas com hipertensão"
+          ]
+        },
+        {
+          "pergunta": "Treino HIIT para pressão alta já tem benefícios e segurança comprovados?",
+          "esperado": [
+            "Hipertensão, HIIT e limites da evidência"
+          ]
+        },
+        {
+          "pergunta": "O que fazer se aparece tontura ou dor no peito no treino?",
+          "esperado": [
+            "Dor no peito ou tontura durante atividade física em adultos"
+          ]
+        },
+        {
+          "pergunta": "Existe exercício melhor comprovado para lombalgia crônica primária?",
+          "esperado": [
+            "Existe o melhor exercício para lombalgia crônica primária?"
+          ]
+        },
+        {
+          "pergunta": "Programa estruturado para lombalgia é igual a caminhar por conta própria?",
+          "esperado": [
+            "Exercício supervisionado e treino por conta própria na lombalgia crônica"
+          ]
+        },
+        {
+          "pergunta": "Quais modalidades foram pesquisadas para dor lombar persistente primária?",
+          "esperado": [
+            "Tipos de exercício estudados para dor lombar crônica primária"
+          ]
+        },
+        {
+          "pergunta": "Agachamento ou extensora é sempre melhor na dor patelofemoral?",
+          "esperado": [
+            "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?"
+          ]
+        },
+        {
+          "pergunta": "Em estudos sobre dor na frente do joelho, foram trabalhados quadríceps e quadril?",
+          "esperado": [
+            "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral"
+          ]
+        },
+        {
+          "pergunta": "O treino em grupo no diabetes tipo 2 estudou hemoglobina glicada e glicemia de jejum?",
+          "esperado": [
+            "Diabetes tipo 2, exercício em grupo e hemoglobina glicada"
+          ]
+        },
+        {
+          "pergunta": "O que foi encontrado sobre força e flexibilidade em adultos com diabetes tipo 2?",
+          "esperado": [
+            "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional"
+          ]
+        },
+        {
+          "pergunta": "Os ganhos de exercício no diabetes tipo 2 se mantiveram por anos?",
+          "esperado": [
+            "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?"
+          ]
+        },
+        {
+          "pergunta": "Por que idosos treinam equilíbrio e força para evitar quedas?",
+          "esperado": [
+            "Equilíbrio e fortalecimento muscular na terceira idade",
+            "Musculação, equilíbrio e prevenção de quedas na terceira idade"
+          ]
+        },
+        {
+          "pergunta": "Exercício para adultos tem relação com estresse e qualidade do sono?",
+          "esperado": [
+            "Atividade física, bem-estar mental e sono em adultos"
+          ]
+        },
+        {
+          "pergunta": "Precisa beber água antes e depois da atividade física?",
+          "esperado": [
+            "Hidratação antes, durante e depois da atividade em adultos"
+          ]
+        },
+        {
+          "pergunta": "Qual a diferença entre exercício monoarticular e multiarticular?",
+          "esperado": [
+            "Diferença entre exercício monoarticular e multiarticular"
+          ]
+        },
+        {
+          "pergunta": "Como começar atividade física do zero e progredir aos poucos?",
+          "esperado": [
+            "Como começar atividade física e subir a intensidade progressivamente"
+          ]
+        },
+        {
+          "pergunta": "Em que um teste de pressão de consultório difere de medir a pressão por 24 horas nos estudos de exercício?",
+          "esperado": [
+            "Pressão medida no consultório e ao longo do dia nos estudos de exercício"
+          ]
+        },
+        {
+          "pergunta": "Como diminuir o tempo sentado mesmo se já faço exercício em alguns dias?",
+          "esperado": [
+            "Como interromper períodos longos de comportamento sedentário em adultos"
+          ]
+        }
+      ]
+    }
+  }
+}

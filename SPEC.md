@@ -6834,9 +6834,129 @@ Fonte versionada: [materiais/rag/catalogo.json](materiais/rag/catalogo.json).
           "GERACAO_GERAL"
         ],
         "limites": "Aprovação somente dos trechos revisados das páginas físicas 83, 85, 132 e 133; não é extração integral válida. Sumário da página 8 segue ilegível. Livro não é atlas completo ou protocolo clínico; não inferir carga individual de exemplos."
+      },
+      {
+        "id": "BR-EDUCAPES-EX-001",
+        "sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Descrição dos movimentos nas estações 10, 13, 21 e 26. A rosca usa garrafas como pesos de mão. O agachamento usa cadeira como referência. Tempos, velocidades, regras do jogo e recomendações de dose ficam fora dos recortes."
+      },
+      {
+        "id": "BR-INCA-EX-001",
+        "sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Somente a descrição mecânica da flexão de braços na parede. As instruções clínicas, níveis, séries e repetições da cartilha ficam fora do recorte."
+      },
+      {
+        "id": "BR-ACADEMIA-EX-001",
+        "sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Redação e seleção de execução dos 30 movimentos do catálogo de demonstração em português. Sem informação clínica ou prescrição individual."
+      },
+      {
+        "id": "BR-ACADEMIA-EX-002",
+        "sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Redação e seleção de 58 variações, exercícios complementares e mobilidade. A presença nesta fonte não implica que a variação esteja cadastrada ou disponível na academia. Sem informação clínica ou prescrição individual."
+      },
+      {
+        "id": "BR-ACADEMIA-FUND-001",
+        "sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese identificada do artigo de Silva e Abreu, em três conceitos para dúvidas gerais. As páginas de citação do chat pertencem à síntese local. Sem informação clínica ou prescrição individual."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-PRESSAO",
+        "sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-COLUNA",
+        "sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-JOELHO",
+        "sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-DIABETES",
+        "sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-ADULTOS",
+        "sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-SAUDE-IDOSOS",
+        "sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica."
+      },
+      {
+        "id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+        "sha256": "c789747cbf613d0f788e7ec58c5eb8124a4ed27f166cd2c088b3e47e2b89a2c6",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+      },
+      {
+        "id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+        "sha256": "43e1ce5a6a227518e4101841267c7cbf1bfaf5c3755ecbb707dec8fca42101ab",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+      },
+      {
+        "id": "BR-ACADEMIA-FAQ-GANHOS",
+        "sha256": "114bd590ef2b528e16401d940f90e5dbc669422970b17eb7b4da4029af4762aa",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
+      },
+      {
+        "id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+        "sha256": "70e34be87e12830c69aa231023768c1267285e9064c4b599ac661957e156a3cd",
+        "finalidades": [
+          "DUVIDAS"
+        ],
+        "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha."
       }
     ],
-    "ativacao": "Aprovação técnica não é índice pronto. Ativar somente após extração válida, proveniência, escopo e testes de recuperação; demais 11 documentos permanecem reserva pendente.",
+    "ativacao": "Ativar somente após extração válida, conferência de proveniência, escopo e testes de recuperação. A coleção tem 24 fontes selecionadas e 13 em reserva. O guia preparar-rag-local.md registra a indexação e o ensaio.",
     "provedores_testados": false
   },
   "documentos_selecionados": [
@@ -7268,6 +7388,580 @@ Fonte versionada: [materiais/rag/catalogo.json](materiais/rag/catalogo.json).
       "selecao_tecnica": {
         "data": "2026-11-12",
         "origem": "Solicitação expressa: usar livro em português para fundamentação e corrigir AI-06"
+      }
+    },
+    {
+      "id": "BR-EDUCAPES-EX-001",
+      "file": "educapes-trilhando-saude-2020.pdf",
+      "titulo": "Trilhando Saúde",
+      "autores": [
+        "Cinthya Rafaella Magalhães da Nóbrega Novaes",
+        "Flávia Accioly Canuto Wanderley",
+        "Bárbara Marcelly Tavares de Gusmão",
+        "Maria Roseane Alves da Silva"
+      ],
+      "ano": 2020,
+      "edicao": "versão final do eduCAPES",
+      "tipo": "material didático",
+      "fonte": "Universidade Estadual de Ciências da Saúde de Alagoas / eduCAPES",
+      "url": "https://educapes.capes.gov.br/handle/capes/568343",
+      "download": "https://educapes.capes.gov.br/bitstream/capes/568343/2/TRILHANDO%20SA%C3%9ADE%20-%20VERS%C3%83O%20FINAL%20EDUCAPES.pdf",
+      "licenca": "CC-BY-NC-SA-3.0-BR",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/br/",
+      "evidencia_licenca": "Licença vinculada ao registro do item no eduCAPES.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas sobre execução dos movimentos selecionados.",
+      "limites": "Descrição dos movimentos nas estações 10, 13, 21 e 26. A rosca usa garrafas como pesos de mão. O agachamento usa cadeira como referência. Tempos, velocidades, regras do jogo e recomendações de dose ficam fora dos recortes.",
+      "arquivo": "documentos/educapes-trilhando-saude-2020.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 16,
+      "tamanho_bytes": 760995,
+      "sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+      "alteracoes_no_original": "nenhuma; cópia do PDF recebido com nome local descritivo",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Somente os recortes de técnica declarados para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-INCA-EX-001",
+      "file": "inca-atividade-fisica-2025.pdf",
+      "titulo": "Estilo de vida saudável durante e após o tratamento do câncer: atividade física",
+      "autores": [
+        "Instituto Nacional de Câncer"
+      ],
+      "ano": 2025,
+      "edicao": "2ª edição revista e atualizada",
+      "tipo": "material didático",
+      "fonte": "Instituto Nacional de Câncer / Ministério da Saúde",
+      "url": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17735/1/Cartilha_Atividades_Fisicas_web_300925.pdf",
+      "download": "https://ninho.inca.gov.br/jspui/bitstream/123456789/17735/1/Cartilha_Atividades_Fisicas_web_300925.pdf",
+      "licenca": "CC-BY-NC-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "evidencia_licenca": "Expediente do PDF, segunda edição revista de 2025.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas sobre execução dos movimentos selecionados.",
+      "limites": "Somente a descrição mecânica da flexão de braços na parede. As instruções clínicas, níveis, séries e repetições da cartilha ficam fora do recorte.",
+      "arquivo": "documentos/inca-atividade-fisica-2025.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 32,
+      "tamanho_bytes": 2196326,
+      "sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+      "alteracoes_no_original": "nenhuma; cópia do PDF recebido com nome local descritivo",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Somente os recortes de técnica declarados para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-EX-001",
+      "file": "academia-guia-execucao-catalogo-ptbr-v1.pdf",
+      "titulo": "Guia de execução dos exercícios do catálogo",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+      "referencias": [
+        "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+        "https://tamadu.app/pt/usar-os-dados-de-exercicios/",
+        "https://wger.de/",
+        "https://educapes.capes.gov.br/handle/capes/568343",
+        "https://treinando.org/exercicios/agachamento-goblet"
+      ],
+      "licenca": "CC-BY-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Redação e seleção de execução dos 30 movimentos do catálogo de demonstração em português. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-guia-execucao-catalogo-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 11,
+      "tamanho_bytes": 17263,
+      "sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-EX-002",
+      "file": "academia-guia-variacoes-ptbr-v1.pdf",
+      "titulo": "Guia de variações de exercícios",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+      "referencias": [
+        "https://github.com/gugeldev/exercicios-bd-ptbr/tree/6bb9118e46cf8d0ee98b42e0285bae5036d04a19",
+        "https://tamadu.app/pt/usar-os-dados-de-exercicios/",
+        "https://wger.de/"
+      ],
+      "licenca": "CC-BY-SA-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "técnica de exercício",
+        "treinamento resistido"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Redação e seleção de 58 variações, exercícios complementares e mobilidade. A presença nesta fonte não implica que a variação esteja cadastrada ou disponível na academia. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-guia-variacoes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 21,
+      "tamanho_bytes": 29608,
+      "sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FUND-001",
+      "file": "academia-leitura-treino-iniciantes-ptbr-v1.pdf",
+      "titulo": "Princípios de treinamento resistido para iniciantes",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Bases abertas de técnica e artigo RBPFEX, conforme ficha de cada guia.",
+      "url": "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083",
+      "referencias": [
+        "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083"
+      ],
+      "licenca": "CC-BY-NC-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "evidencia_licenca": "Atribuições por ficha e URLs no PDF derivado. A fonte RBPFEX foi adaptada em guia separado.",
+      "temas": [
+        "progressão",
+        "especificidade",
+        "ordem de exercícios"
+      ],
+      "uso": "Dúvidas e técnica geral em português brasileiro.",
+      "limites": "Síntese identificada do artigo de Silva e Abreu, em três conceitos para dúvidas gerais. As páginas de citação do chat pertencem à síntese local. Sem prescrição individual, cargas, diagnóstico ou instruções de adaptação clínica.",
+      "arquivo": "documentos/academia-leitura-treino-iniciantes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 3759,
+      "sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+      "alteracoes_no_original": "Guia derivado com seleção, adaptação da redação para pt-BR e atribuição das fontes. Paginação própria.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção técnica delegada pelo responsável do projeto",
+        "escopo": "Fichas explicitamente selecionadas para DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "file": "academia-saude-pressao-ptbr-v1.pdf",
+      "titulo": "Exercício e hipertensão arterial (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Diretriz Brasileira de Hipertensão Arterial – 2025",
+      "url": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "hipertensão",
+        "exercício físico",
+        "risco cardiovascular",
+        "restrições"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-pressao-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4692,
+      "sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "file": "academia-saude-coluna-ptbr-v1.pdf",
+      "titulo": "Exercício e lombalgia crônica primária (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "WHO guideline for non-surgical management of chronic primary low back pain in adults in primary and community care settings",
+      "url": "https://www.who.int/publications/i/item/9789240081789",
+      "licenca": "CC-BY-NC-SA-3.0-IGO",
+      "licenca_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/igo/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "lombalgia crônica primária",
+        "adultos",
+        "cuidados primários",
+        "exercício"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-coluna-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4841,
+      "sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "file": "academia-saude-joelho-ptbr-v1.pdf",
+      "titulo": "Exercício e dor patelofemoral (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Knee extensor training in patients with patellofemoral pain: a systematic review and synthesis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "joelho",
+        "dor patelofemoral",
+        "extensores do joelho"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-joelho-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4229,
+      "sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "file": "academia-saude-diabetes-ptbr-v1.pdf",
+      "titulo": "Exercício e diabetes tipo 2 (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "The Effectiveness of Clinician-Led Community-Based Group Exercise Interventions on Health Outcomes in Adults with Type 2 Diabetes Mellitus: A Systematic Review and Meta-Analysis",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "diabetes tipo 2",
+        "exercício em grupo",
+        "ambiente comunitário"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-diabetes-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4571,
+      "sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "file": "academia-saude-adultos-ptbr-v1.pdf",
+      "titulo": "Atividade física para adultos (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Atividade física para adultos: Guia de Atividade Física para a População Brasileira",
+      "url": "https://rbafs.org.br/RBAFS/article/view/14557",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "adultos",
+        "recomendações de atividade física",
+        "evidências do guia brasileiro"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-adultos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 2685,
+      "sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "file": "academia-saude-idosos-ptbr-v1.pdf",
+      "titulo": "Fortalecimento e equilíbrio em idosos (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Atividade física para idosos: Guia de Atividade Física para a População Brasileira",
+      "url": "https://rbafs.org.br/RBAFS/article/view/14565",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Fonte arquivada e creditada no PDF por página. Adaptação independente com a licença identificada da fonte.",
+      "temas": [
+        "idosos",
+        "funcionalidade",
+        "atividade física",
+        "evidências do guia brasileiro"
+      ],
+      "uso": "Dúvidas gerais de saúde e exercício.",
+      "limites": "Síntese em português com os limites da população original e páginas da fonte. Destinada a dúvidas gerais. Sem diagnóstico, prescrição individual, liberação de acesso ou fundamentação de adaptação clínica.",
+      "arquivo": "documentos/academia-saude-idosos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 3182,
+      "sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+      "alteracoes_no_original": "Síntese com paginação própria. Original preservado.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Curadoria dos PDFs existentes delegada pelo responsável do projeto",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "file": "academia-musculacao-cardio-forca-ptbr-v1.pdf",
+      "titulo": "Cardio e musculação na mesma sessão (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "The Role of Intra-Session Exercise Sequence in the Interference Effect: A Systematic Review with Meta-Analysis",
+      "url": "https://link.springer.com/article/10.1007/s40279-017-0784-1",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "treinamento concorrente",
+        "ordem do aeróbico e resistência"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-cardio-forca-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4684,
+      "sha256": "c789747cbf613d0f788e7ec58c5eb8124a4ed27f166cd2c088b3e47e2b89a2c6",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "file": "academia-musculacao-dor-muscular-ptbr-v1.pdf",
+      "titulo": "Dor muscular após o treino (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "Eccentric Exercise and Muscle Damage: An Introductory Guide",
+      "url": "https://www.mdpi.com/2411-5142/11/2/139",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "dor muscular tardia",
+        "adaptação",
+        "treinamento excêntrico"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-dor-muscular-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4632,
+      "sha256": "43e1ce5a6a227518e4101841267c7cbf1bfaf5c3755ecbb707dec8fca42101ab",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-GANHOS",
+      "file": "academia-musculacao-ganhos-ptbr-v1.pdf",
+      "titulo": "Como acompanhar ganhos de força e músculo (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "From Mechanical Loading to Human Skeletal Muscle Hypertrophy: Biosynthetic Scaling as an Integrative Model of Protein Accretion",
+      "url": "https://www.mdpi.com/2073-4409/15/23/2172",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "adaptações ao treino",
+        "ganhos musculares",
+        "tempo de treino"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-ganhos-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 1,
+      "tamanho_bytes": 3617,
+      "sha256": "114bd590ef2b528e16401d940f90e5dbc669422970b17eb7b4da4029af4762aa",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
+      }
+    },
+    {
+      "id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "file": "academia-musculacao-aquecimento-ptbr-v1.pdf",
+      "titulo": "Aquecimento e escolhas do treino (síntese do AcademIA)",
+      "autores": [
+        "AcademIA (curadoria e adaptação editorial)"
+      ],
+      "ano": 2026,
+      "edicao": "1",
+      "tipo": "guia de curadoria técnica",
+      "fonte": "No Time to Lift? Designing Time-Efficient Training Programs for Strength and Hypertrophy: A Narrative Review",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/",
+      "licenca": "CC-BY-4.0",
+      "licenca_url": "https://creativecommons.org/licenses/by/4.0/",
+      "evidencia_licenca": "Licença da fonte acadêmica creditada no PDF; síntese independente com referência por trecho.",
+      "temas": [
+        "organização do treino",
+        "disponibilidade de tempo",
+        "força",
+        "hipertrofia"
+      ],
+      "uso": "Dúvidas sobre musculação em português.",
+      "limites": "Curadoria editorial em português com referência por ficha e escopo dos estudos originais. Destinada a dúvidas gerais, sem prognóstico individual, diagnóstico ou alteração automática de ficha.",
+      "arquivo": "documentos/academia-musculacao-aquecimento-ptbr-v1.pdf",
+      "idioma": "pt-BR",
+      "coletado_em": "2026-12-06",
+      "paginas_pdf": 2,
+      "tamanho_bytes": 4969,
+      "sha256": "70e34be87e12830c69aa231023768c1267285e9064c4b599ac661957e156a3cd",
+      "alteracoes_no_original": "Síntese em português e paginação própria; original arquivado sem alterações.",
+      "situacao": "APROVADO_TECNICAMENTE_PARA_INGESTAO",
+      "aprovado_para_rag": true,
+      "aprovacao": {
+        "data": "2026-12-06",
+        "origem": "Seleção solicitada para dúvidas do AcademIA",
+        "escopo": "Somente DUVIDAS."
       }
     }
   ]
@@ -12350,7 +13044,87 @@ Fonte versionada: [docs/requisitos/schemas/configuracao-ia-reserva-gemini-v2.jso
   "include_reasoning": false
 }
 ````
-### 28. Demonstrações reduzidas, opcionais e limites mantidos
+### 28. Configuração candidata Cloudflare Llama 3.3 70B para chat
+
+Fonte versionada: [docs/requisitos/schemas/configuracao-ia-reserva-cloudflare-v2.json](docs/requisitos/schemas/configuracao-ia-reserva-cloudflare-v2.json).
+
+````json
+{
+  "versao": 2,
+  "provider": "cloudflare",
+  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+  "base_url": "https://api.cloudflare.com/client/v4",
+  "response_format": "json_schema",
+  "temperature": 0.2,
+  "concurrency": 1,
+  "embedding": {
+    "model": "intfloat/multilingual-e5-small",
+    "dimension": 384,
+    "device": "cpu",
+    "normalize": true,
+    "query_prefix": "query: ",
+    "passage_prefix": "passage: ",
+    "revision": "614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "max_input_tokens": 512
+  },
+  "retrieval": {
+    "chunk_tokens": 300,
+    "overlap_tokens": 48,
+    "top_k": 5,
+    "max_top_k": 8,
+    "min_score_inicial": 0.8,
+    "metric": "cosine",
+    "max_chunks_pacote": 5
+  },
+  "limits": {
+    "question_chars": 1000,
+    "history_messages": 6,
+    "history_total_chars": 3000,
+    "resumo_chars": 2400,
+    "candidates": 40,
+    "prompt_utf8_bytes": 24000,
+    "chat": {
+      "output_tokens": 600,
+      "timeout_seconds": 20,
+      "max_new_executions_per_client": 6,
+      "execution_window_seconds": 60
+    },
+    "triage": {
+      "output_tokens": 400,
+      "timeout_seconds": 25
+    },
+    "generation": {
+      "output_tokens": 4096,
+      "timeout_seconds": 60
+    },
+    "execution_timeout_seconds": 100,
+    "llm_attempts_per_stage": 1,
+    "network_attempts_retrieval_ingestion": 3,
+    "backoff_seconds": [
+      1,
+      2
+    ]
+  },
+  "retention": {
+    "chat_days": 90,
+    "execution_days": 90,
+    "published_versions": 15
+  },
+  "quality": {
+    "min_cases": 5,
+    "retrieval_recall_at_5": 0.8,
+    "supported_answers_fraction": 0.9,
+    "eligible_valid_plan_fraction": 0.8,
+    "critical_failures": 0,
+    "vector_p95_seconds": 2,
+    "target_chat_p95_seconds": 15,
+    "target_generation_p95_seconds": 60
+  },
+  "reasoning_effort": "minimal",
+  "include_reasoning": false
+}
+````
+### 29. Demonstrações reduzidas, opcionais e limites mantidos
 
 Fonte versionada: [docs/requisitos/escopo-ia-academico.md](docs/requisitos/escopo-ia-academico.md).
 
@@ -12412,7 +13186,7 @@ somente a amostra de avaliação mudou. Reexecutar o necessário se surgir defei
 A simplificação não garante quota/disponibilidade, nem aprova automaticamente
 AI-06. Referências: [AI-06](docs/prompts/05-ia-rag/AI-06.md),
 [configuração](docs/requisitos/configuracao-ia-rag.md) e [avaliação vigente](docs/testes/ai06-enxuto.md).
-### 29. Preparação reproduzível do RAG local
+### 30. Preparação reproduzível do RAG local
 
 Fonte versionada: [docs/instalacao/preparar-rag-local.md](docs/instalacao/preparar-rag-local.md).
 
@@ -12437,11 +13211,11 @@ O comando:
 
 1. Valida o [plano local versionado](materiais/rag/preparacao-local-v1.json)
    e os hashes/finalidades da seleção técnica já aprovada.
-2. Importa os 19 PDFs locais: nove selecionados aprovados e dez em quarentena.
+2. Importa os 37 PDFs locais, com 24 selecionados e 13 em quarentena.
    Não baixa materiais nem reaprova versões revogadas.
-3. Extrai somente fontes escolhidas no plano. Nahas usa a política v2 das páginas
-   físicas 83, 85, 132 e 133. O guia brasileiro usa apenas 24/25. Nenhuma dessas
-   seleções declara válida a extração integral.
+3. Extrai somente fontes e páginas escolhidas no plano. Nahas usa a política v2
+   das páginas físicas 83, 85, 132 e 133. O Guia do Ministério da Saúde tem
+   duas seleções parciais, com páginas para dúvidas aeróbicas e saúde geral.
 4. Compara os recortes com hashes, páginas e offsets revisados antes de indexar.
 5. Indexa por E5 local/Qdrant, com checkpoints e validação de completude.
 6. Repete sem duplicar versões/ingestões/vetores. Seleção antiga gerenciada por
@@ -12456,15 +13230,24 @@ O texto dos PDFs e a origem bibliográfica permanecem inalterados.
 
 | Fonte | Finalidades indexadas | Recortes por finalidade |
 |---|---|---|
-| BR-RBCM-001 | Dúvidas; geração geral | Sete conceitos em cada finalidade; três recortes adicionais na geração |
+| BR-RBCM-001 | Dúvidas; geração geral | 15 trechos para dúvidas e dez para geração |
 | BR-NAHAS-001 | Geração geral | Cinco recortes do livro |
 | INT-HEALTH-001 | Triagem | Dois recortes contextuais |
-| BR-MS-001 | Dúvidas | Quatro recortes para adultos: duração/intensidade, distribuição e exemplos |
+| BR-MS-001 | Dúvidas | 21 recortes sobre atividade aeróbica, saúde, início gradual e envelhecimento ativo |
+| BR-EDUCAPES-EX-001 | Dúvidas | Quatro recortes de execução: flexão na parede, agachamento com cadeira como referência, rosca com pesos de mão improvisados e elevação de panturrilhas |
+| BR-INCA-EX-001 | Dúvidas | Um recorte da mecânica da flexão de braços na parede |
+| BR-ACADEMIA-EX-001 | Dúvidas | 30 fichas de execução do catálogo de demonstração |
+| BR-ACADEMIA-EX-002 | Dúvidas | 58 fichas sobre variações, acessórios e mobilidade |
+| BR-ACADEMIA-FUND-001 | Dúvidas | Três fichas sobre princípios do treino para iniciantes |
+| Sínteses de saúde | Dúvidas | 25 recortes de seis referências, com páginas dos originais |
+| Dúvidas de musculação | Dúvidas | 16 trechos sobre ordem do cardio, aquecimento, dor tardia, evolução e escolhas do treino |
 
-São seis ingestões, 28 fragmentos ativos por finalidade e 21 recortes únicos.
+O plano reúne 24 ingestões e 190 fragmentos ativos. O chat consulta 173;
+15 são para geração geral e dois para triagem. Cada consulta recupera até
+cinco trechos.
 Documentos aprovados sem seleção/indexação completa continuam fora da busca.
-As extrações integrais pendentes do RAG-03 permanecem pendentes; somente a
-seleção física 24/25 do guia brasileiro passou por extração e revisão específicas.
+As extrações integrais pendentes do RAG-03 permanecem pendentes. As seleções
+do guia brasileiro têm escopo físico próprio e passaram por revisão parcial.
 O livro apoia a geração; o catálogo relacional fornece exercícios/equipamentos.
 Este preparo não adiciona cobertura para adaptação clínica por condição.
 Ausência de evidência pertinente continua exigindo abstenção.
@@ -12472,6 +13255,100 @@ Ausência de evidência pertinente continua exigindo abstenção.
 Depois do término bem-sucedido, reinicie a API com um worker e o frontend pelos
 guias existentes. A primeira consulta pode levar mais tempo para carregar E5
 em CPU; os pesos não são baixados durante uma pergunta.
+
+#### Ensaio de dúvidas sobre execução
+
+Os [recortes de técnica](docs/testes/rag-tecnica-exercicios-v1.json) são limitados à
+finalidade DÚVIDAS. As seleções excluem regras e duração do jogo, progressões
+de séries e recomendações clínicas. As páginas físicas conferidas foram
+6, 7, 10 e 11 de *Trilhando Saúde*, e 19 da cartilha do INCA.
+
+Em 6 de dezembro de 2026, PostgreSQL de teste, E5 local e Qdrant temporário
+preservaram as seis ingestões anteriores e elevaram o total de 28 para 33
+fragmentos. O limite permaneceu em cinco trechos por consulta. Cinco perguntas
+de técnica e três controles (volume, frequência e esteira) recuperaram o trecho
+esperado. A latência p95 da recuperação na amostra (n=8) foi de 274 ms.
+
+Em quatro chamadas com dados sintéticos, o Gemini respondeu em português a
+perguntas sobre rosca, agachamento, flexão na parede e panturrilhas. A resposta
+sobre rosca incluiu um lembrete de onboarding desnecessário para a pergunta.
+Os resultados dizem respeito aos movimentos e variantes conferidos neste ensaio.
+
+Após backup privado do PostgreSQL, do índice e do armazenamento RAG, a seleção
+foi aplicada ao ambiente local. O índice ficou com oito ingestões e 33 trechos
+ativos. As oito consultas de conferência localizaram a evidência esperada, com
+p95 de 117 ms nesta amostra local.
+
+#### Ampliação do acervo de dúvidas
+
+A [seleção de 91 novos recortes](docs/testes/rag-acervo-exercicios-v2.json)
+cobre os 30 exercícios do catálogo de demonstração, 58 variações e três
+princípios de treino. As fichas das variações explicam os movimentos. A consulta
+de disponibilidade do inventário pertence ao módulo de equipamentos.
+
+No ensaio com dados sintéticos, E5 e Qdrant locais, a recuperação retornou o
+trecho esperado para os 30 exercícios da lista. Encontrou também
+9 de 9 consultas com variações de nome ou conceitos e
+manteve os 4 controles de volume, frequência, esteira e descanso.
+O p95 da recuperação nessa amostra foi de 147 ms, com meta de 2000 ms.
+Na primeira rodada com Gemini, 5 de 6 consultas sintéticas tiveram resposta
+válida com citação. A consulta sobre a cadeira extensora recuperou a fonte
+esperada, mas retornou indisponibilidade do provedor no chat. Uma repetição isolada dessa pergunta respondeu com citação.
+
+A aplicação do acervo ao ambiente local foi precedida por backup do banco e do
+RAG. As oito ingestões anteriores foram preservadas e três foram adicionadas.
+Na conferência local, as 43 consultas encontraram o trecho esperado com
+p95 de 232 ms. Uma conferência extra do rótulo Abdominais
+retornou quatro variações no top-5. A suíte de preparo e recuperação passou com 21 testes.
+
+#### Ampliação das dúvidas sobre saúde e musculação
+
+A [seleção ampliada](docs/testes/rag-saude-musculacao-v1.json) acrescenta 49
+recortes à finalidade DUVIDAS. As seis sínteses tratam de hipertensão, lombalgia
+crônica primária, dor patelofemoral, diabetes tipo 2, atividade física para
+adultos e fortalecimento e equilíbrio em idosos. Os testes usam E5/Qdrant
+locais e perguntas sintéticas. Nos cinco primeiros resultados apareceram as
+evidências esperadas em 43 controles anteriores e 18 novas perguntas.
+Os três perfis avaliados de geração recuperaram a mesma evidência de prescrição
+e descanso. O p95 de recuperação do chat na amostra foi de 466 ms.
+Esse ensaio mede recuperação e escopo. A resposta final do LLM não foi exercitada.
+
+A ampliação foi aplicada ao ambiente de desenvolvimento após backup do banco e
+do RAG. O índice local preservou os 124 trechos existentes e as 61 consultas
+encontraram os recortes esperados. O p95 local foi de 192 ms.
+A suíte oficial de preparo e recuperação passou com 21 testes.
+
+#### Perguntas frequentes sobre musculação
+
+A [seleção de perguntas frequentes](docs/testes/rag-duvidas-musculacao-v1.json)
+acrescenta 17 trechos para DUVIDAS. Um trecho complementa o tema de frequência
+da revisão brasileira. As quatro sínteses em português tratam de sequência
+entre aeróbico e musculação, aquecimento, alternativas de treino, dor muscular
+tardia e evolução, com referência à página dos originais. As sínteses descrevem
+evidência geral e os limites das populações estudadas.
+
+Na comparação com embeddings reais, o trecho esperado apareceu nos cinco
+primeiros resultados nas 61 consultas de regressão e nas 12 novas perguntas.
+As duas buscas de geração conservaram as evidências nos três perfis sintéticos.
+O ensaio verificou recuperação, sem chamada externa ao LLM.
+
+Após backup privado, a aplicação preservou os 173 recortes anteriores e
+confirmou as 73 buscas no índice de desenvolvimento. O p95 local das buscas foi de 341 ms.
+A suíte de preparo e recuperação passou com 21 testes.
+
+#### Ensaio real do chat de dúvidas
+
+Em 6 de dezembro de 2026, quatro consultas sintéticas ao acervo de 190 trechos
+retornaram respostas informativas com citações aceitas pelo backend. A busca de
+conferência recuperou a fonte esperada para aquecimento no agachamento, troca
+do leg press, ordem da esteira e dor muscular tardia. Na pergunta sobre esteira, a resposta
+generalizou uma vantagem observada na força dinâmica das pernas em adultos
+saudáveis. A precisão dessa resposta fica registrada para a regressão.
+
+O ensaio usou duas chamadas à Groq, uma ao Gemini e uma à Cloudflare. No perfil
+sintético, a Cloudflare respondeu após uma recusa HTTP 429 simulada da Groq e
+cota do Gemini marcada como esgotada. O replay recuperou o resultado sem novo
+despacho. Passaram 54 testes unitários e cinco de integração separados das chamadas reais.
 
 #### Área técnica opcional
 
@@ -12501,7 +13378,7 @@ Importar pela tela continua sendo distinto de extrair e indexar offline.
 
 O [registro do preparo local](docs/testes/preparacao-rag-local-20261119.md)
 separa busca real, testes controlados e eventual chamada ao provedor.
-### 30. Plano de seleções ativas
+### 31. Plano de seleções ativas
 
 Fonte versionada: [materiais/rag/preparacao-local-v1.json](materiais/rag/preparacao-local-v1.json).
 
@@ -12545,11 +13422,137 @@ Fonte versionada: [materiais/rag/preparacao-local-v1.json](materiais/rag/prepara
       "finalidades": [
         "DUVIDAS"
       ]
+    },
+    {
+      "fonte_id": "BR-EDUCAPES-EX-001",
+      "selecao": "docs/testes/rag-tecnica-exercicios-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-INCA-EX-001",
+      "selecao": "docs/testes/rag-tecnica-exercicios-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-001",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-002",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FUND-001",
+      "selecao": "docs/testes/rag-acervo-exercicios-v2.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-MS-001",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "selecao": "docs/testes/rag-saude-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "selecao": "docs/testes/rag-duvidas-musculacao-v1.json",
+      "finalidades": [
+        "DUVIDAS"
+      ]
     }
   ]
 }
 ````
-### 31. Escopo físico do guia brasileiro
+### 32. Escopo físico do guia brasileiro
 
 Fonte versionada: [materiais/rag/politica-adultos-v2.json](materiais/rag/politica-adultos-v2.json).
 
@@ -12562,7 +13565,7 @@ Fonte versionada: [materiais/rag/politica-adultos-v2.json](materiais/rag/politic
   ]
 }
 ````
-### 32. Recortes aeróbicos revisados
+### 33. Recortes aeróbicos revisados
 
 Fonte versionada: [docs/testes/rag-adultos-v1.json](docs/testes/rag-adultos-v1.json).
 
@@ -12600,6 +13603,2378 @@ Fonte versionada: [docs/testes/rag-adultos-v1.json](docs/testes/rag-adultos-v1.j
       "secao": "Atividade física para adultos: exemplos de atividades",
       "texto_hash": "816530e57360db7718ecc10dbea793a66cc69509eb7bc20642f4abb808f815f2"
     }
+  ]
+}
+````
+### 34. Páginas do Trilhando Saúde selecionadas para dúvidas
+
+Fonte versionada: [materiais/rag/politica-trilhando-saude-v2.json](materiais/rag/politica-trilhando-saude-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    6,
+    7,
+    10,
+    11
+  ]
+}
+````
+### 35. Página da flexão na parede selecionada do INCA
+
+Fonte versionada: [materiais/rag/politica-inca-flexao-v2.json](materiais/rag/politica-inca-flexao-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    19
+  ]
+}
+````
+### 36. Recortes de execução de exercícios para dúvidas
+
+Fonte versionada: [docs/testes/rag-tecnica-exercicios-v1.json](docs/testes/rag-tecnica-exercicios-v1.json).
+
+````json
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-EDUCAPES-EX-001",
+      "arquivo_sha256": "0a90bd4910df59e7a6c5716f73b1bd866424449e56965e9f35aa98f2a58a3f9d",
+      "politica_extracao": "materiais/rag/politica-trilhando-saude-v2.json",
+      "trechos": [
+        {
+          "pagina": 6,
+          "inicio": 821,
+          "fim": 1209,
+          "secao": "Flexão de braços na parede",
+          "texto_hash": "3d3955e8c219969b122795143f069f002e9690d9f99af1111053b531ac874db7"
+        },
+        {
+          "pagina": 7,
+          "inicio": 314,
+          "fim": 726,
+          "secao": "Agachamento com peso corporal, usando cadeira como referência",
+          "texto_hash": "b3de02f726512c26f7a7512b17472748efa4c1a42e776b9c6d6e2305ce0dc778"
+        },
+        {
+          "pagina": 10,
+          "inicio": 335,
+          "fim": 774,
+          "secao": "Rosca de bíceps em pé, flexão de cotovelos com halteres improvisados",
+          "texto_hash": "c3ff48c876dc02cb2bc854bc1fe11bc2c38a866bd212ca34e78362b6ea061c59"
+        },
+        {
+          "pagina": 11,
+          "inicio": 236,
+          "fim": 610,
+          "secao": "Elevação de panturrilhas em pé, subir na ponta dos pés",
+          "texto_hash": "b31399c3270aa39f9ef4fbd4479e412d7c832a212b5193bab897e5974d54aabc"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-INCA-EX-001",
+      "arquivo_sha256": "c4da3f31af19fd533f038e5f9fa63812b7abbb3680b08c001d08b1cb0394c3ce",
+      "politica_extracao": "materiais/rag/politica-inca-flexao-v2.json",
+      "trechos": [
+        {
+          "pagina": 19,
+          "inicio": 12,
+          "fim": 233,
+          "secao": "Flexão de braços na parede, dobrar e estender os cotovelos",
+          "texto_hash": "c07253d5673b18c29be30bc472d72a5a5dfde6afe07fc3bca1e043f70eb31f3f"
+        }
+      ]
+    }
+  ]
+}
+````
+### 37. Páginas do guia de execução do catálogo
+
+Fonte versionada: [materiais/rag/politica-guia-execucao-v2.json](materiais/rag/politica-guia-execucao-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ]
+}
+````
+### 38. Páginas do guia de variações
+
+Fonte versionada: [materiais/rag/politica-guia-variacoes-v2.json](materiais/rag/politica-guia-variacoes-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21
+  ]
+}
+````
+### 39. Páginas da leitura sobre treino de iniciantes
+
+Fonte versionada: [materiais/rag/politica-principios-iniciantes-v2.json](materiais/rag/politica-principios-iniciantes-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    2
+  ]
+}
+````
+### 40. Seleção ampliada do acervo de dúvidas
+
+Fonte versionada: [docs/testes/rag-acervo-exercicios-v2.json](docs/testes/rag-acervo-exercicios-v2.json).
+
+````json
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-ACADEMIA-EX-001",
+      "arquivo_sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+      "politica_extracao": "materiais/rag/politica-guia-execucao-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 77,
+          "fim": 290,
+          "secao": "Caminhada na esteira",
+          "texto_hash": "c3b9fcbb60ebfcf460df9d4f20455a1a7efa56253b4d858588fa264626a841ea"
+        },
+        {
+          "pagina": 2,
+          "inicio": 428,
+          "fim": 643,
+          "secao": "Pedalada na bicicleta ergométrica",
+          "texto_hash": "b2fde34d0cc991d034f71d62bd696d6807c2a2a39bef1e4a51a0f12a21bac4cf"
+        },
+        {
+          "pagina": 2,
+          "inicio": 772,
+          "fim": 998,
+          "secao": "Movimento no elíptico",
+          "texto_hash": "0979b82b9dbd0c80b284f4fcb2f7032d928d10908e59368464039a009c69c0d7"
+        },
+        {
+          "pagina": 3,
+          "inicio": 76,
+          "fim": 354,
+          "secao": "Remada no ergômetro",
+          "texto_hash": "a408481e59e7f15b6e72dca345430d79f379f3fbd713a770281e427bdb1f811d"
+        },
+        {
+          "pagina": 3,
+          "inicio": 487,
+          "fim": 706,
+          "secao": "Agachamento com peso corporal",
+          "texto_hash": "0d677abc19433cd57e3cfbd26ccae0c0bd70f5c8c41c6af13bf07555706becd5"
+        },
+        {
+          "pagina": 3,
+          "inicio": 839,
+          "fim": 1044,
+          "secao": "Agachamento goblet com halter",
+          "texto_hash": "85e0d131c5c5ce591236d67ad73c0b469ec9b1e8bb1b1c9d378543c1ebee951e"
+        },
+        {
+          "pagina": 4,
+          "inicio": 89,
+          "fim": 353,
+          "secao": "Agachamento com barra no suporte",
+          "texto_hash": "58500037367039404f5eac8cd0e00b766588ef90715e148db63caa4d63669903"
+        },
+        {
+          "pagina": 4,
+          "inicio": 463,
+          "fim": 692,
+          "secao": "Leg press",
+          "texto_hash": "1d9796140d6781ed0a39fe4fed6b96cd81178be085cb04d278c2a923d098e009"
+        },
+        {
+          "pagina": 4,
+          "inicio": 819,
+          "fim": 1018,
+          "secao": "Extensão de joelhos na cadeira",
+          "texto_hash": "2c263000ebf4582b751e3d0a3ae07728328c8de9314e48cf47b5c304ab790eb7"
+        },
+        {
+          "pagina": 5,
+          "inicio": 82,
+          "fim": 300,
+          "secao": "Flexão de joelhos na mesa",
+          "texto_hash": "396ffcea48053de7c9d19daa8697d695e328d8e1baf9110f75d39ad142330407"
+        },
+        {
+          "pagina": 5,
+          "inicio": 427,
+          "fim": 644,
+          "secao": "Avanço com peso corporal",
+          "texto_hash": "1c6c850cd3f42308db6ff3a86cb0fb50b7b32585049affddfe8aba42feab1d24"
+        },
+        {
+          "pagina": 5,
+          "inicio": 775,
+          "fim": 978,
+          "secao": "Avanço com halteres",
+          "texto_hash": "150a830a1326bf70c1d23f3d2378f6f756a2c17a0e9111cd97a3a1bec52298ae"
+        },
+        {
+          "pagina": 6,
+          "inicio": 87,
+          "fim": 284,
+          "secao": "Elevação de panturrilhas em pé",
+          "texto_hash": "3fd21f7cf3b535bdfc0ef17ec3453bba5b6ef18450d4579b049cd8352e3c54c4"
+        },
+        {
+          "pagina": 6,
+          "inicio": 403,
+          "fim": 634,
+          "secao": "Levantamento romeno com halteres",
+          "texto_hash": "30ad98a37a2e3105f4890c3a30912c7a8818223e617524fb59db1037f03c84ac"
+        },
+        {
+          "pagina": 6,
+          "inicio": 746,
+          "fim": 964,
+          "secao": "Supino reto com halteres",
+          "texto_hash": "f962fc3a00a4d3642c981dacead327e41fe1f895f733204cab7024e949a56eb2"
+        },
+        {
+          "pagina": 7,
+          "inicio": 86,
+          "fim": 290,
+          "secao": "Supino inclinado com halteres",
+          "texto_hash": "2e1d0a11486897fc752460f528734731e3a876bbf700db346afc0c275d8938a8"
+        },
+        {
+          "pagina": 7,
+          "inicio": 424,
+          "fim": 648,
+          "secao": "Flexão de braços no solo",
+          "texto_hash": "135950d2a592b9e16935dd0494d3b74aa423bff2bfb4892db0e57a77d609f80b"
+        },
+        {
+          "pagina": 7,
+          "inicio": 769,
+          "fim": 984,
+          "secao": "Flexão de braços na parede",
+          "texto_hash": "7203497d9adcc604124cbfba1775ec2d28b1b11e1629205e31a5a15a1682ad94"
+        },
+        {
+          "pagina": 8,
+          "inicio": 85,
+          "fim": 300,
+          "secao": "Remada unilateral com halter",
+          "texto_hash": "f3881b0212ac4502ec9c9928f7e50a02b71e2b21f62aaeed302c649ed03d1eb1"
+        },
+        {
+          "pagina": 8,
+          "inicio": 429,
+          "fim": 643,
+          "secao": "Remada baixa na polia",
+          "texto_hash": "b6aaf305b5a9d95721851a0acfda916bf99a603a67ba1184da51de802627b891"
+        },
+        {
+          "pagina": 8,
+          "inicio": 768,
+          "fim": 975,
+          "secao": "Puxada alta na polia",
+          "texto_hash": "fd825fd12e0dfb4837dfadabb56486cbcf80226b5451123334a403a1f15863ae"
+        },
+        {
+          "pagina": 9,
+          "inicio": 82,
+          "fim": 298,
+          "secao": "Remada com faixa elástica",
+          "texto_hash": "789ed709208180c66c555fc81cf61222efec35ede115c9705bbe6d79af9e11c6"
+        },
+        {
+          "pagina": 9,
+          "inicio": 424,
+          "fim": 633,
+          "secao": "Desenvolvimento de ombros com halteres",
+          "texto_hash": "44ac1707771108065e58440d3422a77c0dbd4383c0f4dba7ef2572f45c61054b"
+        },
+        {
+          "pagina": 9,
+          "inicio": 773,
+          "fim": 1004,
+          "secao": "Elevação lateral com halteres",
+          "texto_hash": "11fe42b07d9ecb3fbea55c2e469a5be95b41df73b53f5dd943036c349dd16b5d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 85,
+          "fim": 333,
+          "secao": "Rosca de bíceps com halteres",
+          "texto_hash": "e145883f2d936e9ee8fd51c2b205d82227d24a9567c1f8307537bafe281c721c"
+        },
+        {
+          "pagina": 10,
+          "inicio": 468,
+          "fim": 680,
+          "secao": "Extensão de tríceps na polia",
+          "texto_hash": "c060ed07ad5b462262d56f055e855888d130d372117c9d019f6f9a67e2602c50"
+        },
+        {
+          "pagina": 10,
+          "inicio": 814,
+          "fim": 1017,
+          "secao": "Ponte de quadril no colchonete",
+          "texto_hash": "e72606c059e45f78589d2aa1fd98ad1f74f1270f48ee76dd0834c1d9d51e391e"
+        },
+        {
+          "pagina": 11,
+          "inicio": 86,
+          "fim": 277,
+          "secao": "Abdominal curto no colchonete",
+          "texto_hash": "6cefb58993d9ff755a65a6360a9892a67ea8b870fdc95f784313592fccfc4862"
+        },
+        {
+          "pagina": 11,
+          "inicio": 398,
+          "fim": 595,
+          "secao": "Prancha com peso corporal",
+          "texto_hash": "6d12bc2314010f055e6e1f44b8b1aa832d5e47189465f8586a191608e891cebe"
+        },
+        {
+          "pagina": 11,
+          "inicio": 715,
+          "fim": 918,
+          "secao": "Polichinelo sem equipamento",
+          "texto_hash": "49e3f66497a6fef8c2f8d912c38154c4fa27b5f31c075561668ec89849b9c5f1"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-002",
+      "arquivo_sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+      "politica_extracao": "materiais/rag/politica-guia-variacoes-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 72,
+          "fim": 255,
+          "secao": "Abdominal bicicleta no solo",
+          "texto_hash": "7964f1adca57638f83951934e1a1e7c1eb1c9f69e3dd34612eb8cc717f6ca68b"
+        },
+        {
+          "pagina": 2,
+          "inicio": 387,
+          "fim": 564,
+          "secao": "Dead bug, braços e pernas alternados",
+          "texto_hash": "ff57ecb8e6c9e001c39152e302032633ec37a48197ba43b2d80c49041c5f6d63"
+        },
+        {
+          "pagina": 2,
+          "inicio": 685,
+          "fim": 836,
+          "secao": "Abdominal reverso no solo",
+          "texto_hash": "1bca4201b25b2b72895e30b6d5962f9f9b2e8c27349cd2b7e7452bfc4a4bb2c9"
+        },
+        {
+          "pagina": 3,
+          "inicio": 73,
+          "fim": 241,
+          "secao": "Prancha lateral no antebraço",
+          "texto_hash": "8185c3ce51c3bca50a763797ff76938154c4e3fc0aedadedf29f401c47efdd29"
+        },
+        {
+          "pagina": 3,
+          "inicio": 356,
+          "fim": 510,
+          "secao": "Ponte de glúteos unilateral",
+          "texto_hash": "6fb089e73a7182150302cbff24158802f4b229f70ef65115255d2d8551730aca"
+        },
+        {
+          "pagina": 3,
+          "inicio": 659,
+          "fim": 817,
+          "secao": "Subida no step com elevação de joelho",
+          "texto_hash": "7e7d72d839af46d0bfa6da2ec705bd095fc173d19d223c0f0127acb8b9bf4d96"
+        },
+        {
+          "pagina": 4,
+          "inicio": 79,
+          "fim": 248,
+          "secao": "Flexão inclinada com mãos elevadas",
+          "texto_hash": "a634407886f75022a190bbab936f67cfc91d0d0768df05aec70671f1d937e885"
+        },
+        {
+          "pagina": 4,
+          "inicio": 378,
+          "fim": 539,
+          "secao": "Flexão com os pés elevados",
+          "texto_hash": "69d9ed2c76e6886e5be41b83925b0129abf5150da82382103bd598dc04facbf0"
+        },
+        {
+          "pagina": 4,
+          "inicio": 704,
+          "fim": 862,
+          "secao": "Flexão de braços com rotação para prancha lateral",
+          "texto_hash": "0a4e37dd579e5615a10bb36cb3a0b330fe155d4ae4d9537959cb65a8b419b929"
+        },
+        {
+          "pagina": 5,
+          "inicio": 85,
+          "fim": 261,
+          "secao": "Afundo reverso cruzado com peso corporal",
+          "texto_hash": "64aab8fe798f7f9048a5cffae3cbe404fb6a0c6bcad4f32a793589c881a7e454"
+        },
+        {
+          "pagina": 5,
+          "inicio": 402,
+          "fim": 543,
+          "secao": "Rastejamento de aranha no solo",
+          "texto_hash": "af73e8d168cb2a614596b309c25639699f05bb3d6f540e86ab4a497d7bb7a07a"
+        },
+        {
+          "pagina": 5,
+          "inicio": 680,
+          "fim": 832,
+          "secao": "Círculos de quadril em quatro apoios",
+          "texto_hash": "ae9b70d84f4173a0d5744ef76183483402dc784e38311a29a7da2beb30ad35a2"
+        },
+        {
+          "pagina": 6,
+          "inicio": 81,
+          "fim": 256,
+          "secao": "Alongamento de panturrilha na parede",
+          "texto_hash": "7c5be2e74ecc28621e38cc423a2dbcfc8d90e56cf22a874d22f5ee279668b906"
+        },
+        {
+          "pagina": 6,
+          "inicio": 419,
+          "fim": 585,
+          "secao": "Mobilidade de coluna em quatro apoios, gato",
+          "texto_hash": "1f5cbaa91f254bc8e9ba25bb62220ba1bac0c6827729282f0c31ea37ebe850bb"
+        },
+        {
+          "pagina": 6,
+          "inicio": 731,
+          "fim": 896,
+          "secao": "Alongamento da parte posterior da coxa no solo",
+          "texto_hash": "e5788a98e7c0abff7c693db29e3b9b701758b9967902b2e3e9beef001936dd72"
+        },
+        {
+          "pagina": 7,
+          "inicio": 75,
+          "fim": 258,
+          "secao": "Puxada escapular na barra fixa",
+          "texto_hash": "9777c465c97d9180dcd2fcb77d0843db119b6bc8ed7abe334a8c75e0274f62da"
+        },
+        {
+          "pagina": 7,
+          "inicio": 398,
+          "fim": 585,
+          "secao": "Supino reto com barra e pegada média",
+          "texto_hash": "6f9d19ebb1acf8484a4d9d1da853d1480a25fbdb2e1d42b1545fb835ab7983f3"
+        },
+        {
+          "pagina": 7,
+          "inicio": 733,
+          "fim": 921,
+          "secao": "Supino no chão com halteres",
+          "texto_hash": "b94cad7affa6c24deb6ce9e38c7ddeec8c19583459fb30c27a41926f955be512"
+        },
+        {
+          "pagina": 8,
+          "inicio": 72,
+          "fim": 267,
+          "secao": "Crucifixo reto com halteres",
+          "texto_hash": "3e85082e99c533aff2ca01c24c89c6a56f3ce3c28ee3ef0a761fc7aef81a7da9"
+        },
+        {
+          "pagina": 8,
+          "inicio": 423,
+          "fim": 594,
+          "secao": "Remada com halteres e peito apoiado em banco inclinado",
+          "texto_hash": "cd35518ec8acaeebc68d116a00f94760722a1f0734bd61116b1e8128a7d3bf31"
+        },
+        {
+          "pagina": 8,
+          "inicio": 738,
+          "fim": 924,
+          "secao": "Remada curvada bilateral com halteres",
+          "texto_hash": "f49ba0bc5d1a79e34d34d8b9d614d5a1818b6875ae4a5c024682f2a63de1af71"
+        },
+        {
+          "pagina": 9,
+          "inicio": 80,
+          "fim": 249,
+          "secao": "Encolhimento de ombros com halteres",
+          "texto_hash": "8838a032ea197086ab9526511ccce19f3b69e38b7bae0e9ab1fadfdae010afac"
+        },
+        {
+          "pagina": 9,
+          "inicio": 389,
+          "fim": 552,
+          "secao": "Elevação frontal de ombro com halteres",
+          "texto_hash": "95c54321e0cfaa0850064bea825041601c29899f05b2423e10f4153850a03300"
+        },
+        {
+          "pagina": 9,
+          "inicio": 697,
+          "fim": 860,
+          "secao": "Desenvolvimento sentado com halteres",
+          "texto_hash": "4d81c94986485c0dfcf833ae994496269e5629a0a77d190b7c10a4f428ff425d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 95,
+          "fim": 273,
+          "secao": "Elevação de ombros no plano escapular com halteres",
+          "texto_hash": "f64f2da7e0617a055bbce650b6de33e781b5bdbfe72650ac3d4576026f228fb2"
+        },
+        {
+          "pagina": 10,
+          "inicio": 406,
+          "fim": 571,
+          "secao": "Rosca alternada com halteres",
+          "texto_hash": "9aeb9cc1ae683e35f62a7819a5b9c3b66e2135f26bda94d9dc9556d7153f856d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 714,
+          "fim": 875,
+          "secao": "Rosca martelo com halteres",
+          "texto_hash": "58626e82e35cd214ec1f8f61fde64b01b821e05014a450370612fc0ca1263ed2"
+        },
+        {
+          "pagina": 11,
+          "inicio": 73,
+          "fim": 257,
+          "secao": "Rosca inclinada com halteres",
+          "texto_hash": "9d60494ba4e22057f843f848f5dcf6f7ca226e88490d56a31890d9745a51f2c8"
+        },
+        {
+          "pagina": 11,
+          "inicio": 399,
+          "fim": 563,
+          "secao": "Rosca Scott unilateral com halter",
+          "texto_hash": "293fc4bb8a9e70cacf4d4f4953e7724511ea64aaf5d1a7598b76457deded2b42"
+        },
+        {
+          "pagina": 11,
+          "inicio": 717,
+          "fim": 892,
+          "secao": "Tríceps coice unilateral com halter",
+          "texto_hash": "948e18f9030241654935b6798e8c13c8d2dd3e05f77b62992e81778e6136d1e1"
+        },
+        {
+          "pagina": 12,
+          "inicio": 87,
+          "fim": 273,
+          "secao": "Tríceps francês com halter acima da cabeça",
+          "texto_hash": "82c6f0dd7f544edc4bbef98bc099cb0463c686dd2bca90da79a57e463507b65f"
+        },
+        {
+          "pagina": 12,
+          "inicio": 440,
+          "fim": 607,
+          "secao": "Flexão de punho sentada com palmas para cima",
+          "texto_hash": "4d9f3443caad19edd3ad14d40090a9035aed94fd4e67550ae2eba56a362e73e3"
+        },
+        {
+          "pagina": 12,
+          "inicio": 777,
+          "fim": 965,
+          "secao": "Extensão de punho sentada com palmas para baixo",
+          "texto_hash": "1bf486a7cf3eb6ff45ab3e7946e0a84dbfec9967bb6a54388f8053083bcf987d"
+        },
+        {
+          "pagina": 13,
+          "inicio": 74,
+          "fim": 216,
+          "secao": "Subida em degrau com halteres",
+          "texto_hash": "a10982ec1071b652bc4de21fb6b6758f86e03af8be6692979c99f60e83dc6c6c"
+        },
+        {
+          "pagina": 13,
+          "inicio": 351,
+          "fim": 510,
+          "secao": "Afundo para trás com halteres",
+          "texto_hash": "b3ebb069f51c5790d3b4277f908a31026e4df7b3eb4cbbf3696cd94fd3e9819f"
+        },
+        {
+          "pagina": 13,
+          "inicio": 659,
+          "fim": 820,
+          "secao": "Panturrilha sentada unilateral com halter",
+          "texto_hash": "6d7426fd5fb04d4192f915b38cbe784c2f985b056f8d213c5bc70510e0dcbba4"
+        },
+        {
+          "pagina": 14,
+          "inicio": 84,
+          "fim": 267,
+          "secao": "Puxada alta à frente com pegada fechada",
+          "texto_hash": "edaebee1be2c1b49ecca57053b16218bc003a305799888ac990563bed4b802f2"
+        },
+        {
+          "pagina": 14,
+          "inicio": 415,
+          "fim": 579,
+          "secao": "Puxada alta unilateral na polia",
+          "texto_hash": "457b531a28740e42254066e25b555c062c129f52ec12ab98d4fe801a89b42b87"
+        },
+        {
+          "pagina": 14,
+          "inicio": 733,
+          "fim": 922,
+          "secao": "Pulldown na polia com braços quase estendidos",
+          "texto_hash": "5d69748eda6ff9824dc362301a0f8194c61c6b8e62a1e755c8e2dfaeddfc8502"
+        },
+        {
+          "pagina": 15,
+          "inicio": 73,
+          "fim": 262,
+          "secao": "Face pull com corda na polia",
+          "texto_hash": "07cd6b921d7852ef34c29c7fd31a19ef0ecf76e3994fd588045c948708a1fbb1"
+        },
+        {
+          "pagina": 15,
+          "inicio": 386,
+          "fim": 571,
+          "secao": "Crucifixo inverso com cabos",
+          "texto_hash": "4fad925017f1173ca7bb589a2ce9abbb0459503a6b3c0a76a5ee84e63f2defde"
+        },
+        {
+          "pagina": 15,
+          "inicio": 705,
+          "fim": 897,
+          "secao": "Crossover de peito na polia",
+          "texto_hash": "3f3db6cae2fb736414836d4bcceba9b6373e975d609cdb50e80f24c2e8f7204e"
+        },
+        {
+          "pagina": 16,
+          "inicio": 87,
+          "fim": 269,
+          "secao": "Tríceps acima da cabeça com corda na polia",
+          "texto_hash": "86d0e92115cb4a9d51a2f5c07177049e9c6cbe2aec30e59de2e6dad7ba978259"
+        },
+        {
+          "pagina": 16,
+          "inicio": 431,
+          "fim": 595,
+          "secao": "Rosca direta com barra na polia baixa",
+          "texto_hash": "e36b7c63ba1cf57e80dc9e5afc070a4b55da27607d0197e27e7844475f288f1b"
+        },
+        {
+          "pagina": 16,
+          "inicio": 741,
+          "fim": 903,
+          "secao": "Rosca martelo com corda na polia",
+          "texto_hash": "1655da46d45c3566b34e258022f5b0213f8133a1efc6b2f99b85dd351ede0672"
+        },
+        {
+          "pagina": 17,
+          "inicio": 77,
+          "fim": 244,
+          "secao": "Tríceps unilateral na polia alta",
+          "texto_hash": "41f9a04ca02cb0d7248a4ffa6b00f31c91d652e17376c109a80b47c92c2007cc"
+        },
+        {
+          "pagina": 17,
+          "inicio": 401,
+          "fim": 569,
+          "secao": "Abdominal ajoelhado com corda na polia",
+          "texto_hash": "647d3ff9ca61535ed81f4d982348e15296e152dbfc14c3a563ef369de39013be"
+        },
+        {
+          "pagina": 17,
+          "inicio": 701,
+          "fim": 881,
+          "secao": "Flexão de punho com polia baixa",
+          "texto_hash": "87af8d467a9ce7fc7ad24b7fc7d3aaebd95ac06f7a5708508d95545c2a163e71"
+        },
+        {
+          "pagina": 18,
+          "inicio": 80,
+          "fim": 281,
+          "secao": "Rotação diagonal de tronco na polia",
+          "texto_hash": "d013ec6e03054eb09c60d1053ba0cdf1874dea55b96d1cd9bb55b40147630410"
+        },
+        {
+          "pagina": 18,
+          "inicio": 438,
+          "fim": 594,
+          "secao": "Abertura de faixa elástica na altura do peito",
+          "texto_hash": "d88bde7ae20bb1c18f6de1fb7426fbc272a8c541f52aff57bf62979a1acc45e4"
+        },
+        {
+          "pagina": 18,
+          "inicio": 736,
+          "fim": 913,
+          "secao": "Extensão de quadril com faixa elástica",
+          "texto_hash": "6f1e96cf91ad2c372d821c7868caf0062dbc787808acee2ac3f7ee91adcdc242"
+        },
+        {
+          "pagina": 19,
+          "inicio": 87,
+          "fim": 258,
+          "secao": "Flexão de quadril em pé com faixa elástica",
+          "texto_hash": "73d81114b9171bbc6dc1bbfaca55b78f0ff3fb06af875f7913a191d1c6a03006"
+        },
+        {
+          "pagina": 19,
+          "inicio": 411,
+          "fim": 577,
+          "secao": "Flexão de joelho sentada com faixa elástica",
+          "texto_hash": "6210d86446e7ef9eae092839f60b6a6c229e92757f0deba80b1fc8285f7e24bc"
+        },
+        {
+          "pagina": 19,
+          "inicio": 725,
+          "fim": 918,
+          "secao": "Adução de quadril em pé com faixa",
+          "texto_hash": "844f12842ed382fae72a3da6f1aa6c41a4dc59ae1fa13b05c1ab308d9be28ddb"
+        },
+        {
+          "pagina": 20,
+          "inicio": 88,
+          "fim": 271,
+          "secao": "Elevação de panturrilhas na máquina sentada",
+          "texto_hash": "40f7c11d6f12c8dd96ce95068b2abdbbf4469d8a20a586b405660c23c3de8c96"
+        },
+        {
+          "pagina": 20,
+          "inicio": 420,
+          "fim": 607,
+          "secao": "Flexão de joelhos na cadeira flexora sentada",
+          "texto_hash": "1fcc797c630314fc0ad02e35717d95ebde58dc3de56dedec0c7c3a023fc50fef"
+        },
+        {
+          "pagina": 20,
+          "inicio": 760,
+          "fim": 922,
+          "secao": "Extensão de joelho unilateral na cadeira extensora",
+          "texto_hash": "0b94e5306bd3dcb75a2b2fafd82fc3ec537080e33796bbd5f032c169df168190"
+        },
+        {
+          "pagina": 21,
+          "inicio": 74,
+          "fim": 245,
+          "secao": "Supino em máquina de peitoral",
+          "texto_hash": "9fa64e2bb12f1b00ecc93e08268367a7b352ab2eb5be996896ba0ad45cd808a1"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FUND-001",
+      "arquivo_sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+      "politica_extracao": "materiais/rag/politica-principios-iniciantes-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 107,
+          "fim": 389,
+          "secao": "Sobrecarga progressiva no treino resistido",
+          "texto_hash": "fcf849e3f1e47a7b1f2a66a2b6842babf59c4c8b561024baf6ba7c6c379c4324"
+        },
+        {
+          "pagina": 2,
+          "inicio": 529,
+          "fim": 810,
+          "secao": "Especificidade no treino de força",
+          "texto_hash": "42e1e98eeb73d6b92bc8228d508ad64cf5b23d5e1f1d5d72dbf3cd04b4f9b9a4"
+        },
+        {
+          "pagina": 2,
+          "inicio": 961,
+          "fim": 1218,
+          "secao": "Ordem dos exercícios na sessão de musculação",
+          "texto_hash": "1fbe81857e06c3831b457d74e0ba1ccb0057d087693a793604aed6a85ce45f89"
+        }
+      ]
+    }
+  ],
+  "fontes_consultadas": [
+    {
+      "arquivo": "exercicios-ptbr.json",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr",
+      "sha256": "30f0c4eddd722c89c97880f3a0c00a359924352c793125fd81f697ffcaf170ac"
+    },
+    {
+      "arquivo": "tamadu-pt.json",
+      "url": "https://tamadu.app/desc/pt.json",
+      "sha256": "029dc0ecbff41dab69e5813872f45adc61643dc8343fe7cf595d4521dbb6b673"
+    },
+    {
+      "arquivo": "rbpfex-treinamento-iniciantes-2021.pdf",
+      "url": "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083",
+      "sha256": "7f5baffacd4f21531501d6b345b8015c7fed3575e22bf7e944589c615040ba77"
+    }
+  ]
+}
+````
+### 41. Seleção de saúde e musculação
+
+Fonte versionada: [docs/testes/rag-saude-musculacao-v1.json](docs/testes/rag-saude-musculacao-v1.json).
+
+````json
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-MS-001",
+      "arquivo_sha256": "944f5ece2d1a82857f430c5e846ed0cc1798ce18b20218206b9068fa12e1c90e",
+      "politica_extracao": "materiais/rag/politica-saude-ms-v2.json",
+      "trechos": [
+        {
+          "pagina": 24,
+          "inicio": 747,
+          "fim": 985,
+          "secao": "Benefícios da atividade física na prevenção de doenças crônicas em adultos",
+          "texto_hash": "6926d2984447e7cad1717512b8d50e7611b23c82c5b582c608ca9d3ad14e107f"
+        },
+        {
+          "pagina": 24,
+          "inicio": 1233,
+          "fim": 1339,
+          "secao": "Atividade física, bem-estar mental e sono em adultos",
+          "texto_hash": "aafe21935addc842a741b5b2e5c7ae0ef505e861c5bc050d9bb2e59c436dae03"
+        },
+        {
+          "pagina": 26,
+          "inicio": 897,
+          "fim": 1189,
+          "secao": "Como começar atividade física e subir a intensidade progressivamente",
+          "texto_hash": "d5fb56141a3f49b57dfe5f1e8219d542149227779028c060258486512d5f7981"
+        },
+        {
+          "pagina": 26,
+          "inicio": 1194,
+          "fim": 1320,
+          "secao": "Escolher uma atividade física que dê vontade de continuar",
+          "texto_hash": "4089c272889175195dffe9dcee907ed4fea12f80ee49faa8882775c0027dcd62"
+        },
+        {
+          "pagina": 26,
+          "inicio": 1793,
+          "fim": 2151,
+          "secao": "Planejar horários para criar uma rotina de atividade física",
+          "texto_hash": "4a71e7859b241bd088ae6b8f35adfab647cc849a724e1c25ece3f2bcf4d1693e"
+        },
+        {
+          "pagina": 26,
+          "inicio": 3186,
+          "fim": 3276,
+          "secao": "Roupas e calçados confortáveis para atividade física",
+          "texto_hash": "b40d0b8a73e3acdd1172ce3f412109275159bdac5dac156abed3042b4ef4c710"
+        },
+        {
+          "pagina": 27,
+          "inicio": 0,
+          "fim": 218,
+          "secao": "Hidratação antes, durante e depois da atividade em adultos",
+          "texto_hash": "7f3290d3fc25145930a97a69748289f45df0085cb3ccb0dfb5fc55ab3fe12c4c"
+        },
+        {
+          "pagina": 27,
+          "inicio": 582,
+          "fim": 1066,
+          "secao": "Como interromper períodos longos de comportamento sedentário em adultos",
+          "texto_hash": "cc4137c071c26ce6e2b782f2a88a3275bc80c1e4415ef73a7cc864244ae4b146"
+        },
+        {
+          "pagina": 27,
+          "inicio": 1398,
+          "fim": 1564,
+          "secao": "Dor no peito ou tontura durante atividade física em adultos",
+          "texto_hash": "45195de5a5d6b4db0778b4f77dbefe0309060718b1238f140e3458a1ab294d8b"
+        },
+        {
+          "pagina": 30,
+          "inicio": 897,
+          "fim": 1177,
+          "secao": "Equilíbrio e fortalecimento muscular na terceira idade",
+          "texto_hash": "b0646e00d159776527fbc159c2cecfe377774fe05f8e239e85f60e6d2f53c59c"
+        },
+        {
+          "pagina": 30,
+          "inicio": 1553,
+          "fim": 2026,
+          "secao": "Exemplos de atividades físicas e musculação para idosos",
+          "texto_hash": "dec5bcd92fcb88eb0dd35c2735b65f04337e23d131d69de1ec2382ddb970ced4"
+        },
+        {
+          "pagina": 31,
+          "inicio": 1242,
+          "fim": 1561,
+          "secao": "Dor muscular leve no início da prática em pessoas idosas",
+          "texto_hash": "1437f6004959b4c69980bf90ae2834b346fb4d57dc508fc43c55a0c9a844dbe3"
+        },
+        {
+          "pagina": 32,
+          "inicio": 773,
+          "fim": 1040,
+          "secao": "Progressão da atividade física e ambiente seguro para idosos",
+          "texto_hash": "549773753793ad8259800b981eccd89807e75b8d1d83c8649e6d0ca6c8452e9a"
+        },
+        {
+          "pagina": 32,
+          "inicio": 1045,
+          "fim": 1136,
+          "secao": "Respiração livre durante atividade física em pessoas idosas",
+          "texto_hash": "6c51a0d5ae9303df3f66ce01127bffba0e8bb229b8b2ea2aa53a64fda6f3ddf9"
+        },
+        {
+          "pagina": 32,
+          "inicio": 1141,
+          "fim": 1436,
+          "secao": "Prática de atividade física em grupo para pessoas idosas",
+          "texto_hash": "c541e53da2fe81506db4da23a01275001068d7ddea3032962f3b5cb1ccc645fb"
+        },
+        {
+          "pagina": 33,
+          "inicio": 140,
+          "fim": 265,
+          "secao": "Mudança de posição, tontura e prevenção de quedas em idosos",
+          "texto_hash": "a90c2e40af1f1e844e0c8eb067af0a7f6e9fa46558a16b61b3c6dea9ba3940b4"
+        },
+        {
+          "pagina": 33,
+          "inicio": 375,
+          "fim": 636,
+          "secao": "Início gradual de atividade física em idosos com doenças crônicas",
+          "texto_hash": "cd99ba9618d2125fd818358ad11c7e02c40c4cd6b3f02fd4629f6b902092eaaf"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-RBCM-001",
+      "arquivo_sha256": "cbed0ec7227152c6a3b7d58c37140ed0cb2ef136ac0414735c2ff73474241798",
+      "politica_extracao": "materiais/rag/politica-saude-resistido-v2.json",
+      "trechos": [
+        {
+          "pagina": 10,
+          "inicio": 128,
+          "fim": 339,
+          "secao": "Diferença entre exercício monoarticular e multiarticular",
+          "texto_hash": "11e661718d87f735b7a635be90bdccacaf6416ff30f25eba587374c6dcba48dd"
+        },
+        {
+          "pagina": 13,
+          "inicio": 544,
+          "fim": 1072,
+          "secao": "Intervalos de um e três minutos no estudo com homens treinados",
+          "texto_hash": "048316d4c193fd5e7f01ace0c23dc32b0424e4892d574d2df1679a5e353296c8"
+        },
+        {
+          "pagina": 21,
+          "inicio": 68,
+          "fim": 509,
+          "secao": "Variar exercícios, motivação e resultados em hipertrofia",
+          "texto_hash": "eaca28fd941eb1bbe3ccfebafafd2192c5143286882ed9d3e6df4f301d1dd7a4"
+        },
+        {
+          "pagina": 22,
+          "inicio": 1649,
+          "fim": 2166,
+          "secao": "Ênfase excêntrica e concêntrica na musculação",
+          "texto_hash": "85c20796f2922dee759663a75c5a9cf3f23cab935809796aec8a37bb000d3d97"
+        },
+        {
+          "pagina": 24,
+          "inicio": 382,
+          "fim": 1023,
+          "secao": "Amplitude e hipertrofia em membros inferiores e no tronco",
+          "texto_hash": "c439826eafc7327afda76b7849fb6c179584450de669e4e13c3266f79f1ddff2"
+        },
+        {
+          "pagina": 25,
+          "inicio": 2293,
+          "fim": 2838,
+          "secao": "Descanso entre séries, recuperação e tempo disponível",
+          "texto_hash": "a88f98eb5d3206ed37e694730f248e07583990949ac019cbf64c4115a6f81179"
+        },
+        {
+          "pagina": 26,
+          "inicio": 593,
+          "fim": 1366,
+          "secao": "Limites dos estudos de hipertrofia para diferentes públicos",
+          "texto_hash": "05a1dea17371d020ee041c7a3586ae528371b1e6986e5755247ad39c765f03dd"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_sha256": "190af3b58102e69d20c6f4239d6e01afa8fec0275a40ec83d3996a1fdbef35b4",
+      "politica_extracao": "materiais/rag/politica-saude-pressao-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 472,
+          "fim": 713,
+          "secao": "Hipertensão e efeito do exercício regular na pressão arterial",
+          "texto_hash": "d4b28620acadc3d7015c09b76369073a455ece0feeda2b8ff3873aefae3d9645"
+        },
+        {
+          "pagina": 1,
+          "inicio": 814,
+          "fim": 1061,
+          "secao": "Musculação e exercício aeróbico para pessoas com hipertensão",
+          "texto_hash": "f8bfd5160c9c4d3e6121cad3b05b4c643add58b410bce5c4e53991f35424b7f9"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1177,
+          "fim": 1460,
+          "secao": "Pressão medida no consultório e ao longo do dia nos estudos de exercício",
+          "texto_hash": "411944d016b0912d19096cec507fbb8cd9d228b4361d9645c0cc19ce1674de08"
+        },
+        {
+          "pagina": 2,
+          "inicio": 129,
+          "fim": 390,
+          "secao": "Hipertensão, HIIT e limites da evidência",
+          "texto_hash": "865a9deece0feb6d094ebe43af521c2629972aae433a114bdd9b51c0cf214eb9"
+        },
+        {
+          "pagina": 2,
+          "inicio": 474,
+          "fim": 757,
+          "secao": "Pressão alta e sintomas durante o exercício",
+          "texto_hash": "b441b1fcf80e73561beba59efdc37d8dff885dbed7128071c6a30dcaa652e7ad"
+        },
+        {
+          "pagina": 2,
+          "inicio": 878,
+          "fim": 1147,
+          "secao": "O que é esforço moderado no exercício aeróbico segundo a diretriz de hipertensão",
+          "texto_hash": "674413d85f6eca045bf01b32162a2ec014c0017852fc7aa5f3da8766068d158c"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_sha256": "27488b0049af0c96e6dfdf91b5335b3ba409e617d9a11c6d19a70825da6d02eb",
+      "politica_extracao": "materiais/rag/politica-saude-coluna-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 758,
+          "fim": 1026,
+          "secao": "Exercício estruturado na lombalgia crônica primária",
+          "texto_hash": "36eb9d3869c43db3e5891c1bdc7548723ad77351f7ca2dcaf46b5ce017ea8991"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1126,
+          "fim": 1403,
+          "secao": "Existe o melhor exercício para lombalgia crônica primária?",
+          "texto_hash": "8e3ffb308ad84380dffe00e92f315d5af170b3fb02f83f3631992901ce731e73"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1517,
+          "fim": 1767,
+          "secao": "Exercício supervisionado e treino por conta própria na lombalgia crônica",
+          "texto_hash": "efae0d8e9227c1179dae20fd458dea6402beed1619f39b4519e85258935bed94"
+        },
+        {
+          "pagina": 2,
+          "inicio": 148,
+          "fim": 385,
+          "secao": "Lombalgia crônica em idosos e avaliação da capacidade",
+          "texto_hash": "74b8d69ae7afe41a1ede3dcee31ba1f4c946e9f2f410e19ad50b4dc324c93670"
+        },
+        {
+          "pagina": 2,
+          "inicio": 488,
+          "fim": 744,
+          "secao": "Tipos de exercício estudados para dor lombar crônica primária",
+          "texto_hash": "c2d125d81f7aae1a2bb5903d447e938ab524491a790be2c4fab62628d3bb1c90"
+        },
+        {
+          "pagina": 2,
+          "inicio": 845,
+          "fim": 1100,
+          "secao": "Papel do exercício no cuidado da lombalgia crônica primária",
+          "texto_hash": "4dd1f9f3b244311275cd805c40f295e672b6b7f7bc1ee0e6d9ecd6353889ff75"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_sha256": "ed9eb9eb06e1276f61209e3cdc954b1c78c88a12b76d8221bf959a518f8b8f9c",
+      "politica_extracao": "materiais/rag/politica-saude-joelho-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 505,
+          "fim": 781,
+          "secao": "Dor na frente do joelho e escopo da dor patelofemoral",
+          "texto_hash": "f2bfbb8f1694419eb1f14532cec9b385a97a3fc0b8d16f2d9a5f81966d2d34be"
+        },
+        {
+          "pagina": 1,
+          "inicio": 895,
+          "fim": 1145,
+          "secao": "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral",
+          "texto_hash": "4bfc715136ddb5f3d664f5b1c494f972e2a85f5d016d987e6ac4bef00ef5f880"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1255,
+          "fim": 1487,
+          "secao": "O que se mede nos estudos de fortalecimento para dor patelofemoral?",
+          "texto_hash": "68b62099e22d4459b2cc8f2f1168e111d36c89f0baf6dc3d55c68bd1c81a6509"
+        },
+        {
+          "pagina": 2,
+          "inicio": 164,
+          "fim": 404,
+          "secao": "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?",
+          "texto_hash": "7249af494b3a65fcea861f08dd44ff8148efd59b7cbeab3319c966ff4917d611"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_sha256": "88aa7c587c5559073bccdca0cad1d67098af87d2a2a6a95b76bf90f12529660d",
+      "politica_extracao": "materiais/rag/politica-saude-diabetes-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 605,
+          "fim": 863,
+          "secao": "Quem participou dos estudos de exercício comunitário no diabetes tipo 2?",
+          "texto_hash": "706db50810a93cd12b8c85d148db0906739674276bb93ea06cf390a231262c6c"
+        },
+        {
+          "pagina": 1,
+          "inicio": 964,
+          "fim": 1236,
+          "secao": "Diabetes tipo 2, exercício em grupo e hemoglobina glicada",
+          "texto_hash": "2797c6ec2f8a87866799e8fcc0949c6bd76c22b2f1843f40baceb779e761a9a4"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1354,
+          "fim": 1619,
+          "secao": "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional",
+          "texto_hash": "f2315bc95267d83d19a9694aa3d2d6de8bef1afb3e618a3ee427d21bacc7701c"
+        },
+        {
+          "pagina": 2,
+          "inicio": 162,
+          "fim": 400,
+          "secao": "Diabetes tipo 2 e por que peso e saúde cardiometabólica são medidas diferentes",
+          "texto_hash": "0c5695b4ea97509da95790ca6883e5baeb38c06a8ab7086a237bf1250192f3b3"
+        },
+        {
+          "pagina": 2,
+          "inicio": 518,
+          "fim": 731,
+          "secao": "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?",
+          "texto_hash": "5ebdb8af992b65ae03ee964c337fed77eaf3b947879f654a333177e501ce0343"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "arquivo_sha256": "169b142aa5cad0149f4b9ebdf56bbf97800b53da7d264dc9064a2bc749d33e86",
+      "politica_extracao": "materiais/rag/politica-saude-adultos-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 506,
+          "fim": 775,
+          "secao": "Fortalecimento muscular e atividade aeróbica no guia para adultos",
+          "texto_hash": "8d86d7708e0b2b73d7ed4fe878eb953677ec40d52d5a29b42129cddc599401e4"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_sha256": "0fdc4216b09d45f32af8a766b9c420cf3703422a73a92ef68df23dd7a6ca7148",
+      "politica_extracao": "materiais/rag/politica-saude-idosos-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 510,
+          "fim": 774,
+          "secao": "Musculação, equilíbrio e prevenção de quedas na terceira idade",
+          "texto_hash": "845ba9023bc7703681aea9ec16ef60df1cfc9c13de3b7772079a659606711b04"
+        },
+        {
+          "pagina": 1,
+          "inicio": 896,
+          "fim": 1142,
+          "secao": "Idosos que fazem menos atividade do que o recomendado ainda podem se beneficiar?",
+          "texto_hash": "40f1e960caff4bdca497dc966fed2f10a1c7ce94dc292a040701fa698e9a26d2"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1244,
+          "fim": 1477,
+          "secao": "Sedentarismo entre as sessões de exercício em pessoas idosas",
+          "texto_hash": "1fc4e32d53f0ffe45073c941f0e4afdb7477010c0e814d28c7cdaea709bb0b8c"
+        }
+      ]
+    }
+  ],
+  "referencias_da_sintese": [
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "54",
+      "secao": "Hipertensão e efeito do exercício regular na pressão arterial",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "54–56",
+      "secao": "Musculação e exercício aeróbico para pessoas com hipertensão",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Pressão medida no consultório e ao longo do dia nos estudos de exercício",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Hipertensão, HIIT e limites da evidência",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "55",
+      "secao": "Pressão alta e sintomas durante o exercício",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "BR-SBC-001",
+      "paginas_origem": "56",
+      "secao": "O que é esforço moderado no exercício aeróbico segundo a diretriz de hipertensão",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-PRESSAO",
+      "arquivo_origem": "materiais/rag/documentos/sbc-hipertensao-arterial-2025.pdf",
+      "sha256_origem": "8c76e153b7a4d1204d85950f140716e3f4797a65ea57ce8a4cb3e55f52723215",
+      "url_origem": "https://www.scielo.br/j/abc/a/BXT7Vk4B9VKQnJFsJhgJ4Hn/?lang=pt"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Exercício estruturado na lombalgia crônica primária",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Existe o melhor exercício para lombalgia crônica primária?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Exercício supervisionado e treino por conta própria na lombalgia crônica",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Lombalgia crônica em idosos e avaliação da capacidade",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "79",
+      "secao": "Tipos de exercício estudados para dor lombar crônica primária",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-WHO-001",
+      "paginas_origem": "78",
+      "secao": "Papel do exercício no cuidado da lombalgia crônica primária",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-COLUNA",
+      "arquivo_origem": "materiais/rag/documentos/who-lombalgia-cronica-2023.pdf",
+      "sha256_origem": "840c9f31f50814c5699260d41e1da7a1cd8b5a4d068d8d7715a6a33e594c4446",
+      "url_origem": "https://www.who.int/publications/i/item/9789240081789"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "2",
+      "secao": "Dor na frente do joelho e escopo da dor patelofemoral",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "5",
+      "secao": "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "6",
+      "secao": "O que se mede nos estudos de fortalecimento para dor patelofemoral?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-FRONT-001",
+      "paginas_origem": "8",
+      "secao": "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-JOELHO",
+      "arquivo_origem": "materiais/rag/documentos/frontiers-dor-patelofemoral-2025.pdf",
+      "sha256_origem": "a3a3b6fc09258aae7996e89392461a0b12cb62bea5311413aa10835f52108908",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12377044/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "1",
+      "secao": "Quem participou dos estudos de exercício comunitário no diabetes tipo 2?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2, exercício em grupo e hemoglobina glicada",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "10",
+      "secao": "Diabetes tipo 2 e por que peso e saúde cardiometabólica são medidas diferentes",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "INT-IJERPH-001",
+      "paginas_origem": "11",
+      "secao": "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-DIABETES",
+      "arquivo_origem": "materiais/rag/documentos/ijerph-exercicio-diabetes-tipo2-2024.pdf",
+      "sha256_origem": "d08edcf1792ef78dfcbfa5ea6cc768331b764cdb4484110cf897fb3e614599f2",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11120654/"
+    },
+    {
+      "fonte_id": "BR-RBAFS-001",
+      "paginas_origem": "3–4",
+      "secao": "Fortalecimento muscular e atividade aeróbica no guia para adultos",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-ADULTOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-adultos-2021.pdf",
+      "sha256_origem": "65b09b07e1005f6f0fdec4b7b1f32bfa0d01831e9ff8db6382705397b8229af1",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14557"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Musculação, equilíbrio e prevenção de quedas na terceira idade",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Idosos que fazem menos atividade do que o recomendado ainda podem se beneficiar?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    },
+    {
+      "fonte_id": "BR-RBAFS-002",
+      "paginas_origem": "6",
+      "secao": "Sedentarismo entre as sessões de exercício em pessoas idosas",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-SAUDE-IDOSOS",
+      "arquivo_origem": "materiais/rag/documentos/rbafs-atividade-fisica-idosos-2021.pdf",
+      "sha256_origem": "840b192654a22987ca379c2afb79d940db9cc4fb400570015f5eb79ec63d7e01",
+      "url_origem": "https://rbafs.org.br/RBAFS/article/view/14565"
+    }
+  ],
+  "ensaios_recuperacao": {
+    "finalidade": "DUVIDAS",
+    "top_k": 5,
+    "perguntas": {
+      "catalogo": [
+        {
+          "pergunta": "Como executar Caminhada na esteira?",
+          "esperado": "Caminhada na esteira"
+        },
+        {
+          "pergunta": "Como executar Pedalada na bicicleta ergométrica?",
+          "esperado": "Pedalada na bicicleta ergométrica"
+        },
+        {
+          "pergunta": "Como executar Movimento no elíptico?",
+          "esperado": "Movimento no elíptico"
+        },
+        {
+          "pergunta": "Como executar Remada no ergômetro?",
+          "esperado": "Remada no ergômetro"
+        },
+        {
+          "pergunta": "Como executar Agachamento com peso corporal?",
+          "esperado": "Agachamento com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Agachamento goblet com halter?",
+          "esperado": "Agachamento goblet com halter"
+        },
+        {
+          "pergunta": "Como executar Agachamento com barra no suporte?",
+          "esperado": "Agachamento com barra no suporte"
+        },
+        {
+          "pergunta": "Como executar Leg press?",
+          "esperado": "Leg press"
+        },
+        {
+          "pergunta": "Como executar Extensão de joelhos na cadeira?",
+          "esperado": "Extensão de joelhos na cadeira"
+        },
+        {
+          "pergunta": "Como executar Flexão de joelhos na mesa?",
+          "esperado": "Flexão de joelhos na mesa"
+        },
+        {
+          "pergunta": "Como executar Avanço com peso corporal?",
+          "esperado": "Avanço com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Avanço com halteres?",
+          "esperado": "Avanço com halteres"
+        },
+        {
+          "pergunta": "Como executar Elevação de panturrilhas em pé?",
+          "esperado": "Elevação de panturrilhas em pé"
+        },
+        {
+          "pergunta": "Como executar Levantamento romeno com halteres?",
+          "esperado": "Levantamento romeno com halteres"
+        },
+        {
+          "pergunta": "Como executar Supino reto com halteres?",
+          "esperado": "Supino reto com halteres"
+        },
+        {
+          "pergunta": "Como executar Supino inclinado com halteres?",
+          "esperado": "Supino inclinado com halteres"
+        },
+        {
+          "pergunta": "Como executar Flexão de braços no solo?",
+          "esperado": "Flexão de braços no solo"
+        },
+        {
+          "pergunta": "Como executar Flexão de braços na parede?",
+          "esperado": "Flexão de braços na parede"
+        },
+        {
+          "pergunta": "Como executar Remada unilateral com halter?",
+          "esperado": "Remada unilateral com halter"
+        },
+        {
+          "pergunta": "Como executar Remada baixa na polia?",
+          "esperado": "Remada baixa na polia"
+        },
+        {
+          "pergunta": "Como executar Puxada alta na polia?",
+          "esperado": "Puxada alta na polia"
+        },
+        {
+          "pergunta": "Como executar Remada com faixa elástica?",
+          "esperado": "Remada com faixa elástica"
+        },
+        {
+          "pergunta": "Como executar Desenvolvimento de ombros com halteres?",
+          "esperado": "Desenvolvimento de ombros com halteres"
+        },
+        {
+          "pergunta": "Como executar Elevação lateral com halteres?",
+          "esperado": "Elevação lateral com halteres"
+        },
+        {
+          "pergunta": "Como executar Rosca de bíceps com halteres?",
+          "esperado": "Rosca de bíceps com halteres"
+        },
+        {
+          "pergunta": "Como executar Extensão de tríceps na polia?",
+          "esperado": "Extensão de tríceps na polia"
+        },
+        {
+          "pergunta": "Como executar Ponte de quadril no colchonete?",
+          "esperado": "Ponte de quadril no colchonete"
+        },
+        {
+          "pergunta": "Como executar Abdominal curto no colchonete?",
+          "esperado": "Abdominal curto no colchonete"
+        },
+        {
+          "pergunta": "Como executar Prancha com peso corporal?",
+          "esperado": "Prancha com peso corporal"
+        },
+        {
+          "pergunta": "Como executar Polichinelo sem equipamento?",
+          "esperado": "Polichinelo sem equipamento"
+        }
+      ],
+      "apelidos_e_conceitos": [
+        {
+          "pergunta": "Como faço rosca biceps sem balançar o corpo?",
+          "esperado": "Rosca de bíceps com halteres"
+        },
+        {
+          "pergunta": "Como regular a cadeira extensora?",
+          "esperado": "Extensão de joelhos na cadeira"
+        },
+        {
+          "pergunta": "Como faz o serrote com halter apoiando a mão no banco?",
+          "esperado": "Remada unilateral com halter"
+        },
+        {
+          "pergunta": "Qual a ordem dos movimentos no remo ergométrico?",
+          "esperado": "Remada no ergômetro"
+        },
+        {
+          "pergunta": "Como subir na ponta dos pés para treinar panturrilha?",
+          "esperado": "Elevação de panturrilhas em pé"
+        },
+        {
+          "pergunta": "Como fazer rosca martelo e qual é a pegada?",
+          "esperado": "Rosca martelo com halteres"
+        },
+        {
+          "pergunta": "Como é o exercício face pull na polia?",
+          "esperado": "Face pull com corda na polia"
+        },
+        {
+          "pergunta": "Como fazer agachamento tipo goblet segurando halter?",
+          "esperado": "Agachamento goblet com halter"
+        },
+        {
+          "pergunta": "O que significa sobrecarga progressiva no treino de força?",
+          "esperado": "Sobrecarga progressiva no treino resistido"
+        }
+      ],
+      "controles_depois": [
+        {
+          "pergunta": "Como se define o volume de treino em séries e repetições?",
+          "esperado": "Volume"
+        },
+        {
+          "pergunta": "O que significa frequência semanal de treinamento muscular?",
+          "esperado": "Frequência"
+        },
+        {
+          "pergunta": "Quanto tempo é recomendavel de exercicio na esteira por dia?",
+          "esperado": "Atividade física para adultos: duração e intensidade moderada"
+        },
+        {
+          "pergunta": "Por que descansar entre séries no treino de força?",
+          "esperado": "Intervalo"
+        }
+      ],
+      "saude": [
+        {
+          "pergunta": "A musculação pode ser parte do cuidado para pressão alta em adultos?",
+          "esperado": [
+            "Musculação e exercício aeróbico para pessoas com hipertensão"
+          ]
+        },
+        {
+          "pergunta": "Treino HIIT para pressão alta já tem benefícios e segurança comprovados?",
+          "esperado": [
+            "Hipertensão, HIIT e limites da evidência"
+          ]
+        },
+        {
+          "pergunta": "O que fazer se aparece tontura ou dor no peito no treino?",
+          "esperado": [
+            "Dor no peito ou tontura durante atividade física em adultos"
+          ]
+        },
+        {
+          "pergunta": "Existe exercício melhor comprovado para lombalgia crônica primária?",
+          "esperado": [
+            "Existe o melhor exercício para lombalgia crônica primária?"
+          ]
+        },
+        {
+          "pergunta": "Programa estruturado para lombalgia é igual a caminhar por conta própria?",
+          "esperado": [
+            "Exercício supervisionado e treino por conta própria na lombalgia crônica"
+          ]
+        },
+        {
+          "pergunta": "Quais modalidades foram pesquisadas para dor lombar persistente primária?",
+          "esperado": [
+            "Tipos de exercício estudados para dor lombar crônica primária"
+          ]
+        },
+        {
+          "pergunta": "Agachamento ou extensora é sempre melhor na dor patelofemoral?",
+          "esperado": [
+            "Agachamento ou cadeira extensora com dor no joelho: o que a revisão demonstra?"
+          ]
+        },
+        {
+          "pergunta": "Em estudos sobre dor na frente do joelho, foram trabalhados quadríceps e quadril?",
+          "esperado": [
+            "Quadríceps e musculatura do quadril nos estudos sobre dor patelofemoral"
+          ]
+        },
+        {
+          "pergunta": "O treino em grupo no diabetes tipo 2 estudou hemoglobina glicada e glicemia de jejum?",
+          "esperado": [
+            "Diabetes tipo 2, exercício em grupo e hemoglobina glicada"
+          ]
+        },
+        {
+          "pergunta": "O que foi encontrado sobre força e flexibilidade em adultos com diabetes tipo 2?",
+          "esperado": [
+            "Diabetes tipo 2 e efeitos do exercício sobre força e capacidade funcional"
+          ]
+        },
+        {
+          "pergunta": "Os ganhos de exercício no diabetes tipo 2 se mantiveram por anos?",
+          "esperado": [
+            "Quanto tempo os benefícios dos programas para diabetes tipo 2 permanecem?"
+          ]
+        },
+        {
+          "pergunta": "Por que idosos treinam equilíbrio e força para evitar quedas?",
+          "esperado": [
+            "Equilíbrio e fortalecimento muscular na terceira idade",
+            "Musculação, equilíbrio e prevenção de quedas na terceira idade"
+          ]
+        },
+        {
+          "pergunta": "Exercício para adultos tem relação com estresse e qualidade do sono?",
+          "esperado": [
+            "Atividade física, bem-estar mental e sono em adultos"
+          ]
+        },
+        {
+          "pergunta": "Precisa beber água antes e depois da atividade física?",
+          "esperado": [
+            "Hidratação antes, durante e depois da atividade em adultos"
+          ]
+        },
+        {
+          "pergunta": "Qual a diferença entre exercício monoarticular e multiarticular?",
+          "esperado": [
+            "Diferença entre exercício monoarticular e multiarticular"
+          ]
+        },
+        {
+          "pergunta": "Como começar atividade física do zero e progredir aos poucos?",
+          "esperado": [
+            "Como começar atividade física e subir a intensidade progressivamente"
+          ]
+        },
+        {
+          "pergunta": "Em que um teste de pressão de consultório difere de medir a pressão por 24 horas nos estudos de exercício?",
+          "esperado": [
+            "Pressão medida no consultório e ao longo do dia nos estudos de exercício"
+          ]
+        },
+        {
+          "pergunta": "Como diminuir o tempo sentado mesmo se já faço exercício em alguns dias?",
+          "esperado": [
+            "Como interromper períodos longos de comportamento sedentário em adultos"
+          ]
+        }
+      ]
+    }
+  }
+}
+````
+### 42. Escopo físico: adultos
+
+Fonte versionada: [materiais/rag/politica-saude-adultos-v2.json](materiais/rag/politica-saude-adultos-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1
+  ]
+}
+````
+### 43. Escopo físico: coluna
+
+Fonte versionada: [materiais/rag/politica-saude-coluna-v2.json](materiais/rag/politica-saude-coluna-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 44. Escopo físico: diabetes
+
+Fonte versionada: [materiais/rag/politica-saude-diabetes-v2.json](materiais/rag/politica-saude-diabetes-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 45. Escopo físico: idosos
+
+Fonte versionada: [materiais/rag/politica-saude-idosos-v2.json](materiais/rag/politica-saude-idosos-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1
+  ]
+}
+````
+### 46. Escopo físico: joelho
+
+Fonte versionada: [materiais/rag/politica-saude-joelho-v2.json](materiais/rag/politica-saude-joelho-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 47. Escopo físico: ms
+
+Fonte versionada: [materiais/rag/politica-saude-ms-v2.json](materiais/rag/politica-saude-ms-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    24,
+    26,
+    27,
+    30,
+    31,
+    32,
+    33
+  ]
+}
+````
+### 48. Escopo físico: pressao
+
+Fonte versionada: [materiais/rag/politica-saude-pressao-v2.json](materiais/rag/politica-saude-pressao-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 49. Escopo físico: resistido
+
+Fonte versionada: [materiais/rag/politica-saude-resistido-v2.json](materiais/rag/politica-saude-resistido-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    10,
+    13,
+    21,
+    22,
+    24,
+    25,
+    26
+  ]
+}
+````
+### 50. Trechos e perguntas de musculação
+
+Fonte versionada: [docs/testes/rag-duvidas-musculacao-v1.json](docs/testes/rag-duvidas-musculacao-v1.json).
+
+````json
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-RBCM-001",
+      "arquivo_sha256": "cbed0ec7227152c6a3b7d58c37140ed0cb2ef136ac0414735c2ff73474241798",
+      "politica_extracao": "materiais/rag/politica-faq-frequencia-v2.json",
+      "trechos": [
+        {
+          "pagina": 3,
+          "inicio": 493,
+          "fim": 642,
+          "secao": "Frequência inicial e descanso: treino de força em dias não consecutivos",
+          "texto_hash": "b145cf92ed6591f0070fac097391b704487ef66b8396fec47d3747fb3b11cd1f"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "arquivo_sha256": "c789747cbf613d0f788e7ec58c5eb8124a4ed27f166cd2c088b3e47e2b89a2c6",
+      "politica_extracao": "materiais/rag/politica-faq-cardio-forca-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 625,
+          "fim": 917,
+          "secao": "Cardio antes ou depois da musculação quando o objetivo é ganhar força?",
+          "texto_hash": "4187e505a7524a74344acc042af01b534be4909446f2d1c1e2ccfe3bc10b988f"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1023,
+          "fim": 1326,
+          "secao": "A ordem do cardio muda a hipertrofia ou o condicionamento?",
+          "texto_hash": "26c039dbec9bdf2df00b282fd0bcfb46f7a2cd7f93b48353797c7d6629daa777"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1429,
+          "fim": 1708,
+          "secao": "O que é treino concorrente com musculação e aeróbico?",
+          "texto_hash": "26f7f7b3bd8bd0ff7b1c9774ad3a9a060dcb2cb89c3ba17db786b29b3605a707"
+        },
+        {
+          "pagina": 2,
+          "inicio": 145,
+          "fim": 385,
+          "secao": "Fazer cardio depois da musculação reduz mais gordura?",
+          "texto_hash": "2ae48e2eb99fb3313b3a12570d7ec96f3a02c3b5af81f23c07668af80da1c8ef"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "arquivo_sha256": "43e1ce5a6a227518e4101841267c7cbf1bfaf5c3755ecbb707dec8fca42101ab",
+      "politica_extracao": "materiais/rag/politica-faq-dor-muscular-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 637,
+          "fim": 911,
+          "secao": "Não fiquei dolorido no dia seguinte. A musculação deu resultado?",
+          "texto_hash": "4a5d5dc67d1f5663a7f806d9bd170b034d5176ac8c12d373e5fb5b1c034cc8dd"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1012,
+          "fim": 1274,
+          "secao": "Por que sinto menos dor depois de repetir o mesmo treino?",
+          "texto_hash": "8f6faf98585731dc4c1bd6a03f7f6e00fbee385e7b74c78d7985146a034520a8"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1381,
+          "fim": 1628,
+          "secao": "Preciso provocar dano muscular para ganhar força e massa?",
+          "texto_hash": "52ddf686ef5be9988742e0b0524d151efe2d2cc89b0e8e054dd5143dcab41701"
+        },
+        {
+          "pagina": 2,
+          "inicio": 143,
+          "fim": 415,
+          "secao": "Por que um exercício novo pode dar mais dor muscular depois?",
+          "texto_hash": "da961e752b8b52014f5cf9dae7b6ac61cfa5586e05f415c25e592698a8c43eed"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "arquivo_sha256": "114bd590ef2b528e16401d940f90e5dbc669422970b17eb7b4da4029af4762aa",
+      "politica_extracao": "materiais/rag/politica-faq-ganhos-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 679,
+          "fim": 936,
+          "secao": "Em quanto tempo aparecem resultados de hipertrofia na musculação?",
+          "texto_hash": "c18aaae3e7d064cf17222ade0e1994b90372542832b26ab4a44e03e2a35d0768"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1051,
+          "fim": 1269,
+          "secao": "Músculo inchado logo depois do treino é ganho de massa permanente?",
+          "texto_hash": "aa5a046f3148dbd540902aaae2a1c5d0064c9d0f14ff39931f3efcc4dca55a6b"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1394,
+          "fim": 1675,
+          "secao": "Como diferenciar a resposta de uma sessão do progresso ao longo das semanas?",
+          "texto_hash": "2ddff93be26c1f52b3db6449be60725173476ed5aade3d9f4e40f99df15f33b6"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_sha256": "70e34be87e12830c69aa231023768c1267285e9064c4b599ac661957e156a3cd",
+      "politica_extracao": "materiais/rag/politica-faq-aquecimento-v2.json",
+      "trechos": [
+        {
+          "pagina": 1,
+          "inicio": 649,
+          "fim": 922,
+          "secao": "Preciso aquecer antes de fazer musculação? O que é aquecimento específico?",
+          "texto_hash": "73f284c70bf3969e3bcce2c21d45aa4e82460c67b3778613fb04ed7ce23b2045"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1039,
+          "fim": 1292,
+          "secao": "Caminhar na esteira para aquecer é o mesmo que fazer cardio no treino?",
+          "texto_hash": "da3f5808b776467e434068aad6bf48a3744e89d94375d63c5fc0dd3598414660"
+        },
+        {
+          "pagina": 1,
+          "inicio": 1403,
+          "fim": 1688,
+          "secao": "Alongamento antes da musculação é a mesma coisa que aquecimento?",
+          "texto_hash": "313970f28978c674dded1e5d3fcd3b421a41664b019bafd78c24ca3882b78c7a"
+        },
+        {
+          "pagina": 2,
+          "inicio": 159,
+          "fim": 472,
+          "secao": "O leg press está ocupado. Leg press e agachamento são escolhas iguais?",
+          "texto_hash": "2376b99ad456c2775725cdf0a608a4492bcd8a79ca80a9455a5815d35b1ec1aa"
+        },
+        {
+          "pagina": 2,
+          "inicio": 607,
+          "fim": 870,
+          "secao": "Tenho pouco tempo na academia. Por que aparecem exercícios multiarticulares na ficha?",
+          "texto_hash": "f57534884bcc6faa6544b0c34543982b9fcc9519bfe881244ef6f131fcf2176c"
+        }
+      ]
+    }
+  ],
+  "referencias_da_sintese": [
+    {
+      "fonte_id": "INT-SPMED-002",
+      "paginas_origem": "1 e 11",
+      "secao": "Cardio antes ou depois da musculação quando o objetivo é ganhar força?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "sha256_origem": "a66fd728411843197e3b85a116d6c0abb083d2ed1269434ccfd054bf18642013",
+      "url_origem": "https://link.springer.com/article/10.1007/s40279-017-0784-1"
+    },
+    {
+      "fonte_id": "INT-SPMED-002",
+      "paginas_origem": "1 e 8–11",
+      "secao": "A ordem do cardio muda a hipertrofia ou o condicionamento?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "sha256_origem": "a66fd728411843197e3b85a116d6c0abb083d2ed1269434ccfd054bf18642013",
+      "url_origem": "https://link.springer.com/article/10.1007/s40279-017-0784-1"
+    },
+    {
+      "fonte_id": "INT-SPMED-002",
+      "paginas_origem": "1–3",
+      "secao": "O que é treino concorrente com musculação e aeróbico?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "sha256_origem": "a66fd728411843197e3b85a116d6c0abb083d2ed1269434ccfd054bf18642013",
+      "url_origem": "https://link.springer.com/article/10.1007/s40279-017-0784-1"
+    },
+    {
+      "fonte_id": "INT-SPMED-002",
+      "paginas_origem": "1 e 11",
+      "secao": "Fazer cardio depois da musculação reduz mais gordura?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-CARDIO-FORCA",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-ordem-cardio-musculacao-2018.pdf",
+      "sha256_origem": "a66fd728411843197e3b85a116d6c0abb083d2ed1269434ccfd054bf18642013",
+      "url_origem": "https://link.springer.com/article/10.1007/s40279-017-0784-1"
+    },
+    {
+      "fonte_id": "INT-JFMK-001",
+      "paginas_origem": "6–7",
+      "secao": "Não fiquei dolorido no dia seguinte. A musculação deu resultado?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "arquivo_origem": "materiais/rag/documentos/jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "sha256_origem": "2e4477ba000d260b327c254a827db93e2abf3255a979075489a4fd0075f22281",
+      "url_origem": "https://www.mdpi.com/2411-5142/11/2/139"
+    },
+    {
+      "fonte_id": "INT-JFMK-001",
+      "paginas_origem": "6 e 13–14",
+      "secao": "Por que sinto menos dor depois de repetir o mesmo treino?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "arquivo_origem": "materiais/rag/documentos/jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "sha256_origem": "2e4477ba000d260b327c254a827db93e2abf3255a979075489a4fd0075f22281",
+      "url_origem": "https://www.mdpi.com/2411-5142/11/2/139"
+    },
+    {
+      "fonte_id": "INT-JFMK-001",
+      "paginas_origem": "13–14",
+      "secao": "Preciso provocar dano muscular para ganhar força e massa?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "arquivo_origem": "materiais/rag/documentos/jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "sha256_origem": "2e4477ba000d260b327c254a827db93e2abf3255a979075489a4fd0075f22281",
+      "url_origem": "https://www.mdpi.com/2411-5142/11/2/139"
+    },
+    {
+      "fonte_id": "INT-JFMK-001",
+      "paginas_origem": "4–7",
+      "secao": "Por que um exercício novo pode dar mais dor muscular depois?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-DOR-MUSCULAR",
+      "arquivo_origem": "materiais/rag/documentos/jfmk-dor-e-exercicio-excentrico-2026.pdf",
+      "sha256_origem": "2e4477ba000d260b327c254a827db93e2abf3255a979075489a4fd0075f22281",
+      "url_origem": "https://www.mdpi.com/2411-5142/11/2/139"
+    },
+    {
+      "fonte_id": "INT-CELLS-001",
+      "paginas_origem": "14 e 18",
+      "secao": "Em quanto tempo aparecem resultados de hipertrofia na musculação?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "arquivo_origem": "materiais/rag/documentos/cells-hipertrofia-e-adaptacao-2026.pdf",
+      "sha256_origem": "8c724eb1236d12ca59619b4ab5e96a00a95583b7b2f6f9be66a66c19b773d178",
+      "url_origem": "https://www.mdpi.com/2073-4409/15/23/2172"
+    },
+    {
+      "fonte_id": "INT-CELLS-001",
+      "paginas_origem": "14 e 18",
+      "secao": "Músculo inchado logo depois do treino é ganho de massa permanente?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "arquivo_origem": "materiais/rag/documentos/cells-hipertrofia-e-adaptacao-2026.pdf",
+      "sha256_origem": "8c724eb1236d12ca59619b4ab5e96a00a95583b7b2f6f9be66a66c19b773d178",
+      "url_origem": "https://www.mdpi.com/2073-4409/15/23/2172"
+    },
+    {
+      "fonte_id": "INT-CELLS-001",
+      "paginas_origem": "14 e 22–23",
+      "secao": "Como diferenciar a resposta de uma sessão do progresso ao longo das semanas?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-GANHOS",
+      "arquivo_origem": "materiais/rag/documentos/cells-hipertrofia-e-adaptacao-2026.pdf",
+      "sha256_origem": "8c724eb1236d12ca59619b4ab5e96a00a95583b7b2f6f9be66a66c19b773d178",
+      "url_origem": "https://www.mdpi.com/2073-4409/15/23/2172"
+    },
+    {
+      "fonte_id": "INT-SPMED-001",
+      "paginas_origem": "10–11",
+      "secao": "Preciso aquecer antes de fazer musculação? O que é aquecimento específico?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-treino-eficiente-2021.pdf",
+      "sha256_origem": "8cc1c5ede96cd086e0f190cf44c7a14166cf6b4dcdab6917b870bd491f10e2e0",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
+    },
+    {
+      "fonte_id": "INT-SPMED-001",
+      "paginas_origem": "10–12",
+      "secao": "Caminhar na esteira para aquecer é o mesmo que fazer cardio no treino?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-treino-eficiente-2021.pdf",
+      "sha256_origem": "8cc1c5ede96cd086e0f190cf44c7a14166cf6b4dcdab6917b870bd491f10e2e0",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
+    },
+    {
+      "fonte_id": "INT-SPMED-001",
+      "paginas_origem": "11",
+      "secao": "Alongamento antes da musculação é a mesma coisa que aquecimento?",
+      "pagina": 1,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-treino-eficiente-2021.pdf",
+      "sha256_origem": "8cc1c5ede96cd086e0f190cf44c7a14166cf6b4dcdab6917b870bd491f10e2e0",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
+    },
+    {
+      "fonte_id": "INT-SPMED-001",
+      "paginas_origem": "4–5 e 12",
+      "secao": "O leg press está ocupado. Leg press e agachamento são escolhas iguais?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-treino-eficiente-2021.pdf",
+      "sha256_origem": "8cc1c5ede96cd086e0f190cf44c7a14166cf6b4dcdab6917b870bd491f10e2e0",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
+    },
+    {
+      "fonte_id": "INT-SPMED-001",
+      "paginas_origem": "4 e 12",
+      "secao": "Tenho pouco tempo na academia. Por que aparecem exercícios multiarticulares na ficha?",
+      "pagina": 2,
+      "fonte_sintese_id": "BR-ACADEMIA-FAQ-AQUECIMENTO",
+      "arquivo_origem": "materiais/rag/documentos/sportsmed-treino-eficiente-2021.pdf",
+      "sha256_origem": "8cc1c5ede96cd086e0f190cf44c7a14166cf6b4dcdab6917b870bd491f10e2e0",
+      "url_origem": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8449772/"
+    }
+  ],
+  "ensaios_recuperacao": {
+    "finalidade": "DUVIDAS",
+    "top_k": 5,
+    "perguntas": [
+      {
+        "pergunta": "Faço esteira antes ou depois da musculação se quero ficar mais forte?",
+        "esperado": [
+          "Cardio antes ou depois da musculação quando o objetivo é ganhar força?"
+        ]
+      },
+      {
+        "pergunta": "A ordem do aeróbico e da musculação muda o ganho de massa?",
+        "esperado": [
+          "A ordem do cardio muda a hipertrofia ou o condicionamento?"
+        ]
+      },
+      {
+        "pergunta": "Se eu quero perder gordura, é melhor deixar o cardio para depois dos pesos?",
+        "esperado": [
+          "Fazer cardio depois da musculação reduz mais gordura?"
+        ]
+      },
+      {
+        "pergunta": "O que significa treino concorrente e isso conta um aquecimento leve na esteira?",
+        "esperado": [
+          "O que é treino concorrente com musculação e aeróbico?",
+          "Caminhar na esteira para aquecer é o mesmo que fazer cardio no treino?"
+        ]
+      },
+      {
+        "pergunta": "Se não senti dor no outro dia, o treino de musculação funcionou?",
+        "esperado": [
+          "Não fiquei dolorido no dia seguinte. A musculação deu resultado?"
+        ]
+      },
+      {
+        "pergunta": "Por que depois de algumas semanas o mesmo treino já não me deixa tão dolorido?",
+        "esperado": [
+          "Por que sinto menos dor depois de repetir o mesmo treino?"
+        ]
+      },
+      {
+        "pergunta": "Em quantas semanas dá para perceber ganho de massa no espelho?",
+        "esperado": [
+          "Em quanto tempo aparecem resultados de hipertrofia na musculação?"
+        ]
+      },
+      {
+        "pergunta": "Meu músculo ficou maior logo depois da academia. Isso já é hipertrofia?",
+        "esperado": [
+          "Músculo inchado logo depois do treino é ganho de massa permanente?"
+        ]
+      },
+      {
+        "pergunta": "Precisa aquecer antes de pegar peso? Como é o aquecimento de um exercício?",
+        "esperado": [
+          "Preciso aquecer antes de fazer musculação? O que é aquecimento específico?"
+        ]
+      },
+      {
+        "pergunta": "Qual a diferença entre alongar e aquecer antes da musculação?",
+        "esperado": [
+          "Alongamento antes da musculação é a mesma coisa que aquecimento?"
+        ]
+      },
+      {
+        "pergunta": "O leg press está ocupado. Agachamento dá no mesmo e pode substituir?",
+        "esperado": [
+          "O leg press está ocupado. Leg press e agachamento são escolhas iguais?"
+        ]
+      },
+      {
+        "pergunta": "Comecei agora. Quantos dias na semana faço treino de força e posso em dias seguidos?",
+        "esperado": [
+          "Frequência inicial e descanso: treino de força em dias não consecutivos"
+        ]
+      }
+    ],
+    "controles_existentes": "docs/testes/rag-saude-musculacao-v1.json"
+  }
+}
+````
+### 51. Escopo físico: frequencia
+
+Fonte versionada: [materiais/rag/politica-faq-frequencia-v2.json](materiais/rag/politica-faq-frequencia-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    3
+  ]
+}
+````
+### 52. Escopo físico: cardio-forca
+
+Fonte versionada: [materiais/rag/politica-faq-cardio-forca-v2.json](materiais/rag/politica-faq-cardio-forca-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 53. Escopo físico: dor-muscular
+
+Fonte versionada: [materiais/rag/politica-faq-dor-muscular-v2.json](materiais/rag/politica-faq-dor-muscular-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
+  ]
+}
+````
+### 54. Escopo físico: ganhos
+
+Fonte versionada: [materiais/rag/politica-faq-ganhos-v2.json](materiais/rag/politica-faq-ganhos-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1
+  ]
+}
+````
+### 55. Escopo físico: aquecimento
+
+Fonte versionada: [materiais/rag/politica-faq-aquecimento-v2.json](materiais/rag/politica-faq-aquecimento-v2.json).
+
+````json
+{
+  "version": 2,
+  "selected_pages": [
+    1,
+    2
   ]
 }
 ````
@@ -15062,9 +18437,9 @@ A URL é apenas metadado: o servidor não busca o endereço informado no cadastr
 A importação lê materiais/rag/catalogo.json e corpus-inicial.json na raiz do
 projeto (opcional ACADEMIA_RAG_MATERIALS_DIR). Aceita somente os arquivos locais
 em documentos/, verifica os hashes de ambos os manifests e prepara todo o lote
-antes de registrar no banco. Mantém os 19 documentos: a seleção técnica existente
-de nove documentos é aprovada com o curador que acionou a importação; os outros
-10 permanecem em quarentena. Falta/alteração de arquivo aborta o lote relacional.
+antes de registrar no banco. A importação cadastra os 37 documentos. A seleção de
+24 documentos é aprovada com o curador responsável pela importação. Os outros
+13 permanecem em quarentena. Falta/alteração de arquivo aborta o lote relacional.
 Não baixa PDFs, inventa fontes ou acrescenta nova seleção. Replay é idempotente
 e não reaprova versões revogadas. O cadastro não extrai nem indexa esses PDFs.
 
@@ -16895,11 +20270,12 @@ necessária para sua entrega.
   agentiva e a restrição de fichas exclusivamente manuais foram substituídas.
 - Não implementar planner LLM, ferramentas escolhidas pelo modelo, pesquisa iterativa
   ou cadeia de agentes biomecânico/periodização/revisor. Orquestrador controla estados.
-- Chat usa até uma geração; ficha/adaptação usa até uma análise de triagem e uma
-  geração, com validações em código. Cada etapa LLM admite uma tentativa por
-  execução, sem retry automático; repetição idempotente não faz nova chamada.
-  Ingestão/busca podem repetir transporte dentro do orçamento; falha/JSON inválido
-  não abre loop de reparo. Nova tentativa LLM exige ação explícita e nova execução.
+- Chat usa até uma etapa LLM; ficha/adaptação usa até uma triagem e uma geração.
+  O Cartão 16 permite uma troca em chat e ficha inicial quando o provedor
+  confirma cota e há reserva qualificada. Contando recusas, o máximo é de duas
+  chamadas no chat e três na ficha inicial. Adaptação mantém uma tentativa por
+  etapa. Replay não despacha e falha técnica ou JSON inválido não aciona troca.
+  Ingestão/busca podem repetir transporte dentro do orçamento.
 - Backend monta resumo estruturado e minimizado do onboarding, preservando todos os
   alertas relevantes e a versão de origem. Ausente não significa saudável/zero/média.
 - Bloqueios vêm de regras acadêmicas de triagem documentadas; o LLM sinaliza
@@ -16926,23 +20302,32 @@ necessária para sua entrega.
   json_schema estrito no perfil principal, com validação backend (ADR-012). Não contratar plano pago ou fazer fallback
   oculto. Qualidade/tempo só são aprovados no ensaio real de AI-06.
 - Perfil padrão principal mantém GPT-OSS 120B; reserva-groq20b seleciona
-  explicitamente o candidato GPT-OSS 20B (ADR-008), com a mesma chave. Não há
-  troca automática: qualificação exige AI-06 separado, sem misturar modelos.
+  explicitamente o candidato GPT-OSS 20B (ADR-008), com a mesma chave e sem
+  presunção de cota independente.
 - Perfil reserva-gemini seleciona explicitamente gemini-3.5-flash-lite por API
-  nativa (ADR-009), com GEMINI_API_KEY local separada. Nenhuma troca automática;
-  qualificação exige seu próprio AI-06 e pensamentos não são conteúdo público.
+  nativa (ADR-009), com GEMINI_API_KEY local separada. O roteamento automático
+  só habilita Gemini em ambiente sintético e nas etapas qualificadas pelo
+  próprio AI-06, que permanece fixado por ensaio. Pensamentos não são
+  conteúdo público. Registre modelo e cota saneada por tentativa.
+- A Cloudflare Workers Free oferece Llama 3.3 70B como segunda candidata de
+  reserva de CHAT em ambiente sintético. Exige credenciais próprias e aceite
+  do AI-06 para chat. A seleção ignora candidatos com cota já esgotada e
+  mantém uma troca por solicitação. Ficha e adaptação seguem os provedores
+  vigentes.
 - Campos e regras: docs/requisitos/onboarding-e-triagem.md e schemas versionados;
   parâmetros em docs/requisitos/configuracao-ia-rag.md. Não pedir novamente escolhas
   técnicas já delegadas/registradas. Seguir modelos e contratos aceitos.
-- Livro/conhecimento inicial: nove documentos selecionados em materiais/rag/corpus-inicial.json;
+- Livro/conhecimento inicial: 24 documentos selecionados em materiais/rag/corpus-inicial.json;
   ativação depende da extração/indexação válida, não de uma nova aprovação externa.
   Livro Nahas: escopo explícito de páginas na política v2; não tratar como extração integral.
 - Geração usa duas buscas semânticas fixas (prescrição e descanso) e contexto final
   de até cinco trechos; não acrescenta chamadas LLM ou pesquisa iterativa.
-- Prompt academia-ia-v5 mantém as regras de triagem de v4, sem exigir exames fora
-  do escopo. Negativas explícitas são válidas e relato contraditório continua
-  sinalizado. Em dúvidas, responder a parte sustentada pelos trechos e indicar
-  quando faltarem informações sobre o cliente ou a academia.
+- Prompt academia-ia-v6 aplica a política de triagem v3. Na geração inicial,
+  respostas de saúde desconhecidas não bloqueiam por si só. O backend preserva
+  as respostas, aplica os bloqueios por alerta/contradição e registra o aviso
+  da versão consultada pelo cliente e instrutor. A adaptação mantém seus
+  critérios próprios. Em dúvidas, responder a parte sustentada pelos trechos
+  e indicar quando faltarem informações sobre o cliente ou a academia.
 - Itens da ficha são gerados pelo LLM. Após validação, o backend monta títulos de
   geração e resumo factual; não publica justificativa livre do modelo (ADR-007).
 - Demonstração acadêmica reduzida segue ADR-011 e docs/requisitos/escopo-ia-academico.md:
@@ -21485,7 +24870,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `0367eadb80a0cb154949a3aafd226bc03c201053a8984dcef45e0cd18ade476e` |
+| `AGENTS.md` | `dea8b371b17a8aa9e8995430fca9f07fca0c39e5e4707e021ea61e8e73292777` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `62e681eb228d6475853672a46f4b101b5703fff47eb29c3937ebb85adf00082b` |
@@ -21504,7 +24889,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/compra-simulada.md` | `a0a17cecbb4bebaba31b9e0549525cfc74a5e79c17a441dd79cbc224b9060a5e` |
 | `docs/arquitetura/confirmacao-manual.md` | `06f16122ac2cc58f7c30caf85979554924fb5357273e4d3a9fcf7f567cdc9096` |
 | `docs/arquitetura/contratos-rest.md` | `894d3aafcaec68a6c578b256800693e52eba23ee249579ba95782f34549b4e7b` |
-| `docs/arquitetura/corpus.md` | `3b4c1a245942ca90d5685ae1ca29965589fa506a55d059502b7b42519bb06202` |
+| `docs/arquitetura/corpus.md` | `071883acf1f88d7251e95a54f76428ecf896f3c388f77b4f2dbb49523531167d` |
 | `docs/arquitetura/decisoes/ADR-001-stack-e-arquitetura.md` | `66262e75b51ca8f90f3f394b3cfb01e068796ae8cddbdfa1ade1eea8cbcc7381` |
 | `docs/arquitetura/decisoes/ADR-002-identidade-e-papeis.md` | `4ccbdc03d1def8c78173f8b4c380d57ad7835db83e501af6719285cb83085810` |
 | `docs/arquitetura/decisoes/ADR-003-academia-git-e-tempo.md` | `db91793bc6bf10d5e8f245a2a7a49eb8ecf537dd145fe1a0d2bdd8027f72d8d4` |
@@ -21549,13 +24934,13 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/recuperacao-semantica.md` | `4e636ae714918fbac7d37de018a1f7b98599c528d2eab501013fb8d13d38eab4` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
-| `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
+| `docs/especificacao/compilacao-spec.json` | `cf09be83dc4da2dbf0804f4bc81637dda921cff248b6dd76bcc52b2f3cf65be9` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
 | `docs/especificacao/visao-geral.md` | `20a1de5ca1851a0c280acef5f4506a1e1fbb585079545777b214b8813eb94947` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
-| `docs/instalacao/preparar-rag-local.md` | `84ca5c4e62a31328770afb9a3d50c265fbd1d25d901b5d1fb7417e77ecb1d7b4` |
+| `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
 | `docs/prompts/11-experiencia-interface/UX-01.md` | `0bc321c8654b85591b2e23829d2aee835e3023093a7d1a159fd277de9490a2fe` |
 | `docs/prompts/11-experiencia-interface/UX-02.md` | `450a9d31071288453e5d4e0eebbc32da50db36917aa624d0ee44540b7449f59c` |
@@ -21577,6 +24962,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/requisitos/requisitos-nao-funcionais.md` | `0f4b6136ac6e06cc9beca08681fc8215d359f058183ea274470b4bc4d1aea569` |
 | `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `d3ec43fe44f18440a9d8a896d65b4eb5f5e80519e715aca55cb0b641355a02e9` |
 | `docs/requisitos/schemas/chat-ia-v1.schema.json` | `c433d23a8cb335bbccfee2858760f392a560305846a73298c1dfd48b1b0040db` |
+| `docs/requisitos/schemas/configuracao-ia-reserva-cloudflare-v2.json` | `96d09a12f5c59e101e9912c8a344c95951851f62c8d601528534db7c5bc5418b` |
 | `docs/requisitos/schemas/configuracao-ia-reserva-gemini-v2.json` | `94aadd81685f9edeab19351388e1fb1968af11a18dc44e2ef027f8c51aab2115` |
 | `docs/requisitos/schemas/configuracao-ia-reserva-groq20b-v2.json` | `cf01e0b8e26b5d278daf8a1d4ea29be727f3bea65c47801d76e47cfd9e7ff904` |
 | `docs/requisitos/schemas/configuracao-ia-v2.json` | `494cb1696d58a8a3465b6cd56a60630cacd7df46721be23dc588825a2618d304` |
@@ -21608,8 +24994,12 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/testes/iniciador-local-20261120.md` | `6fed6a3e6ea1cfbc30b2da181e118b326699ce915dc4d6e0cc75b632199fec61` |
 | `docs/testes/otimizacao-modelagem-20261119.md` | `1f74745b6165c4c27f671b71ac895539b2d2256e7b5ea7dae9630e766d21b44e` |
 | `docs/testes/preparacao-ai06.md` | `9a207c106f51010db20c66cadc87ec6fe344508ad82ce97a3cac0ccd832cbd67` |
+| `docs/testes/rag-acervo-exercicios-v2.json` | `df054dc7c1f667a4ebc38bfc241e3ab5729f0606ab457c06e4b3c3dc94a6eda5` |
 | `docs/testes/rag-adultos-v1.json` | `2b1eb38f25df13ddac178b95920f82e7d1a7f93e9f339d97e4f8c4980be13a3c` |
+| `docs/testes/rag-duvidas-musculacao-v1.json` | `af52d477819d9cd388c0bd8a810cf2d87af4b5083f5d5fdf091c242026ec3b3c` |
 | `docs/testes/rag-ia-semantico.md` | `5650aaa2ee0d64fae6f7ff525160ac8b9b85374389e8ff5d69cd5f5181688b6b` |
+| `docs/testes/rag-saude-musculacao-v1.json` | `b23e9366e7199bdd28426a3f0bf214fee0898e82502a25155818a20d6fe99673` |
+| `docs/testes/rag-tecnica-exercicios-v1.json` | `6c46591ed501607560aabff35b164b7beb1534a86c285bde5374383fab0a9b5e` |
 | `docs/testes/reformulacao-visual.md` | `89cc4a3a07f31c3f5ac049dd454013fbbd5086b9e12ef1fd99f20f9886cbd255` |
 | `docs/testes/tst01-cenarios.json` | `7a1fb3ec4dbf8135e71b3ff5ccbb7bb17f881176daab771af8fd88915533c9b7` |
 | `docs/testes/tst01-consolidacao.json` | `4b46e18b37e3e229b552d0d5a2620cc4261941aec16c1a96593daf9a03aabe7a` |
@@ -21619,12 +25009,30 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `frontend/README.md` | `8087005537ccbba2929d2fb1c38341efd58fa7619ca2e04a6167f02e6e203f4c` |
 | `frontend/package.json` | `fb1b0c8f5bb6eddcda683e7b2186c496ee15e2481a49e9a4e173dc77b69b2537` |
 | `iniciador.local.example.json` | `54be04e22c79846de440d5018fa8ddad7dc8c07dd4b152dcddf5f0b3104c1fad` |
-| `materiais/rag/catalogo.json` | `8de543888642c3520c5ca989ea1531561a0a39b8782507e7bd4d59f2be0e4dcd` |
-| `materiais/rag/corpus-inicial.json` | `020a594b22e382f81026488d91356e25d9a8804642ccb8de0230d534ce332dc3` |
+| `materiais/rag/catalogo.json` | `4c45559435609d3076ea6e61305ca820e04b89b40abe0f84186094fb61138e0c` |
+| `materiais/rag/corpus-inicial.json` | `3cb2e308492272016c5bf52c29f365e2f4a722dcb48d3ad9a3f28869e8d7dc51` |
 | `materiais/rag/livro-de-apoio.json` | `c75428232258b24af8920ac712bac46cba7028c603b7e306ea6dcde59e50eb3f` |
 | `materiais/rag/politica-adultos-v2.json` | `75b381b50a23b8a8d199209d3bc0b6e02aed2b675cea0bf89f65b9d9cae1c9e0` |
+| `materiais/rag/politica-faq-aquecimento-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-faq-cardio-forca-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-faq-dor-muscular-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-faq-frequencia-v2.json` | `6aeed5df306c4570a11f260a078f494c598024347d4c546ec07b072266b2c01c` |
+| `materiais/rag/politica-faq-ganhos-v2.json` | `a7ffb3807748217fd0e084d742476c885962781c8cdf643181925d924560ad68` |
+| `materiais/rag/politica-guia-execucao-v2.json` | `8f0a960aec1e30ce359b0b9bfbf2de2420c18ab41ec6bbd2f1002c3450416b6d` |
+| `materiais/rag/politica-guia-variacoes-v2.json` | `48009f8c54366bcb3d54abaab778f4fff5e53af9a1ad350b5c0957800c1f1f73` |
+| `materiais/rag/politica-inca-flexao-v2.json` | `9579f51703657ce143629b540857d07ebcde383452ddb11e832a292a146747f1` |
 | `materiais/rag/politica-livro-v2.json` | `027233ba3619728bc1382659957a42ec29cfc62e133cfdc2d3dc8cdb8c17bd2f` |
-| `materiais/rag/preparacao-local-v1.json` | `7930308308ad5a288eac6185f1a6087325a044e650c75047d47725edc0532eb0` |
+| `materiais/rag/politica-principios-iniciantes-v2.json` | `b2e0e39fca7f62921a51ffaf3b3221922f61933dd4f6e78590f1a8fa934998c2` |
+| `materiais/rag/politica-saude-adultos-v2.json` | `a7ffb3807748217fd0e084d742476c885962781c8cdf643181925d924560ad68` |
+| `materiais/rag/politica-saude-coluna-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-saude-diabetes-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-saude-idosos-v2.json` | `a7ffb3807748217fd0e084d742476c885962781c8cdf643181925d924560ad68` |
+| `materiais/rag/politica-saude-joelho-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-saude-ms-v2.json` | `329c2d8af005005e4c1aa24f1bb3bcc5892536045718a66566cd63a28f0db950` |
+| `materiais/rag/politica-saude-pressao-v2.json` | `051550424b17abee050ae544550b2e122dd7190072457f5c8be623f7b5cd84af` |
+| `materiais/rag/politica-saude-resistido-v2.json` | `8c91c1371f8425be638158d43f178a6022a94d28bc04f4d1127f630bede2d25e` |
+| `materiais/rag/politica-trilhando-saude-v2.json` | `1ee4c7c859c88d863a2f9e6ccc4bd75a7f130c5bd4c44f54a78efa2b2a0dace1` |
+| `materiais/rag/preparacao-local-v1.json` | `c7e4430fad8ec103986fcb077b8d830634e784d7ef6141783176fc6079cc764c` |
 | `materiais/rag/selecoes/nahas-forca-v1.json` | `7339f82d70f5e03be80e831dd99915c5a175d7f480c454f924d943ea7ef5f06e` |
 | `scripts/gerar_spec.py` | `b4347fe17f55bd989bcfd731049a39dd9ed57481bd447dc73c925f61827b0124` |
 

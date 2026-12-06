@@ -1,0 +1,679 @@
+{
+  "documentos": [
+    {
+      "fonte_id": "BR-ACADEMIA-EX-001",
+      "arquivo_sha256": "4100e5c5c1f8a5def3bda3868a1362961abce76ebcb592633168e636beb33f1c",
+      "politica_extracao": "materiais/rag/politica-guia-execucao-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 77,
+          "fim": 290,
+          "secao": "Caminhada na esteira",
+          "texto_hash": "c3b9fcbb60ebfcf460df9d4f20455a1a7efa56253b4d858588fa264626a841ea"
+        },
+        {
+          "pagina": 2,
+          "inicio": 428,
+          "fim": 643,
+          "secao": "Pedalada na bicicleta ergométrica",
+          "texto_hash": "b2fde34d0cc991d034f71d62bd696d6807c2a2a39bef1e4a51a0f12a21bac4cf"
+        },
+        {
+          "pagina": 2,
+          "inicio": 772,
+          "fim": 998,
+          "secao": "Movimento no elíptico",
+          "texto_hash": "0979b82b9dbd0c80b284f4fcb2f7032d928d10908e59368464039a009c69c0d7"
+        },
+        {
+          "pagina": 3,
+          "inicio": 76,
+          "fim": 354,
+          "secao": "Remada no ergômetro",
+          "texto_hash": "a408481e59e7f15b6e72dca345430d79f379f3fbd713a770281e427bdb1f811d"
+        },
+        {
+          "pagina": 3,
+          "inicio": 487,
+          "fim": 706,
+          "secao": "Agachamento com peso corporal",
+          "texto_hash": "0d677abc19433cd57e3cfbd26ccae0c0bd70f5c8c41c6af13bf07555706becd5"
+        },
+        {
+          "pagina": 3,
+          "inicio": 839,
+          "fim": 1044,
+          "secao": "Agachamento goblet com halter",
+          "texto_hash": "85e0d131c5c5ce591236d67ad73c0b469ec9b1e8bb1b1c9d378543c1ebee951e"
+        },
+        {
+          "pagina": 4,
+          "inicio": 89,
+          "fim": 353,
+          "secao": "Agachamento com barra no suporte",
+          "texto_hash": "58500037367039404f5eac8cd0e00b766588ef90715e148db63caa4d63669903"
+        },
+        {
+          "pagina": 4,
+          "inicio": 463,
+          "fim": 692,
+          "secao": "Leg press",
+          "texto_hash": "1d9796140d6781ed0a39fe4fed6b96cd81178be085cb04d278c2a923d098e009"
+        },
+        {
+          "pagina": 4,
+          "inicio": 819,
+          "fim": 1018,
+          "secao": "Extensão de joelhos na cadeira",
+          "texto_hash": "2c263000ebf4582b751e3d0a3ae07728328c8de9314e48cf47b5c304ab790eb7"
+        },
+        {
+          "pagina": 5,
+          "inicio": 82,
+          "fim": 300,
+          "secao": "Flexão de joelhos na mesa",
+          "texto_hash": "396ffcea48053de7c9d19daa8697d695e328d8e1baf9110f75d39ad142330407"
+        },
+        {
+          "pagina": 5,
+          "inicio": 427,
+          "fim": 644,
+          "secao": "Avanço com peso corporal",
+          "texto_hash": "1c6c850cd3f42308db6ff3a86cb0fb50b7b32585049affddfe8aba42feab1d24"
+        },
+        {
+          "pagina": 5,
+          "inicio": 775,
+          "fim": 978,
+          "secao": "Avanço com halteres",
+          "texto_hash": "150a830a1326bf70c1d23f3d2378f6f756a2c17a0e9111cd97a3a1bec52298ae"
+        },
+        {
+          "pagina": 6,
+          "inicio": 87,
+          "fim": 284,
+          "secao": "Elevação de panturrilhas em pé",
+          "texto_hash": "3fd21f7cf3b535bdfc0ef17ec3453bba5b6ef18450d4579b049cd8352e3c54c4"
+        },
+        {
+          "pagina": 6,
+          "inicio": 403,
+          "fim": 634,
+          "secao": "Levantamento romeno com halteres",
+          "texto_hash": "30ad98a37a2e3105f4890c3a30912c7a8818223e617524fb59db1037f03c84ac"
+        },
+        {
+          "pagina": 6,
+          "inicio": 746,
+          "fim": 964,
+          "secao": "Supino reto com halteres",
+          "texto_hash": "f962fc3a00a4d3642c981dacead327e41fe1f895f733204cab7024e949a56eb2"
+        },
+        {
+          "pagina": 7,
+          "inicio": 86,
+          "fim": 290,
+          "secao": "Supino inclinado com halteres",
+          "texto_hash": "2e1d0a11486897fc752460f528734731e3a876bbf700db346afc0c275d8938a8"
+        },
+        {
+          "pagina": 7,
+          "inicio": 424,
+          "fim": 648,
+          "secao": "Flexão de braços no solo",
+          "texto_hash": "135950d2a592b9e16935dd0494d3b74aa423bff2bfb4892db0e57a77d609f80b"
+        },
+        {
+          "pagina": 7,
+          "inicio": 769,
+          "fim": 984,
+          "secao": "Flexão de braços na parede",
+          "texto_hash": "7203497d9adcc604124cbfba1775ec2d28b1b11e1629205e31a5a15a1682ad94"
+        },
+        {
+          "pagina": 8,
+          "inicio": 85,
+          "fim": 300,
+          "secao": "Remada unilateral com halter",
+          "texto_hash": "f3881b0212ac4502ec9c9928f7e50a02b71e2b21f62aaeed302c649ed03d1eb1"
+        },
+        {
+          "pagina": 8,
+          "inicio": 429,
+          "fim": 643,
+          "secao": "Remada baixa na polia",
+          "texto_hash": "b6aaf305b5a9d95721851a0acfda916bf99a603a67ba1184da51de802627b891"
+        },
+        {
+          "pagina": 8,
+          "inicio": 768,
+          "fim": 975,
+          "secao": "Puxada alta na polia",
+          "texto_hash": "fd825fd12e0dfb4837dfadabb56486cbcf80226b5451123334a403a1f15863ae"
+        },
+        {
+          "pagina": 9,
+          "inicio": 82,
+          "fim": 298,
+          "secao": "Remada com faixa elástica",
+          "texto_hash": "789ed709208180c66c555fc81cf61222efec35ede115c9705bbe6d79af9e11c6"
+        },
+        {
+          "pagina": 9,
+          "inicio": 424,
+          "fim": 633,
+          "secao": "Desenvolvimento de ombros com halteres",
+          "texto_hash": "44ac1707771108065e58440d3422a77c0dbd4383c0f4dba7ef2572f45c61054b"
+        },
+        {
+          "pagina": 9,
+          "inicio": 773,
+          "fim": 1004,
+          "secao": "Elevação lateral com halteres",
+          "texto_hash": "11fe42b07d9ecb3fbea55c2e469a5be95b41df73b53f5dd943036c349dd16b5d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 85,
+          "fim": 333,
+          "secao": "Rosca de bíceps com halteres",
+          "texto_hash": "e145883f2d936e9ee8fd51c2b205d82227d24a9567c1f8307537bafe281c721c"
+        },
+        {
+          "pagina": 10,
+          "inicio": 468,
+          "fim": 680,
+          "secao": "Extensão de tríceps na polia",
+          "texto_hash": "c060ed07ad5b462262d56f055e855888d130d372117c9d019f6f9a67e2602c50"
+        },
+        {
+          "pagina": 10,
+          "inicio": 814,
+          "fim": 1017,
+          "secao": "Ponte de quadril no colchonete",
+          "texto_hash": "e72606c059e45f78589d2aa1fd98ad1f74f1270f48ee76dd0834c1d9d51e391e"
+        },
+        {
+          "pagina": 11,
+          "inicio": 86,
+          "fim": 277,
+          "secao": "Abdominal curto no colchonete",
+          "texto_hash": "6cefb58993d9ff755a65a6360a9892a67ea8b870fdc95f784313592fccfc4862"
+        },
+        {
+          "pagina": 11,
+          "inicio": 398,
+          "fim": 595,
+          "secao": "Prancha com peso corporal",
+          "texto_hash": "6d12bc2314010f055e6e1f44b8b1aa832d5e47189465f8586a191608e891cebe"
+        },
+        {
+          "pagina": 11,
+          "inicio": 715,
+          "fim": 918,
+          "secao": "Polichinelo sem equipamento",
+          "texto_hash": "49e3f66497a6fef8c2f8d912c38154c4fa27b5f31c075561668ec89849b9c5f1"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-EX-002",
+      "arquivo_sha256": "e60b6b47e575996e36a67000bb2cc5c00fe68c870f0e164e85c82892a0a4acf5",
+      "politica_extracao": "materiais/rag/politica-guia-variacoes-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 72,
+          "fim": 255,
+          "secao": "Abdominal bicicleta no solo",
+          "texto_hash": "7964f1adca57638f83951934e1a1e7c1eb1c9f69e3dd34612eb8cc717f6ca68b"
+        },
+        {
+          "pagina": 2,
+          "inicio": 387,
+          "fim": 564,
+          "secao": "Dead bug, braços e pernas alternados",
+          "texto_hash": "ff57ecb8e6c9e001c39152e302032633ec37a48197ba43b2d80c49041c5f6d63"
+        },
+        {
+          "pagina": 2,
+          "inicio": 685,
+          "fim": 836,
+          "secao": "Abdominal reverso no solo",
+          "texto_hash": "1bca4201b25b2b72895e30b6d5962f9f9b2e8c27349cd2b7e7452bfc4a4bb2c9"
+        },
+        {
+          "pagina": 3,
+          "inicio": 73,
+          "fim": 241,
+          "secao": "Prancha lateral no antebraço",
+          "texto_hash": "8185c3ce51c3bca50a763797ff76938154c4e3fc0aedadedf29f401c47efdd29"
+        },
+        {
+          "pagina": 3,
+          "inicio": 356,
+          "fim": 510,
+          "secao": "Ponte de glúteos unilateral",
+          "texto_hash": "6fb089e73a7182150302cbff24158802f4b229f70ef65115255d2d8551730aca"
+        },
+        {
+          "pagina": 3,
+          "inicio": 659,
+          "fim": 817,
+          "secao": "Subida no step com elevação de joelho",
+          "texto_hash": "7e7d72d839af46d0bfa6da2ec705bd095fc173d19d223c0f0127acb8b9bf4d96"
+        },
+        {
+          "pagina": 4,
+          "inicio": 79,
+          "fim": 248,
+          "secao": "Flexão inclinada com mãos elevadas",
+          "texto_hash": "a634407886f75022a190bbab936f67cfc91d0d0768df05aec70671f1d937e885"
+        },
+        {
+          "pagina": 4,
+          "inicio": 378,
+          "fim": 539,
+          "secao": "Flexão com os pés elevados",
+          "texto_hash": "69d9ed2c76e6886e5be41b83925b0129abf5150da82382103bd598dc04facbf0"
+        },
+        {
+          "pagina": 4,
+          "inicio": 704,
+          "fim": 862,
+          "secao": "Flexão de braços com rotação para prancha lateral",
+          "texto_hash": "0a4e37dd579e5615a10bb36cb3a0b330fe155d4ae4d9537959cb65a8b419b929"
+        },
+        {
+          "pagina": 5,
+          "inicio": 85,
+          "fim": 261,
+          "secao": "Afundo reverso cruzado com peso corporal",
+          "texto_hash": "64aab8fe798f7f9048a5cffae3cbe404fb6a0c6bcad4f32a793589c881a7e454"
+        },
+        {
+          "pagina": 5,
+          "inicio": 402,
+          "fim": 543,
+          "secao": "Rastejamento de aranha no solo",
+          "texto_hash": "af73e8d168cb2a614596b309c25639699f05bb3d6f540e86ab4a497d7bb7a07a"
+        },
+        {
+          "pagina": 5,
+          "inicio": 680,
+          "fim": 832,
+          "secao": "Círculos de quadril em quatro apoios",
+          "texto_hash": "ae9b70d84f4173a0d5744ef76183483402dc784e38311a29a7da2beb30ad35a2"
+        },
+        {
+          "pagina": 6,
+          "inicio": 81,
+          "fim": 256,
+          "secao": "Alongamento de panturrilha na parede",
+          "texto_hash": "7c5be2e74ecc28621e38cc423a2dbcfc8d90e56cf22a874d22f5ee279668b906"
+        },
+        {
+          "pagina": 6,
+          "inicio": 419,
+          "fim": 585,
+          "secao": "Mobilidade de coluna em quatro apoios, gato",
+          "texto_hash": "1f5cbaa91f254bc8e9ba25bb62220ba1bac0c6827729282f0c31ea37ebe850bb"
+        },
+        {
+          "pagina": 6,
+          "inicio": 731,
+          "fim": 896,
+          "secao": "Alongamento da parte posterior da coxa no solo",
+          "texto_hash": "e5788a98e7c0abff7c693db29e3b9b701758b9967902b2e3e9beef001936dd72"
+        },
+        {
+          "pagina": 7,
+          "inicio": 75,
+          "fim": 258,
+          "secao": "Puxada escapular na barra fixa",
+          "texto_hash": "9777c465c97d9180dcd2fcb77d0843db119b6bc8ed7abe334a8c75e0274f62da"
+        },
+        {
+          "pagina": 7,
+          "inicio": 398,
+          "fim": 585,
+          "secao": "Supino reto com barra e pegada média",
+          "texto_hash": "6f9d19ebb1acf8484a4d9d1da853d1480a25fbdb2e1d42b1545fb835ab7983f3"
+        },
+        {
+          "pagina": 7,
+          "inicio": 733,
+          "fim": 921,
+          "secao": "Supino no chão com halteres",
+          "texto_hash": "b94cad7affa6c24deb6ce9e38c7ddeec8c19583459fb30c27a41926f955be512"
+        },
+        {
+          "pagina": 8,
+          "inicio": 72,
+          "fim": 267,
+          "secao": "Crucifixo reto com halteres",
+          "texto_hash": "3e85082e99c533aff2ca01c24c89c6a56f3ce3c28ee3ef0a761fc7aef81a7da9"
+        },
+        {
+          "pagina": 8,
+          "inicio": 423,
+          "fim": 594,
+          "secao": "Remada com halteres e peito apoiado em banco inclinado",
+          "texto_hash": "cd35518ec8acaeebc68d116a00f94760722a1f0734bd61116b1e8128a7d3bf31"
+        },
+        {
+          "pagina": 8,
+          "inicio": 738,
+          "fim": 924,
+          "secao": "Remada curvada bilateral com halteres",
+          "texto_hash": "f49ba0bc5d1a79e34d34d8b9d614d5a1818b6875ae4a5c024682f2a63de1af71"
+        },
+        {
+          "pagina": 9,
+          "inicio": 80,
+          "fim": 249,
+          "secao": "Encolhimento de ombros com halteres",
+          "texto_hash": "8838a032ea197086ab9526511ccce19f3b69e38b7bae0e9ab1fadfdae010afac"
+        },
+        {
+          "pagina": 9,
+          "inicio": 389,
+          "fim": 552,
+          "secao": "Elevação frontal de ombro com halteres",
+          "texto_hash": "95c54321e0cfaa0850064bea825041601c29899f05b2423e10f4153850a03300"
+        },
+        {
+          "pagina": 9,
+          "inicio": 697,
+          "fim": 860,
+          "secao": "Desenvolvimento sentado com halteres",
+          "texto_hash": "4d81c94986485c0dfcf833ae994496269e5629a0a77d190b7c10a4f428ff425d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 95,
+          "fim": 273,
+          "secao": "Elevação de ombros no plano escapular com halteres",
+          "texto_hash": "f64f2da7e0617a055bbce650b6de33e781b5bdbfe72650ac3d4576026f228fb2"
+        },
+        {
+          "pagina": 10,
+          "inicio": 406,
+          "fim": 571,
+          "secao": "Rosca alternada com halteres",
+          "texto_hash": "9aeb9cc1ae683e35f62a7819a5b9c3b66e2135f26bda94d9dc9556d7153f856d"
+        },
+        {
+          "pagina": 10,
+          "inicio": 714,
+          "fim": 875,
+          "secao": "Rosca martelo com halteres",
+          "texto_hash": "58626e82e35cd214ec1f8f61fde64b01b821e05014a450370612fc0ca1263ed2"
+        },
+        {
+          "pagina": 11,
+          "inicio": 73,
+          "fim": 257,
+          "secao": "Rosca inclinada com halteres",
+          "texto_hash": "9d60494ba4e22057f843f848f5dcf6f7ca226e88490d56a31890d9745a51f2c8"
+        },
+        {
+          "pagina": 11,
+          "inicio": 399,
+          "fim": 563,
+          "secao": "Rosca Scott unilateral com halter",
+          "texto_hash": "293fc4bb8a9e70cacf4d4f4953e7724511ea64aaf5d1a7598b76457deded2b42"
+        },
+        {
+          "pagina": 11,
+          "inicio": 717,
+          "fim": 892,
+          "secao": "Tríceps coice unilateral com halter",
+          "texto_hash": "948e18f9030241654935b6798e8c13c8d2dd3e05f77b62992e81778e6136d1e1"
+        },
+        {
+          "pagina": 12,
+          "inicio": 87,
+          "fim": 273,
+          "secao": "Tríceps francês com halter acima da cabeça",
+          "texto_hash": "82c6f0dd7f544edc4bbef98bc099cb0463c686dd2bca90da79a57e463507b65f"
+        },
+        {
+          "pagina": 12,
+          "inicio": 440,
+          "fim": 607,
+          "secao": "Flexão de punho sentada com palmas para cima",
+          "texto_hash": "4d9f3443caad19edd3ad14d40090a9035aed94fd4e67550ae2eba56a362e73e3"
+        },
+        {
+          "pagina": 12,
+          "inicio": 777,
+          "fim": 965,
+          "secao": "Extensão de punho sentada com palmas para baixo",
+          "texto_hash": "1bf486a7cf3eb6ff45ab3e7946e0a84dbfec9967bb6a54388f8053083bcf987d"
+        },
+        {
+          "pagina": 13,
+          "inicio": 74,
+          "fim": 216,
+          "secao": "Subida em degrau com halteres",
+          "texto_hash": "a10982ec1071b652bc4de21fb6b6758f86e03af8be6692979c99f60e83dc6c6c"
+        },
+        {
+          "pagina": 13,
+          "inicio": 351,
+          "fim": 510,
+          "secao": "Afundo para trás com halteres",
+          "texto_hash": "b3ebb069f51c5790d3b4277f908a31026e4df7b3eb4cbbf3696cd94fd3e9819f"
+        },
+        {
+          "pagina": 13,
+          "inicio": 659,
+          "fim": 820,
+          "secao": "Panturrilha sentada unilateral com halter",
+          "texto_hash": "6d7426fd5fb04d4192f915b38cbe784c2f985b056f8d213c5bc70510e0dcbba4"
+        },
+        {
+          "pagina": 14,
+          "inicio": 84,
+          "fim": 267,
+          "secao": "Puxada alta à frente com pegada fechada",
+          "texto_hash": "edaebee1be2c1b49ecca57053b16218bc003a305799888ac990563bed4b802f2"
+        },
+        {
+          "pagina": 14,
+          "inicio": 415,
+          "fim": 579,
+          "secao": "Puxada alta unilateral na polia",
+          "texto_hash": "457b531a28740e42254066e25b555c062c129f52ec12ab98d4fe801a89b42b87"
+        },
+        {
+          "pagina": 14,
+          "inicio": 733,
+          "fim": 922,
+          "secao": "Pulldown na polia com braços quase estendidos",
+          "texto_hash": "5d69748eda6ff9824dc362301a0f8194c61c6b8e62a1e755c8e2dfaeddfc8502"
+        },
+        {
+          "pagina": 15,
+          "inicio": 73,
+          "fim": 262,
+          "secao": "Face pull com corda na polia",
+          "texto_hash": "07cd6b921d7852ef34c29c7fd31a19ef0ecf76e3994fd588045c948708a1fbb1"
+        },
+        {
+          "pagina": 15,
+          "inicio": 386,
+          "fim": 571,
+          "secao": "Crucifixo inverso com cabos",
+          "texto_hash": "4fad925017f1173ca7bb589a2ce9abbb0459503a6b3c0a76a5ee84e63f2defde"
+        },
+        {
+          "pagina": 15,
+          "inicio": 705,
+          "fim": 897,
+          "secao": "Crossover de peito na polia",
+          "texto_hash": "3f3db6cae2fb736414836d4bcceba9b6373e975d609cdb50e80f24c2e8f7204e"
+        },
+        {
+          "pagina": 16,
+          "inicio": 87,
+          "fim": 269,
+          "secao": "Tríceps acima da cabeça com corda na polia",
+          "texto_hash": "86d0e92115cb4a9d51a2f5c07177049e9c6cbe2aec30e59de2e6dad7ba978259"
+        },
+        {
+          "pagina": 16,
+          "inicio": 431,
+          "fim": 595,
+          "secao": "Rosca direta com barra na polia baixa",
+          "texto_hash": "e36b7c63ba1cf57e80dc9e5afc070a4b55da27607d0197e27e7844475f288f1b"
+        },
+        {
+          "pagina": 16,
+          "inicio": 741,
+          "fim": 903,
+          "secao": "Rosca martelo com corda na polia",
+          "texto_hash": "1655da46d45c3566b34e258022f5b0213f8133a1efc6b2f99b85dd351ede0672"
+        },
+        {
+          "pagina": 17,
+          "inicio": 77,
+          "fim": 244,
+          "secao": "Tríceps unilateral na polia alta",
+          "texto_hash": "41f9a04ca02cb0d7248a4ffa6b00f31c91d652e17376c109a80b47c92c2007cc"
+        },
+        {
+          "pagina": 17,
+          "inicio": 401,
+          "fim": 569,
+          "secao": "Abdominal ajoelhado com corda na polia",
+          "texto_hash": "647d3ff9ca61535ed81f4d982348e15296e152dbfc14c3a563ef369de39013be"
+        },
+        {
+          "pagina": 17,
+          "inicio": 701,
+          "fim": 881,
+          "secao": "Flexão de punho com polia baixa",
+          "texto_hash": "87af8d467a9ce7fc7ad24b7fc7d3aaebd95ac06f7a5708508d95545c2a163e71"
+        },
+        {
+          "pagina": 18,
+          "inicio": 80,
+          "fim": 281,
+          "secao": "Rotação diagonal de tronco na polia",
+          "texto_hash": "d013ec6e03054eb09c60d1053ba0cdf1874dea55b96d1cd9bb55b40147630410"
+        },
+        {
+          "pagina": 18,
+          "inicio": 438,
+          "fim": 594,
+          "secao": "Abertura de faixa elástica na altura do peito",
+          "texto_hash": "d88bde7ae20bb1c18f6de1fb7426fbc272a8c541f52aff57bf62979a1acc45e4"
+        },
+        {
+          "pagina": 18,
+          "inicio": 736,
+          "fim": 913,
+          "secao": "Extensão de quadril com faixa elástica",
+          "texto_hash": "6f1e96cf91ad2c372d821c7868caf0062dbc787808acee2ac3f7ee91adcdc242"
+        },
+        {
+          "pagina": 19,
+          "inicio": 87,
+          "fim": 258,
+          "secao": "Flexão de quadril em pé com faixa elástica",
+          "texto_hash": "73d81114b9171bbc6dc1bbfaca55b78f0ff3fb06af875f7913a191d1c6a03006"
+        },
+        {
+          "pagina": 19,
+          "inicio": 411,
+          "fim": 577,
+          "secao": "Flexão de joelho sentada com faixa elástica",
+          "texto_hash": "6210d86446e7ef9eae092839f60b6a6c229e92757f0deba80b1fc8285f7e24bc"
+        },
+        {
+          "pagina": 19,
+          "inicio": 725,
+          "fim": 918,
+          "secao": "Adução de quadril em pé com faixa",
+          "texto_hash": "844f12842ed382fae72a3da6f1aa6c41a4dc59ae1fa13b05c1ab308d9be28ddb"
+        },
+        {
+          "pagina": 20,
+          "inicio": 88,
+          "fim": 271,
+          "secao": "Elevação de panturrilhas na máquina sentada",
+          "texto_hash": "40f7c11d6f12c8dd96ce95068b2abdbbf4469d8a20a586b405660c23c3de8c96"
+        },
+        {
+          "pagina": 20,
+          "inicio": 420,
+          "fim": 607,
+          "secao": "Flexão de joelhos na cadeira flexora sentada",
+          "texto_hash": "1fcc797c630314fc0ad02e35717d95ebde58dc3de56dedec0c7c3a023fc50fef"
+        },
+        {
+          "pagina": 20,
+          "inicio": 760,
+          "fim": 922,
+          "secao": "Extensão de joelho unilateral na cadeira extensora",
+          "texto_hash": "0b94e5306bd3dcb75a2b2fafd82fc3ec537080e33796bbd5f032c169df168190"
+        },
+        {
+          "pagina": 21,
+          "inicio": 74,
+          "fim": 245,
+          "secao": "Supino em máquina de peitoral",
+          "texto_hash": "9fa64e2bb12f1b00ecc93e08268367a7b352ab2eb5be996896ba0ad45cd808a1"
+        }
+      ]
+    },
+    {
+      "fonte_id": "BR-ACADEMIA-FUND-001",
+      "arquivo_sha256": "3d98d99f170c03d9bdf8a738c35bee826cb8290b1ce487e01b486a396ef08251",
+      "politica_extracao": "materiais/rag/politica-principios-iniciantes-v2.json",
+      "trechos": [
+        {
+          "pagina": 2,
+          "inicio": 107,
+          "fim": 389,
+          "secao": "Sobrecarga progressiva no treino resistido",
+          "texto_hash": "fcf849e3f1e47a7b1f2a66a2b6842babf59c4c8b561024baf6ba7c6c379c4324"
+        },
+        {
+          "pagina": 2,
+          "inicio": 529,
+          "fim": 810,
+          "secao": "Especificidade no treino de força",
+          "texto_hash": "42e1e98eeb73d6b92bc8228d508ad64cf5b23d5e1f1d5d72dbf3cd04b4f9b9a4"
+        },
+        {
+          "pagina": 2,
+          "inicio": 961,
+          "fim": 1218,
+          "secao": "Ordem dos exercícios na sessão de musculação",
+          "texto_hash": "1fbe81857e06c3831b457d74e0ba1ccb0057d087693a793604aed6a85ce45f89"
+        }
+      ]
+    }
+  ],
+  "fontes_consultadas": [
+    {
+      "arquivo": "exercicios-ptbr.json",
+      "url": "https://github.com/gugeldev/exercicios-bd-ptbr",
+      "sha256": "30f0c4eddd722c89c97880f3a0c00a359924352c793125fd81f697ffcaf170ac"
+    },
+    {
+      "arquivo": "tamadu-pt.json",
+      "url": "https://tamadu.app/desc/pt.json",
+      "sha256": "029dc0ecbff41dab69e5813872f45adc61643dc8343fe7cf595d4521dbb6b673"
+    },
+    {
+      "arquivo": "rbpfex-treinamento-iniciantes-2021.pdf",
+      "url": "https://www.rbpfex.com.br/index.php/rbpfex/pt_BR/article/view/2083",
+      "sha256": "7f5baffacd4f21531501d6b345b8015c7fed3575e22bf7e944589c615040ba77"
+    }
+  ]
+}

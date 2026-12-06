@@ -287,8 +287,10 @@ Seguir [fluxo e contratos](../arquitetura/rag-semantico.md) e MRF01–MRF15.
 - Ingestão offline: documento aprovado, origem, hash, licença, versão, idioma e página/seção.
 - Curadoria é operação técnica fora da rotina administrativa; tela/API ficam
   desativadas por padrão e só abrem em manutenção autenticada.
-- Antes da revisão manual, preparar e verificar corpus/ingestões no banco da SPA;
-  testes isolados não disponibilizam automaticamente chunks no aplicativo.
+- Antes da revisão manual, preparar as ingestões previstas no [plano do acervo](../../materiais/rag/preparacao-local-v1.json)
+  e confirmar o índice do aplicativo pelo [guia de preparo](../instalacao/preparar-rag-local.md).
+  O guia registra contagens por finalidade e resultados das regressões. Os testes
+  isolados usam outro banco e índice.
 - Extração preserva símbolos/unidades/negações; OCR pendente não ativa corpus.
 - Chunking e embeddings respeitam modelo/dimensão; processamento idempotente e limitado.
 - Busca top-K/cosseno e filtros backend; português na interface com fontes PT/EN avaliadas.
@@ -297,9 +299,11 @@ Seguir [fluxo e contratos](../arquitetura/rag-semantico.md) e MRF01–MRF15.
 - Orquestrador executa rotas fixas: chat; triagem resumida; geração/adaptação.
 - LLM vigente via adaptador: Groq/openai/gpt-oss-120b gratuito (ADR-006); ensaiar capacidade,
   qualidade e tempo. Recuperar trechos não garante acelerar um provedor lento.
-- Cada etapa LLM tem uma tentativa, sem retry automático; repetição idempotente
-  reusa execução e nova tentativa é ação explícita com novo ID. Ingestão/busca
-  podem repetir transporte sob orçamento.
+- Cada etapa LLM tem uma tentativa. O Cartão 16 permite uma troca após cota
+  confirmada do provedor, somente em chat/ficha inicial e com reserva gratuita
+  qualificada. Até duas chamadas no chat e três na ficha, incluindo recusas.
+  Adaptação mantém o orçamento original e a mesma chave reusa a execução.
+  Ingestão/busca podem repetir transporte sob orçamento.
 - Backend limita contexto/saída/tentativas e registra etapas/consumo/tempo sem
   raciocínio interno. Sem planejador, pesquisa autônoma ou revisores LLM em cadeia.
 - Modelo não escreve domínio/SQL; MOD-04 valida/publica e MOD-10 informa recursos.
