@@ -14,7 +14,9 @@ export type Item = {
 };
 export type Workout = {
   schema_version: 1; consultado_em: string;
-  ficha: Omit<Summary, "parecer_estado"> & { dias: { titulo: string; itens: Item[] }[] };
+  ficha: Omit<Summary, "parecer_estado"> & {
+    dias: { titulo: string; itens: Item[] }[]; dados_saude_incompletos?: boolean;
+  };
   parecer: { estado: OpinionState; motivo: string | null; instrutor_id: string | null; criado_em: string | null };
   equipamentos: { id: string; nome: string; disponivel: boolean }[];
 };

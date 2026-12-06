@@ -129,6 +129,7 @@ class WorkoutDayView(BaseModel):
 
 class WorkoutView(WorkoutMeta):
     explicacao: str | None = None
+    dados_saude_incompletos: bool = False
     dias: list[WorkoutDayView]
 
 

@@ -34,7 +34,7 @@ Selecione as linhas atingidas pela revisão. Os comandos focais estão nos cart�
 |---|---|---|
 | Navegação e perfil | FE dos cartões 02 e 03, E2E-08 e inspeção com quatro papéis | Destino correto, teclado, recarga e endereço privado |
 | Biometria e matrícula | BE/INT dos cartões 04, 05, 08, 11 e 18, e Edge de acesso | Seletor único com imagem visível, foto confirmada antes da matrícula, independência do pagamento e frequência só após passagem |
-| Onboarding e triagem | BE/INT dos cartões 06 e 07, E2E-01, E2E-03 e E2E-04 | Idade atual e congelada, pendência específica e bloqueio grave |
+| Onboarding e triagem | BE/INT dos cartões 06, 07 e 14, E2E-01, E2E-03 e E2E-04 | Idade atual e congelada, pendência na adaptação, bloqueio grave e aviso na ficha inicial com dados desconhecidos |
 | Schema e documentos | Cartão 10 e verificações abaixo | Ida e volta com head correto, sem divergência de metadados, e links válidos |
 
 Na raiz do repositório:

@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { ClientWorkspaceNav } from "../assignments/ClientWorkspaceNav";
+import { HealthDataNotice } from "../my-training/HealthDataNotice";
 import { loadContext } from "../training-editor/api";
 import { publish, readDetail, readQueue, resend, review, type Detail, type MailStatus, type Queue } from "./api";
 import { versionContext, type Context } from "../ai-training/api";
@@ -18,7 +19,7 @@ function failureMessage(error: unknown) {
   const status = error instanceof ApiError ? error.status : 0;
   if (status === 401 || status === 403) return "Seu acesso a esta ficha não está disponível.";
   if (status === 409) return "A ficha, o onboarding, o parecer ou os recursos mudaram. Recarregue e confira o conteúdo salvo.";
-  if (status === 422) return "Confira os dias, os exercícios e o motivo do parecer.";
+  if (status === 422) return "Confira os dias, os exercícios, as repetições e o motivo do parecer.";
   return "Não foi possível confirmar a operação. Recarregue para consultar o estado salvo.";
 }
 
@@ -198,6 +199,7 @@ function VersionReview({ clientId, versionId, csrf, userId }: {
       {data.parecer.motivo && <p className="instructor-note">Motivo · {data.parecer.motivo}</p>}
     </div>
     {notice && <StatusMessage state="success" title={notice} />}
+    {data.ficha.dados_saude_incompletos && !expired && <HealthDataNotice />}
     {data.ficha.explicacao && !expired && <p>{data.ficha.explicacao}</p>}
     {generation && <><GenerationDetails data={generation} /><p><Link to={"/area/instrutor/clientes/" + encodeURIComponent(clientId) + "/avaliacoes"}>Conferir onboarding e avaliações atuais</Link></p></>}
     {contextError && <p role="status">{contextError}</p>}

@@ -25,12 +25,16 @@ os papéis pode operar nas duas áreas.
 
 - Plano possui nome, duração positiva em dias, estado ativo/inativo
   e limite diário opcional. Limite ausente representa entradas sem teto diário.
+  Ao cadastrar ou editar um plano, a duração deve permitir calcular uma data final
+  até 31/12/9999 para uma matrícula iniciada na data civil atual de São Paulo.
 - Somente o atendente ativo pode matricular cliente com perfil habilitado e
   conta ativa ou convidada. A autenticação do aluno segue os estados da conta.
 - O término é calculado como início mais duração menos um dia. Os dois extremos
   são inclusivos, no dia civil de São Paulo. A renovação cria outro registro e
   pode começar a partir do dia seguinte ao último término, inclusive de uma
-  matrícula futura. As datas podem ser consultadas no histórico.
+  matrícula futura. As datas podem ser consultadas no histórico. Para um início
+  escolhido que exceda a faixa ao somar a duração, a API retorna 422 e a tela
+  explica o bloqueio ao atendente, inclusive em planos cadastrados anteriormente.
 - Vigência, janela e limite ficam congelados em cada matrícula. Editar ou
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.

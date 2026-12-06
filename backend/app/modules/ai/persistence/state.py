@@ -1,10 +1,11 @@
+import os
 import time
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 from uuid import UUID, uuid4, uuid5
 
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session, sessionmaker
 
 from app.contracts.structured import digest
@@ -20,6 +21,7 @@ from app.modules.ai.ports.execution import Context, ExecutionConflict, ProviderE
 from app.modules.ai.schemas.execution import (
     Completion,
     Consumption,
+    ProviderQuotaInfo,
     RunRequest,
     RunResult,
     Stage,
@@ -56,6 +58,12 @@ class PostgresState:
             now,
             worker,
         )
+        raw_wait = os.environ.get("ACADEMIA_LLM_QUOTA_ESPERA_SEGUNDOS", "60")
+        if not (raw_wait.isascii() and raw_wait.isdecimal() and len(raw_wait) <= 4):
+            raise ValueError("Espera de cota de LLM inválida.")
+        self.quota_wait = int(raw_wait)
+        if not 1 <= self.quota_wait <= 3600:
+            raise ValueError("Espera de cota de LLM deve ter entre 1 e 3600 segundos.")
 
     @staticmethod
     def id(actor: Actor, id: UUID) -> UUID:
@@ -84,6 +92,11 @@ class PostgresState:
         return Consumption.model_validate(
             {
                 "etapa": stage.tipo,
+                "tentativa": stage.tentativa or 1,
+                "provedor": stage.provedor,
+                "modelo": stage.modelo,
+                "quota": stage.quota,
+                "recusada_por_cota": stage.estado == "RECUSADA_POR_COTA",
                 "chamadas_fisicas": stage.chamadas,
                 "limite_saida_tokens": stage.limite_saida_tokens,
                 "prompt_bytes": stage.prompt_bytes,
@@ -100,7 +113,7 @@ class PostgresState:
             for stage in session.scalars(
                 select(StageRecord)
                 .where(StageRecord.execucao_id == row.id)
-                .order_by(StageRecord.tipo)
+                .order_by(StageRecord.tipo, StageRecord.tentativa)
             )
         ]
         return result.model_copy(
@@ -131,6 +144,7 @@ class PostgresState:
 
     def _terminal(self, row: Execution, result: RunResult) -> None:
         row.estado, row.terminada_em = result.estado, self.now()
+        row.modelo = result.modelo
         row.resultado = self._serialize(result)
 
     def _expire(self, session: Session, row: Execution) -> None:
@@ -239,11 +253,8 @@ class PostgresState:
     def reserve(self, actor: Actor, id: UUID, consumption: Consumption) -> None:
         with self._locked(actor, id) as (session, row):
             self._expire(session, row)
-            if (
-                row.estado != "EM_EXECUCAO"
-                or session.get(StageRecord, uuid5(row.id, consumption.etapa))
-                is not None
-            ):
+            existing = self._stage(session, row, consumption.etapa)
+            if row.estado != "EM_EXECUCAO":
                 raise ProviderError("ETAPA_ENCERRADA_OU_RESERVADA")
             config = Config.load()
             tokens, _ = config.stage_limits(consumption.etapa)
@@ -251,18 +262,45 @@ class PostgresState:
             if (
                 consumption.etapa not in allowed
                 or consumption.chamadas_fisicas != 0
-                or consumption.limite_saida_tokens != tokens
+                or not 0 < consumption.limite_saida_tokens <= tokens
                 or not 0 < consumption.prompt_bytes <= config.prompt_bytes
             ):
                 raise ProviderError("ORCAMENTO_INVALIDO")
+            if consumption.tentativa == 2:
+                if (
+                    row.finalidade == "ADAPTACAO"
+                    or existing is None
+                    or existing.tentativa != 1
+                    or existing.estado != "RECUSADA_POR_COTA"
+                    or not consumption.provedor
+                    or existing.provedor == consumption.provedor
+                    or session.scalar(
+                        select(StageRecord.id).where(
+                            StageRecord.execucao_id == row.id,
+                            StageRecord.tentativa == 2,
+                        )
+                    )
+                    is not None
+                ):
+                    raise ProviderError("ETAPA_ENCERRADA_OU_RESERVADA")
+            elif existing is not None:
+                raise ProviderError("ETAPA_ENCERRADA_OU_RESERVADA")
             session.add(
                 StageRecord(
-                    id=uuid5(row.id, consumption.etapa),
+                    id=uuid5(
+                        row.id,
+                        consumption.etapa
+                        if consumption.tentativa == 1
+                        else f"{consumption.etapa}:2",
+                    ),
                     execucao_id=row.id,
                     tipo=consumption.etapa,
+                    tentativa=consumption.tentativa,
+                    provedor=consumption.provedor,
+                    modelo=consumption.modelo,
                     estado="RESERVADA",
                     chamadas=0,
-                    limite_saida_tokens=tokens,
+                    limite_saida_tokens=consumption.limite_saida_tokens,
                     prompt_bytes=consumption.prompt_bytes,
                     prompt_sha256=consumption.prompt_sha256,
                     enviada_em=None,
@@ -272,12 +310,105 @@ class PostgresState:
                 )
             )
 
+    @staticmethod
+    def _stage(session: Session, row: Execution, stage: Stage) -> StageRecord | None:
+        return session.scalar(
+            select(StageRecord)
+            .where(StageRecord.execucao_id == row.id, StageRecord.tipo == stage)
+            .order_by(StageRecord.tentativa.desc())
+            .limit(1)
+        )
+
+    def _quota_block(self, session: Session, provider: str, stage: Stage) -> str | None:
+        entry = session.scalar(
+            select(StageRecord)
+            .where(
+                StageRecord.provedor == provider,
+                StageRecord.quota_observada_em.is_not(None),
+            )
+            .order_by(StageRecord.quota_observada_em.desc())
+            .limit(1)
+        )
+        if entry is None or entry.quota is None or entry.quota_observada_em is None:
+            return None
+        quota = ProviderQuotaInfo.model_validate(entry.quota)
+        age = (self.now() - entry.quota_observada_em).total_seconds()
+        if entry.estado == "RECUSADA_POR_COTA":
+            reset = (
+                quota.renova_pedidos_segundos
+                if quota.janela == "DIA" and quota.pedidos_dia_restantes == 0
+                else quota.renova_tokens_segundos
+                if quota.janela == "MINUTO" and quota.tokens_minuto_restantes == 0
+                else None
+            )
+            waits = [
+                value for value in (quota.espera_segundos, reset) if value is not None
+            ]
+            wait = max(waits, default=self.quota_wait)
+            if age < wait:
+                return "QUOTA_EXCEDIDA"
+        if stage == "CHAT" and provider == "groq":
+            pending_calls, pending_tokens = session.execute(
+                select(
+                    func.count(),
+                    func.coalesce(func.sum(StageRecord.limite_saida_tokens), 0),
+                ).where(
+                    StageRecord.provedor == provider,
+                    StageRecord.estado == "ENVIADA",
+                    StageRecord.enviada_em
+                    > max(entry.quota_observada_em, self.now() - timedelta(seconds=60)),
+                )
+            ).one()
+            if (
+                quota.pedidos_dia_restantes is not None
+                and quota.pedidos_dia_restantes <= 2 + pending_calls
+                and age < (quota.renova_pedidos_segundos or 60)
+            ):
+                return "COTA_RESERVADA_PARA_FICHA"
+            if quota.tokens_minuto_restantes is not None and age < (
+                quota.renova_tokens_segundos or 60
+            ):
+                config = Config.load("principal")
+                usage = session.execute(
+                    select(StageRecord.tipo, func.max(StageRecord.tokens_entrada))
+                    .where(
+                        StageRecord.provedor == provider,
+                        StageRecord.modelo == config.model,
+                        StageRecord.enviada_em > self.now() - timedelta(days=1),
+                        StageRecord.tokens_entrada.is_not(None),
+                    )
+                    .group_by(StageRecord.tipo)
+                )
+                observed = {step: tokens for step, tokens in usage}
+                estimated_stages: tuple[Stage, ...] = ("TRIAGEM", "GERACAO", "CHAT")
+                reserved = sum(
+                    config.stage_limits(step)[0] + (observed.get(step) or 0)
+                    for step in estimated_stages
+                )
+                if quota.tokens_minuto_restantes <= reserved + pending_tokens:
+                    return "COTA_RESERVADA_PARA_FICHA"
+        return None
+
+    def quota_block(self, provider: str, stage: Stage) -> str | None:
+        with self.sessions.begin() as session:
+            return self._quota_block(session, provider, stage)
+
     def dispatched(self, actor: Actor, id: UUID, stage: Stage) -> None:
         with self._locked(actor, id) as (session, row):
             self._expire(session, row)
-            entry = session.get(StageRecord, uuid5(row.id, stage))
+            entry = self._stage(session, row, stage)
             if row.estado != "EM_EXECUCAO" or entry is None or entry.chamadas:
                 raise ProviderError("DESPACHO_RECUSADO")
+            if entry.provedor:
+                session.execute(
+                    text(
+                        "SELECT pg_advisory_xact_lock(hashtextextended(:provider, 1))"
+                    ),
+                    {"provider": entry.provedor},
+                )
+                reason = self._quota_block(session, entry.provedor, stage)
+                if reason:
+                    raise ProviderError(reason)
             entry.enviada_em = self.now()
             entry.chamadas, entry.estado = 1, "ENVIADA"
 
@@ -285,10 +416,16 @@ class PostgresState:
         self, actor: Actor, id: UUID, stage: Stage, completion: Completion
     ) -> None:
         with self._locked(actor, id) as (session, row):
-            entry = session.get(StageRecord, uuid5(row.id, stage))
+            entry = self._stage(session, row, stage)
             if entry is None or entry.chamadas != 1:
                 raise ProviderError("CONSUMO_SEM_DESPACHO")
             entry.estado = "RECEBIDA"
+            if completion.quota and (
+                completion.quota.tokens_minuto_restantes is not None
+                or completion.quota.pedidos_dia_restantes is not None
+            ):
+                entry.quota = completion.quota.model_dump(mode="json")
+                entry.quota_observada_em = self.now()
             if entry.enviada_em:
                 entry.duracao_ms = max(
                     0, int((self.now() - entry.enviada_em).total_seconds() * 1000)
@@ -297,6 +434,19 @@ class PostgresState:
                 (completion.usage.prompt_tokens, completion.usage.completion_tokens)
                 if completion.usage is not None
                 else (None, None)
+            )
+
+    def reject_quota(
+        self, actor: Actor, id: UUID, stage: Stage, quota: ProviderQuotaInfo
+    ) -> None:
+        with self._locked(actor, id) as (session, row):
+            entry = self._stage(session, row, stage)
+            if entry is None or entry.estado != "ENVIADA":
+                raise ProviderError("CONSUMO_SEM_DESPACHO")
+            entry.estado = "RECUSADA_POR_COTA"
+            entry.quota, entry.quota_observada_em = (
+                quota.model_dump(mode="json"),
+                self.now(),
             )
 
     def active(self, actor: Actor, id: UUID, now: float) -> bool:

@@ -1,4 +1,5 @@
 import os
+import re
 from pathlib import Path
 from typing import Annotated, Literal, Self
 from urllib.parse import urlsplit
@@ -22,8 +23,13 @@ class RetrievalConfig(StrictModel):
 
 class Config(StrictModel):
     versao: Literal[2]
-    provider: Literal["groq", "gemini"]
-    model: Literal["openai/gpt-oss-120b", "openai/gpt-oss-20b", "gemini-3.5-flash-lite"]
+    provider: Literal["groq", "gemini", "cloudflare"]
+    model: Literal[
+        "openai/gpt-oss-120b",
+        "openai/gpt-oss-20b",
+        "gemini-3.5-flash-lite",
+        "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    ]
     reasoning_effort: Literal["low", "minimal"]
     include_reasoning: Literal[False]
     base_url: str
@@ -44,26 +50,40 @@ class Config(StrictModel):
                 and self.base_url == "https://api.groq.com/openai/v1"
                 and self.reasoning_effort == "low"
             )
-        else:
+        elif self.provider == "gemini":
             valid = (
                 self.model == "gemini-3.5-flash-lite"
                 and self.base_url == "https://generativelanguage.googleapis.com/v1beta"
                 and self.reasoning_effort == "minimal"
+            )
+        else:
+            valid = (
+                self.model == "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+                and self.base_url == "https://api.cloudflare.com/client/v4"
+                and self.reasoning_effort == "minimal"
+                and self.response_format == "json_schema"
             )
         if not valid:
             raise ValueError("Contrato de provedor/modelo/endpoint incompatível.")
         return self
 
     @classmethod
-    def load(cls) -> "Config":
+    def load(cls, profile: str | None = None) -> "Config":
         profiles = {
             "principal": "configuracao-ia-v2.json",
             "reserva-groq20b": "configuracao-ia-reserva-groq20b-v2.json",
             "reserva-gemini": "configuracao-ia-reserva-gemini-v2.json",
+            "reserva-cloudflare": "configuracao-ia-reserva-cloudflare-v2.json",
         }
-        profile = os.environ.get("ACADEMIA_LLM_PROFILE", "principal")
+        if profile is None:
+            profile = os.environ.get("ACADEMIA_LLM_PROFILE", "principal")
+            if (
+                profile == "reserva-cloudflare"
+                and os.environ.get("ACADEMIA_LLM_DEMO_SINTETICA") != "1"
+            ):
+                raise ValueError("O perfil Cloudflare exige ambiente sintético.")
         if profile not in profiles:
-            raise ValueError("Perfil LLM desconhecido; não há fallback automático.")
+            raise ValueError("Perfil LLM desconhecido.")
         path = (
             Path(__file__).resolve().parents[5]
             / "docs/requisitos/schemas"
@@ -149,3 +169,23 @@ class GeminiSettings(GroqSettings):
             raise ValueError("Provedor incompatível com credencial Gemini.")
         base = super().endpoint(config).removesuffix("/chat/completions")
         return base + "/models/" + config.model + ":generateContent"
+
+
+class CloudflareSettings(GroqSettings):
+    api_key: SecretStr = Field(
+        default=SecretStr(""), validation_alias="CLOUDFLARE_API_TOKEN", repr=False
+    )
+    account_id: str = Field(
+        default="", validation_alias="CLOUDFLARE_ACCOUNT_ID", repr=False
+    )
+
+    def configured(self) -> bool:
+        return bool(
+            re.fullmatch(r"[a-fA-F0-9]{32}", self.account_id)
+            and self.api_key.get_secret_value().strip()
+        )
+
+    def endpoint(self, config: Config) -> str:
+        if config.provider != "cloudflare" or not self.configured():
+            raise ValueError("Configuração incompleta do Workers AI.")
+        return config.base_url + f"/accounts/{self.account_id}/ai/run/{config.model}"

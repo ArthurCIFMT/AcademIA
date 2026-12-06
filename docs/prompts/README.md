@@ -421,15 +421,19 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
 | [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
+Após o teste manual, a ordem recomendada é
+[17 — designação e perfil](testes-e-correcoes/17-designacao-automatica-e-perfil.md),
+[18 — biometria antes da matrícula](testes-e-correcoes/18-biometria-antes-da-matricula.md)
+e [19 — registro de planos pagos pelo atendimento](testes-e-correcoes/19-planos-pagos-no-atendimento.md).
+[ACS-08](06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](../testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
+O [cartão 20](testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](../testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
+Repita M04, M08B e M09 na revisão manual de VAL-02.
+
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](../testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](../testes/comandos.md#revisão-18--foto-antes-da-matrícula).
 
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](../testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
-
-[ACS-08](06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](../testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
-O [cartão 20](testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](../testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
-Repita M04, M08B e M09 na revisão manual de VAL-02.
 
 ## Fronteira do MVP
 
@@ -465,9 +469,20 @@ simulação. A regressão final do escopo selecionado segue em VAL-02.
 
 ## Manutenção após revisão manual
 
-O [pacote de revisão manual](revisao-manual/README.md) reúne os onze cartões concluídos, reutilizáveis como roteiros de regressão, e a nota da auditoria de 27/11/2026. As correções de integração estão registradas nas revisões 10 e 11. A aceitação integral permanece em VAL-02.
+Os [cartões de testes e correções](testes-e-correcoes/README.md) orientam a execução pelo Codex. O índice registra as correções concluídas, os roteiros reutilizáveis e a auditoria de 27/11/2026. A aceitação integral permanece em VAL-02.
 
-O [cartão 12 de segurança básica](revisao-manual/12-seguranca-basica.md) pode ser executado novamente após mudanças em autenticação, permissões, dados sensíveis, erros ou configuração.
+O [cartão 12 de segurança básica](testes-e-correcoes/12-seguranca-basica.md) pode ser executado novamente após mudanças em autenticação, permissões, dados sensíveis, erros ou configuração.
+
+O [cartão 13 de limites e exceções](testes-e-correcoes/13-limites-e-excecoes.md)
+orienta revisões locais de campos persistidos, mensagens e integridade da escrita.
+
+O [cartão 15 de testes das IAs](testes-e-correcoes/15-testes-onboarding-e-ia.md)
+cobre onboarding, RAG, geração de fichas e controles OWASP.
+O [cartão 16 de cota](testes-e-correcoes/16-reserva-de-llm.md) implementa a
+troca por provedor, condicionada à qualificação da reserva, e retoma os casos
+reais pendentes do cartão 15. Em 2026-12-06, o
+[Gemini foi aprovado em AI-06 independente](../testes/ai06-gemini.md#qualificação-na-amostra-v4)
+para demonstração sintética.
 
 2026-11-24: [revisão local e financeiro simulado](../testes/comandos.md#revisão-local-e-financeiro-simulado--2026-11-24).
 Os cartões INF agora validam a instalação local. O FIN-02 especifica a compra

@@ -278,6 +278,23 @@
         "default": false,
         "title": "Contexto Anterior",
         "type": "boolean"
+      },
+      "modelo": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Modelo"
+      },
+      "houve_troca_modelo": {
+        "default": false,
+        "title": "Houve Troca Modelo",
+        "type": "boolean"
       }
     },
     "required": [

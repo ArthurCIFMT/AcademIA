@@ -10,3 +10,4 @@ class ValidatedGeneration:
     content: WorkoutContent
     base_id: UUID | None
     explanation: str
+    dados_saude_incompletos: bool = False

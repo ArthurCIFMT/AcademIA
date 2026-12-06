@@ -9,6 +9,7 @@ from app.modules.ai.ports.execution import Context, ExecutionConflict
 from app.modules.ai.schemas.execution import (
     Completion,
     Consumption,
+    ProviderQuotaInfo,
     RunRequest,
     RunResult,
     Stage,
@@ -67,7 +68,8 @@ class MemoryState:
         with self.lock:
             record = self.record(actor, id)
             if record.result.estado != "EM_EXECUCAO" or any(
-                c.etapa == consumption.etapa for c in record.result.consumo
+                (c.etapa, c.tentativa) == (consumption.etapa, consumption.tentativa)
+                for c in record.result.consumo
             ):
                 raise ExecutionConflict()
             record.result = record.result.model_copy(
@@ -79,35 +81,52 @@ class MemoryState:
             record = self.record(actor, id)
             if record.result.estado != "EM_EXECUCAO":
                 raise ExecutionConflict()
-            updated = []
-            for c in record.result.consumo:
-                if c.etapa == stage:
-                    if c.chamadas_fisicas != 0:
-                        raise ExecutionConflict()
-                    c = c.model_copy(update={"chamadas_fisicas": 1})
-                updated.append(c)
-            record.result = record.result.model_copy(update={"consumo": updated})
+            self._update_stage(record, stage, {"chamadas_fisicas": 1}, expected_calls=0)
+
+    @staticmethod
+    def _update_stage(
+        record: Record, stage: Stage, values: dict[str, object], *, expected_calls: int
+    ) -> None:
+        updated = list(record.result.consumo)
+        index = next(
+            (i for i in reversed(range(len(updated))) if updated[i].etapa == stage),
+            None,
+        )
+        if index is None or updated[index].chamadas_fisicas != expected_calls:
+            raise ExecutionConflict()
+        updated[index] = updated[index].model_copy(update=values)
+        record.result = record.result.model_copy(update={"consumo": updated})
 
     def usage(
         self, actor: Actor, id: UUID, stage: Stage, completion: Completion
     ) -> None:
         with self.lock:
             record = self.record(actor, id)
-            record.result = record.result.model_copy(
-                update={
-                    "consumo": [
-                        c.model_copy(
-                            update={
-                                "uso": completion.usage,
-                                "consumo_desconhecido": completion.usage is None,
-                            }
-                        )
-                        if c.etapa == stage
-                        else c
-                        for c in record.result.consumo
-                    ]
-                }
+            self._update_stage(
+                record,
+                stage,
+                {
+                    "uso": completion.usage,
+                    "consumo_desconhecido": completion.usage is None,
+                    "quota": completion.quota,
+                },
+                expected_calls=1,
             )
+
+    def reject_quota(
+        self, actor: Actor, id: UUID, stage: Stage, quota: ProviderQuotaInfo
+    ) -> None:
+        with self.lock:
+            record = self.record(actor, id)
+            self._update_stage(
+                record,
+                stage,
+                {"quota": quota, "recusada_por_cota": True},
+                expected_calls=1,
+            )
+
+    def quota_block(self, provider: str, stage: Stage) -> str | None:
+        return None
 
     def active(self, actor: Actor, id: UUID, now: float) -> bool:
         with self.lock:

@@ -18,10 +18,11 @@ e o backend, após validação, apresenta um resumo factual de dias/itens/cargas
 pendentes. A justificativa livre não é propagada ao conteúdo publicado.
 Referências efetivamente usadas e proveniência permanecem na execução.
 
-[Orquestrador AI-02](orquestracao-ia.md) e seus prompts são reutilizados. A geração
-usa até uma análise e uma geração, sem retry/fallback automático. Não há tela
-nova: AI-04 implementará solicitação/acompanhamento; chat/adaptação pública segue
-em AI-05; ensaio real de qualidade/tempo continua em AI-06.
+[Orquestrador AI-02](orquestracao-ia.md) e seus prompts são reutilizados. A ficha
+inicial usa até uma análise e uma geração. Com reserva qualificada, uma recusa
+de cota permite uma única troca e até três chamadas físicas no mesmo prazo.
+Uma triagem já válida é preservada. AI-04 entrega acompanhamento, AI-05 cobre
+chat e adaptação e AI-06 mede qualidade e tempo por perfil.
 
 ## API do cliente
 

@@ -5,8 +5,9 @@ import httpx
 from pydantic import ValidationError
 
 from app.modules.ai.adapters.groq import _SLOT
+from app.modules.ai.adapters.quota_headers import rejected_quota
 from app.modules.ai.orchestration.settings import Config, GeminiSettings
-from app.modules.ai.ports.execution import ProviderError
+from app.modules.ai.ports.execution import ProviderError, ProviderQuota
 from app.modules.ai.schemas.execution import Completion, Stage, Usage
 from app.modules.ai.schemas.parsing import parse_object
 
@@ -51,7 +52,7 @@ class GeminiAdapter:
         if not self.settings.api_key.get_secret_value():
             raise ProviderError("CREDENCIAL_AUSENTE")
         limit, stage_seconds = self.config.stage_limits(stage)
-        if output_tokens != limit or timeout <= 0 or timeout > stage_seconds:
+        if not 0 < output_tokens <= limit or not 0 < timeout <= stage_seconds:
             raise ProviderError("LIMITE_INCOMPATIVEL")
         try:
             endpoint = self.settings.endpoint(self.config)
@@ -96,7 +97,7 @@ class GeminiAdapter:
                 timeout=httpx.Timeout(remaining, connect=min(5, remaining)),
             ) as response:
                 if response.status_code == 429:
-                    raise ProviderError("QUOTA_EXCEDIDA")
+                    raise ProviderQuota(rejected_quota(response))
                 if response.status_code in {401, 403}:
                     raise ProviderError("CREDENCIAL_RECUSADA")
                 if response.status_code != 200:

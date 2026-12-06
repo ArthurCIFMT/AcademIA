@@ -73,9 +73,11 @@ A revisão 0025 acrescenta pagamentos manuais e seu histórico de correções.
 A revisão 0026 acrescenta cobranças, revisões e vínculo opcional com pagamento.
 A revisão 0027 acrescenta o nome contratado e o instante ao recibo simulado.
 A revisão 0028 acrescenta o endereço opcional da conta. A 0029 acrescenta
-a miniatura privada da referência facial.
-O modelo lógico tem 44 tabelas e 363 colunas, incluindo uma tabela futura.
-O físico tem 43 tabelas, 359 colunas e 77 FKs.
+a miniatura privada da referência facial. A revisão 0030 acrescenta à versão
+da ficha o indicador de dados de saúde incompletos da geração inicial.
+A revisão 0031 registra cota e modelo por tentativa LLM em etapa_ia.
+O modelo lógico tem 44 tabelas e 369 colunas, incluindo uma tabela futura.
+O físico tem 43 tabelas, 365 colunas e 77 FKs.
 A [comparação visual da revisão 0016](../../docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md)
 separa o conceito original, o físico daquela revisão e o escopo completo.
 Análises datadas, relatórios de preparação e documentos marcados como substituídos
@@ -210,8 +212,11 @@ não aprova outros provedores. A revisão manual do aplicativo local está dispo
 
 A [reserva 20B](../testes/ai06-reserva.md) e a
 [integração Gemini](../testes/ai06-gemini.md) permanecem candidatas explícitas
-não qualificadas pelos ensaios anteriores. Troca automática gratuita é possível
-como evolução, mas ainda não está implementada. Não existe fallback pago.
+não qualificadas nos ensaios anteriores. O
+[Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md) implementa uma troca
+por cota confirmada em chat e ficha inicial. A reserva automática fica
+desativada até qualificação por etapa e configuração explícita de ambiente
+sintético. A operação usa somente perfis gratuitos.
 A [indexação](../../docs/arquitetura/indexacao-documental.md) fixa a revisão E5,
 a seleção técnica, os limites e a migration 0013. Os pesos ficam fora do Git.
 O ensaio PG/Qdrant/E5 usou texto sintético; não representa carga integral do corpus

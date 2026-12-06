@@ -61,6 +61,7 @@ class Signals(StrictModel):
     alerta_grave: StrictBool
     lacuna: StrictBool
     contradicao: StrictBool = False
+    apenas_incerteza_declarada: StrictBool = False
     evidencias_ids: Annotated[list[UUID], Field(max_length=8)] = []
 
 

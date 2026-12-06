@@ -232,13 +232,32 @@ test("E2E-02 sessão de dois clientes, CSRF e resposta maliciosa inerte", async 
   await page.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/ux05-duvida.png", fullPage: true });
 });
 
-test("E2E-03 triagem grave, NAO_SEI e onboarding ausente", async ({ browser }) => {
-  for (const [name, expected] of [["grave", "BLOQUEADA"], ["nao_sei", "DADOS_INSUFICIENTES"], ["sem_onboarding", "DADOS_INSUFICIENTES"]]) {
+test("E2E-03 bloqueios de triagem e aviso de saúde na ficha publicada", async ({ browser }) => {
+  for (const [name, expected] of [["grave", "BLOQUEADA"], ["sem_onboarding", "DADOS_INSUFICIENTES"]]) {
     const page = await browser.newPage({ baseURL: origin }); await signIn(page, fixture.usuarios[name].email);
     const receipt = await generate(page);
     expect(receipt.estado).toBe(expected); expect(receipt.versao_publicada_id).toBeNull();
     await expect(page.getByText(/Não foi publicada uma nova ficha/)).toBeVisible();
   }
+  const client = fixture.usuarios.nao_sei;
+  const clientPage = await browser.newPage({ baseURL: origin });
+  await signIn(clientPage, client.email);
+  const incomplete = await generate(clientPage);
+  expect(incomplete.estado).toBe("PUBLICADA");
+  expect(incomplete.versao_publicada_id).toBeTruthy();
+  const healthNotice = "Treino gerado com informações de saúde incompletas.";
+  await clientPage.goto("/area/cliente/treinos");
+  await expect(clientPage.getByText(healthNotice, { exact: true })).toBeVisible();
+  await clientPage.reload();
+  await expect(clientPage.getByText(healthNotice, { exact: true })).toBeVisible();
+
+  const instructor = await browser.newPage({ baseURL: origin });
+  await signIn(instructor, fixture.usuarios.instrutor.email);
+  await instructor.goto(`/area/instrutor/clientes/${client.id}/treinos/${incomplete.versao_publicada_id}/revisao`);
+  await expect(instructor.getByText(healthNotice, { exact: true })).toBeVisible();
+  await clientPage.close();
+  await instructor.close();
+
   const page = await browser.newPage({ baseURL: origin }); await signIn(page, fixture.usuarios.sem_instrutor.email);
   const receipt = await generate(page); expect(receipt.estado).toBe("PUBLICADA");
   await expect(page.getByRole("article", { name: "Ficha gerada" })).toBeVisible();

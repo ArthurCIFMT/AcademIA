@@ -46,7 +46,9 @@ atribuir retroativamente a falha a um campo específico. O catálogo cresceu par
   pendente: o sucesso dessa seleção não aprova outras páginas ou fontes.
 
 Os perfis de reserva conservam seus modos/orçamentos e exigem seleção e avaliação
-próprias. Não adicionar fallback, pesquisa iterativa, retries ou plano pago.
+próprias. O [Cartão 16](../../prompts/testes-e-correcoes/16-reserva-de-llm.md)
+define a exceção por cota confirmada. Pesquisa iterativa e plano pago ficam
+fora desse fluxo.
 Não alterar onboarding, aprovação do instrutor, cadastros ou acesso de clientes.
 
 ## Verificação

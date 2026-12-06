@@ -10,6 +10,11 @@ from app.modules.ai.adapters.context import PostgresContext
 from app.modules.ai.adapters.evidence import RagEvidence
 from app.modules.ai.adapters.factory import create_adapter
 from app.modules.ai.adapters.health_config import ConfiguredContext, load_health_config
+from app.modules.ai.orchestration.reserve import (
+    Reserve,
+    cloudflare_chat_enabled,
+    demo_reserve_stages,
+)
 from app.modules.ai.orchestration.service import Orchestrator
 from app.modules.ai.orchestration.settings import Config
 from app.modules.ai.orchestration.validation import validate_plan
@@ -18,6 +23,7 @@ from app.modules.ai.persistence.state import PostgresState, PublicationRejected
 from app.modules.ai.policies.triage import Policy
 from app.modules.ai.ports.execution import Context, ContextDenied, EvidencePort, LLMPort
 from app.modules.ai.schemas.execution import RunRequest, RunResult
+from app.modules.ai.triage.engine import health_answers_incomplete
 from app.modules.knowledge.embeddings.encoder import EmbeddingError
 from app.modules.knowledge.embeddings.runtime import get_encoder
 from app.modules.knowledge.retrieval.contracts import Evidence, Result, Scope
@@ -114,7 +120,12 @@ class GenerationService:
                     actor,
                     row.cliente_id,
                     ValidatedGeneration(
-                        row.id, content, row.versao_base_id, plan.explicacao
+                        row.id,
+                        content,
+                        row.versao_base_id,
+                        plan.explicacao,
+                        dados_saude_incompletos=row.finalidade == "GERACAO"
+                        and health_answers_incomplete(snapshot.dados),
                     ),
                 )
             except WorkoutError:
@@ -143,6 +154,10 @@ class GenerationService:
         )
         config = Config.load()
         owned_llm = None
+        owned_reserve = None
+        owned_chat_reserve = None
+        reserve = None
+        chat_reserve = None
         # Carregamento lazy: casos bloqueados não precisam de pesos/chave/corpus.
         service = self
 
@@ -196,11 +211,22 @@ class GenerationService:
                     else not evidences
                 )
 
-        if self.llm is None:
-            owned_llm = create_adapter(config)
-        runtime_llm = self.llm or owned_llm
-        assert runtime_llm is not None
         try:
+            if self.llm is None:
+                stages = demo_reserve_stages(config)
+                owned_llm = create_adapter(config)
+                if stages and request.finalidade != "ADAPTACAO":
+                    alternate = Config.load("reserva-gemini")
+                    owned_reserve = create_adapter(alternate)
+                    reserve = Reserve(alternate, owned_reserve, stages)
+                if request.finalidade == "DUVIDA" and cloudflare_chat_enabled(config):
+                    chat_config = Config.load("reserva-cloudflare")
+                    owned_chat_reserve = create_adapter(chat_config)
+                    chat_reserve = Reserve(
+                        chat_config, owned_chat_reserve, frozenset({"CHAT"})
+                    )
+            runtime_llm = self.llm or owned_llm
+            assert runtime_llm is not None
             result = Orchestrator(
                 FixedContext(),
                 LazyEvidence(),
@@ -208,6 +234,8 @@ class GenerationService:
                 state,
                 config=config,
                 clock=self.clock,
+                reserve=reserve,
+                chat_reserve=chat_reserve,
             ).execute(actor, client_id, request)
             if result.estado == "PUBLICADA" and result.versao_publicada_id:
                 try:
@@ -222,6 +250,10 @@ class GenerationService:
                     pass  # Designação mudou; publicação e fila já estão persistidas.
             return result
         finally:
+            if owned_chat_reserve:
+                owned_chat_reserve.close()
+            if owned_reserve:
+                owned_reserve.close()
             if owned_llm:
                 owned_llm.close()
 

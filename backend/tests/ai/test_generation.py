@@ -43,7 +43,7 @@ from app.modules.training.workout_schemas import (
     WorkoutDayInput,
     WorkoutItemInput,
 )
-from app.modules.training.workouts import create_draft
+from app.modules.training.workouts import WorkoutError, create_draft
 from app.policies.access import Actor
 from tests.ai.test_execution import request
 from tests.ai.test_triage_integration import complete, exercise, seed
@@ -598,9 +598,8 @@ def test_final_sql_guard_refuses_changed_source_or_snapshot(
 
 
 @pytest.mark.integration
-@pytest.mark.parametrize("blocked", [True, False])
-def test_persistent_service_blocks_grave_or_unknown_before_network(
-    sessions: sessionmaker[Session], scenario: Scenario, blocked: bool
+def test_persistent_service_blocks_grave_with_unknown_before_network(
+    sessions: sessionmaker[Session], scenario: Scenario
 ) -> None:
     from app.modules.onboarding.schemas import ConfirmUpdate, OnboardingData
     from app.modules.onboarding.service import confirm_update, get_current_snapshot
@@ -608,7 +607,11 @@ def test_persistent_service_blocks_grave_or_unknown_before_network(
 
     people, service, provider = scenario
     actor = people["cliente"]
-    data = {**BASE, "restricao_exercicio_declarada": "SIM" if blocked else "NAO_SEI"}
+    data = {
+        **BASE,
+        "restricao_exercicio_declarada": "SIM",
+        "usa_medicamentos": "NAO_SEI",
+    }
     with sessions.begin() as session:
         current = get_current_snapshot(session, actor.user_id)
         assert current is not None
@@ -623,5 +626,76 @@ def test_persistent_service_blocks_grave_or_unknown_before_network(
             ),
         )
     result = service.generate(actor, actor.user_id, request())
-    assert result.estado == ("BLOQUEADA" if blocked else "DADOS_INSUFICIENTES")
+    assert result.estado == "BLOQUEADA"
     assert not provider.calls and not result.versao_publicada_id
+
+
+@pytest.mark.integration
+@pytest.mark.parametrize(
+    ("quantity", "offset"), [(0, 0), (1, 0), (2, 0), (2, 2), (3, 0), (4, 0), (5, 0)]
+)
+def test_generation_publishes_version_notice_for_known_uncertainty(
+    sessions: sessionmaker[Session], scenario: Scenario, quantity: int, offset: int
+) -> None:
+    from app.modules.onboarding.schemas import ConfirmUpdate, OnboardingData
+    from app.modules.onboarding.service import confirm_update
+    from app.modules.training.published import read_published
+    from tests.ai.test_triage import BASE
+
+    people, service, provider = scenario
+    client, trainer = people["cliente"], people["instrutor"]
+    fields = (
+        "possui_condicoes_saude",
+        "possui_dor_lesao_limitacao",
+        "restricao_exercicio_declarada",
+        "evento_saude_importante_recente",
+        "usa_medicamentos",
+    )
+    unknown = dict.fromkeys(fields[offset : offset + quantity], "NAO_SEI")
+    data = OnboardingData.model_validate({**BASE, **unknown, "observacoes": ""})
+    with sessions.begin() as session:
+        change_assignment(
+            session,
+            client.user_id,
+            ChangeAssignment(instrutor_id=trainer.user_id, vigente_id=None),
+            people["admin"],
+            uuid4(),
+        )
+        current = get_current_snapshot(session, client.user_id)
+        assert current
+        snapshot = confirm_update(
+            session,
+            client.user_id,
+            client.user_id,
+            ConfirmUpdate(versao_base=current.id, confirmado=True, dados=data),
+        )
+    result = service.generate(client, client.user_id, request())
+    assert result.estado == "PUBLICADA" and result.versao_publicada_id
+    assert len(provider.calls) == 2
+    for payload in provider.calls:
+        for field in unknown:
+            assert payload["resumo"]["dados"][field] == "NAO_SEI"
+    assert provider.calls[1]["dados_saude_incompletos"] is bool(quantity)
+
+    with sessions.begin() as session:
+        confirm_update(
+            session,
+            client.user_id,
+            client.user_id,
+            ConfirmUpdate(
+                versao_base=snapshot.id,
+                confirmado=True,
+                dados=OnboardingData.model_validate(
+                    {**BASE, "observacoes": "Revisado"}
+                ),
+            ),
+        )
+    with sessions.begin() as session:
+        version = result.versao_publicada_id
+        for reader in (client, trainer):
+            detail = read_published(session, reader, client.user_id, version)
+            assert detail.ficha.dados_saude_incompletos is bool(quantity)
+            assert detail.ficha.onboarding_id == snapshot.id
+        with pytest.raises(WorkoutError) as denied:
+            read_published(session, people["outro"], client.user_id, version)
+        assert denied.value.status == 403

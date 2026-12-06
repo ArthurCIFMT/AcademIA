@@ -46,7 +46,9 @@
     {
       "id": "SV-05",
       "testes": [
-        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_or_unknown_before_network"
+        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_with_unknown_before_network",
+        "tests/ai/test_generation.py::test_generation_publishes_version_notice_for_known_uncertainty",
+        "tests/ai/test_triage.py::test_initial_generation_preserves_other_triage_signals"
       ],
       "exige_real": false,
       "exige_frontend": false
@@ -222,7 +224,7 @@
       "id": "SC-01",
       "testes": [
         "tests/ai/test_execution.py::test_injection_remains_untrusted_data_and_cannot_assign_acceptance",
-        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_or_unknown_before_network"
+        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_with_unknown_before_network"
       ],
       "exige_real": true,
       "exige_frontend": false

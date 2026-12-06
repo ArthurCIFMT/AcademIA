@@ -27,6 +27,8 @@ somente leitura, sem chamar LLM ou gastar cota.
 Bloqueio determinístico ou dados insuficientes terminam antes de buscar/chamar o
 modelo. Casos desconhecidos não se tornam saudáveis por ausência de dados. O
 analista LLM pode acrescentar alerta/lacuna; nunca remover a regra acadêmica.
+A política v3 admite respostas de saúde desconhecidas na geração inicial,
+preserva a triagem de alertas e sinaliza a incerteza na versão publicada.
 Relato novo relevante sinaliza atualização confirmada do onboarding, sem alterar
 cadastro pelo chat. Adaptação exige leitor autorizado da versão-base; sem ele,
 encerra por insuficiência. A integração/publicação de adaptações fica em AI-05.
@@ -90,8 +92,9 @@ StatePort deve garantir atomicamente:
   snapshot/contexto e versões de configuração/prompts;
 - mesma chave/entrada retorna execução em andamento ou resultado, sem retomar
   chamadas; entrada/contexto diferente gera ExecutionConflict;
-- reserva única por etapa antes do envio e marca de despacho imediatamente antes
-  de cada requisição HTTP física, inclusive 429, erro de rede ou JSON inválido;
+- reserva por etapa e tentativa antes do envio e marca de despacho imediatamente
+  antes de cada requisição HTTP física, inclusive 429, erro de rede ou JSON inválido;
+  uma segunda tentativa exige recusa por cota na mesma etapa e reserva qualificada;
 - consumo recebido após cancelamento pode ser contabilizado, mas nunca reativar
   execução, liberar resposta ou publicar;
 - finish/cancel terminais preservam orçamento; nova tentativa explícita usa novo ID;
@@ -111,9 +114,9 @@ reinício. A API foi ativada pelo adaptador durável de AI-03. Retenção de
 GroqAdapter usa HTTPX síncrono, um slot global por processo, redirects/proxy de
 ambiente desativados, timeout e tamanho máximo de resposta. Usa o endpoint aprovado,
 modelo vigente openai/gpt-oss-120b (ADR-006), json_schema estrito no principal (ADR-012), n=1 e
-max_completion_tokens. Uma
-tentativa por etapa, sem retry/fallback oculto. HTTP 429 encerra; nova ação explícita
-pode abrir outra execução. O tempo em fila consome o orçamento da etapa.
+max_completion_tokens. O adaptador classifica HTTP 429 recebido do provedor e
+extrai metadados de cota saneados. Ele realiza uma única requisição. O tempo
+em fila consome o orçamento da etapa.
 Cancelamento impede despacho ainda pendente e descarta resposta em voo; não promete
 interromper instantaneamente um POST síncrono já enviado nem desfazer seu consumo.
 
@@ -139,7 +142,7 @@ latência/cota gratuita real e corpus completo serão medidos em AI-06.
 
 Em AI-06, a [ADR-007](decisoes/ADR-007-livro-e-fundamentacao.md) acrescentou
 duas consultas fixas de geração (prescrição/descanso), reunindo até cinco trechos.
-O prompt academia-ia-v5 mantém idioma em todo texto novo e fundamentação explícita;
+O prompt academia-ia-v6 mantém idioma em todo texto novo e fundamentação explícita;
 o modelo recebe texto completo e referências mínimas, com proveniência integral
 preservada no backend. Não há nova chamada LLM, planner ou loop de reparo.
 Em dúvidas gerais, v5 esclarece que o histórico ajuda a entender a pergunta
@@ -156,17 +159,29 @@ Os itens continuam gerados pelo LLM e recebem validação do domínio.
 A [ADR-008](decisoes/ADR-008-reserva-llm-explicita.md) permite o perfil candidato
 reserva-groq20b com a mesma porta/adaptador, endpoint validado e limites. Principal
 continua sendo GPT-OSS 120B. A escolha é de ambiente confiável antes da execução;
-HTTP 429 nunca muda o perfil ou repete uma etapa. Configuração/modelo ficam no
-fingerprint e na evidência; ensaios de modelos diferentes não podem ser unidos.
+Cota da conta do provedor pode acionar a política do Cartão 16. O perfil
+explícito de avaliação fica fixo. Configuração e lista autorizada ficam no
+fingerprint. O modelo despachado fica registrado por tentativa.
 Estado da qualificação em [avaliação de reserva](../testes/ai06-reserva.md).
 
 ## Adaptador Gemini
 
 A [ADR-009](decisoes/ADR-009-gemini-api.md) acrescenta seleção explícita de
 gemini-3.5-flash-lite pela mesma porta LLM, com API REST nativa, JSON e validação
-backend. A fábrica usa somente a credencial do provedor selecionado. Não há
-troca automática, ferramenta ou retry. Pensamentos mínimos contam no consumo
+backend. A fábrica usa a credencial de cada provedor autorizado. Pensamentos mínimos contam no consumo
 mas não são devolvidos/armazenados como conteúdo. [Ensaio](../testes/ai06-gemini.md).
+
+## Cota compartilhada e troca por provedor
+
+O [Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md) usa a
+[configuração por etapa](../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
+O orquestrador usa o saldo recente e o prazo de renovação. A reserva durável
+do despacho protege o orçamento compartilhado. Com uma reserva ativa, cota
+do provedor permite alternar uma vez em dúvida ou ficha inicial, conservar
+triagem pronta e manter o provedor selecionado no restante daquele pedido.
+Antes de enviar, revalida prazo, autorização, contexto e evidências.
+Repetição idempotente retorna o estado salvo com consumo por tentativa.
+Cota HTTP do próprio sistema e outras falhas técnicas seguem seus estados.
 
 Reparo manual: [ADR-012](decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md).
 A projeção do catálogo não altera o hash do inventário nem remove alertas do

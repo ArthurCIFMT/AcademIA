@@ -781,6 +781,12 @@
           "type": "text",
           "flags": "",
           "ref": null
+        },
+        {
+          "name": "dados_saude_incompletos",
+          "type": "boolean",
+          "flags": "required",
+          "ref": null
         }
       ],
       "unique": [
@@ -1625,7 +1631,7 @@
     {
       "name": "etapa_ia",
       "owner": "MOD-06",
-      "note": "Migration 0016: consumo canônico nas colunas, sem JSON dados; DTO hidratado na leitura, tokens totais derivados da soma; tokens_entrada/tokens_saida ambos nulos ou ambos conhecidos não negativos; sem chain-of-thought",
+      "note": "Migration 0031: tentativas 1 ou 2; cota saneada por provedor. Consumo canônico nas colunas desde 0016, sem dados brutos ou raciocínio interno",
       "columns": [
         {
           "name": "id",
@@ -1698,12 +1704,43 @@
           "type": "timestamptz",
           "flags": "",
           "ref": null
+        },
+        {
+          "name": "tentativa",
+          "type": "integer",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "provedor",
+          "type": "varchar(16)",
+          "flags": "",
+          "ref": null
+        },
+        {
+          "name": "modelo",
+          "type": "varchar(100)",
+          "flags": "",
+          "ref": null
+        },
+        {
+          "name": "quota",
+          "type": "jsonb",
+          "flags": "",
+          "ref": null
+        },
+        {
+          "name": "quota_observada_em",
+          "type": "timestamptz",
+          "flags": "",
+          "ref": null
         }
       ],
       "unique": [
         [
           "execucao_id",
-          "tipo"
+          "tipo",
+          "tentativa"
         ]
       ]
     },

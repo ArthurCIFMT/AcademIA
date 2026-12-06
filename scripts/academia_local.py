@@ -82,7 +82,7 @@ class Controller:
         public_env = {
             k: v
             for k, v in os.environ.items()
-            if not k.startswith(("ACADEMIA_", "GROQ_", "GEMINI_", "MP_"))
+            if not k.startswith(("ACADEMIA_", "GROQ_", "GEMINI_", "CLOUDFLARE_", "MP_"))
         }
         front = {
             **read_env(self.root / "frontend/.env.example"),

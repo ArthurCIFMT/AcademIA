@@ -38,6 +38,15 @@ function mount(...responses: Array<Response | Error>) {
 const click = (name: string) => fireEvent.click(screen.getByRole("button", { name }));
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
+test.each([false, true])("mostra aviso de saúde conforme a versão publicada (%s)", async (incomplete) => {
+  mount(session(), Response.json(history), Response.json({
+    ...workout, ficha: { ...workout.ficha, origem: "IA", dados_saude_incompletos: incomplete },
+  }));
+  await screen.findByText("Movimento sintético");
+  const notice = screen.queryByText("Treino gerado com informações de saúde incompletas.");
+  expect(Boolean(notice)).toBe(incomplete);
+});
+
 test("cliente sem ficha recebe estado vazio; falha de rede permite nova consulta", async () => {
   const empty = { schema_version: 1, versao_vigente_id: null, itens: [] };
   mount(session(), new Error("offline"), Response.json(empty));

@@ -2,7 +2,7 @@ import json
 import time
 from collections.abc import Callable
 from dataclasses import replace
-from typing import TypeVar
+from typing import Literal, TypeVar
 from uuid import UUID
 
 from pydantic import ValidationError
@@ -18,6 +18,7 @@ from app.modules.ai.orchestration.queries import (
     generation_query,
     recovery_query,
 )
+from app.modules.ai.orchestration.reserve import Reserve
 from app.modules.ai.orchestration.settings import Config
 from app.modules.ai.orchestration.validation import (
     PlanValidationError,
@@ -30,11 +31,13 @@ from app.modules.ai.ports.execution import (
     EvidencePort,
     LLMPort,
     ProviderError,
+    ProviderQuota,
     StatePort,
 )
 from app.modules.ai.prompts.v1 import VERSION, build
 from app.modules.ai.schemas.execution import (
     ChatAnswer,
+    Completion,
     Consumption,
     PlanAnswer,
     RunRequest,
@@ -44,7 +47,7 @@ from app.modules.ai.schemas.execution import (
 )
 from app.modules.ai.schemas.parsing import parse_object
 from app.modules.ai.triage.contracts import Signals, SummaryData
-from app.modules.ai.triage.engine import Engine
+from app.modules.ai.triage.engine import Engine, health_answers_incomplete
 from app.modules.knowledge.retrieval.contracts import Evidence
 from app.modules.knowledge.schemas import Purpose
 from app.policies.access import Actor
@@ -68,6 +71,8 @@ class Orchestrator:
         *,
         config: Config | None = None,
         clock: Callable[[], float] = time.perf_counter,
+        reserve: Reserve | None = None,
+        chat_reserve: Reserve | None = None,
     ) -> None:
         self.contexts, self.evidence, self.llm, self.state = (
             contexts,
@@ -76,6 +81,8 @@ class Orchestrator:
             state,
         )
         self.config, self.clock = config or Config.load(), clock
+        self.reserve = reserve
+        self.chat_reserve = chat_reserve
 
     def execute(self, actor: Actor, client_id: UUID, request: RunRequest) -> RunResult:
         started = self.clock()
@@ -83,11 +90,24 @@ class Orchestrator:
         context = self.contexts.resolve(actor, client_id, request)
         if context.actor_id != actor.user_id or context.client_id != client_id:
             raise ValueError("Contexto não corresponde ao ator/titular autorizado.")
+        reserve = self.reserve if request.finalidade != "ADAPTACAO" else None
+        chat_reserve = self.chat_reserve if request.finalidade == "DUVIDA" else None
+        preferred = (
+            reserve
+            if request.finalidade == "DUVIDA"
+            and reserve
+            and reserve.can_start("CHAT")
+            and not self.state.quota_block(reserve.config.provider, "CHAT")
+            else None
+        )
+        model_config = preferred.config if preferred else self.config
+        model = preferred.model if preferred else self.llm
+        switched = False
         initial = RunResult(
             solicitacao_id=request.solicitacao_id,
             estado="EM_EXECUCAO",
             motivo="INICIADA",
-            modelo=self.config.model,
+            modelo=model_config.model,
             versao_prompts=VERSION,
             configuracao_sha256=self.config.fingerprint,
         )
@@ -100,6 +120,14 @@ class Orchestrator:
                     "request": request.model_dump(mode="json"),
                     "context": context.fingerprint,
                     "config": self.config.fingerprint,
+                    "reserva": [reserve.config.fingerprint, sorted(reserve.stages)]
+                    if reserve
+                    else None,
+                    **(
+                        {"reserva_chat": chat_reserve.config.fingerprint}
+                        if chat_reserve
+                        else {}
+                    ),
                     "prompts": VERSION,
                 }
             ),
@@ -163,20 +191,47 @@ class Orchestrator:
             active()
             return tuple(package.evidencias)
 
-        def call(
-            stage: Stage, payload: dict[str, object], expected: type[Answer]
-        ) -> Answer:
+        def select_alternative(stage: Stage) -> bool:
+            nonlocal model_config, model, switched
+            if switched:
+                return False
+            candidates = [(self.config, self.llm)]
+            candidates.extend(
+                (backup.config, backup.model)
+                for backup in (reserve, chat_reserve)
+                if backup is not None and backup.can_start(stage)
+            )
+            for candidate, alternate in candidates:
+                if (
+                    candidate.provider == model_config.provider
+                    or self.state.quota_block(candidate.provider, stage)
+                ):
+                    continue
+                active()
+                model_config, model, switched = candidate, alternate, True
+                phase("TROCA_POR_COTA")
+                return True
+            return False
+
+        def attempt(
+            stage: Stage, messages: list[dict[str, str]], number: Literal[1, 2]
+        ) -> Completion:
+            nonlocal result
             active()
-            try:
-                messages = build(stage, payload, self.config.prompt_bytes)
-            except ValueError:
-                raise Stop("LIMITE_EXCEDIDO", "CONTEXTO_EXCEDIDO") from None
             tokens, timeout = self.config.stage_limits(stage)
+            alternative_tokens, alternative_timeout = model_config.stage_limits(stage)
+            tokens, timeout = (
+                min(tokens, alternative_tokens),
+                min(timeout, alternative_timeout),
+            )
             self.state.reserve(
                 actor,
                 request.solicitacao_id,
                 Consumption(
                     etapa=stage,
+                    tentativa=number,
+                    provedor=model_config.provider,
+                    modelo=model_config.model,
                     chamadas_fisicas=0,
                     limite_saida_tokens=tokens,
                     prompt_bytes=len(
@@ -191,20 +246,59 @@ class Orchestrator:
             dispatched = False
 
             def dispatch() -> None:
-                nonlocal dispatched
+                nonlocal dispatched, result
                 active()
                 if dispatched:
                     raise Stop("LIMITE_EXCEDIDO", "TENTATIVA_REPETIDA")
                 self.state.dispatched(actor, request.solicitacao_id, stage)
                 dispatched = True
+                result = result.model_copy(
+                    update={
+                        "modelo": model_config.model,
+                        "houve_troca_modelo": switched,
+                    }
+                )
 
-            completion = self.llm.complete(
-                messages, stage, tokens, min(timeout, deadline - self.clock()), dispatch
-            )
+            try:
+                completion = model.complete(
+                    messages,
+                    stage,
+                    tokens,
+                    min(timeout, deadline - self.clock()),
+                    dispatch,
+                )
+            except ProviderQuota as error:
+                if not dispatched:
+                    raise ProviderError("ADAPTADOR_SEM_REGISTRO_DE_CHAMADA") from None
+                self.state.reject_quota(
+                    actor, request.solicitacao_id, stage, error.quota
+                )
+                raise
             if not dispatched:
                 raise Stop("FALHA", "ADAPTADOR_SEM_REGISTRO_DE_CHAMADA")
             self.state.usage(actor, request.solicitacao_id, stage, completion)
             active()
+            return completion
+
+        def call(
+            stage: Stage, payload: dict[str, object], expected: type[Answer]
+        ) -> Answer:
+            active()
+            blocked = self.state.quota_block(model_config.provider, stage)
+            if blocked and (
+                blocked != "QUOTA_EXCEDIDA" or not select_alternative(stage)
+            ):
+                raise ProviderError(blocked)
+            try:
+                messages = build(stage, payload, self.config.prompt_bytes)
+            except ValueError:
+                raise Stop("LIMITE_EXCEDIDO", "CONTEXTO_EXCEDIDO") from None
+            try:
+                completion = attempt(stage, messages, 1)
+            except ProviderQuota:
+                if not select_alternative(stage):
+                    raise
+                completion = attempt(stage, messages, 2)
             try:
                 parsed = parse_object(completion.content)
             except (ValueError, TypeError):
@@ -268,6 +362,7 @@ class Orchestrator:
                 ):
                     raise Stop("DADOS_INSUFICIENTES", "BASE_ADAPTACAO_AUSENTE")
                 summary = prep.resumo.conteudo
+                initial_generation = request.finalidade == "GERACAO"
                 health_query = json.dumps(
                     {
                         "condicoes": [
@@ -306,6 +401,7 @@ class Orchestrator:
                                 "resumo": content.model_dump(mode="json"),
                                 "solicitacao": request.mensagem,
                                 "politica": policy.model_dump(mode="json"),
+                                "permitir_incerteza_declarada": initial_generation,
                                 "evidencias": [
                                     e.model_dump(mode="json") for e in evidences
                                 ],
@@ -314,7 +410,12 @@ class Orchestrator:
                         )
                         assert isinstance(analyzed, TriageAnswer)
                         if analyzed.atualizacao_onboarding_necessaria:
-                            analyzed = analyzed.model_copy(update={"lacuna": True})
+                            analyzed = analyzed.model_copy(
+                                update={
+                                    "lacuna": True,
+                                    "apenas_incerteza_declarada": False,
+                                }
+                            )
                         return Signals.model_validate(
                             analyzed.model_dump(
                                 exclude={"atualizacao_onboarding_necessaria"}
@@ -329,6 +430,7 @@ class Orchestrator:
                     candidates=len(context.candidates),
                     resources_hash=prep.recursos_sha256,
                     evidences=triage_evidence,
+                    initial_generation=initial_generation,
                 )
                 result = result.model_copy(update={"triagem": analyzed})
                 if analyzed.estado != "ELEGIVEL_PARA_GERACAO":
@@ -369,6 +471,8 @@ class Orchestrator:
                         "resumo": summary.model_dump(mode="json"),
                         "solicitacao": request.mensagem,
                         "dia_alvo": request.dia_alvo,
+                        "dados_saude_incompletos": initial_generation
+                        and health_answers_incomplete(summary.dados),
                         "candidatos": [candidate_payload(c) for c in sent_candidates],
                         "exercicios_proibidos": [
                             str(x) for x in sorted(context.forbidden_ids)

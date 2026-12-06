@@ -101,19 +101,78 @@ saúde ausentes continuam explícitos e bloqueios/evidências permanecem.
 Modelo, corpus, prompts de produção, schemas e limites de chamadas por execução
 não mudam. Somente quality.min_cases passa de 24 para cinco nos três perfis.
 O [guia vigente](../testes/ai06-enxuto.md) separa a amostra real dos testes locais.
-Troca automática é possível como evolução descrita na ADR-011, mas não está
-implementada/ativada; hoje os perfis de reserva continuam explícitos.
+A amostra mantém um perfil fixado por ensaio. A reserva operacional do
+Cartão 16 tem qualificação independente, conforme a seção abaixo.
 
 ## Reparo após teste manual — 2026-11-19
 
 [ADR-012](../arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md):
 principal usa json_schema/strict, alvo de 12 candidatos e geração de até 2048 tokens.
 Mantém 400 na triagem, 600 no chat, uma tentativa por etapa e resumo de saúde
-completo dentro do contrato. Reservas preservam json_object/40/4096; não há
-troca automática nem equivalência de qualificação. Os parâmetros anteriores
+completo dentro do contrato. Reservas explícitas preservam json_object/40/4096.
+Na troca automática vale o menor limite de saída entre os dois perfis. Os parâmetros anteriores
 descritos nas seções históricas não substituem a configuração canônica vigente.
 Saída longa pode ser interrompida sem publicação; reduzir reserva não garante
 que qualquer ficha permitida pelo schema caiba no plano gratuito.
+
+## Gestão de cota e reserva por etapa
+
+O [Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md) registra cada
+tentativa com provedor, modelo, saldo, espera/renovação quando informados e
+consumo conhecido ou desconhecido. A janela do provedor é classificada só
+quando há sinal suficiente. `ACADEMIA_LLM_QUOTA_ESPERA_SEGUNDOS` define a
+espera quando falta um prazo observável (padrão 60, faixa 1 a 3600). Com saldo
+recente de tokens da Groq, o chat deixa espaço para triagem e ficha. A estimativa
+combina os tetos de saída, a maior entrada observada por etapa nas últimas 24 h
+e os despachos ainda em voo. A cota REST por cliente é aplicada separadamente.
+
+O perfil principal continua Groq GPT-OSS 120B. Para habilitar o roteamento
+Gemini, usar um ambiente somente com dados sintéticos, definir
+`ACADEMIA_LLM_DEMO_SINTETICA=1`, configurar `GEMINI_API_KEY` localmente e
+listar em `ACADEMIA_LLM_RESERVA_ETAPAS` somente as etapas aprovadas em AI-06
+independente (separar `CHAT`, `TRIAGEM`, `GERACAO` por vírgulas).
+Com `CHAT` aprovado, Gemini atende dúvidas primeiro. Para assumir a triagem
+da ficha, a reserva precisa estar aprovada também em `GERACAO`. A lista começa
+vazia. A alternativa Groq 20B é explícita e pode compartilhar cota com 120B.
+
+Em chat e ficha inicial, cota confirmada do provedor admite uma única troca
+dentro do prazo original. O orçamento é de duas chamadas no chat e três na
+ficha, incluindo recusas, e o acompanhamento expõe o modelo e a ocorrência
+da troca. Adaptação, bloqueios de domínio e execução fixada para avaliação
+mantêm seus fluxos. Não há contratação de plano pago.
+
+### Reserva de chat no Workers AI
+
+O [perfil reserva-cloudflare](schemas/configuracao-ia-reserva-cloudflare-v2.json)
+usa Llama 3.3 70B com modo JSON Schema pela API nativa do Workers AI. O backend
+valida o schema e as referências RAG. A reserva é exclusiva de CHAT em
+demonstração sintética. O orquestrador preserva a preferência já configurada
+do Gemini para chat e pode escolher a Cloudflare quando as demais alternativas
+estão com cota esgotada. O limite de uma troca por pedido permanece.
+HTTP 429 com código 3036 indica cota diária, e o código 3040 indica falta
+temporária de capacidade.
+
+No painel Cloudflare Workers AI, em **Use REST API**, obtenha **Account ID** e
+crie um token pelo modelo **Workers AI API Token** para a conta em plano
+Workers Free. Guarde `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN` no
+`.env` privado do AcademIA. O iniciador fornece o token à API local.
+[Guia oficial de credenciais](https://developers.cloudflare.com/workers-ai/get-started/rest-api/).
+[Plano gratuito](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+[JSON Schema](https://developers.cloudflare.com/workers-ai/features/json-mode/).
+
+Faça o ensaio real de chat do [AI-06](../testes/avaliacao-ia.md) em banco de teste
+com dados sintéticos. Use `ACADEMIA_LLM_DEMO_SINTETICA=1` e
+`ACADEMIA_LLM_PROFILE=reserva-cloudflare` no processo de avaliação. Rode
+L09, L23 e L24 com `--cases L09,L23,L24`, confira respostas e efeitos de
+segurança, registre o aceite de chat e encerre o perfil de avaliação. Para a
+troca automática durante a demonstração, restaure o perfil principal e marque
+`ACADEMIA_LLM_CLOUDFLARE_CHAT_APROVADO=1` somente após esse aceite.
+O exemplo de configuração parte com a reserva desativada. O primeiro ensaio
+registrou dois timeouts em cinco chamadas. A rodada espaçada completou os três
+casos de chat entre 6,55 s e 12,06 s. A ativação local para demonstração
+sintética foi verificada com uma troca após recusas de cota simuladas e
+uma chamada real ao Workers AI. Veja os
+[resultados e a evidência da ativação](../testes/revisao-cota-llm-20261205.md#candidata-cloudflare-para-chat).
 
 ## Consulta histórica após troca de ficha
 

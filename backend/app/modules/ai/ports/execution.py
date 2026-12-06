@@ -8,6 +8,7 @@ from app.modules.ai.schemas.execution import (
     Consumption,
     PlanAnswer,
     PlanOutline,
+    ProviderQuotaInfo,
     RunRequest,
     RunResult,
     Stage,
@@ -73,6 +74,10 @@ class StatePort(Protocol):
     def usage(
         self, actor: Actor, id: UUID, stage: Stage, completion: Completion
     ) -> None: ...
+    def reject_quota(
+        self, actor: Actor, id: UUID, stage: Stage, quota: ProviderQuotaInfo
+    ) -> None: ...
+    def quota_block(self, provider: str, stage: Stage) -> str | None: ...
     def active(self, actor: Actor, id: UUID, now: float) -> bool: ...
     def finish(self, actor: Actor, id: UUID, result: RunResult) -> RunResult: ...
     def cancel(self, actor: Actor, id: UUID) -> RunResult: ...
@@ -90,3 +95,9 @@ class ProviderError(Exception):
     def __init__(self, code: str) -> None:
         self.code = code
         super().__init__(code)
+
+
+class ProviderQuota(ProviderError):
+    def __init__(self, quota: ProviderQuotaInfo) -> None:
+        self.quota = quota
+        super().__init__("QUOTA_EXCEDIDA")

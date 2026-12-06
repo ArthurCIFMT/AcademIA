@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError } from "../../lib/api/auth";
 import { Button, FormField, StatusMessage } from "../../ui/primitives";
 import { downloadTraining, loadTraining, removedVersion, type Workspace } from "./api";
+import { HealthDataNotice } from "./HealthDataNotice";
 import { opinions, Prescription } from "./Prescription";
 import { WorkoutSources } from "./WorkoutSources";
 import "./my-training.css";
@@ -141,6 +142,7 @@ export function MyTrainingPage({ clientId }: { clientId: string }) {
         <h3 ref={focusTarget} tabIndex={-1}>
           Versão {workout.ficha.numero} · {workout.ficha.vigente ? "Vigente" : "Histórica"}
         </h3>
+        {workout.ficha.dados_saude_incompletos && <HealthDataNotice />}
         <Prescription workout={workout} selectedDay={selectedDay}
           onSelectDay={index => setDay({ versionId: workout.ficha.id, index })} />
         <div className="my-training-actions">

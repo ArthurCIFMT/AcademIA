@@ -64,6 +64,8 @@ Módulos e ownership preservados. Cada entrega cria apenas suas próprias tabela
   conserva metadados de política/snapshot/decisão, sem JSON resumo duplicado.
   Retenção privada de 90 dias remove o conteúdo, preservando recibos e auditoria.
 - Consumo canônico nas colunas de etapa_ia, sem JSON dados ou cópia em resultado.
+  Cada etapa tem identidade por execução, tipo e tentativa. A segunda tentativa
+  requer recusa por cota do provedor e só ocorre uma vez por pedido elegível.
   DTOs são hidratados; total de tokens é derivado. Entrada/saída são ambos nulos
   ou ambos conhecidos não negativos. Consumo desconhecido não significa zero;
   não perder reserva, contadores ou registro de chamada durante limpeza/replay.

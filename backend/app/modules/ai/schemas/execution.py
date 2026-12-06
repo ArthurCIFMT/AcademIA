@@ -128,13 +128,28 @@ class Usage(StrictModel):
         return self
 
 
+class ProviderQuotaInfo(StrictModel):
+    janela: Literal["MINUTO", "DIA", "DESCONHECIDA"] = "DESCONHECIDA"
+    espera_segundos: Annotated[int, Field(ge=0, le=172800)] | None = None
+    tokens_minuto_restantes: Annotated[int, Field(ge=0)] | None = None
+    pedidos_dia_restantes: Annotated[int, Field(ge=0)] | None = None
+    renova_tokens_segundos: Annotated[int, Field(ge=0, le=172800)] | None = None
+    renova_pedidos_segundos: Annotated[int, Field(ge=0, le=172800)] | None = None
+
+
 class Completion(StrictModel):
     content: str
     usage: Usage | None = None
+    quota: ProviderQuotaInfo | None = None
 
 
 class Consumption(StrictModel):
     etapa: Stage
+    tentativa: Literal[1, 2] = 1
+    provedor: Literal["groq", "gemini", "cloudflare"] | None = None
+    modelo: str | None = None
+    quota: ProviderQuotaInfo | None = None
+    recusada_por_cota: bool = False
     chamadas_fisicas: int
     limite_saida_tokens: int
     prompt_bytes: int
@@ -172,6 +187,7 @@ class RunResult(StrictModel):
     proposta: PlanAnswer | None = None
     versao_publicada_id: UUID | None = None
     modelo: str
+    houve_troca_modelo: bool = False
     versao_prompts: str
     configuracao_sha256: str
 

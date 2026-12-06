@@ -188,7 +188,9 @@ Permitir ao cliente revisar os dados que informou.
 Orquestrar geração usando resumo do onboarding, triagem assistida com política,
 catálogo elegível e trechos recuperados do livro/literatura aprovada.
 
-- CA-15.1: onboarding não concluído ou dados necessários insuficientes impedem geração.
+- CA-15.1: onboarding concluído e válido é obrigatório. Na geração inicial, respostas
+  de saúde “Não sei” permitem ficha padrão com os dados declarados, se os demais
+  critérios forem atendidos, inclusive com todas essas respostas desconhecidas.
 - CA-15.2: LLM configurado produz ficha JSON estruturada com IDs do catálogo; backend
   valida schema/regras antes de persistir/publicar pelo contrato de MOD-04.
 - CA-15.3: ficha fica exclusivamente no cliente autorizado e identifica origem IA.
@@ -209,7 +211,7 @@ catálogo elegível e trechos recuperados do livro/literatura aprovada.
 - CA-15.11: instrutor designado também pode criar/alterar ficha manualmente, sem
   dependência de LLM/RAG; catálogo de RF-38 separa movimento de prescrição.
 - CA-15.12: Pedido de geração tem chave idempotente, cliente e entrada identificados; replay não chama LLM/publica outra versão e mesma chave com entrada divergente retorna conflito.
-- CA-15.13: Timeout, quota, chave ausente, cancelamento, JSON inválido ou resposta tardia encerram a tentativa sem nova versão e sem corromper a vigente; não há retry LLM automático ou contratação/fallback pago oculto.
+- CA-15.13: Timeout, chave ausente, cancelamento, JSON inválido ou resposta tardia encerram a tentativa, preservando a versão vigente. Cota confirmada do provedor permite uma troca para reserva gratuita qualificada na geração inicial, até três chamadas físicas incluindo recusas, com a triagem válida reaproveitada e no máximo uma publicação. Cota local, ausência de reserva ou recusa da reserva retornam falha controlada e preservam a vigente.
 - CA-15.14: instrutor designado cria rascunho manual por dias/itens, informa séries
   e repetições e pode ajustar carga e intervalo. A tela permite deixar título
   e intervalo em branco com valores padrão explícitos. A publicação pelo mesmo
@@ -223,6 +225,8 @@ Exibir ao cliente sua ficha vigente em formato utilizável, especialmente no cel
 
 - CA-16.1: cliente visualiza a versão atual publicada com parecer PENDENTE, ACEITO
   ou REJEITADO exibido separadamente; ausência de aceite não impede consulta.
+  Ficha inicial gerada com dados de saúde incompletos exibe o aviso vinculado à
+  versão para o cliente e o instrutor designado.
 - CA-16.2: cliente sem ficha recebe estado vazio adequado.
 - CA-16.3: cliente não consulta ficha de terceiro.
 - CA-16.4: visualização é utilizável em celular.
@@ -267,8 +271,10 @@ com fontes recuperadas e contexto curto, distinguindo conversa de geração de f
   e informa o limite. A tela diferencia abstenção, falha do serviço e fonte revogada.
 - CA-18.6: pedido explícito de gerar/adaptar ficha é roteado para RF-15/RF-19; resposta
   de dúvida não modifica conteúdo silenciosamente.
-- CA-18.7: chat tem no máximo uma chamada generativa, contexto/saída limitados;
-  benchmark registra tempo total e busca separadamente.
+- CA-18.7: chat tem uma etapa generativa, com contexto/saída limitados. Cota
+  confirmada do provedor permite uma única troca para reserva gratuita
+  qualificada e até duas chamadas físicas. O acompanhamento identifica a troca
+  e o modelo usado. Benchmark registra tempo total e busca separadamente.
 - CA-18.8: Instrução inserida na pergunta ou no documento não altera permissões, remove bloqueio de triagem nem concede escrita direta ao modelo; tentativa de acessar conversa de outro cliente é recusada.
 
 - CA-18.9: publicar uma ficha nova não remove as dúvidas anteriores da consulta do

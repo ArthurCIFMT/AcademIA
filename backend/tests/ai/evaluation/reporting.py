@@ -175,7 +175,7 @@ def identity() -> dict[str, Any]:
 def redact_secrets(body: str) -> str:
     import os
 
-    for name in ("GROQ_API_KEY", "GEMINI_API_KEY"):
+    for name in ("GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"):
         key = os.environ.get(name, "")
         if key:
             body = body.replace(key, "[CREDENCIAL_REMOVIDA]")

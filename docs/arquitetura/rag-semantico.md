@@ -79,6 +79,12 @@ Caso grave permanece bloqueado; falta/contradição de dado necessário gera
 DADOS_INSUFICIENTES, com complemento dos dados pelo próprio cliente ou revisão
 da avaliação pelo instrutor. Parecer do instrutor não remove bloqueio de caso grave.
 
+Na geração inicial, respostas `NAO_SEI` do onboarding concluído seguem para
+treino geral quando os demais critérios são atendidos. A triagem preserva a
+incerteza, e MOD-04 persiste o indicador `dados_saude_incompletos` que MOD-06
+determina pelo snapshot. O aviso é exibido em cada versão aplicável ao cliente
+e ao instrutor designado. A adaptação continua com os critérios de saúde próprios.
+
 Backend confere schema, referências reais/vigentes, catálogo, recursos, limites
 estruturados, snapshot e versão-base. Validação mecânica não prova segurança universal.
 Não acrescentar revisor LLM ou reparo automático como atalho para corrigir erro.
@@ -89,10 +95,11 @@ Preservar retenção de 15 e substituição de rejeitada. Falha da IA mantém vi
 
 ## Orçamento e desempenho
 
-Até uma geração por dúvida; até uma análise de triagem e uma geração por pedido
-de ficha/adaptação. Cada etapa LLM tem uma tentativa por execução, sem retry
-automático. Pedido repetido com mesma chave reusa execução; nova tentativa exige
-ação explícita e novo ID. Ingestão/busca podem repetir transporte sob orçamento.
+Até uma etapa LLM por dúvida; até uma análise de triagem e uma geração por
+ficha/adaptação. Em chat e ficha inicial, o Cartão 16 permite uma troca por cota
+do provedor, com até duas e três chamadas físicas, respectivamente. A adaptação
+mantém uma tentativa por etapa. Pedido repetido com a mesma chave reusa a
+execução. Ingestão/busca podem repetir transporte sob orçamento.
 Orçamento global limita tokens, tempo, tamanho, chamadas e custo quando mensurável;
 não reinicia em retomada. Valores em GATE-04.
 Medir p50/p95 total por rota, busca, chamadas e tokens no provedor gratuito escolhido.

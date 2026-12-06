@@ -26,7 +26,10 @@ Usar [perfil reserva-gemini](../../requisitos/schemas/configuracao-ia-reserva-ge
 por ACADEMIA_LLM_PROFILE explícito. Principal permanece 120B. Configuração valida
 provider/modelo/host/esforço em conjunto; perfil não aceita URL ou modelo arbitrário.
 GEMINI_API_KEY nunca é substituída por GROQ_API_KEY. A fábrica escolhe um adaptador
-por configuração, sem fallback ou nova chamada após falha.
+por configuração. Para execução fixada neste perfil, não há troca ou nova chamada
+após falha. A opção de roteamento do
+[Cartão 16](../../prompts/testes-e-correcoes/16-reserva-de-llm.md) segue
+qualificação independente por etapa num ambiente sintético.
 
 Endpoint Google é HTTPS fixo, credencial em cabeçalho x-goog-api-key, sem query de
 segredo. Redirects e proxies herdados do ambiente HTTP são desabilitados. Proxy de

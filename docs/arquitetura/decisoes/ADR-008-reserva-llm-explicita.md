@@ -21,7 +21,7 @@ reserva-groq20b (candidato GPT-OSS 20B). O perfil usa configuração versionada 
 Provider, endpoint, corpus, prompts, regras, parâmetros e orçamento não mudam.
 Perfil desconhecido falha fechado. Não aceitar modelo, caminho ou host arbitrário.
 
-Não implementar troca automática, retries, corrida de provedores ou uma segunda
+Neste perfil Groq 20B, não implementar troca automática, retries, corrida de provedores ou uma segunda
 chamada após falha. O perfil é escolhido explicitamente antes da execução/processo;
 uma nova tentativa tem novo ID. Registrar modelo e fingerprint da configuração.
 Replay continua pertencendo à execução original. Não alterar .env do responsável

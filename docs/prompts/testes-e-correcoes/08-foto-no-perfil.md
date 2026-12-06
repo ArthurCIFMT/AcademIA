@@ -36,7 +36,7 @@ Gere uma cópia reduzida apenas da foto de referência cadastrada. Publique a mi
 Em `backend/` com PostgreSQL isolado e em `frontend/`, respectivamente:
 
 ```powershell
-uv run --locked pytest -o addopts='' 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[double]' tests/people/test_clients.py::test_own_address_is_optional_and_private
+uv run --locked --env-file ../.env pytest -o addopts='' 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[double]' tests/people/test_clients.py::test_own_address_is_optional_and_private
 npm test -- tests/auth/session.test.tsx src/features/biometrics/ClientBiometrics.test.tsx
 ```
 

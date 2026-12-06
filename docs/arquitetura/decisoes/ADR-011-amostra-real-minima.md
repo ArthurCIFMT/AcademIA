@@ -29,15 +29,12 @@ L03/L04. A redução não corrige essas falhas nem as reclassifica como aprovada
 Não unir partes v3/v4 ou modelos distintos. Ensaios da v4 começam com identidade
 fixa; retomam apenas falha de provedor/pendente, preservando respostas concluídas.
 
-A pergunta sobre troca automática de LLM foi analisada; a seleção implementada
-continua manual (ADRs 008/009). Uma evolução possível é uma cadeia gratuita
-Groq→Gemini, limitada a uma troca por pedido após recusa por quota, registrando
-modelo, tentativa e consumo. Não trocar por JSON inválido, bloqueio de saúde ou
-falta de evidência; não fazer corrida/loop. Isso altera o contrato atual de uma
-tentativa por etapa e exige atualização coordenada de persistência, idempotência,
-orçamento e testes antes de ativar. A avaliação de cada candidato permanece
-separada; não usar outro modelo para esconder falha ou completar um ensaio alheio.
-Sem reserva disponível, retornar erro controlado e preservar treino manual.
+A seleção explícita nas ADRs 008/009 permanece válida para ensaios. O
+[Cartão 16](../../prompts/testes-e-correcoes/16-reserva-de-llm.md) implementa a
+alternância Groq/Gemini por cota para chat e ficha inicial, com registro de
+modelo, tentativa e consumo. A ativação exige resultado próprio de AI-06
+para a etapa e ambiente sintético. Sem reserva elegível, há erro controlado
+e o fluxo de treino manual permanece disponível.
 
 Limites oficiais consultados: [Groq](https://console.groq.com/docs/rate-limits)
 e [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits). Quotas/nível gratuito

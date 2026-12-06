@@ -54,7 +54,9 @@ class PostgresContext:
                 ),
             )
         try:
-            preparation = TriageService(self.sessions).evaluate(fresh, client_id)
+            preparation = TriageService(self.sessions).evaluate(
+                fresh, client_id, initial_generation=request.finalidade == "GERACAO"
+            )
         except TriagePermissionError:
             raise ContextDenied() from None
         if request.finalidade == "ADAPTACAO" and (

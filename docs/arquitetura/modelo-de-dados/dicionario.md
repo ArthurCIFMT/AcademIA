@@ -220,6 +220,7 @@ Unicidades: cliente_id+numero.
 | motivo_exclusao | varchar(40) | opcional | — |
 | revision | integer | required | — |
 | explicacao | text | opcional | — |
+| dados_saude_incompletos | boolean | required; falso por padrão | — |
 
 
 ## dia_ficha — MOD-04
@@ -456,7 +457,11 @@ devem ser nulos (uso não informado) ou ambos conhecidos e não negativos;
 não converter consumo desconhecido em zero. Reserva e número de chamadas
 persistem independentemente de uma resposta válida. Sem chain-of-thought.
 
-Unicidades: execucao_id+tipo.
+A revisão 0031 preserva tentativas anteriores como número 1. Cota contém
+somente janela, saldos e prazos saneados. O índice provedor+quota_observada_em
+permite consultar o último sinal de cota disponível.
+
+Unicidades: execucao_id+tipo+tentativa.
 
 | Campo | Tipo | Regras | Referência |
 |---|---|---|---|
@@ -472,6 +477,11 @@ Unicidades: execucao_id+tipo.
 | prompt_bytes | integer | required | — |
 | prompt_sha256 | char(64) | required | — |
 | enviada_em | timestamptz | opcional | — |
+| tentativa | integer | obrigatória, 1 ou 2; padrão 1 | — |
+| provedor | varchar(16) | opcional; desconhecido em registros legados | — |
+| modelo | varchar(100) | opcional; desconhecido em registros legados | — |
+| quota | jsonb | metadados saneados opcionais | — |
+| quota_observada_em | timestamptz | opcional | — |
 
 
 ## evidencia_execucao — MOD-06

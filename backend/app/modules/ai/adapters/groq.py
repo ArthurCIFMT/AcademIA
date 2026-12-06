@@ -5,9 +5,10 @@ from threading import BoundedSemaphore
 import httpx
 from pydantic import ValidationError
 
+from app.modules.ai.adapters.quota_headers import quota_headers, rejected_quota
 from app.modules.ai.adapters.structured import structured_format
 from app.modules.ai.orchestration.settings import Config, GroqSettings
-from app.modules.ai.ports.execution import ProviderError
+from app.modules.ai.ports.execution import ProviderError, ProviderQuota
 from app.modules.ai.schemas.execution import Completion, Stage, Usage
 from app.modules.ai.schemas.parsing import parse_object
 
@@ -54,7 +55,7 @@ class GroqAdapter:
         if not self.settings.api_key.get_secret_value():
             raise ProviderError("CREDENCIAL_AUSENTE")
         limit, stage_seconds = self.config.stage_limits(stage)
-        if output_tokens != limit or timeout <= 0 or timeout > stage_seconds:
+        if not 0 < output_tokens <= limit or not 0 < timeout <= stage_seconds:
             raise ProviderError("LIMITE_INCOMPATIVEL")
         try:
             endpoint = self.settings.endpoint(self.config)
@@ -96,13 +97,14 @@ class GroqAdapter:
                 timeout=httpx.Timeout(remaining, connect=min(5, remaining)),
             ) as response:
                 if response.status_code == 429:
-                    raise ProviderError("QUOTA_EXCEDIDA")
+                    raise ProviderQuota(rejected_quota(response, groq=True))
                 if response.status_code in {401, 403}:
                     raise ProviderError("CREDENCIAL_RECUSADA")
                 if response.status_code == 400:
                     raise ProviderError("REQUISICAO_PROVEDOR_RECUSADA")
                 if response.status_code != 200:
                     raise ProviderError("PROVEDOR_INDISPONIVEL")
+                quota = quota_headers(response.headers, groq=True)
                 content = bytearray()
                 for piece in response.iter_bytes():
                     content.extend(piece)
@@ -147,7 +149,9 @@ class GroqAdapter:
                 )
                 if parsed_usage.completion_tokens > output_tokens:
                     raise ProviderError("CONSUMO_EXCEDIDO")
-            return Completion(content=message["content"], usage=parsed_usage)
+            return Completion(
+                content=message["content"], usage=parsed_usage, quota=quota
+            )
         except httpx.TimeoutException:
             raise ProviderError("TIMEOUT") from None
         except httpx.TransportError:

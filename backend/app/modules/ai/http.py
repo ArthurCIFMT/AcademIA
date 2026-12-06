@@ -29,6 +29,8 @@ class ExecutionView(StrictModel):
     motivo: str
     versao_publicada_id: UUID | None
     consumo: list[Consumption]
+    modelo: str | None = None
+    houve_troca_modelo: bool = False
 
 
 class FollowupView(StrictModel):

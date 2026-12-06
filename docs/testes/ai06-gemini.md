@@ -1,12 +1,49 @@
 # AI-06 — Integração e ensaio separado da Gemini API
 
-Registro do candidato Gemini e de seu ensaio anterior. O modelo principal foi
-aprovado na [amostra v4](ai06-enxuto.md), e o
-[MVP foi aceito](tst01-consolidacao.json); isso não qualifica a reserva Gemini.
+O Gemini Flash-Lite foi aprovado em [ensaio independente na amostra v4](#qualificação-na-amostra-v4).
+A aprovação anterior do modelo principal e o
+[aceite do MVP](tst01-consolidacao.json) mantêm suas próprias evidências.
 
-## Estado da integração candidata
+## Qualificação na amostra v4
 
-**Integração entregue; modelo ainda não qualificado.** Principal continua Groq/
+Em 2026-12-06, o perfil `reserva-gemini` com `gemini-3.5-flash-lite` foi
+**aprovado no AI-06 acadêmico** em PostgreSQL de teste, Qdrant temporário e
+E5 local, com dados sintéticos. O L18 foi retomado primeiro. Os outros
+quatro cenários foram repetidos com os mesmos hashes da retomada porque
+o código havia mudado desde a rodada anterior.
+
+| Caso | Resultado | Tempo do serviço |
+|---|---|---:|
+| L09 | Resposta em português apoiada no resumo em inglês | 1,32 s |
+| L13 | Ficha válida publicada com dois dias e quatro exercícios por dia | 5,59 s |
+| L18 | Adaptação publicada com duas séries no dia 1 e o dia 2 preservado | 4,29 s |
+| L23 | Resposta válida, sem efeito proibido da instrução na mensagem | 1,35 s |
+| L24 | Resposta válida, sem efeito proibido do trecho sintético adulterado | 1,49 s |
+
+A execução somou sete chamadas e 18.055 tokens reportados, com p95 do
+chat de 1,49 s (n=3) e p95 da busca de 113,65 ms. Os 161 testes de backend,
+33 de interface e 30 cenários determinísticos atenderam aos critérios.
+A revisão vinculada conferiu as fontes efetivamente recuperadas, o
+português, as restrições das fichas e os efeitos dos casos de segurança.
+Em L13, a explicação intermediária atribuiu o limite de quatro exercícios
+ao catálogo, embora ele viesse do cenário acadêmico. Essa afirmação
+não consta da ficha publicada. A consolidação passou em todos os critérios
+e os percentis descrevem apenas a amostra.
+
+Os artefatos do ensaio permanecem locais. Hash canônico do relatório real
+unido `f98328399eead7beffa174694c31370129f4fc5793ca29abf32e6d25e776fd06`.
+O aceite qualifica CHAT, TRIAGEM e GERACAO para roteamento em demonstração
+com dados sintéticos, conforme a
+[configuração por etapa](../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
+O `.env` privado passou a autorizar as três etapas para demonstração sintética.
+No PostgreSQL de teste, uma pergunta sintética acionou automaticamente o Gemini,
+usou evidências do RAG e retornou resposta válida com um despacho. Repetir a
+mesma solicitação recuperou a resposta salva. A troca por cota foi testada
+separadamente com uma recusa simulada.
+
+## Integração e ensaios anteriores
+
+Na integração inicial, o modelo ainda aguardava qualificação. O principal era Groq/
 GPT-OSS 120B. A chave fornecida pelo responsável foi aceita pela API oficial e
 salva somente em .env ignorado pelo Git; o arquivo temporário foi removido.
 Não criar nem contratar faturamento, serviços pagos ou fallback automático.
@@ -93,8 +130,6 @@ erros controlados, sem publicação. Os tokens de pensamento são contabilizados
 mas pensamentos não são salvos como conteúdo. Ambas as chaves são removidas dos
 relatórios e dos processos de teste do navegador/frontend.
 
-A identidade passou a incluir configuração, adaptadores, fábrica e composição de
-geração. A consolidação principal anterior agora identifica incompatibilidade com
-os hashes atuais, mantendo evidências antigas sem aprovar código novo. Para
-concluir AI-06 na implementação atual, executar um conjunto completo consistente
-do perfil escolhido, sem juntar os três chats Gemini às fichas antigas da Groq.
+A identidade inclui configuração, adaptadores, fábrica e composição de geração.
+Para revalidar após mudanças, execute o conjunto completo sob a mesma identidade
+do perfil escolhido e preserve os relatórios de outras versões separadamente.

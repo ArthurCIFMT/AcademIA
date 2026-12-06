@@ -24,6 +24,20 @@ from app.modules.knowledge.retrieval.contracts import Evidence
 from app.modules.onboarding.schemas import Condition, Limitation, OnboardingData
 
 
+def health_answers_incomplete(data: OnboardingData) -> bool:
+    occurrences: tuple[Condition | Limitation, ...] = (
+        *data.condicoes_saude,
+        *data.limitacoes,
+    )
+    return "NAO_SEI" in (
+        data.possui_condicoes_saude,
+        data.possui_dor_lesao_limitacao,
+        data.restricao_exercicio_declarada,
+        data.evento_saude_importante_recente,
+        data.usa_medicamentos,
+    ) or any(item.gravidade_declarada == "NAO_SEI" for item in occurrences)
+
+
 def missing_health_answer(data: OnboardingData) -> Reason | None:
     required: tuple[tuple[str, Reason], ...] = (
         (data.possui_condicoes_saude, "PENDENCIA_CONDICOES"),
@@ -65,6 +79,7 @@ class Engine:
         candidates: int = 0,
         resources_hash: str | None = None,
         evidences: tuple[Evidence, ...] = (),
+        initial_generation: bool = False,
     ) -> TriageResult:
         summary: Summary | None = None
         used: list[UUID] = []
@@ -129,7 +144,8 @@ class Engine:
             or parsed.evento_saude_importante_recente == "SIM"
         ):
             return result("BLOQUEADO_POR_SEGURANCA", "ALERTA_GRAVE_DECLARADO")
-        pending = missing_health_answer(parsed)
+        allow_unknown = initial_generation and self.policy.version == 3
+        pending = None if allow_unknown else missing_health_answer(parsed)
         if self.policy.version == 1 and (
             pending or parsed.usa_medicamentos == "NAO_SEI"
         ):
@@ -162,6 +178,11 @@ class Engine:
         used = list(dict.fromkeys(signals.evidencias_ids))
         if signals.alerta_grave:
             return result("BLOQUEADO_POR_SEGURANCA", "ALERTA_GRAVE_TEXTO")
-        if signals.lacuna or signals.contradicao:
+        known_uncertainty_only = (
+            allow_unknown
+            and signals.apenas_incerteza_declarada
+            and health_answers_incomplete(parsed)
+        )
+        if signals.contradicao or (signals.lacuna and not known_uncertainty_only):
             return result("DADOS_INSUFICIENTES", "LACUNA_OU_CONTRADICAO")
         return result("ELEGIVEL_PARA_GERACAO", "ANALISE_CONCLUIDA")

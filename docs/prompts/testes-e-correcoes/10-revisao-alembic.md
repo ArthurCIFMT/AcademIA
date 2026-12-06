@@ -35,8 +35,8 @@ Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia FND-05, VAL-02, a
 A partir de `backend/`, configure `ACADEMIA_TEST_DATABASE_URL` para o PostgreSQL isolado conforme `docs/testes/comandos.md`. Rode os testes relacionados.
 
 ```powershell
-uv run --locked pytest -o addopts='' --tb=short tests/ai/test_generation.py::test_migration_roundtrip_and_metadata
-uv run --locked pytest -o addopts='' -m database --tb=short
+uv run --locked --env-file ../.env pytest -o addopts='' --tb=short tests/ai/test_generation.py::test_migration_roundtrip_and_metadata
+uv run --locked --env-file ../.env pytest -o addopts='' -m database --tb=short
 ```
 
 Rode `git diff --check` e as verificações documentais se houver atualização de evidência. Corrija somente o que estiver no escopo. Registre falhas de ambiente ou divergência de schema separadamente.

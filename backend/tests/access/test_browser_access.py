@@ -80,7 +80,9 @@ def test_edge_access_journey(
         env = {
             key: value
             for key, value in os.environ.items()
-            if not key.startswith(("ACADEMIA_", "GROQ_", "GEMINI_", "MP_", "VITE_"))
+            if not key.startswith(
+                ("ACADEMIA_", "GROQ_", "GEMINI_", "CLOUDFLARE_", "MP_", "VITE_")
+            )
         } | {
             "ACADEMIA_E2E_ORIGIN": origin,
             "ACADEMIA_E2E_API": backend,

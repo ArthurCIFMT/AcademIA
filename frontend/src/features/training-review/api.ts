@@ -2,7 +2,8 @@ import { requestApi } from "../../lib/api/auth";
 import type { Workout } from "../training-editor/api";
 
 export type Detail = {
-  ficha: Workout & { explicacao?: string | null; vigente: boolean; motivo_exclusao: string | null; publicada_em: string | null };
+  ficha: Workout & { explicacao?: string | null; dados_saude_incompletos?: boolean;
+    vigente: boolean; motivo_exclusao: string | null; publicada_em: string | null };
   parecer: { id: string | null; estado: "PENDENTE" | "ACEITO" | "REJEITADO";
     instrutor_id: string | null; criado_em: string | null; motivo: string | null };
   validacao: { revisao: number; validado_por: string; validado_em: string } | null;

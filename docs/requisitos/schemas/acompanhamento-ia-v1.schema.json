@@ -14,6 +14,60 @@
             "title": "Etapa",
             "type": "string"
           },
+          "tentativa": {
+            "default": 1,
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Tentativa",
+            "type": "integer"
+          },
+          "provedor": {
+            "anyOf": [
+              {
+                "enum": [
+                  "groq",
+                  "gemini",
+                  "cloudflare"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provedor"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modelo"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProviderQuotaInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recusada_por_cota": {
+            "default": false,
+            "title": "Recusada Por Cota",
+            "type": "boolean"
+          },
           "chamadas_fisicas": {
             "title": "Chamadas Fisicas",
             "type": "integer"
@@ -91,6 +145,23 @@
             },
             "title": "Consumo",
             "type": "array"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modelo"
+          },
+          "houve_troca_modelo": {
+            "default": false,
+            "title": "Houve Troca Modelo",
+            "type": "boolean"
           }
         },
         "required": [
@@ -275,6 +346,91 @@
           }
         },
         "title": "OpinionView",
+        "type": "object"
+      },
+      "ProviderQuotaInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "janela": {
+            "default": "DESCONHECIDA",
+            "enum": [
+              "MINUTO",
+              "DIA",
+              "DESCONHECIDA"
+            ],
+            "title": "Janela",
+            "type": "string"
+          },
+          "espera_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Espera Segundos"
+          },
+          "tokens_minuto_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tokens Minuto Restantes"
+          },
+          "pedidos_dia_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pedidos Dia Restantes"
+          },
+          "renova_tokens_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Tokens Segundos"
+          },
+          "renova_pedidos_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Pedidos Segundos"
+          }
+        },
+        "title": "ProviderQuotaInfo",
         "type": "object"
       },
       "ReviewDetail": {
@@ -723,6 +879,11 @@
             ],
             "default": null,
             "title": "Explicacao"
+          },
+          "dados_saude_incompletos": {
+            "default": false,
+            "title": "Dados Saude Incompletos",
+            "type": "boolean"
           },
           "dias": {
             "items": {

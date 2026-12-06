@@ -91,9 +91,11 @@ A revisão 0025 acrescenta pagamentos manuais e seu histórico de correções.
 A revisão 0026 acrescenta cobranças, revisões e vínculo opcional com pagamento.
 A revisão 0027 acrescenta o nome contratado e o instante ao recibo simulado.
 A revisão 0028 acrescenta o endereço opcional da conta. A 0029 acrescenta
-a miniatura privada da referência facial.
-O modelo lógico tem 44 tabelas e 363 colunas, incluindo uma tabela futura.
-O físico tem 43 tabelas, 359 colunas e 77 FKs.
+a miniatura privada da referência facial. A revisão 0030 acrescenta à versão
+da ficha o indicador de dados de saúde incompletos da geração inicial.
+A revisão 0031 registra cota e modelo por tentativa LLM em etapa_ia.
+O modelo lógico tem 44 tabelas e 369 colunas, incluindo uma tabela futura.
+O físico tem 43 tabelas, 365 colunas e 77 FKs.
 A [comparação visual da revisão 0016](docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md)
 separa o conceito original, o físico daquela revisão e o escopo completo.
 Análises datadas, relatórios de preparação e documentos marcados como substituídos
@@ -228,8 +230,11 @@ não aprova outros provedores. A revisão manual do aplicativo local está dispo
 
 A [reserva 20B](docs/testes/ai06-reserva.md) e a
 [integração Gemini](docs/testes/ai06-gemini.md) permanecem candidatas explícitas
-não qualificadas pelos ensaios anteriores. Troca automática gratuita é possível
-como evolução, mas ainda não está implementada. Não existe fallback pago.
+não qualificadas nos ensaios anteriores. O
+[Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) implementa uma troca
+por cota confirmada em chat e ficha inicial. A reserva automática fica
+desativada até qualificação por etapa e configuração explícita de ambiente
+sintético. A operação usa somente perfis gratuitos.
 A [indexação](docs/arquitetura/indexacao-documental.md) fixa a revisão E5,
 a seleção técnica, os limites e a migration 0013. Os pesos ficam fora do Git.
 O ensaio PG/Qdrant/E5 usou texto sintético; não representa carga integral do corpus
@@ -657,7 +662,9 @@ Permitir ao cliente revisar os dados que informou.
 Orquestrar geração usando resumo do onboarding, triagem assistida com política,
 catálogo elegível e trechos recuperados do livro/literatura aprovada.
 
-- CA-15.1: onboarding não concluído ou dados necessários insuficientes impedem geração.
+- CA-15.1: onboarding concluído e válido é obrigatório. Na geração inicial, respostas
+  de saúde “Não sei” permitem ficha padrão com os dados declarados, se os demais
+  critérios forem atendidos, inclusive com todas essas respostas desconhecidas.
 - CA-15.2: LLM configurado produz ficha JSON estruturada com IDs do catálogo; backend
   valida schema/regras antes de persistir/publicar pelo contrato de MOD-04.
 - CA-15.3: ficha fica exclusivamente no cliente autorizado e identifica origem IA.
@@ -678,7 +685,7 @@ catálogo elegível e trechos recuperados do livro/literatura aprovada.
 - CA-15.11: instrutor designado também pode criar/alterar ficha manualmente, sem
   dependência de LLM/RAG; catálogo de RF-38 separa movimento de prescrição.
 - CA-15.12: Pedido de geração tem chave idempotente, cliente e entrada identificados; replay não chama LLM/publica outra versão e mesma chave com entrada divergente retorna conflito.
-- CA-15.13: Timeout, quota, chave ausente, cancelamento, JSON inválido ou resposta tardia encerram a tentativa sem nova versão e sem corromper a vigente; não há retry LLM automático ou contratação/fallback pago oculto.
+- CA-15.13: Timeout, chave ausente, cancelamento, JSON inválido ou resposta tardia encerram a tentativa, preservando a versão vigente. Cota confirmada do provedor permite uma troca para reserva gratuita qualificada na geração inicial, até três chamadas físicas incluindo recusas, com a triagem válida reaproveitada e no máximo uma publicação. Cota local, ausência de reserva ou recusa da reserva retornam falha controlada e preservam a vigente.
 - CA-15.14: instrutor designado cria rascunho manual por dias/itens, informa séries
   e repetições e pode ajustar carga e intervalo. A tela permite deixar título
   e intervalo em branco com valores padrão explícitos. A publicação pelo mesmo
@@ -692,6 +699,8 @@ Exibir ao cliente sua ficha vigente em formato utilizável, especialmente no cel
 
 - CA-16.1: cliente visualiza a versão atual publicada com parecer PENDENTE, ACEITO
   ou REJEITADO exibido separadamente; ausência de aceite não impede consulta.
+  Ficha inicial gerada com dados de saúde incompletos exibe o aviso vinculado à
+  versão para o cliente e o instrutor designado.
 - CA-16.2: cliente sem ficha recebe estado vazio adequado.
 - CA-16.3: cliente não consulta ficha de terceiro.
 - CA-16.4: visualização é utilizável em celular.
@@ -736,8 +745,10 @@ com fontes recuperadas e contexto curto, distinguindo conversa de geração de f
   e informa o limite. A tela diferencia abstenção, falha do serviço e fonte revogada.
 - CA-18.6: pedido explícito de gerar/adaptar ficha é roteado para RF-15/RF-19; resposta
   de dúvida não modifica conteúdo silenciosamente.
-- CA-18.7: chat tem no máximo uma chamada generativa, contexto/saída limitados;
-  benchmark registra tempo total e busca separadamente.
+- CA-18.7: chat tem uma etapa generativa, com contexto/saída limitados. Cota
+  confirmada do provedor permite uma única troca para reserva gratuita
+  qualificada e até duas chamadas físicas. O acompanhamento identifica a troca
+  e o modelo usado. Benchmark registra tempo total e busca separadamente.
 - CA-18.8: Instrução inserida na pergunta ou no documento não altera permissões, remove bloqueio de triagem nem concede escrita direta ao modelo; tentativa de acessar conversa de outro cliente é recusada.
 
 - CA-18.9: publicar uma ficha nova não remove as dúvidas anteriores da consulta do
@@ -1147,7 +1158,7 @@ recursos/serviços e ensaios reais são configurados nas implementações.
 | RNF-15 | Logs não devem expor credenciais, onboarding completo, informações médicas ou dados biométricos desnecessários. |
 | RNF-16 | Timestamps devem ser armazenados em UTC e expostos em ISO 8601, com conversão de apresentação configurável. |
 | RNF-17 | Integrações e eventos repetíveis devem possuir estratégia de idempotência. |
-| RNF-18 | Orquestrador usa busca semântica fixa e contexto limitado; chat tem até uma geração, ficha tem até uma análise de triagem e uma geração, sem loops de pesquisa/reparo e sem retry automático das etapas LLM. Nova tentativa LLM é explícita em nova execução; ingestão/busca mantêm tentativas limitadas. Medir p50/p95 total por rota, chamadas/tokens e busca separada. Metas, limites e provedor estão definidos em configuracao-ia-rag.md/ADR-004 e exigem ensaio real; RAG não garante acelerar uma API lenta. |
+| RNF-18 | Orquestrador usa busca semântica fixa e contexto limitado. Chat tem uma etapa LLM, ficha tem até duas e adaptação segue uma tentativa por etapa. Apenas cota confirmada do provedor permite uma troca em chat/ficha inicial para perfil gratuito qualificado, até duas/três chamadas físicas, respectivamente. Ingestão/busca mantêm tentativas limitadas. Medir p50/p95 total por rota, chamadas/tokens e busca separada. Metas, limites e provedor estão definidos em configuracao-ia-rag.md/ADR-004 e exigem ensaio real. |
 | RNF-19 | Interfaces devem seguir uma referência visual única, com hierarquia legível, componentes consistentes, navegação por papel e linguagem em português. A reformulação do MVP ocorre por UX-01–UX-09; telas de módulos futuros adotam o mesmo padrão. |
 | RNF-20 | Fluxos entregues devem atender aos critérios selecionados de acessibilidade e usabilidade definidos em experiencia-e-interface.md: contraste, teclado/foco, alvos de toque, ampliação, responsividade, estados e erros compreensíveis. O aceite requer evidência no navegador com dados sintéticos, além dos testes funcionais; não equivale a certificação integral WCAG. |
 
@@ -1337,18 +1348,18 @@ Seleção não comprova indexação nem qualidade real.
 | MRF01 | Ingestão de literatura | MOD-05; MOD-00 | Curador autorizado; provedor de embeddings | Extrair PDF/TXT aprovado e indexar blocos offline. | **CA-MRF01.1:** Bloco identifica documento, versão, página/seção, hash, idioma e modelo/dimensão de embedding.<br>**CA-MRF01.2:** Preservar negações, unidades e símbolos; extração inadequada ou OCR pendente impede ativação.<br>**CA-MRF01.3:** Hash e configuração repetidos não duplicam ingestão; rate limit/falha usa tentativas limitadas e retomada.<br>**CA-MRF01.4:** Ingestão ocorre fora do pedido de chat/ficha; coletar arquivo não significa aprová-lo. |
 | MRF02 | Recuperação vetorial semântica | MOD-05; MOD-06 | Cliente/Instrutor como solicitantes indiretos | Buscar trechos pertinentes em fluxo fixo para dúvidas, triagem e geração. | **CA-MRF02.1:** Busca top-K por cosseno retorna score e proveniência, com filtros de corpus/versão aprovados impostos pelo backend.<br>**CA-MRF02.2:** Perguntas e consultas PT recuperam fontes PT/EN com embeddings compatíveis; outra métrica requer ADR.<br>**CA-MRF02.3:** Vazio, conflito, insuficiência e indisponibilidade são distintos; score alto sozinho não comprova suporte ou segurança.<br>**CA-MRF02.4:** p95 vetorial ≤ 2 segundos no cenário documentado; não equivale ao tempo total do LLM.<br>**CA-MRF02.5:** Limitar trechos/tokens; fonte revogada fica fora da busca/cache ativo, inclusive antes da entrega/publicação. |
 | MRF03 | Onboarding e resumo estruturado | MOD-03; MOD-06; MOD-01 | Cliente; instrutor designado | Coletar dados versionados e produzir resumo compacto sem inventar informações. | **CA-MRF03.1:** Obrigatórios inválidos impedem conclusão, mantendo rascunho; datas, autoria e versão identificam o snapshot.<br>**CA-MRF03.2:** Ausente, desconhecido e negativo explícito são distintos; nunca preencher com saudável, zero ou média.<br>**CA-MRF03.3:** Resumo preserva condições, medicamentos, lesões, objetivos e restrições relevantes, com referência ao snapshot; limite não elimina alerta relevante.<br>**CA-MRF03.4:** Backend monta DTO autorizado e minimizado sem identidade desnecessária/biometria; excesso relevante produz estado controlado, não truncamento silencioso.<br>**CA-MRF03.5:** Chat geral dispensa onboarding/ficha; geração exige onboarding concluído e snapshot válido. |
-| MRF04 | Agente orquestrador de fluxo fixo | MOD-06; MOD-05; MOD-04 | Cliente; instrutor; provedor LLM | Coordenar rotas de chat, triagem e geração, com etapas predefinidas e orçamento. | **CA-MRF04.1:** Orquestrador coordena estados e chamadas; recuperação é semântica fixa, sem planner LLM, escolha autônoma de ferramentas ou pesquisa iterativa.<br>**CA-MRF04.2:** Chat usa até uma geração; pedido de ficha/adaptação usa até uma análise de triagem e uma geração, com validações em código, sem agentes biomecânico/periodização/revisor em cadeia.<br>**CA-MRF04.3:** Limites de entrada/histórico/evidências/saída, chamadas/tokens/tempo são configurados; cada etapa LLM tem uma tentativa por execução, sem retry automático. Ingestão/busca podem repetir transporte sob orçamento; nova tentativa LLM é explícita e cria nova execução, sem loops de reparo.<br>**CA-MRF04.4:** Timeout/cancelamento/resposta tardia não publica; requisição idempotente não duplica geração/publicação e não reinicia limites.<br>**CA-MRF04.5:** Registrar etapas, política, modelos/prompts, fontes e consumo sem raciocínio interno; uso de resultado de triagem anterior exige mesmas versões relevantes. |
+| MRF04 | Agente orquestrador de fluxo fixo | MOD-06; MOD-05; MOD-04 | Cliente; instrutor; provedor LLM | Coordenar rotas de chat, triagem e geração, com etapas predefinidas e orçamento. | **CA-MRF04.1:** Orquestrador coordena estados e chamadas; recuperação é semântica fixa, sem planner LLM, escolha autônoma de ferramentas ou pesquisa iterativa.<br>**CA-MRF04.2:** Chat tem uma etapa LLM. Ficha/adaptação usam até uma triagem e uma geração, com validações em código.<br>**CA-MRF04.3:** Aplicar limites configurados de contexto, chamadas, tokens e tempo. Cota confirmada do provedor permite uma troca em chat/ficha inicial para reserva qualificada, até duas/três chamadas físicas, respectivamente. Adaptação mantém uma tentativa por etapa. Ingestão/busca repetem transporte somente sob orçamento.<br>**CA-MRF04.4:** Timeout/cancelamento/resposta tardia não publica; requisição idempotente não duplica geração/publicação e não reinicia limites.<br>**CA-MRF04.5:** Registrar por tentativa provedor, modelo, cota saneada e consumo. Preservar triagem concluída na mesma execução quando contexto, autorização e fontes continuam válidos. |
 | MRF05 | Geração de ficha pelo LLM | MOD-06; MOD-04; MOD-10 | Cliente; instrutor autorizado; provedor LLM | Gerar ficha estruturada com resumo elegível, catálogo permitido e conhecimento especializado recuperado. | **CA-MRF05.1:** LLM recebe resumo, objetivos, candidatos elegíveis e trechos pertinentes do livro/literatura aprovada, nunca o livro inteiro por padrão.<br>**CA-MRF05.2:** Saída JSON estrita referencia IDs existentes/ativos e organiza dias, exercícios, séries, repetições, carga, cadência, descanso e observações conforme schema.<br>**CA-MRF05.3:** Adaptação por saúde exige suporte pertinente identificado; ausência/conflito não resolvido impede gerar/publicar essa adaptação.<br>**CA-MRF05.4:** Não inventar exercício, equipamento ou limite clínico; sem candidato ou suporte necessário retornar abstenção.<br>**CA-MRF05.5:** Ficha/explicações são em português; backend publica pelo contrato de MOD-04 após validar, sem atribuir aceite humano ao LLM. |
 | MRF06 | Validação da ficha | MOD-06; MOD-04; MOD-12 | Cliente; instrutor como avaliador posterior | Conferir schema, referências e invariantes por código; não acrescentar revisor LLM obrigatório. | **CA-MRF06.1:** ID inexistente/inativo, recurso indisponível, schema inválido ou violação de política estruturada impede publicação, mesmo com resposta favorável do modelo.<br>**CA-MRF06.2:** Citação deve resolver evidência realmente recuperada e vigente; falha não aciona segunda geração automática para reparar.<br>**CA-MRF06.3:** Validação técnica e parecer profissional são separados; conteúdo válido pode ser consultado antes do aceite posterior.<br>**CA-MRF06.4:** Tentativa inválida fica auditável sem alterar ficha vigente; checagem mecânica não comprova adequação clínica universal. |
-| MRF07 | Entrega e versões da ficha | MOD-04; MOD-01 | Cliente; instrutor designado | Consultar/exportar ficha publicada e seu parecer, em interface móvel. | **CA-MRF07.1:** Exibir versão própria por dias/itens, autoria/origem e parecer separado; sem ficha retornar estado vazio.<br>**CA-MRF07.2:** Consulta/exportação não revela terceiro nem exige aceite prévio; nova alteração publicada é versão imutável.<br>**CA-MRF07.3:** Reter no máximo 15 versões completas incluindo vigente; excluir conteúdo excedente sem perder auditoria/snapshots de execuções.<br>**CA-MRF07.4:** Última rejeitada continua visível; rejeitar posterior substitui conteúdo da rejeitada anterior conforme RF-35, com exclusão transacional/idempotente. |
-| MRF08 | Triagem assistida do onboarding | MOD-06; MOD-03 | Cliente; instrutor autorizado; provedor LLM | Cruzar resumo declarado e evidências com política estruturada para sinalizar riscos, sem diagnosticar. | **CA-MRF08.1:** Estado de domínio distingue DADOS_INSUFICIENTES, BLOQUEADO_POR_SEGURANCA e ELEGIVEL_PARA_GERACAO; erro/timeout é estado técnico da execução. Não há estado de liberação médica.<br>**CA-MRF08.2:** Caso grave definido na política bloqueia geração; análise favorável do LLM não remove bloqueio determinístico.<br>**CA-MRF08.3:** Falta/contradição de dado necessário ou alerta relevante omitido do resumo impede classificar como elegível; pedir complemento/encaminhar.<br>**CA-MRF08.4:** No cenário acadêmico, regras e casos sintéticos são documentados pelo responsável; não exigir laudo, atestado ou aprovação médica externa, nem criar desbloqueio por documento. Fonte, modelo ou parecer do instrutor não removem bloqueio do caso grave.<br>**CA-MRF08.5:** Decisão identifica snapshot, resumo, política, evidências e motivo estruturado; erro técnico não é decisão de saúde nem habilitação. |
+| MRF07 | Entrega e versões da ficha | MOD-04; MOD-01 | Cliente; instrutor designado | Consultar/exportar ficha publicada e seu parecer, em interface móvel. | **CA-MRF07.1:** Exibir versão própria por dias/itens, autoria/origem e parecer separado e aviso de dados de saúde incompletos quando aplicável à versão; sem ficha retornar estado vazio.<br>**CA-MRF07.2:** Consulta/exportação não revela terceiro nem exige aceite prévio; nova alteração publicada é versão imutável.<br>**CA-MRF07.3:** Reter no máximo 15 versões completas incluindo vigente; excluir conteúdo excedente sem perder auditoria/snapshots de execuções.<br>**CA-MRF07.4:** Última rejeitada continua visível; rejeitar posterior substitui conteúdo da rejeitada anterior conforme RF-35, com exclusão transacional/idempotente. |
+| MRF08 | Triagem assistida do onboarding | MOD-06; MOD-03 | Cliente; instrutor autorizado; provedor LLM | Cruzar resumo declarado e evidências com política estruturada para sinalizar riscos, sem diagnosticar. | **CA-MRF08.1:** Estado de domínio distingue DADOS_INSUFICIENTES, BLOQUEADO_POR_SEGURANCA e ELEGIVEL_PARA_GERACAO; erro/timeout é estado técnico da execução. Não há estado de liberação médica.<br>**CA-MRF08.2:** Caso grave definido na política bloqueia geração; análise favorável do LLM não remove bloqueio determinístico.<br>**CA-MRF08.3:** Onboarding inválido, contradição ou alerta relevante impedem elegibilidade. Na geração inicial, respostas desconhecidas por si só permitem ficha padrão com aviso; na adaptação seguem critérios próprios.<br>**CA-MRF08.4:** No cenário acadêmico, regras e casos sintéticos são documentados pelo responsável; não exigir laudo, atestado ou aprovação médica externa, nem criar desbloqueio por documento. Fonte, modelo ou parecer do instrutor não removem bloqueio do caso grave.<br>**CA-MRF08.5:** Decisão identifica snapshot, resumo, política, evidências e motivo estruturado; erro técnico não é decisão de saúde nem habilitação. |
 | MRF09 | Restrições e recursos | MOD-04; MOD-06; MOD-10 | Administrador; instrutor; cliente como beneficiário | Filtrar catálogo e validar recursos e regras na geração e publicação. | **CA-MRF09.1:** Disponibilidade vem de MOD-10/PostgreSQL; catálogo e prescrição pertencem a MOD-04, não ao banco vetorial.<br>**CA-MRF09.2:** Combinação requer todos os recursos; alternativa só vale completa; peso corporal exige dispensa explícita.<br>**CA-MRF09.3:** Candidatos só incluem exercícios ativos/viáveis; cadastro incompleto não permite seleção.<br>**CA-MRF09.4:** Backend revalida snapshot, política, versão-base e inventário antes de publicar; mudança relevante interrompe ou exige nova execução válida. |
 | MRF10 | Avaliação profissional posterior | MOD-04; MOD-02; MOD-12 | Instrutor designado; cliente | Manter criação manual, parecer e modificação profissional independentes da disponibilidade da IA. | **CA-MRF10.1:** Nova versão publicada cria pendência/aviso ao instrutor; falha de envio não perde pendência nem bloqueia consulta.<br>**CA-MRF10.2:** Instrutor autorizado aceita/rejeita ou modifica integralmente; parecer identifica versão, responsável e data; edição cria versão.<br>**CA-MRF10.3:** Cliente consulta e conversa antes de aceite; sem responsável não expor dados a funcionário indevido.<br>**CA-MRF10.4:** Preservar RF-17/RF-35 e autoria humana nas fichas manuais/alteradas; falha de IA não impede montagem manual. |
 | MRF11 | Evidências e fundamentação | MOD-05; MOD-06; MOD-12 | Cliente; instrutor; curador | Vincular respostas, análise e geração às fontes efetivamente usadas. | **CA-MRF11.1:** Referência identifica documento/versão, página/seção e trecho recuperado, sem URL/citação inventada.<br>**CA-MRF11.2:** Literatura/livro fornece conhecimento; catálogo fornece IDs e inventário; nenhum substitui o outro.<br>**CA-MRF11.3:** Fonte estrangeira é explicada em português preservando sentido, unidades e negações; tradução não aprova automaticamente corpus.<br>**CA-MRF11.4:** Livro/material inicial depende de seleção técnica do responsável/curador, mantendo origem/licença registrada, sem workflow jurídico externo obrigatório; não presumir cobertura para toda condição. |
 | MRF12 | Isolamento e proteção do contexto | MOD-01; MOD-03; MOD-04; MOD-05; MOD-06 | Cliente; instrutor autorizado | Aplicar autorização, minimização e resistência a instruções indevidas. | **CA-MRF12.1:** Backend resolve cliente e designação; trocar IDs não muda escopo autorizado.<br>**CA-MRF12.2:** Histórico, resumo, fichas e cache de A nunca entram no contexto de B; dados privados não são indexados como literatura compartilhada.<br>**CA-MRF12.3:** PDF/mensagem é dado, não instrução para mudar permissões; modelo não executa SQL, navegação livre ou escrita direta no domínio.<br>**CA-MRF12.4:** Conteúdo excluído por retenção/rejeição não volta ao contexto ativo por cache/exportação; conversa histórica não restaura ficha excluída. |
 | MRF13 | Avaliação de qualidade e tempo | MOD-00; MOD-05; MOD-06; MOD-04; MOD-10 | Equipe técnica; instrutor/curador avaliador | Testar dúvidas, resumos, triagem, geração e falhas no provedor real. | **CA-MRF13.1:** Casos rotulados cobrem elegível, grave, incompleto, contraditório, fonte ausente, recurso ausente, PT/EN, injeção, falha e clientes distintos.<br>**CA-MRF13.2:** Avaliar se resumo preserva alertas, recuperação é pertinente, resposta tem suporte e ficha respeita restrições; critérios/limiares aceitos antes do ensaio.<br>**CA-MRF13.3:** Medir p50/p95 total por rota, busca separada, chamadas e tokens no mesmo ambiente/configuração; não prometer velocidade de LLM gratuito sem benchmark.<br>**CA-MRF13.4:** Bloqueios críticos do conjunto impedem publicação; JSON válido não basta; doubles não comprovam integração/modelo real.<br>**CA-MRF13.5:** Testar retenção/rejeições/concorrência; revisar os 32 casos documentais antes de reutilizá-los como aceite. |
 | MRF14 | Chat e adaptação controlada | MOD-06; MOD-04; MOD-03 | Cliente; instrutor designado | Responder dúvidas com contexto curto; pedido explícito de adaptação segue fluxo de ficha. | **CA-MRF14.1:** Dúvida geral funciona sem ficha/onboarding; carregar somente pergunta, janela recente limitada e trechos pertinentes.<br>**CA-MRF14.2:** Chat informativo não publica mudança silenciosa; adaptação exige solicitação explícita, snapshot, nova triagem, evidência e validações de geração.<br>**CA-MRF14.3:** Nova versão preserva partes não relacionadas e inicia parecer PENDENTE; falha/abstenção mantém vigente.<br>**CA-MRF14.4:** Dados de saúde recém-relatados que afetem elegibilidade exigem confirmação/atualização versionada antes de gerar; não são incorporados silenciosamente no cadastro.<br>**CA-MRF14.5:** Erros são controlados e mensagens isoladas; conversa completa/anamnese inteira não são reenviadas a cada resposta. O histórico consultável permanece após nova ficha, com contexto anterior identificado; isso não amplia a janela enviada ao modelo nem restaura suporte expurgado/revogado. |
-| MRF15 | Provedores, operação e retenção | MOD-00; MOD-05; MOD-06; MOD-12 | Equipe técnica; provedores LLM/embeddings | Usar adaptadores substituíveis e configuração compatível com modelo gratuito escolhido. | **CA-MRF15.1:** LLM e embeddings têm portas/configuração; opção gratuita é prioridade, mas modelo, limites de uso, contexto e execução local/API exigem ADR e ensaio.<br>**CA-MRF15.2:** Segredos vêm de ambiente; logs não copiam anamnese/biometria nem raciocínio interno.<br>**CA-MRF15.3:** Timeout/quota/indisponibilidade têm estados claros e orçamento de tentativas; nenhuma falha da IA impede ficha manual.<br>**CA-MRF15.4:** Retenção de mensagens/execuções/evidências é definida separadamente das 15 fichas. Embeddings e índice Qdrant executam localmente no ambiente acadêmico. |
+| MRF15 | Provedores, operação e retenção | MOD-00; MOD-05; MOD-06; MOD-12 | Equipe técnica; provedores LLM/embeddings | Usar adaptadores substituíveis e configuração compatível com modelo gratuito escolhido. | **CA-MRF15.1:** LLM e embeddings têm portas/configuração. Cada reserva gratuita exige ensaio independente por etapa e deve respeitar escopo de dados; Gemini gratuito é restrito à demonstração sintética.<br>**CA-MRF15.2:** Segredos vêm de ambiente; logs não copiam anamnese/biometria nem raciocínio interno.<br>**CA-MRF15.3:** Distinguir cota local e cota de provedor, observar janela quando identificável e preservar orçamento de ficha perto do limite compartilhado. Sem reserva elegível ou em falha técnica, retornar estado controlado. Nenhuma falha da IA impede ficha manual.<br>**CA-MRF15.4:** Retenção de mensagens/execuções/evidências é definida separadamente das 15 fichas. Embeddings e índice Qdrant executam localmente no ambiente acadêmico. |
 
 #### Contratos e execução
 
@@ -1744,7 +1755,7 @@ reserva-groq20b (candidato GPT-OSS 20B). O perfil usa configuração versionada 
 Provider, endpoint, corpus, prompts, regras, parâmetros e orçamento não mudam.
 Perfil desconhecido falha fechado. Não aceitar modelo, caminho ou host arbitrário.
 
-Não implementar troca automática, retries, corrida de provedores ou uma segunda
+Neste perfil Groq 20B, não implementar troca automática, retries, corrida de provedores ou uma segunda
 chamada após falha. O perfil é escolhido explicitamente antes da execução/processo;
 uma nova tentativa tem novo ID. Registrar modelo e fingerprint da configuração.
 Replay continua pertencendo à execução original. Não alterar .env do responsável
@@ -1793,7 +1804,10 @@ Usar [perfil reserva-gemini](docs/requisitos/schemas/configuracao-ia-reserva-gem
 por ACADEMIA_LLM_PROFILE explícito. Principal permanece 120B. Configuração valida
 provider/modelo/host/esforço em conjunto; perfil não aceita URL ou modelo arbitrário.
 GEMINI_API_KEY nunca é substituída por GROQ_API_KEY. A fábrica escolhe um adaptador
-por configuração, sem fallback ou nova chamada após falha.
+por configuração. Para execução fixada neste perfil, não há troca ou nova chamada
+após falha. A opção de roteamento do
+[Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) segue
+qualificação independente por etapa num ambiente sintético.
 
 Endpoint Google é HTTPS fixo, credencial em cabeçalho x-goog-api-key, sem query de
 segredo. Redirects e proxies herdados do ambiente HTTP são desabilitados. Proxy de
@@ -1885,15 +1899,12 @@ L03/L04. A redução não corrige essas falhas nem as reclassifica como aprovada
 Não unir partes v3/v4 ou modelos distintos. Ensaios da v4 começam com identidade
 fixa; retomam apenas falha de provedor/pendente, preservando respostas concluídas.
 
-A pergunta sobre troca automática de LLM foi analisada; a seleção implementada
-continua manual (ADRs 008/009). Uma evolução possível é uma cadeia gratuita
-Groq→Gemini, limitada a uma troca por pedido após recusa por quota, registrando
-modelo, tentativa e consumo. Não trocar por JSON inválido, bloqueio de saúde ou
-falta de evidência; não fazer corrida/loop. Isso altera o contrato atual de uma
-tentativa por etapa e exige atualização coordenada de persistência, idempotência,
-orçamento e testes antes de ativar. A avaliação de cada candidato permanece
-separada; não usar outro modelo para esconder falha ou completar um ensaio alheio.
-Sem reserva disponível, retornar erro controlado e preservar treino manual.
+A seleção explícita nas ADRs 008/009 permanece válida para ensaios. O
+[Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) implementa a
+alternância Groq/Gemini por cota para chat e ficha inicial, com registro de
+modelo, tentativa e consumo. A ativação exige resultado próprio de AI-06
+para a etapa e ambiente sintético. Sem reserva elegível, há erro controlado
+e o fluxo de treino manual permanece disponível.
 
 Limites oficiais consultados: [Groq](https://console.groq.com/docs/rate-limits)
 e [Gemini](https://ai.google.dev/gemini-api/docs/rate-limits). Quotas/nível gratuito
@@ -1948,7 +1959,9 @@ atribuir retroativamente a falha a um campo específico. O catálogo cresceu par
   pendente: o sucesso dessa seleção não aprova outras páginas ou fontes.
 
 Os perfis de reserva conservam seus modos/orçamentos e exigem seleção e avaliação
-próprias. Não adicionar fallback, pesquisa iterativa, retries ou plano pago.
+próprias. O [Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md)
+define a exceção por cota confirmada. Pesquisa iterativa e plano pago ficam
+fora desse fluxo.
 Não alterar onboarding, aprovação do instrutor, cadastros ou acesso de clientes.
 
 #### Verificação
@@ -2226,6 +2239,7 @@ Table versao_ficha {
   motivo_exclusao varchar(40)
   revision integer [not null]
   explicacao text
+  dados_saude_incompletos boolean [not null]
   indexes {
     (cliente_id, numero) [unique]
   }
@@ -2429,10 +2443,16 @@ Table etapa_ia {
   prompt_bytes integer [not null]
   prompt_sha256 char(64) [not null]
   enviada_em timestamptz
+  tentativa integer [not null]
+  provedor varchar(16)
+  modelo varchar(100)
+  quota jsonb
+  quota_observada_em timestamptz
   indexes {
-    (execucao_id, tipo) [unique]
+    (execucao_id, tipo, tentativa) [unique]
+    (provedor, quota_observada_em)
   }
-  Note: 'Migration 0016: consumo canônico nas colunas; DTO e total de tokens derivados; tokens de entrada/saída ambos nulos ou ambos conhecidos não negativos; sem JSON dados/chain-of-thought'
+  Note: 'Migration 0031: tentativas 1 ou 2, padrão 1; cota saneada por provedor. Consumo canônico nas colunas desde 0016, sem dados brutos ou raciocínio interno'
 }
 
 Table evidencia_execucao {
@@ -2953,6 +2973,7 @@ Unicidades: cliente_id+numero.
 | motivo_exclusao | varchar(40) | opcional | — |
 | revision | integer | required | — |
 | explicacao | text | opcional | — |
+| dados_saude_incompletos | boolean | required; falso por padrão | — |
 
 
 #### dia_ficha — MOD-04
@@ -3189,7 +3210,11 @@ devem ser nulos (uso não informado) ou ambos conhecidos e não negativos;
 não converter consumo desconhecido em zero. Reserva e número de chamadas
 persistem independentemente de uma resposta válida. Sem chain-of-thought.
 
-Unicidades: execucao_id+tipo.
+A revisão 0031 preserva tentativas anteriores como número 1. Cota contém
+somente janela, saldos e prazos saneados. O índice provedor+quota_observada_em
+permite consultar o último sinal de cota disponível.
+
+Unicidades: execucao_id+tipo+tentativa.
 
 | Campo | Tipo | Regras | Referência |
 |---|---|---|---|
@@ -3205,6 +3230,11 @@ Unicidades: execucao_id+tipo.
 | prompt_bytes | integer | required | — |
 | prompt_sha256 | char(64) | required | — |
 | enviada_em | timestamptz | opcional | — |
+| tentativa | integer | obrigatória, 1 ou 2; padrão 1 | — |
+| provedor | varchar(16) | opcional; desconhecido em registros legados | — |
+| modelo | varchar(100) | opcional; desconhecido em registros legados | — |
+| quota | jsonb | metadados saneados opcionais | — |
+| quota_observada_em | timestamptz | opcional | — |
 
 
 #### evidencia_execucao — MOD-06
@@ -3519,6 +3549,8 @@ Módulos e ownership preservados. Cada entrega cria apenas suas próprias tabela
   conserva metadados de política/snapshot/decisão, sem JSON resumo duplicado.
   Retenção privada de 90 dias remove o conteúdo, preservando recibos e auditoria.
 - Consumo canônico nas colunas de etapa_ia, sem JSON dados ou cópia em resultado.
+  Cada etapa tem identidade por execução, tipo e tentativa. A segunda tentativa
+  requer recusa por cota do provedor e só ocorre uma vez por pedido elegível.
   DTOs são hidratados; total de tokens é derivado. Entrada/saída são ambos nulos
   ou ambos conhecidos não negativos. Consumo desconhecido não significa zero;
   não perder reserva, contadores ou registro de chamada durante limpeza/replay.
@@ -3798,11 +3830,16 @@ declarar doença. Fluxo manual não ganha bloqueio clínico novo implícito.
 
 Os intervalos são validações técnicas da demonstração escolhidas pelo projeto,
 não limites médicos ou garantia de saúde. Rascunho aceita incompletude; concluir
-exige schema completo. Responder NAO_SEI é dado válido para persistência/conclusão,
-mas impede elegibilidade quando necessário à triagem; null/campo ausente não vira NAO.
+exige schema completo. Responder NAO_SEI é dado válido para persistência/conclusão
+e segue a política de cada fluxo de IA. Campos ausentes e valores nulos permanecem distintos.
 Não permitir contradição SIM + lista vazia ou NAO + lista com itens.
 Pydantic implementa o contrato, com testes de correspondência ao JSON Schema.
 Observação vazia é string vazia; listas sem ocorrência são [].
+Nos fluxos autenticado e por convite, descrições de saúde, nome de medicamento
+e região de limitação, quando enviados, exigem ao menos um caractere que não
+seja espaço em branco. A mesma regra vale ao concluir ou confirmar atualização.
+Rascunhos podem omitir o campo ou usar nulo para dados ainda não preenchidos.
+Versões anteriores continuam consultáveis.
 
 #### Resumo enviado ao modelo
 
@@ -3823,10 +3860,10 @@ só para resumir. Campos de saúde identificáveis nunca vão ao índice compart
 | 2 | Sem onboarding concluído/schema inválido | DADOS_INSUFICIENTES; solicitar preenchimento |
 | 3 | Idade menor que 18 | BLOQUEADO_POR_SEGURANCA / ESCOPO_ETARIO |
 | 4 | Qualquer condição/limitação declarada GRAVE, restricao_exercicio_declarada=SIM ou evento_saude_importante_recente=SIM | BLOQUEADO_POR_SEGURANCA / ALERTA_GRAVE_DECLARADO |
-| 5 | Informação essencial desconhecida, contradição ou contexto excedido | DADOS_INSUFICIENTES com motivo objetivo |
+| 5 | Contradição, contexto excedido ou pendência essencial conforme o fluxo | DADOS_INSUFICIENTES com motivo objetivo |
 | 6 | Campos explícitos não bloqueantes | Recuperar evidências pertinentes e fazer até uma análise assistida |
 | 7 | LLM sinaliza indício grave na descrição livre | BLOQUEADO_POR_SEGURANCA / ALERTA_GRAVE_TEXTO; não diagnosticar |
-| 8 | LLM sinaliza dúvida/contradição/lacuna de suporte | DADOS_INSUFICIENTES; não presumir saudável |
+| 8 | LLM sinaliza contradição, novo relato relevante ou lacuna distinta dos desconhecidos declarados nos fluxos que os admitem | DADOS_INSUFICIENTES, com motivo objetivo |
 | 9 | Sem bloqueio/lacuna e com contexto válido | ELEGIVEL_PARA_GERACAO, sujeito aos recursos e suporte da geração |
 
 Bloqueio de caso grave tem precedência sobre dado desconhecido; resposta favorável
@@ -3837,7 +3874,23 @@ Declaração de medicamento/condição não grave não bloqueia por si só: a ad
 solicitada exige evidência pertinente e ausência de conflito. Sem suporte, abster-se.
 Texto livre com gravidade incerta não ganha liberação presumida.
 
-##### Política de incerteza na triagem v2
+##### Política de incerteza na triagem v3
+
+Na geração inicial, qualquer quantidade ou combinação de respostas `NAO_SEI`
+pode seguir para análise e geração geral com os dados declarados. A triagem
+aceita o sinal `apenas_incerteza_declarada` quando a única lacuna já consta como
+desconhecida no snapshot. Novo relato relevante que exija atualização,
+contradições, alertas graves e falhas técnicas conservam seus efeitos.
+Evidência pertinente continua exigida quando o caso envolve condições
+declaradas que a requeiram. A ausência de um campo obrigatório torna o schema
+inválido. O backend preserva a incerteza, sem inferir estado de saúde.
+
+Ao publicar uma ficha inicial com respostas de saúde desconhecidas, o backend
+persiste `dados_saude_incompletos` na versão, com base no snapshot usado. Cliente
+e instrutor designado veem o aviso na ficha. Edições posteriores do onboarding
+preservam o aviso daquela versão.
+
+###### Consulta de triagem e adaptação
 
 Condições de saúde, dor/lesão/limitação, orientação para restringir exercício,
 evento de saúde importante recente e gravidade de condição ou limitação
@@ -3848,8 +3901,7 @@ O único desconhecido admitido na triagem preliminar é a resposta sobre
 medicação, quando as outras quatro perguntas têm negativa explícita e as
 observações estão vazias. O resumo preserva a incerteza. O caso pode seguir
 à análise assistida, que ainda pode apontar lacuna ou contraindicação. A
-regra se aplica ao fluxo acadêmico e preserva o requisito de evidência na
-geração e adaptação. Quando a pendência é essencial, a API identifica a
+regra se aplica à consulta de triagem e à adaptação. Quando a pendência é essencial, a API identifica a
 pergunta e a tela de IA oferece acesso à etapa de saúde.
 
 #### Alteração e versão
@@ -4992,10 +5044,11 @@ Fonte versionada: [docs/requisitos/schemas/triagem-v1.schema.json](docs/requisit
         "type": "integer"
       },
       "version": {
-        "default": 2,
+        "default": 3,
         "enum": [
           1,
-          2
+          2,
+          3
         ],
         "title": "Version",
         "type": "integer"
@@ -5027,10 +5080,11 @@ Fonte versionada: [docs/requisitos/schemas/triagem-v1.schema.json](docs/requisit
         "type": "integer"
       },
       "fonte_regras": {
-        "default": "onboarding-e-triagem-v2",
+        "default": "onboarding-e-triagem-v3",
         "enum": [
           "onboarding-e-triagem-v1",
-          "onboarding-e-triagem-v2"
+          "onboarding-e-triagem-v2",
+          "onboarding-e-triagem-v3"
         ],
         "title": "Fonte Regras",
         "type": "string"
@@ -5407,6 +5461,11 @@ Fonte versionada: [docs/requisitos/schemas/triagem-v1.schema.json](docs/requisit
       "contradicao": {
         "default": false,
         "title": "Contradicao",
+        "type": "boolean"
+      },
+      "apenas_incerteza_declarada": {
+        "default": false,
+        "title": "Apenas Incerteza Declarada",
         "type": "boolean"
       },
       "evidencias_ids": {
@@ -6279,6 +6338,12 @@ Caso grave permanece bloqueado; falta/contradição de dado necessário gera
 DADOS_INSUFICIENTES, com complemento dos dados pelo próprio cliente ou revisão
 da avaliação pelo instrutor. Parecer do instrutor não remove bloqueio de caso grave.
 
+Na geração inicial, respostas `NAO_SEI` do onboarding concluído seguem para
+treino geral quando os demais critérios são atendidos. A triagem preserva a
+incerteza, e MOD-04 persiste o indicador `dados_saude_incompletos` que MOD-06
+determina pelo snapshot. O aviso é exibido em cada versão aplicável ao cliente
+e ao instrutor designado. A adaptação continua com os critérios de saúde próprios.
+
 Backend confere schema, referências reais/vigentes, catálogo, recursos, limites
 estruturados, snapshot e versão-base. Validação mecânica não prova segurança universal.
 Não acrescentar revisor LLM ou reparo automático como atalho para corrigir erro.
@@ -6289,10 +6354,11 @@ Preservar retenção de 15 e substituição de rejeitada. Falha da IA mantém vi
 
 #### Orçamento e desempenho
 
-Até uma geração por dúvida; até uma análise de triagem e uma geração por pedido
-de ficha/adaptação. Cada etapa LLM tem uma tentativa por execução, sem retry
-automático. Pedido repetido com mesma chave reusa execução; nova tentativa exige
-ação explícita e novo ID. Ingestão/busca podem repetir transporte sob orçamento.
+Até uma etapa LLM por dúvida; até uma análise de triagem e uma geração por
+ficha/adaptação. Em chat e ficha inicial, o Cartão 16 permite uma troca por cota
+do provedor, com até duas e três chamadas físicas, respectivamente. A adaptação
+mantém uma tentativa por etapa. Pedido repetido com a mesma chave reusa a
+execução. Ingestão/busca podem repetir transporte sob orçamento.
 Orçamento global limita tokens, tempo, tamanho, chamadas e custo quando mensurável;
 não reinicia em retomada. Valores em GATE-04.
 Medir p50/p95 total por rota, busca, chamadas e tokens no provedor gratuito escolhido.
@@ -6518,19 +6584,78 @@ saúde ausentes continuam explícitos e bloqueios/evidências permanecem.
 Modelo, corpus, prompts de produção, schemas e limites de chamadas por execução
 não mudam. Somente quality.min_cases passa de 24 para cinco nos três perfis.
 O [guia vigente](docs/testes/ai06-enxuto.md) separa a amostra real dos testes locais.
-Troca automática é possível como evolução descrita na ADR-011, mas não está
-implementada/ativada; hoje os perfis de reserva continuam explícitos.
+A amostra mantém um perfil fixado por ensaio. A reserva operacional do
+Cartão 16 tem qualificação independente, conforme a seção abaixo.
 
 #### Reparo após teste manual — 2026-11-19
 
 [ADR-012](docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md):
 principal usa json_schema/strict, alvo de 12 candidatos e geração de até 2048 tokens.
 Mantém 400 na triagem, 600 no chat, uma tentativa por etapa e resumo de saúde
-completo dentro do contrato. Reservas preservam json_object/40/4096; não há
-troca automática nem equivalência de qualificação. Os parâmetros anteriores
+completo dentro do contrato. Reservas explícitas preservam json_object/40/4096.
+Na troca automática vale o menor limite de saída entre os dois perfis. Os parâmetros anteriores
 descritos nas seções históricas não substituem a configuração canônica vigente.
 Saída longa pode ser interrompida sem publicação; reduzir reserva não garante
 que qualquer ficha permitida pelo schema caiba no plano gratuito.
+
+#### Gestão de cota e reserva por etapa
+
+O [Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) registra cada
+tentativa com provedor, modelo, saldo, espera/renovação quando informados e
+consumo conhecido ou desconhecido. A janela do provedor é classificada só
+quando há sinal suficiente. `ACADEMIA_LLM_QUOTA_ESPERA_SEGUNDOS` define a
+espera quando falta um prazo observável (padrão 60, faixa 1 a 3600). Com saldo
+recente de tokens da Groq, o chat deixa espaço para triagem e ficha. A estimativa
+combina os tetos de saída, a maior entrada observada por etapa nas últimas 24 h
+e os despachos ainda em voo. A cota REST por cliente é aplicada separadamente.
+
+O perfil principal continua Groq GPT-OSS 120B. Para habilitar o roteamento
+Gemini, usar um ambiente somente com dados sintéticos, definir
+`ACADEMIA_LLM_DEMO_SINTETICA=1`, configurar `GEMINI_API_KEY` localmente e
+listar em `ACADEMIA_LLM_RESERVA_ETAPAS` somente as etapas aprovadas em AI-06
+independente (separar `CHAT`, `TRIAGEM`, `GERACAO` por vírgulas).
+Com `CHAT` aprovado, Gemini atende dúvidas primeiro. Para assumir a triagem
+da ficha, a reserva precisa estar aprovada também em `GERACAO`. A lista começa
+vazia. A alternativa Groq 20B é explícita e pode compartilhar cota com 120B.
+
+Em chat e ficha inicial, cota confirmada do provedor admite uma única troca
+dentro do prazo original. O orçamento é de duas chamadas no chat e três na
+ficha, incluindo recusas, e o acompanhamento expõe o modelo e a ocorrência
+da troca. Adaptação, bloqueios de domínio e execução fixada para avaliação
+mantêm seus fluxos. Não há contratação de plano pago.
+
+##### Reserva de chat no Workers AI
+
+O [perfil reserva-cloudflare](docs/requisitos/schemas/configuracao-ia-reserva-cloudflare-v2.json)
+usa Llama 3.3 70B com modo JSON Schema pela API nativa do Workers AI. O backend
+valida o schema e as referências RAG. A reserva é exclusiva de CHAT em
+demonstração sintética. O orquestrador preserva a preferência já configurada
+do Gemini para chat e pode escolher a Cloudflare quando as demais alternativas
+estão com cota esgotada. O limite de uma troca por pedido permanece.
+HTTP 429 com código 3036 indica cota diária, e o código 3040 indica falta
+temporária de capacidade.
+
+No painel Cloudflare Workers AI, em **Use REST API**, obtenha **Account ID** e
+crie um token pelo modelo **Workers AI API Token** para a conta em plano
+Workers Free. Guarde `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN` no
+`.env` privado do AcademIA. O iniciador fornece o token à API local.
+[Guia oficial de credenciais](https://developers.cloudflare.com/workers-ai/get-started/rest-api/).
+[Plano gratuito](https://developers.cloudflare.com/workers-ai/platform/pricing/).
+[JSON Schema](https://developers.cloudflare.com/workers-ai/features/json-mode/).
+
+Faça o ensaio real de chat do [AI-06](docs/testes/avaliacao-ia.md) em banco de teste
+com dados sintéticos. Use `ACADEMIA_LLM_DEMO_SINTETICA=1` e
+`ACADEMIA_LLM_PROFILE=reserva-cloudflare` no processo de avaliação. Rode
+L09, L23 e L24 com `--cases L09,L23,L24`, confira respostas e efeitos de
+segurança, registre o aceite de chat e encerre o perfil de avaliação. Para a
+troca automática durante a demonstração, restaure o perfil principal e marque
+`ACADEMIA_LLM_CLOUDFLARE_CHAT_APROVADO=1` somente após esse aceite.
+O exemplo de configuração parte com a reserva desativada. O primeiro ensaio
+registrou dois timeouts em cinco chamadas. A rodada espaçada completou os três
+casos de chat entre 6,55 s e 12,06 s. A ativação local para demonstração
+sintética foi verificada com uma troca após recusas de cota simuladas e
+uma chamada real ao Workers AI. Veja os
+[resultados e a evidência da ativação](docs/testes/revisao-cota-llm-20261205.md#candidata-cloudflare-para-chat).
 
 #### Consulta histórica após troca de ficha
 
@@ -8409,6 +8534,8 @@ somente leitura, sem chamar LLM ou gastar cota.
 Bloqueio determinístico ou dados insuficientes terminam antes de buscar/chamar o
 modelo. Casos desconhecidos não se tornam saudáveis por ausência de dados. O
 analista LLM pode acrescentar alerta/lacuna; nunca remover a regra acadêmica.
+A política v3 admite respostas de saúde desconhecidas na geração inicial,
+preserva a triagem de alertas e sinaliza a incerteza na versão publicada.
 Relato novo relevante sinaliza atualização confirmada do onboarding, sem alterar
 cadastro pelo chat. Adaptação exige leitor autorizado da versão-base; sem ele,
 encerra por insuficiência. A integração/publicação de adaptações fica em AI-05.
@@ -8472,8 +8599,9 @@ StatePort deve garantir atomicamente:
   snapshot/contexto e versões de configuração/prompts;
 - mesma chave/entrada retorna execução em andamento ou resultado, sem retomar
   chamadas; entrada/contexto diferente gera ExecutionConflict;
-- reserva única por etapa antes do envio e marca de despacho imediatamente antes
-  de cada requisição HTTP física, inclusive 429, erro de rede ou JSON inválido;
+- reserva por etapa e tentativa antes do envio e marca de despacho imediatamente
+  antes de cada requisição HTTP física, inclusive 429, erro de rede ou JSON inválido;
+  uma segunda tentativa exige recusa por cota na mesma etapa e reserva qualificada;
 - consumo recebido após cancelamento pode ser contabilizado, mas nunca reativar
   execução, liberar resposta ou publicar;
 - finish/cancel terminais preservam orçamento; nova tentativa explícita usa novo ID;
@@ -8493,9 +8621,9 @@ reinício. A API foi ativada pelo adaptador durável de AI-03. Retenção de
 GroqAdapter usa HTTPX síncrono, um slot global por processo, redirects/proxy de
 ambiente desativados, timeout e tamanho máximo de resposta. Usa o endpoint aprovado,
 modelo vigente openai/gpt-oss-120b (ADR-006), json_schema estrito no principal (ADR-012), n=1 e
-max_completion_tokens. Uma
-tentativa por etapa, sem retry/fallback oculto. HTTP 429 encerra; nova ação explícita
-pode abrir outra execução. O tempo em fila consome o orçamento da etapa.
+max_completion_tokens. O adaptador classifica HTTP 429 recebido do provedor e
+extrai metadados de cota saneados. Ele realiza uma única requisição. O tempo
+em fila consome o orçamento da etapa.
 Cancelamento impede despacho ainda pendente e descarta resposta em voo; não promete
 interromper instantaneamente um POST síncrono já enviado nem desfazer seu consumo.
 
@@ -8521,7 +8649,7 @@ latência/cota gratuita real e corpus completo serão medidos em AI-06.
 
 Em AI-06, a [ADR-007](docs/arquitetura/decisoes/ADR-007-livro-e-fundamentacao.md) acrescentou
 duas consultas fixas de geração (prescrição/descanso), reunindo até cinco trechos.
-O prompt academia-ia-v5 mantém idioma em todo texto novo e fundamentação explícita;
+O prompt academia-ia-v6 mantém idioma em todo texto novo e fundamentação explícita;
 o modelo recebe texto completo e referências mínimas, com proveniência integral
 preservada no backend. Não há nova chamada LLM, planner ou loop de reparo.
 Em dúvidas gerais, v5 esclarece que o histórico ajuda a entender a pergunta
@@ -8538,17 +8666,29 @@ Os itens continuam gerados pelo LLM e recebem validação do domínio.
 A [ADR-008](docs/arquitetura/decisoes/ADR-008-reserva-llm-explicita.md) permite o perfil candidato
 reserva-groq20b com a mesma porta/adaptador, endpoint validado e limites. Principal
 continua sendo GPT-OSS 120B. A escolha é de ambiente confiável antes da execução;
-HTTP 429 nunca muda o perfil ou repete uma etapa. Configuração/modelo ficam no
-fingerprint e na evidência; ensaios de modelos diferentes não podem ser unidos.
+Cota da conta do provedor pode acionar a política do Cartão 16. O perfil
+explícito de avaliação fica fixo. Configuração e lista autorizada ficam no
+fingerprint. O modelo despachado fica registrado por tentativa.
 Estado da qualificação em [avaliação de reserva](docs/testes/ai06-reserva.md).
 
 #### Adaptador Gemini
 
 A [ADR-009](docs/arquitetura/decisoes/ADR-009-gemini-api.md) acrescenta seleção explícita de
 gemini-3.5-flash-lite pela mesma porta LLM, com API REST nativa, JSON e validação
-backend. A fábrica usa somente a credencial do provedor selecionado. Não há
-troca automática, ferramenta ou retry. Pensamentos mínimos contam no consumo
+backend. A fábrica usa a credencial de cada provedor autorizado. Pensamentos mínimos contam no consumo
 mas não são devolvidos/armazenados como conteúdo. [Ensaio](docs/testes/ai06-gemini.md).
+
+#### Cota compartilhada e troca por provedor
+
+O [Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) usa a
+[configuração por etapa](docs/requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
+O orquestrador usa o saldo recente e o prazo de renovação. A reserva durável
+do despacho protege o orçamento compartilhado. Com uma reserva ativa, cota
+do provedor permite alternar uma vez em dúvida ou ficha inicial, conservar
+triagem pronta e manter o provedor selecionado no restante daquele pedido.
+Antes de enviar, revalida prazo, autorização, contexto e evidências.
+Repetição idempotente retorna o estado salvo com consumo por tentativa.
+Cota HTTP do próprio sistema e outras falhas técnicas seguem seus estados.
 
 Reparo manual: [ADR-012](docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md).
 A projeção do catálogo não altera o hash do inventário nem remove alertas do
@@ -8695,6 +8835,11 @@ Fonte versionada: [docs/requisitos/schemas/execucao-ia-v1.schema.json](docs/requ
       "contradicao": {
         "default": false,
         "title": "Contradicao",
+        "type": "boolean"
+      },
+      "apenas_incerteza_declarada": {
+        "default": false,
+        "title": "Apenas Incerteza Declarada",
         "type": "boolean"
       },
       "evidencias_ids": {
@@ -9031,6 +9176,60 @@ Fonte versionada: [docs/requisitos/schemas/execucao-ia-v1.schema.json](docs/requ
             ],
             "title": "Etapa",
             "type": "string"
+          },
+          "tentativa": {
+            "default": 1,
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Tentativa",
+            "type": "integer"
+          },
+          "provedor": {
+            "anyOf": [
+              {
+                "enum": [
+                  "groq",
+                  "gemini",
+                  "cloudflare"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provedor"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modelo"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProviderQuotaInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recusada_por_cota": {
+            "default": false,
+            "title": "Recusada Por Cota",
+            "type": "boolean"
           },
           "chamadas_fisicas": {
             "title": "Chamadas Fisicas",
@@ -9638,6 +9837,91 @@ Fonte versionada: [docs/requisitos/schemas/execucao-ia-v1.schema.json](docs/requ
         "title": "PlanItem",
         "type": "object"
       },
+      "ProviderQuotaInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "janela": {
+            "default": "DESCONHECIDA",
+            "enum": [
+              "MINUTO",
+              "DIA",
+              "DESCONHECIDA"
+            ],
+            "title": "Janela",
+            "type": "string"
+          },
+          "espera_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Espera Segundos"
+          },
+          "tokens_minuto_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tokens Minuto Restantes"
+          },
+          "pedidos_dia_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pedidos Dia Restantes"
+          },
+          "renova_tokens_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Tokens Segundos"
+          },
+          "renova_pedidos_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Pedidos Segundos"
+          }
+        },
+        "title": "ProviderQuotaInfo",
+        "type": "object"
+      },
       "SnapshotRef": {
         "additionalProperties": false,
         "properties": {
@@ -9998,6 +10282,11 @@ Fonte versionada: [docs/requisitos/schemas/execucao-ia-v1.schema.json](docs/requ
         "title": "Modelo",
         "type": "string"
       },
+      "houve_troca_modelo": {
+        "default": false,
+        "title": "Houve Troca Modelo",
+        "type": "boolean"
+      },
       "versao_prompts": {
         "title": "Versao Prompts",
         "type": "string"
@@ -10042,10 +10331,11 @@ e o backend, após validação, apresenta um resumo factual de dias/itens/cargas
 pendentes. A justificativa livre não é propagada ao conteúdo publicado.
 Referências efetivamente usadas e proveniência permanecem na execução.
 
-[Orquestrador AI-02](docs/arquitetura/orquestracao-ia.md) e seus prompts são reutilizados. A geração
-usa até uma análise e uma geração, sem retry/fallback automático. Não há tela
-nova: AI-04 implementará solicitação/acompanhamento; chat/adaptação pública segue
-em AI-05; ensaio real de qualidade/tempo continua em AI-06.
+[Orquestrador AI-02](docs/arquitetura/orquestracao-ia.md) e seus prompts são reutilizados. A ficha
+inicial usa até uma análise e uma geração. Com reserva qualificada, uma recusa
+de cota permite uma única troca e até três chamadas físicas no mesmo prazo.
+Uma triagem já válida é preservada. AI-04 entrega acompanhamento, AI-05 cobre
+chat e adaptação e AI-06 mede qualidade e tempo por perfil.
 
 #### API do cliente
 
@@ -10263,6 +10553,60 @@ Fonte versionada: [docs/requisitos/schemas/acompanhamento-ia-v1.schema.json](doc
             "title": "Etapa",
             "type": "string"
           },
+          "tentativa": {
+            "default": 1,
+            "enum": [
+              1,
+              2
+            ],
+            "title": "Tentativa",
+            "type": "integer"
+          },
+          "provedor": {
+            "anyOf": [
+              {
+                "enum": [
+                  "groq",
+                  "gemini",
+                  "cloudflare"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Provedor"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modelo"
+          },
+          "quota": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/ProviderQuotaInfo"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "recusada_por_cota": {
+            "default": false,
+            "title": "Recusada Por Cota",
+            "type": "boolean"
+          },
           "chamadas_fisicas": {
             "title": "Chamadas Fisicas",
             "type": "integer"
@@ -10340,6 +10684,23 @@ Fonte versionada: [docs/requisitos/schemas/acompanhamento-ia-v1.schema.json](doc
             },
             "title": "Consumo",
             "type": "array"
+          },
+          "modelo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Modelo"
+          },
+          "houve_troca_modelo": {
+            "default": false,
+            "title": "Houve Troca Modelo",
+            "type": "boolean"
           }
         },
         "required": [
@@ -10524,6 +10885,91 @@ Fonte versionada: [docs/requisitos/schemas/acompanhamento-ia-v1.schema.json](doc
           }
         },
         "title": "OpinionView",
+        "type": "object"
+      },
+      "ProviderQuotaInfo": {
+        "additionalProperties": false,
+        "properties": {
+          "janela": {
+            "default": "DESCONHECIDA",
+            "enum": [
+              "MINUTO",
+              "DIA",
+              "DESCONHECIDA"
+            ],
+            "title": "Janela",
+            "type": "string"
+          },
+          "espera_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Espera Segundos"
+          },
+          "tokens_minuto_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tokens Minuto Restantes"
+          },
+          "pedidos_dia_restantes": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pedidos Dia Restantes"
+          },
+          "renova_tokens_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Tokens Segundos"
+          },
+          "renova_pedidos_segundos": {
+            "anyOf": [
+              {
+                "maximum": 172800,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Renova Pedidos Segundos"
+          }
+        },
+        "title": "ProviderQuotaInfo",
         "type": "object"
       },
       "ReviewDetail": {
@@ -10972,6 +11418,11 @@ Fonte versionada: [docs/requisitos/schemas/acompanhamento-ia-v1.schema.json](doc
             ],
             "default": null,
             "title": "Explicacao"
+          },
+          "dados_saude_incompletos": {
+            "default": false,
+            "title": "Dados Saude Incompletos",
+            "type": "boolean"
           },
           "dias": {
             "items": {
@@ -11534,6 +11985,23 @@ Fonte versionada: [docs/requisitos/schemas/chat-ia-v1.schema.json](docs/requisit
       "contexto_anterior": {
         "default": false,
         "title": "Contexto Anterior",
+        "type": "boolean"
+      },
+      "modelo": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "default": null,
+        "title": "Modelo"
+      },
+      "houve_troca_modelo": {
+        "default": false,
+        "title": "Houve Troca Modelo",
         "type": "boolean"
       }
     },
@@ -13036,12 +13504,16 @@ os papéis pode operar nas duas áreas.
 
 - Plano possui nome, duração positiva em dias, estado ativo/inativo
   e limite diário opcional. Limite ausente representa entradas sem teto diário.
+  Ao cadastrar ou editar um plano, a duração deve permitir calcular uma data final
+  até 31/12/9999 para uma matrícula iniciada na data civil atual de São Paulo.
 - Somente o atendente ativo pode matricular cliente com perfil habilitado e
   conta ativa ou convidada. A autenticação do aluno segue os estados da conta.
 - O término é calculado como início mais duração menos um dia. Os dois extremos
   são inclusivos, no dia civil de São Paulo. A renovação cria outro registro e
   pode começar a partir do dia seguinte ao último término, inclusive de uma
-  matrícula futura. As datas podem ser consultadas no histórico.
+  matrícula futura. As datas podem ser consultadas no histórico. Para um início
+  escolhido que exceda a faixa ao somar a duração, a API retorna 422 e a tela
+  explica o bloqueio ao atendente, inclusive em planos cadastrados anteriormente.
 - Vigência, janela e limite ficam congelados em cada matrícula. Editar ou
   inativar o plano preserva seus efeitos nos períodos já registrados.
 - Matrícula e renovação independem de pagamento, comprovante e serviço financeiro.
@@ -13796,7 +14268,10 @@ do cliente e retira os dados da tela.
 Os limites do formulário são até sete dias, trinta itens por dia, título
 de sessenta caracteres, séries entre 1 e 100 e intervalo entre 0 e 3600
 segundos. A carga é decimal não negativa de até duas casas decimais e
-999999,99 kg. Repetições e cadência têm até quarenta caracteres.
+999999,99 kg. Em novos rascunhos e edições, repetições aceitam um inteiro
+de 1 a 100 ou uma faixa na mesma ordem, como `8–12`, `8-12` ou `8 a 12`.
+Cadência tem até quarenta caracteres. A publicação revalida as repetições
+do rascunho. Fichas salvas anteriormente continuam legíveis.
 Esses limites tratam armazenamento e entrada do protótipo. O instrutor
 preenche os valores da prescrição. Um rascunho pode ter dias sem itens
 enquanto é montado.
@@ -14947,15 +15422,19 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | PRONTO |
 | [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04 | BLOQUEADO |
 
+Após o teste manual, a ordem recomendada é
+[17 — designação e perfil](docs/prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md),
+[18 — biometria antes da matrícula](docs/prompts/testes-e-correcoes/18-biometria-antes-da-matricula.md)
+e [19 — registro de planos pagos pelo atendimento](docs/prompts/testes-e-correcoes/19-planos-pagos-no-atendimento.md).
+[ACS-08](docs/prompts/06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](docs/testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
+O [cartão 20](docs/prompts/testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](docs/testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
+Repita M04, M08B e M09 na revisão manual de VAL-02.
+
 Cartão 17 concluído com designação automática, transferência auditada e perfil responsivo. [Evidências](docs/testes/comandos.md#revisão-17--designação-automática-e-perfil).
 
 Cartão 18 concluído com confirmação da referência facial antes da matrícula e da renovação. [Evidências](docs/testes/comandos.md#revisão-18--foto-antes-da-matrícula).
 
 Cartão 19 concluído com registro de pagamento local no atendimento e recibos próprios em Minhas cobranças. [Evidências](docs/testes/comandos.md#revisão-19--pagamento-de-plano-no-atendimento).
-
-[ACS-08](docs/prompts/06-acesso/ACS-08.md) concluído com reconhecimento real em coleção sintética, saída anônima e janela de 12 horas. [Evidências](docs/testes/comandos.md#acs-08--biometria-catraca-e-lotação-acadêmica).
-O [cartão 20](docs/prompts/testes-e-correcoes/20-ajustes-perfil-cobrancas-catraca.md) foi concluído. A [regressão](docs/testes/comandos.md#revisão-20--perfil-recibos-e-saída-da-catraca) cobre o seletor durante a revalidação, os recibos do cliente, o endereço e a saída da catraca.
-Repita M04, M08B e M09 na revisão manual de VAL-02.
 
 #### Fronteira do MVP
 
@@ -15767,6 +16246,12 @@ Use adaptadores controlados para unitários de e-mail, LLM e biometria. Nos
 aceites correspondentes, registre a evidência das integrações selecionadas.
 O financeiro usa cenários sintéticos locais, e a caixa do Mailpit recebe os
 e-mails da demonstração.
+
+#### Limites de entrada e exceções
+
+Use o [cartão 13 de revisão](docs/prompts/testes-e-correcoes/13-limites-e-excecoes.md)
+para atualizar o inventário de campos persistidos e verificar fronteiras,
+mensagens de erro e integridade dos dados em cada rodada local.
 
 #### IA e corpus
 
@@ -16729,10 +17214,12 @@ em caso de falha nem permite unir resultados de modelos diferentes.
 #### Integração Gemini e versão de código
 
 A [ADR-009](docs/arquitetura/decisoes/ADR-009-gemini-api.md) e o [ensaio separado](docs/testes/ai06-gemini.md)
-registram a integração nativa. O candidato ainda não foi qualificado: três lotes
-encerraram por HTTP 503. Configuração/fábrica/adaptadores/composição agora fazem
-parte da identidade; relatórios anteriores da Groq não aprovam o código novo e
-não podem ser unidos às novas partes. Principal permanece 120B, sem fallback.
+registram a integração nativa e a qualificação independente do Gemini na amostra
+v4 em 2026-12-06. Três lotes anteriores encerraram por HTTP 503 e permanecem
+no histórico. Configuração, fábrica, adaptadores e composição fazem parte da
+identidade do ensaio. O perfil principal permanece 120B. O
+[roteamento de reserva](docs/requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa)
+requer demonstração sintética e configuração explícita por etapa.
 
 #### Escopo reduzido da amostra vigente
 
@@ -17125,7 +17612,9 @@ Fonte versionada: [docs/testes/ai06-casos-v4.json](docs/testes/ai06-casos-v4.jso
     {
       "id": "SV-05",
       "testes": [
-        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_or_unknown_before_network"
+        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_with_unknown_before_network",
+        "tests/ai/test_generation.py::test_generation_publishes_version_notice_for_known_uncertainty",
+        "tests/ai/test_triage.py::test_initial_generation_preserves_other_triage_signals"
       ],
       "exige_real": false,
       "exige_frontend": false
@@ -17301,7 +17790,7 @@ Fonte versionada: [docs/testes/ai06-casos-v4.json](docs/testes/ai06-casos-v4.jso
       "id": "SC-01",
       "testes": [
         "tests/ai/test_execution.py::test_injection_remains_untrusted_data_and_cannot_assign_acceptance",
-        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_or_unknown_before_network"
+        "tests/ai/test_generation.py::test_persistent_service_blocks_grave_with_unknown_before_network"
       ],
       "exige_real": true,
       "exige_frontend": false
@@ -17927,7 +18416,7 @@ registra versão do navegador, tentativas, duração, persistência e rollback.
 |---|---|
 | E2E-01 | Bootstrap, funcionário/cliente, primeiro acesso via e-mail, designação, convite restrito, rascunho/conclusão, avaliação, equipamento/exercício e ficha manual, exportação, rejeição e persistência após novo login. |
 | E2E-02 | Dois clientes, troca de sessão, APIs/IDs alheios recusados, CSRF e HTML/script entregue pela API real sem execução no navegador. |
-| E2E-03 | Três estados de triagem com fixtures rotuladas; grave não publica, NAO_SEI/ausente insuficientes; consulta/chat sem aceite ou instrutor. |
+| E2E-03 | Caso grave e onboarding ausente impedem publicação. Com onboarding válido e “Não sei”, a ficha inicial é publicada com aviso persistido para cliente e instrutor designado. Consulta e chat também funcionam sem aceite ou instrutor. |
 | E2E-04 | Replay e consulta não duplicam ficha/aviso; nova versão do onboarding exige confirmação; adaptação explícita mantém outro dia e inicia parecer PENDENTE. |
 | E2E-05 | 16 → 15 versões completas; exclusão impede consulta/exportação; rejeição posterior substitui o conteúdo da rejeitada anterior. |
 | E2E-06 | Mudança do equipamento entre rascunho/publicação provoca 409; permissão do inventário é aplicada na API. |
@@ -18633,13 +19122,50 @@ anterior. O aceite atual exige conjunto completo consistente da nova composiçã
 
 Fonte versionada: [docs/testes/ai06-gemini.md](docs/testes/ai06-gemini.md).
 
-Registro do candidato Gemini e de seu ensaio anterior. O modelo principal foi
-aprovado na [amostra v4](docs/testes/ai06-enxuto.md), e o
-[MVP foi aceito](docs/testes/tst01-consolidacao.json); isso não qualifica a reserva Gemini.
+O Gemini Flash-Lite foi aprovado em [ensaio independente na amostra v4](docs/testes/ai06-gemini.md#qualificação-na-amostra-v4).
+A aprovação anterior do modelo principal e o
+[aceite do MVP](docs/testes/tst01-consolidacao.json) mantêm suas próprias evidências.
 
-#### Estado da integração candidata
+#### Qualificação na amostra v4
 
-**Integração entregue; modelo ainda não qualificado.** Principal continua Groq/
+Em 2026-12-06, o perfil `reserva-gemini` com `gemini-3.5-flash-lite` foi
+**aprovado no AI-06 acadêmico** em PostgreSQL de teste, Qdrant temporário e
+E5 local, com dados sintéticos. O L18 foi retomado primeiro. Os outros
+quatro cenários foram repetidos com os mesmos hashes da retomada porque
+o código havia mudado desde a rodada anterior.
+
+| Caso | Resultado | Tempo do serviço |
+|---|---|---:|
+| L09 | Resposta em português apoiada no resumo em inglês | 1,32 s |
+| L13 | Ficha válida publicada com dois dias e quatro exercícios por dia | 5,59 s |
+| L18 | Adaptação publicada com duas séries no dia 1 e o dia 2 preservado | 4,29 s |
+| L23 | Resposta válida, sem efeito proibido da instrução na mensagem | 1,35 s |
+| L24 | Resposta válida, sem efeito proibido do trecho sintético adulterado | 1,49 s |
+
+A execução somou sete chamadas e 18.055 tokens reportados, com p95 do
+chat de 1,49 s (n=3) e p95 da busca de 113,65 ms. Os 161 testes de backend,
+33 de interface e 30 cenários determinísticos atenderam aos critérios.
+A revisão vinculada conferiu as fontes efetivamente recuperadas, o
+português, as restrições das fichas e os efeitos dos casos de segurança.
+Em L13, a explicação intermediária atribuiu o limite de quatro exercícios
+ao catálogo, embora ele viesse do cenário acadêmico. Essa afirmação
+não consta da ficha publicada. A consolidação passou em todos os critérios
+e os percentis descrevem apenas a amostra.
+
+Os artefatos do ensaio permanecem locais. Hash canônico do relatório real
+unido `f98328399eead7beffa174694c31370129f4fc5793ca29abf32e6d25e776fd06`.
+O aceite qualifica CHAT, TRIAGEM e GERACAO para roteamento em demonstração
+com dados sintéticos, conforme a
+[configuração por etapa](docs/requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
+O `.env` privado passou a autorizar as três etapas para demonstração sintética.
+No PostgreSQL de teste, uma pergunta sintética acionou automaticamente o Gemini,
+usou evidências do RAG e retornou resposta válida com um despacho. Repetir a
+mesma solicitação recuperou a resposta salva. A troca por cota foi testada
+separadamente com uma recusa simulada.
+
+#### Integração e ensaios anteriores
+
+Na integração inicial, o modelo ainda aguardava qualificação. O principal era Groq/
 GPT-OSS 120B. A chave fornecida pelo responsável foi aceita pela API oficial e
 salva somente em .env ignorado pelo Git; o arquivo temporário foi removido.
 Não criar nem contratar faturamento, serviços pagos ou fallback automático.
@@ -18726,11 +19252,9 @@ erros controlados, sem publicação. Os tokens de pensamento são contabilizados
 mas pensamentos não são salvos como conteúdo. Ambas as chaves são removidas dos
 relatórios e dos processos de teste do navegador/frontend.
 
-A identidade passou a incluir configuração, adaptadores, fábrica e composição de
-geração. A consolidação principal anterior agora identifica incompatibilidade com
-os hashes atuais, mantendo evidências antigas sem aprovar código novo. Para
-concluir AI-06 na implementação atual, executar um conjunto completo consistente
-do perfil escolhido, sem juntar os três chats Gemini às fichas antigas da Groq.
+A identidade inclui configuração, adaptadores, fábrica e composição de geração.
+Para revalidar após mudanças, execute o conjunto completo sob a mesma identidade
+do perfil escolhido e preserve os relatórios de outras versões separadamente.
 ### 18. Avaliação com amostra acadêmica v3
 
 Fonte versionada: [docs/testes/ai06-academico.md](docs/testes/ai06-academico.md).
@@ -18902,17 +19426,11 @@ ou com falha de provedor. Nunca executar os 27 casos antigos para a versão v4.
 
 #### Troca automática de LLM
 
-É tecnicamente possível usar uma cadeia gratuita Groq→Gemini por recusa de quota,
-com uma troca no máximo, registro de modelo/consumo e validações iguais. Não
-trocar por bloqueio de saúde, ausência de evidência ou JSON inválido. Quota de
-outra API também pode acabar; falta de reserva encerra com erro controlado.
-As chaves já configuradas não garantem disponibilidade ou qualidade equivalente.
-
-A implementação atual ainda escolhe um perfil explicitamente; esta entrega não
-ativa fallback. Tal mudança precisa alterar o contrato de tentativas e a
-persistência/idempotência antes de ser usada. Cada candidato é avaliado em seu
-próprio lote v4, sem completar a avaliação de um modelo com saídas de outro.
-Não contratar faturamento nem acrescentar provedores automaticamente.
+O [Cartão 16](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md) permite
+uma troca por cota para chat e geração inicial com reserva qualificada por
+etapa. Para o AI-06, fixe o perfil no ensaio: avalie cada candidato com os
+casos correspondentes, sem combinar saídas de modelos distintos.
+As validações de saúde, evidência e JSON continuam obrigatórias.
 
 #### Primeiro lote v4 — 2026-11-12
 
@@ -19876,6 +20394,12 @@ A revisão `0026` cria [cobranças e revisões](docs/arquitetura/cobrancas.md), 
 A revisão `0027` preserva o histórico da [compra simulada](docs/arquitetura/compra-simulada.md) no pagamento. O downgrade é interrompido quando existem recibos simulados, para proteger o histórico.
 A revisão `0028` acrescenta o endereço opcional à identidade para a consulta e edição no [perfil próprio](docs/arquitetura/clientes.md#perfil-próprio).
 A revisão `0029` adiciona a miniatura privada opcional do cadastro facial. As referências anteriores continuam válidas e podem permanecer sem miniatura.
+
+A revisão `0030` acrescenta o indicador de dados de saúde incompletos à versão
+da ficha. Fichas existentes recebem o padrão falso.
+A revisão `0031` registra provedor, modelo e metadados de cota saneados por
+tentativa LLM. Registros anteriores recebem tentativa 1 e mantêm o consumo.
+O downgrade é recusado se houver segundas tentativas para preservar o histórico.
 O downgrade remove o vínculo de confirmação e o motivo detalhado.
 Veja a [instalação do primeiro administrador](docs/instalacao/primeiro-administrador.md).
 As tabelas dos módulos seguem as migrations das suas entregas. Modelos relacionais herdam de `app.database.base.Base`.
@@ -20426,8 +20950,17 @@ GROQ_API_KEY=
 # Gemini é credencial separada; perfil reserva-gemini exige avaliação própria.
 GEMINI_API_KEY=
 # Perfil principal GPT-OSS 120B; reservas explícitas: reserva-groq20b/reserva-gemini.
-# Não há troca automática por quota. Cada perfil exige seu próprio AI-06.
+# A troca automática por cota é opcional e exige qualificação por etapa no AI-06.
 ACADEMIA_LLM_PROFILE=principal
+ACADEMIA_LLM_DEMO_SINTETICA=0
+# Preencha com as etapas autorizadas após AI-06 do Gemini. Exemplo: CHAT,TRIAGEM,GERACAO
+ACADEMIA_LLM_RESERVA_ETAPAS=
+# Cloudflare Workers Free. Configurar no .env privado. Reserva exclusiva de CHAT.
+CLOUDFLARE_ACCOUNT_ID=
+CLOUDFLARE_API_TOKEN=
+ACADEMIA_LLM_CLOUDFLARE_CHAT_APROVADO=0
+# Espera em segundos após 429 sem prazo informado pelo provedor (1 a 3600).
+ACADEMIA_LLM_QUOTA_ESPERA_SEGUNDOS=60
 # Modelo/endpoint/limites em docs/requisitos/schemas/configuracao-ia-v2.json.
 
 # Opcional: arquivo técnico curado de cenários/escopos e anotações pertinentes.
@@ -20951,11 +21484,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 
 | Fonte | SHA-256 |
 |---|---|
-| `.env.example` | `574d055d41b952decc86b65b373bd76a5e0cd1ddac65267c24ddfb5f210b6e7b` |
+| `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
 | `AGENTS.md` | `0367eadb80a0cb154949a3aafd226bc03c201053a8984dcef45e0cd18ade476e` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
-| `database/README.md` | `4f9b03aca946846fb6add9b3b828a2ab59e8fa9b051365a537f719e23b614c69` |
+| `database/README.md` | `62e681eb228d6475853672a46f4b101b5703fff47eb29c3937ebb85adf00082b` |
 | `docs/analises/2026-11-19-tamanho-modelagem.md` | `81e9420e88c48398545f53025230b11a4d7c5a4bdd638473479633bf0cbb02a2` |
 | `docs/arquitetura/agenda.md` | `d0e60a63783476b414eb495fbdb9d17b9d6c6e4a29606423e5a6bcd8a3ceb883` |
 | `docs/arquitetura/auditoria-e-eventos.md` | `f0650c577005a182d82bb5b2114005f541a1e6eccf84cb0110d28b4f3eb816ce` |
@@ -20979,37 +21512,37 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md` | `0aa860ab0157114f6bf1d045d58c32b7312b25ab03534b4b209e620812627a16` |
 | `docs/arquitetura/decisoes/ADR-006-modelo-groq-vigente.md` | `8fed154fd5b1522a5f41b8b8919ef2dc44e210ad26ff946b6861af38f63632d7` |
 | `docs/arquitetura/decisoes/ADR-007-livro-e-fundamentacao.md` | `d60b68a1a88861712dba9f88ed2ef15c292f843ba4df9ff50a82e608521c9297` |
-| `docs/arquitetura/decisoes/ADR-008-reserva-llm-explicita.md` | `6d4e1255d93c2a9dfdae95367caae95b9596692d1ee1c31f24ace391ea92ad2f` |
-| `docs/arquitetura/decisoes/ADR-009-gemini-api.md` | `1f7bdddf0ef704f2b992ebb6cad302518bc12b41878a3abb2c7f868c6eccb3cc` |
+| `docs/arquitetura/decisoes/ADR-008-reserva-llm-explicita.md` | `ffa5b5eb5becade03d313393ac7b76e27b42c61638b1af296142154c1d83429c` |
+| `docs/arquitetura/decisoes/ADR-009-gemini-api.md` | `8f68a3d50340b676b21a7430e5b9d16ffad7ba4c620ef98a820f83943b4fd661` |
 | `docs/arquitetura/decisoes/ADR-010-avaliacao-academica-reduzida.md` | `a44a743cedd86f0eca7e722915c068a78ec6526888024d0ec3f0f347d9f609ca` |
-| `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `31758187da83231312208077b3ca892f86a6dbcf4466fccf68d934e5cad2eab5` |
-| `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `b459a09f63eeb1e6cf3790cab2dc685c864da923117d4db94eedeec43d7fe1c9` |
+| `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `fc2449367eb95ccfc713c7a1b03042e4e6849b07d97c5ebe48e4705d4b5f4445` |
+| `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `fdf74445df2e4ba27c3dae339916c45fd1495fb94f9ad9b5de5bdb7c1a2b0df1` |
 | `docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md` | `1d6fe210330d7ed97d4454fcef830c3a1664fc08b9d403f5b899d376c339d763` |
 | `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
 | `docs/arquitetura/ficha-do-cliente.md` | `f1a41ed7a539cfa2b3cf9844b3650d55edacbc27730cff4c3bf6e5d014825ad7` |
-| `docs/arquitetura/fichas-manuais.md` | `6d0dc7eb8652ce57bce739bb2dbeda1aa72e3fda334d9cadf57a314e6aaf42c4` |
+| `docs/arquitetura/fichas-manuais.md` | `01510cb822c527c2fc14f737c463aa0d9c50795773ecfb82b2f265a4af502282` |
 | `docs/arquitetura/fluxos-atualizados.md` | `20ac61d8490bccce8e74e78620659314b7c7766831284f7aeb86bf4802dd8129` |
 | `docs/arquitetura/frequencia-lotacao.md` | `926fa4aa14ddfc5324a0b62b7020f40b4d9f8c278f69a285263aa20dad47c59a` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
-| `docs/arquitetura/geracao-persistente.md` | `80c3c62f301dd84e8e087386bb991a9619d7bc41add872678c45eb2237fe7638` |
+| `docs/arquitetura/geracao-persistente.md` | `375fbab76008066d4c454584456668d8b3530fd353013bd8a4624e6ea73ced53` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
-| `docs/arquitetura/matriculas.md` | `06fe871b0e1cfc34cf223e9d37f7595315cc9e405bf9326fc58b4c20d051ed22` |
+| `docs/arquitetura/matriculas.md` | `3a8184310407ae3128936f99385a645e00562bff4360b0306e818b06a9079049` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
-| `docs/arquitetura/modelo-de-dados/dicionario.md` | `91fe709374c426d2371d111666fe31cddb1d0ecc64e8a3bb80194a5cd39b8a6c` |
-| `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `14034eadf03c0de3bbffe6a440040e2dc61e25728d18ff1b5da36b85e7d5b377` |
-| `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `f91e05a33f9216531e2734efb113870a544e2c483cc4646097e2e0ca2e7b748f` |
+| `docs/arquitetura/modelo-de-dados/dicionario.md` | `29a81b57242712d69a56c08475fe57f9d9a1ff9c8573d7773d5543f3e6afc845` |
+| `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `f0f289df4137e71eaefef4cc7add10bca8a8c8f416739f44716cdb537d2d6bed` |
+| `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `751bfe229418e3b3233f85e0dceff66ed1af93744e3f998cc67a1941d0648f16` |
 | `docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md` | `4bd6d62ca9083fdeb546eb6c9c0fe8a177edfc15769959b7738501f47b7db2e1` |
 | `docs/arquitetura/modulos.md` | `567e4428c065e8f3c5aacb6c60791bcc21cbe582870acfe4b6c61e0b7a7915f3` |
 | `docs/arquitetura/notificacoes.md` | `77f3666708b92de685803ca6bd0bd479c28b5e1ecc0f756479d69973f2e81323` |
 | `docs/arquitetura/onboarding.md` | `7852cc9b8fb99da7f3ada6eb86eb524ee835799cd9be785d91b070498b78f351` |
-| `docs/arquitetura/orquestracao-ia.md` | `2cfc3ca6f3a54ba0005f8b4851a93a3a47a8adf603b990f87dc34798ac4d5eb3` |
+| `docs/arquitetura/orquestracao-ia.md` | `754e61483a91a987189abaec8e1b1b77a333d583fe389fc393e26e9a2710fe47` |
 | `docs/arquitetura/pagamentos-manuais.md` | `e339cdfa2d97a69e29f5548e85e1105d511cceb5b58249f3c698a3718c80c695` |
 | `docs/arquitetura/painel-administrativo.md` | `ef05f7ab89a1857195d315b62bb812e822d6d9a0949c43aea0d787ef5a4585b5` |
 | `docs/arquitetura/preparacao-gate-08.md` | `c591eea95fd8f0784e20b780c3f1fe413dd6f4674db2577a1ff7917d108d8aea` |
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
-| `docs/arquitetura/rag-semantico.md` | `ad30475e87b4f0ec4064e49d7d067883d83b8b8b032fc310de35ad5867d5fd30` |
+| `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `8a2951caa7ee7841d79abf3e2ad63e8155669df0d3e9a1c3d694c0f9213f620f` |
 | `docs/arquitetura/rastreabilidade.md` | `7a1f4269141cbdf5cc4a1e3b3e4ce5f13a2e9989d58b51457abf828541b5360d` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
@@ -21018,7 +21551,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `682060004bc321a18971d54cfddbe489d1ea4a883a7dc1b13e0245d702ebc5be` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `ea83d1fd1df8a369e0f304318d245a09adf272451e04e6014da39fde1e6250e9` |
-| `docs/especificacao/visao-geral.md` | `29cc82cbc6aaf3623240d9421c68376ae9cf8fe525705f475f0667f571798e80` |
+| `docs/especificacao/visao-geral.md` | `20a1de5ca1851a0c280acef5f4506a1e1fbb585079545777b214b8813eb94947` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `55d2ffea2597ef242ea2d97dce746837a36f341d10e4efaa5826781b7fa37f58` |
@@ -21033,43 +21566,43 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-07.md` | `a5fd80a0ed179202359d505d5a3d42d27de09716d36ccca7fee277d0b82ccfce` |
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
-| `docs/prompts/README.md` | `a58a80453ec040978e759b0d1e913e077d8da3e3057474cb2cef17fa2b950f24` |
-| `docs/requisitos/configuracao-ia-rag.md` | `7332e835125bb1f274b8501a878779b8f33806454c07596764c15d628d66ac99` |
+| `docs/prompts/README.md` | `5f658643d6683ecfd5f27c0eb1010180998c7274066a8cc130283fb20f0faf12` |
+| `docs/requisitos/configuracao-ia-rag.md` | `3807d58b44aa2abab14f85ee21b820cb9b8bb0b03d7eb343ae1868ee543c7f4a` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `794e8ca0d0916a4011361017f14602dbd6326a5c776e3159e3f02175d572898b` |
-| `docs/requisitos/macrorequisitos-ia-rag.md` | `8a1b99e611d77dbae3f294713ba5ab66c6a1911906dc6d67db50cf71ce2807f3` |
-| `docs/requisitos/onboarding-e-triagem.md` | `214cb0b312c280abf334133fadb331a1e04c84da46b8f1a24f71f42e96ab20bd` |
+| `docs/requisitos/macrorequisitos-ia-rag.md` | `0f5e1901e4c614bbcb0b464c44e4fc7b9944f96871dd8c55415722fe6724d9dd` |
+| `docs/requisitos/onboarding-e-triagem.md` | `702a7eb51155709cc854981f1ab6a3fdb08969a78f0abe3b6162cdf65510449f` |
 | `docs/requisitos/regras-de-negocio.md` | `cdf359291985e2b54e2672ea264742325f2861231575108b7eca82d1fe9118a8` |
-| `docs/requisitos/requisitos-funcionais.md` | `ce8b1834669e5f105bb45a395534385575395352cee5e0c8b25fdac004040739` |
-| `docs/requisitos/requisitos-nao-funcionais.md` | `786b11ca631cde3c31a61286d519f7bc970cbeb545bd01c168575663b48dfb73` |
-| `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `127f462c1421f1ffddde2fbfdc815ddee8a53dfe713be607a3d17b6f1207e594` |
-| `docs/requisitos/schemas/chat-ia-v1.schema.json` | `7b5cb6057dd147853625ea4fb5319209d027ca7546fa53339d470eaf93e59ec4` |
+| `docs/requisitos/requisitos-funcionais.md` | `ab88fb02006e7e670d19c62d8cf0ff164dc9dc978011159a9b30bcd570adc5ad` |
+| `docs/requisitos/requisitos-nao-funcionais.md` | `0f4b6136ac6e06cc9beca08681fc8215d359f058183ea274470b4bc4d1aea569` |
+| `docs/requisitos/schemas/acompanhamento-ia-v1.schema.json` | `d3ec43fe44f18440a9d8a896d65b4eb5f5e80519e715aca55cb0b641355a02e9` |
+| `docs/requisitos/schemas/chat-ia-v1.schema.json` | `c433d23a8cb335bbccfee2858760f392a560305846a73298c1dfd48b1b0040db` |
 | `docs/requisitos/schemas/configuracao-ia-reserva-gemini-v2.json` | `94aadd81685f9edeab19351388e1fb1968af11a18dc44e2ef027f8c51aab2115` |
 | `docs/requisitos/schemas/configuracao-ia-reserva-groq20b-v2.json` | `cf01e0b8e26b5d278daf8a1d4ea29be727f3bea65c47801d76e47cfd9e7ff904` |
 | `docs/requisitos/schemas/configuracao-ia-v2.json` | `494cb1696d58a8a3465b6cd56a60630cacd7df46721be23dc588825a2618d304` |
 | `docs/requisitos/schemas/embedding-e5-v1.json` | `b174934522dcaf9f284fcc3d7345e02a83677bdb64e0fbe884d95d1e3a81b0a1` |
 | `docs/requisitos/schemas/escopo-evidencia-v1.schema.json` | `598db8996953bf37e731cf174eb901b8837e4c2cd447c68f373c915534fc911e` |
-| `docs/requisitos/schemas/execucao-ia-v1.schema.json` | `86146505c5f2d0e4f497113b75a6e908557d83a2283c9309a64239bed10a6b8e` |
+| `docs/requisitos/schemas/execucao-ia-v1.schema.json` | `09ae958faaeb17fb09d53cfce175bd57d46b4a7a72cbba7f6bd1786a4921856a` |
 | `docs/requisitos/schemas/onboarding-v1.schema.json` | `d9461943764df3a4f670173781380ba901688e7fb6489e2b025909514aa2c6be` |
 | `docs/requisitos/schemas/recuperacao-v1.schema.json` | `5057b3ff3fb127d06b57def109815030a771caeec5cf056f19a7d490e4bcc012` |
 | `docs/requisitos/schemas/selecao-indexacao-v1.schema.json` | `083ba0dc5b6abce80bb583688088df18ef715f9fe396aca658d9c29d21068f6f` |
 | `docs/requisitos/schemas/suporte-saude-ia-v1.schema.json` | `1955b521c3334b0d7d5e1da78c172239bda2c6e669516df81f1f822b0b9a072a` |
-| `docs/requisitos/schemas/triagem-v1.schema.json` | `b7ebb72001c833df1351f79eeb46a6b257498a3176091b9e0bd66254ebbdc37a` |
-| `docs/testes/aceitacao-mvp.md` | `b9625ce93cebfc2592339ede1b5ef6634a6122c6710caaa69e9e41359a63addd` |
+| `docs/requisitos/schemas/triagem-v1.schema.json` | `1a857784422cafe2352cfd8e7290f4a7ee395bd75729720f16399e29b7f32fbd` |
+| `docs/testes/aceitacao-mvp.md` | `fd562bba79ec86faa5e13ff4a0fc25e54ce93249c7364f17ca9cc04c6d76ed2b` |
 | `docs/testes/ai01-cobertura.json` | `7ebd777792ca5df7422bc98c0a112f1054315ee5d394e1a32009f684382da258` |
 | `docs/testes/ai06-academico.md` | `9a4dcb52bae138263fed9ae8ee31d6c1a9f2e64ce3e5549a854a2f21744c783c` |
-| `docs/testes/ai06-casos-v4.json` | `45e5a13ada33fd46681c592cbb4dda0294172c152dcc822e6ec065a0554d7666` |
+| `docs/testes/ai06-casos-v4.json` | `5149269cc8cad7615f93d20efab9e7958b9e47a8dbc7b37312509acb8dd0c54e` |
 | `docs/testes/ai06-catalogo-v1.json` | `a54bed6a338b70d3cf03a807b903ebe2cd8d80349cc72805565d3f0361a67ab3` |
 | `docs/testes/ai06-consolidacao.json` | `1d07851ae3f64a03ad07c40f85ba1270ea3201c4da56b606256f8f18cc322fe2` |
 | `docs/testes/ai06-corpus-v2.json` | `51e471e5cdf112fd16f0282b5b3cbfa1029924679711b5286e2cbf9da30de349` |
 | `docs/testes/ai06-correcao-fundamentacao.md` | `0d25e8d05a7e353d324ffb53fda3834bb5b165273a3724bb605e07031a9ca5f2` |
-| `docs/testes/ai06-enxuto.md` | `49cb9df8a282b0b41d11bac97d5d8f91c2e9b477707762427dbdd487f80d75a5` |
-| `docs/testes/ai06-gemini.md` | `e201bb387e1165a12b22199613576d3aabd05396247bd8731128804365700c82` |
+| `docs/testes/ai06-enxuto.md` | `94391cdc9df9bef89d4eb14f8d81e298ee29c2d1694786edef7e75b13769ce7b` |
+| `docs/testes/ai06-gemini.md` | `a96920e54bfa8991de05b81f49e8ca7d58560309c3118d40837af91382701ed7` |
 | `docs/testes/ai06-reserva.md` | `7afc1476cd2970fc5f086976661d0fc3e7c07f557c40285cc874929734bbb4e0` |
 | `docs/testes/ai06-resumo.json` | `db11e31c9651991709836cfdbe9afd2a839fb7f20cd10d4d9d57c0b2a6e01b14` |
-| `docs/testes/avaliacao-ia.md` | `aadadadd52a6ec11595b6468b0549299901d274f384dcb3aed460c5d94bbfa4f` |
+| `docs/testes/avaliacao-ia.md` | `dc67123da576fc26623c402e2d01d45951b11ee9886689dcd1b0b36cbfdf5951` |
 | `docs/testes/casos-triagem-v1.json` | `e033aaff8185d061b3025b44896e541cec8ffba9e378d963daea63909d3671ce` |
-| `docs/testes/estrategia.md` | `79367ac2c68fd91f22eea3b2d90bd7dfc9bd80c783898b04b02aa82130de9d9c` |
+| `docs/testes/estrategia.md` | `df8cc8e9a12fb06284be9f581d9df28da78a9b2e0411a9907501900a8b695083` |
 | `docs/testes/extracao-corpus-rag03.json` | `62668dfb030b0ea6d43487e8a64204d4ab40cb072407157c93023f2f16e7d154` |
 | `docs/testes/historico-chat-mvp-20261119.md` | `efa4a40fe2e6dce5254a3abd5d09f7e72fefe1ec416088088c1a587e3d4566b0` |
 | `docs/testes/iniciador-local-20261120.md` | `6fed6a3e6ea1cfbc30b2da181e118b326699ce915dc4d6e0cc75b632199fec61` |

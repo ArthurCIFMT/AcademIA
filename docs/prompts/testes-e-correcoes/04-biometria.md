@@ -4,7 +4,7 @@
 
 Ao reusar o cartão, execute primeiro a verificação focal. A correção fica limitada aos caminhos abaixo e depende de uma regressão reproduzida.
 
-O [cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md) passou a exigir referência
+O [cartão 18](18-biometria-antes-da-matricula.md) passou a exigir referência
 confirmada antes da matrícula. Use um seletor com nome do arquivo e prévia da
 imagem antes de enviar.
 
@@ -37,7 +37,7 @@ Mostre o nome do arquivo e a imagem em uma prévia local antes do envio pelo sel
 Em `backend/` com PostgreSQL isolado e em `frontend/`, respectivamente:
 
 ```powershell
-uv run --locked pytest -o addopts='' tests/access/test_facial_reference.py tests/access/test_identification.py -k 'not real'
+uv run --locked --env-file ../.env pytest -o addopts='' tests/access/test_facial_reference.py tests/access/test_identification.py -k 'not real'
 npm test -- src/features/biometrics/ClientBiometrics.test.tsx src/features/biometrics/FacialRecognition.test.tsx
 ```
 
@@ -45,7 +45,7 @@ Confira indicação da seleção, confirmação após recarga, recusa de imagem 
 
 ```powershell
 $env:ACADEMIA_TEST_COMPREFACE = '1'
-uv run --locked pytest -o addopts='' 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[real]' 'tests/access/test_identification.py::test_capture_and_authenticated_replay[real]'
+uv run --locked --env-file ../.env pytest -o addopts='' 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[real]' 'tests/access/test_identification.py::test_capture_and_authenticated_replay[real]'
 ```
 
 Exija cadastro e reconhecimento com outra captura sintética, seguidos da limpeza prevista pelo ensaio. Se a instância de teste estiver indisponível, registre o motivo e separe esse resultado da prova com dublês. Para o fluxo visual com catraca simulada, use o comando Edge do cartão 05.

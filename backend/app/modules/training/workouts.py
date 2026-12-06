@@ -122,7 +122,12 @@ def _view(row: WorkoutVersion) -> WorkoutView:
             for day in row.dias
         ]
     )
-    return WorkoutView(**_meta(row).model_dump(), dias=days, explicacao=row.explicacao)
+    return WorkoutView(
+        **_meta(row).model_dump(),
+        dias=days,
+        explicacao=row.explicacao,
+        dados_saude_incompletos=row.dados_saude_incompletos,
+    )
 
 
 def _current_id(session: Session, client_id: UUID) -> UUID | None:

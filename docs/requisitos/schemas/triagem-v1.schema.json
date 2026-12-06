@@ -10,10 +10,11 @@
         "type": "integer"
       },
       "version": {
-        "default": 2,
+        "default": 3,
         "enum": [
           1,
-          2
+          2,
+          3
         ],
         "title": "Version",
         "type": "integer"
@@ -45,10 +46,11 @@
         "type": "integer"
       },
       "fonte_regras": {
-        "default": "onboarding-e-triagem-v2",
+        "default": "onboarding-e-triagem-v3",
         "enum": [
           "onboarding-e-triagem-v1",
-          "onboarding-e-triagem-v2"
+          "onboarding-e-triagem-v2",
+          "onboarding-e-triagem-v3"
         ],
         "title": "Fonte Regras",
         "type": "string"
@@ -425,6 +427,11 @@
       "contradicao": {
         "default": false,
         "title": "Contradicao",
+        "type": "boolean"
+      },
+      "apenas_incerteza_declarada": {
+        "default": false,
+        "title": "Apenas Incerteza Declarada",
         "type": "boolean"
       },
       "evidencias_ids": {

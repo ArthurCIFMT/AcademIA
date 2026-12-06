@@ -21,7 +21,7 @@ Pagamento real, mudança da política financeira e redistribuição de papéis d
 Depende de 01, 02 e 04. Leia RF-22/31/37, RN-08/09/24/35/36, MEM-01, FIN-02 e ACS-01/03/04/06. Mostre estado da matrícula, ação para registrar/renovar e situação da referência facial no mesmo contexto. Se o recibo simulado estiver acessível no fluxo aprovado, exponha ao atendente autorizado apenas o resumo necessário por contrato tipado. A compra continua simulada e independente da matrícula. Atendente pode registrar sem pagamento confirmado.
 
 Confirme a foto de referência antes de matricular ou renovar, conforme o
-[cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md). Matrículas anteriores sem
+[cartão 18](18-biometria-antes-da-matricula.md). Matrículas anteriores sem
 referência continuam no histórico, com **Biometria pendente**. A captura de
 chegada e o retorno da catraca ficam identificados como ações separadas.
 Mantenha um retorno à lista com filtros e cliente selecionado quando aplicável.
@@ -40,9 +40,9 @@ Mantenha um retorno à lista com filtros e cliente selecionado quando aplicável
 Em `backend/` com PostgreSQL isolado, configure o Edge e o Node 24 como em `docs/testes/comandos.md`:
 
 ```powershell
-uv run --locked pytest -o addopts='' tests/memberships/test_memberships.py tests/billing/test_checkout.py
+uv run --locked --env-file ../.env pytest -o addopts='' tests/memberships/test_memberships.py tests/billing/test_checkout.py
 $env:ACADEMIA_E2E_ACCESS = '1'
-uv run --locked pytest -o addopts='' tests/access/test_browser_access.py::test_edge_access_journey
+uv run --locked --env-file ../.env pytest -o addopts='' tests/access/test_browser_access.py::test_edge_access_journey
 ```
 
 Em `frontend/`:

@@ -85,7 +85,11 @@ class TriageRecord(Base):
 class StageRecord(Base):
     __tablename__ = "etapa_ia"
     __table_args__ = (
-        UniqueConstraint("execucao_id", "tipo", name="uq_etapa_execucao_tipo"),
+        UniqueConstraint(
+            "execucao_id", "tipo", "tentativa", name="uq_etapa_execucao_tentativa"
+        ),
+        CheckConstraint("tentativa IN (1, 2)", name="ck_etapa_tentativa"),
+        Index("ix_etapa_quota_provedor", "provedor", "quota_observada_em"),
         CheckConstraint(
             "chamadas BETWEEN 0 AND 1 AND limite_saida_tokens > 0 AND prompt_bytes > 0",
             name="ck_etapa_orcamento",
@@ -100,6 +104,11 @@ class StageRecord(Base):
     id: Mapped[UUID] = mapped_column(primary_key=True)
     execucao_id: Mapped[UUID] = mapped_column(ForeignKey("academia.execucao_ia.id"))
     tipo: Mapped[str] = mapped_column(String(25))
+    tentativa: Mapped[int] = mapped_column(server_default="1")
+    provedor: Mapped[str | None] = mapped_column(String(16))
+    modelo: Mapped[str | None] = mapped_column(String(100))
+    quota: Mapped[dict[str, object] | None] = mapped_column(JSONB(none_as_null=True))
+    quota_observada_em: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     estado: Mapped[str] = mapped_column(String(25))
     chamadas: Mapped[int]
     limite_saida_tokens: Mapped[int]

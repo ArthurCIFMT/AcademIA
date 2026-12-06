@@ -1,7 +1,8 @@
 import { requestApi } from "../../lib/api/auth";
 import type { Detail } from "../training-review/api";
 
-export type Receipt = { solicitacao_id: string; estado: string; motivo: string; versao_publicada_id: string | null };
+export type Receipt = { solicitacao_id: string; estado: string; motivo: string; versao_publicada_id: string | null;
+  modelo?: string | null; houve_troca_modelo?: boolean };
 export type Source = { fragmento_id: string; documento_versao_id: string; titulo: string; origem_url: string; idioma: string; pagina: number | null; linha_inicio: number | null; linha_fim: number | null; secao: string | null };
 export type Context = {
   execucao_id: string; iniciada_em: string; modelo: string; versao_prompts: string;

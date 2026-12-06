@@ -89,6 +89,7 @@ def publish_generated(
         revision=1,
         dias=days,
         explicacao=data.explanation,
+        dados_saude_incompletos=data.dados_saude_incompletos,
     )
     session.add(row)
     session.flush()

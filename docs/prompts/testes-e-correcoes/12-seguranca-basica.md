@@ -55,9 +55,9 @@ O runner do README permite conferir E2E-02 e E2E-08 quando a rodada for ampliada
 Em `backend/`, com a URL de `academia_test` configurada no processo:
 
 ```powershell
-uv run --locked pytest -o addopts='' tests/identity/test_identity.py tests/authorization/test_access.py tests/identity/test_accounts.py::test_bootstrap_authenticates_and_inactivation_denies_old_cookie
-uv run --locked pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[double]' tests/identity/test_recovery.py::test_failed_delivery_is_recorded_without_changing_public_response
-uv run --locked pytest -o addopts='' tests/contracts/test_rest_contract.py tests/integration/test_database_error_http.py
+uv run --locked --env-file ../.env pytest -o addopts='' tests/identity/test_identity.py tests/authorization/test_access.py tests/identity/test_accounts.py::test_bootstrap_authenticates_and_inactivation_denies_old_cookie
+uv run --locked --env-file ../.env pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private 'tests/access/test_facial_reference.py::test_register_replace_and_preserve_consistency[double]' tests/identity/test_recovery.py::test_failed_delivery_is_recorded_without_changing_public_response
+uv run --locked --env-file ../.env pytest -o addopts='' tests/contracts/test_rest_contract.py tests/integration/test_database_error_http.py
 ```
 
 Em `frontend/`:

@@ -25,6 +25,7 @@ const states: Record<string, string> = {
 };
 const reasons: Record<string, string> = {
   QUOTA_EXCEDIDA: "O limite de uso da IA gratuita foi atingido. Tente mais tarde.",
+  COTA_RESERVADA_PARA_FICHA: "A cota restante está reservada à geração de fichas. Tente novamente mais tarde.",
   PROVEDOR_INDISPONIVEL: "O assistente está indisponível no momento. Tente mais tarde.",
   RAG_INDISPONIVEL: "A consulta às fontes está indisponível no momento. Tente mais tarde.",
   EVIDENCIA_SUPERADA: "Uma fonte consultada deixou de estar disponível.",
@@ -52,6 +53,7 @@ export function ChatTurn({ turn, onCompare, announce = false }: {
         turn.estado === "RESPOSTA_PRONTA" || turn.estado === "PUBLICADA" ? "success" :
           turn.estado === "EM_EXECUCAO" || turn.estado === "AGUARDANDO" ? "loading" : "conflict"
       } title={status} /> : <p><strong>{status}</strong></p>}
+      {turn.houve_troca_modelo && <p role="status">Troca de provedor por limite de cota. Modelo utilizado: {turn.modelo}.</p>}
       {turn.resposta && <p className="chat-text">{turn.resposta.texto}</p>}
       {turn.fontes.length > 0 && <details open>
         <summary>Fontes consultadas</summary>

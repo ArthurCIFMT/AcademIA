@@ -52,17 +52,11 @@ ou com falha de provedor. Nunca executar os 27 casos antigos para a versão v4.
 
 ## Troca automática de LLM
 
-É tecnicamente possível usar uma cadeia gratuita Groq→Gemini por recusa de quota,
-com uma troca no máximo, registro de modelo/consumo e validações iguais. Não
-trocar por bloqueio de saúde, ausência de evidência ou JSON inválido. Quota de
-outra API também pode acabar; falta de reserva encerra com erro controlado.
-As chaves já configuradas não garantem disponibilidade ou qualidade equivalente.
-
-A implementação atual ainda escolhe um perfil explicitamente; esta entrega não
-ativa fallback. Tal mudança precisa alterar o contrato de tentativas e a
-persistência/idempotência antes de ser usada. Cada candidato é avaliado em seu
-próprio lote v4, sem completar a avaliação de um modelo com saídas de outro.
-Não contratar faturamento nem acrescentar provedores automaticamente.
+O [Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md) permite
+uma troca por cota para chat e geração inicial com reserva qualificada por
+etapa. Para o AI-06, fixe o perfil no ensaio: avalie cada candidato com os
+casos correspondentes, sem combinar saídas de modelos distintos.
+As validações de saúde, evidência e JSON continuam obrigatórias.
 
 ## Primeiro lote v4 — 2026-11-12
 

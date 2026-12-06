@@ -17,6 +17,13 @@ test("quota esgotada explica a falha sem repetir a chamada", async () => {
   expect(fetcher.mock.calls.every(([, init]) => init.method !== "POST")).toBe(true);
 });
 
+test("mostra o modelo após a troca e mantém a ficha publicada no acompanhamento", async () => {
+  const execucao = { ...receipt(), houve_troca_modelo: true, modelo: "gemini-3.5-flash-lite" };
+  mount(async () => Response.json({ execucao, geracao: sampleContext }), "?solicitacao=" + id);
+  expect(await screen.findByText(/Troca de provedor por limite de cota.*gemini-3.5-flash-lite/)).toBeTruthy();
+  expect(screen.getByText("Movimento sintético")).toBeTruthy();
+});
+
 test("limite HTTP de geração permanece legível enquanto a consulta retorna 404", async () => {
   const fetcher = mount(async (_, init) => new Response(null, { status: init.method === "POST" ? 429 : 404 }));
   click("Solicitar geração");

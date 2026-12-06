@@ -34,7 +34,7 @@ Em `backend/`, prepare PostgreSQL e Mailpit isolados e habilite o ensaio de e-ma
 
 ```powershell
 $env:ACADEMIA_TEST_MAILPIT = '1'
-uv run --locked pytest -o addopts='' tests/onboarding/test_onboarding.py::test_age_changes_on_birthday tests/onboarding/test_onboarding.py::test_own_draft_completion_and_version_confirmation tests/onboarding/test_onboarding.py::test_invite_from_mailpit_resumes_and_completes_only_the_linked_draft tests/onboarding/test_onboarding.py::test_expired_invite_and_other_credential_are_refused
+uv run --locked --env-file ../.env pytest -o addopts='' tests/onboarding/test_onboarding.py::test_age_changes_on_birthday tests/onboarding/test_onboarding.py::test_own_draft_completion_and_version_confirmation tests/onboarding/test_onboarding.py::test_invite_from_mailpit_resumes_and_completes_only_the_linked_draft tests/onboarding/test_onboarding.py::test_expired_invite_and_other_credential_are_refused
 ```
 
 Em `frontend/`:

@@ -41,7 +41,10 @@ do cliente e retira os dados da tela.
 Os limites do formulário são até sete dias, trinta itens por dia, título
 de sessenta caracteres, séries entre 1 e 100 e intervalo entre 0 e 3600
 segundos. A carga é decimal não negativa de até duas casas decimais e
-999999,99 kg. Repetições e cadência têm até quarenta caracteres.
+999999,99 kg. Em novos rascunhos e edições, repetições aceitam um inteiro
+de 1 a 100 ou uma faixa na mesma ordem, como `8–12`, `8-12` ou `8 a 12`.
+Cadência tem até quarenta caracteres. A publicação revalida as repetições
+do rascunho. Fichas salvas anteriormente continuam legíveis.
 Esses limites tratam armazenamento e entrada do protótipo. O instrutor
 preenche os valores da prescrição. Um rascunho pode ter dias sem itens
 enquanto é montado.

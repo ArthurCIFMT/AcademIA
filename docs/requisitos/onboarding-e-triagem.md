@@ -43,11 +43,16 @@ declarar doença. Fluxo manual não ganha bloqueio clínico novo implícito.
 
 Os intervalos são validações técnicas da demonstração escolhidas pelo projeto,
 não limites médicos ou garantia de saúde. Rascunho aceita incompletude; concluir
-exige schema completo. Responder NAO_SEI é dado válido para persistência/conclusão,
-mas impede elegibilidade quando necessário à triagem; null/campo ausente não vira NAO.
+exige schema completo. Responder NAO_SEI é dado válido para persistência/conclusão
+e segue a política de cada fluxo de IA. Campos ausentes e valores nulos permanecem distintos.
 Não permitir contradição SIM + lista vazia ou NAO + lista com itens.
 Pydantic implementa o contrato, com testes de correspondência ao JSON Schema.
 Observação vazia é string vazia; listas sem ocorrência são [].
+Nos fluxos autenticado e por convite, descrições de saúde, nome de medicamento
+e região de limitação, quando enviados, exigem ao menos um caractere que não
+seja espaço em branco. A mesma regra vale ao concluir ou confirmar atualização.
+Rascunhos podem omitir o campo ou usar nulo para dados ainda não preenchidos.
+Versões anteriores continuam consultáveis.
 
 ## Resumo enviado ao modelo
 
@@ -68,10 +73,10 @@ só para resumir. Campos de saúde identificáveis nunca vão ao índice compart
 | 2 | Sem onboarding concluído/schema inválido | DADOS_INSUFICIENTES; solicitar preenchimento |
 | 3 | Idade menor que 18 | BLOQUEADO_POR_SEGURANCA / ESCOPO_ETARIO |
 | 4 | Qualquer condição/limitação declarada GRAVE, restricao_exercicio_declarada=SIM ou evento_saude_importante_recente=SIM | BLOQUEADO_POR_SEGURANCA / ALERTA_GRAVE_DECLARADO |
-| 5 | Informação essencial desconhecida, contradição ou contexto excedido | DADOS_INSUFICIENTES com motivo objetivo |
+| 5 | Contradição, contexto excedido ou pendência essencial conforme o fluxo | DADOS_INSUFICIENTES com motivo objetivo |
 | 6 | Campos explícitos não bloqueantes | Recuperar evidências pertinentes e fazer até uma análise assistida |
 | 7 | LLM sinaliza indício grave na descrição livre | BLOQUEADO_POR_SEGURANCA / ALERTA_GRAVE_TEXTO; não diagnosticar |
-| 8 | LLM sinaliza dúvida/contradição/lacuna de suporte | DADOS_INSUFICIENTES; não presumir saudável |
+| 8 | LLM sinaliza contradição, novo relato relevante ou lacuna distinta dos desconhecidos declarados nos fluxos que os admitem | DADOS_INSUFICIENTES, com motivo objetivo |
 | 9 | Sem bloqueio/lacuna e com contexto válido | ELEGIVEL_PARA_GERACAO, sujeito aos recursos e suporte da geração |
 
 Bloqueio de caso grave tem precedência sobre dado desconhecido; resposta favorável
@@ -82,7 +87,23 @@ Declaração de medicamento/condição não grave não bloqueia por si só: a ad
 solicitada exige evidência pertinente e ausência de conflito. Sem suporte, abster-se.
 Texto livre com gravidade incerta não ganha liberação presumida.
 
-### Política de incerteza na triagem v2
+### Política de incerteza na triagem v3
+
+Na geração inicial, qualquer quantidade ou combinação de respostas `NAO_SEI`
+pode seguir para análise e geração geral com os dados declarados. A triagem
+aceita o sinal `apenas_incerteza_declarada` quando a única lacuna já consta como
+desconhecida no snapshot. Novo relato relevante que exija atualização,
+contradições, alertas graves e falhas técnicas conservam seus efeitos.
+Evidência pertinente continua exigida quando o caso envolve condições
+declaradas que a requeiram. A ausência de um campo obrigatório torna o schema
+inválido. O backend preserva a incerteza, sem inferir estado de saúde.
+
+Ao publicar uma ficha inicial com respostas de saúde desconhecidas, o backend
+persiste `dados_saude_incompletos` na versão, com base no snapshot usado. Cliente
+e instrutor designado veem o aviso na ficha. Edições posteriores do onboarding
+preservam o aviso daquela versão.
+
+#### Consulta de triagem e adaptação
 
 Condições de saúde, dor/lesão/limitação, orientação para restringir exercício,
 evento de saúde importante recente e gravidade de condição ou limitação
@@ -93,8 +114,7 @@ O único desconhecido admitido na triagem preliminar é a resposta sobre
 medicação, quando as outras quatro perguntas têm negativa explícita e as
 observações estão vazias. O resumo preserva a incerteza. O caso pode seguir
 à análise assistida, que ainda pode apontar lacuna ou contraindicação. A
-regra se aplica ao fluxo acadêmico e preserva o requisito de evidência na
-geração e adaptação. Quando a pendência é essencial, a API identifica a
+regra se aplica à consulta de triagem e à adaptação. Quando a pendência é essencial, a API identifica a
 pergunta e a tela de IA oferece acesso à etapa de saúde.
 
 ## Alteração e versão

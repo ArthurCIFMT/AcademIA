@@ -2259,7 +2259,7 @@ e inclui revisar a asserção legada de migration que ainda espera a revisão 00
 
 ## Revisão 10 — Ida e volta das migrations
 
-O [prompt 10](../prompts/revisao-manual/10-revisao-alembic.md) corrige a falha
+O [prompt 10](../prompts/testes-e-correcoes/10-revisao-alembic.md) corrige a falha
 reproduzida em PostgreSQL de teste. A asserção antiga comparava `0029` com
 `0026`. O teste agora obtém o head único do grafo do Alembic, confirma o
 downgrade para `0013` e verifica revisão e metadados do schema `academia`
@@ -2278,7 +2278,7 @@ após as duas execuções. Ruff e a verificação de formatação do arquivo pas
 
 ## Revisão 11 — Matrícula sem módulo financeiro
 
-O [prompt 11](../prompts/revisao-manual/11-matricula-sem-financeiro.md) corrige a
+O [prompt 11](../prompts/testes-e-correcoes/11-matricula-sem-financeiro.md) corrige a
 fixture que montava `0024` e recebia HTTP 500 no login. Os três cenários agora
 montam o head vigente. Somente na variante sem financeiro, a transação de
 teste remove `pagamento`, `cobranca_revisao` e `cobranca` com `RESTRICT` e
@@ -2301,10 +2301,24 @@ a verificação de formatação passaram. A aceitação integral segue em VAL-02
 
 ## Revisão 12 — Segurança básica do site
 
-O [cartão 12](../prompts/revisao-manual/12-seguranca-basica.md) foi executado
+O [cartão 12](../prompts/testes-e-correcoes/12-seguranca-basica.md) foi executado
 em PostgreSQL isolado com contas sintéticas. Os cinco itens foram aprovados
 no recorte da rodada. Consulte a [evidência da execução](revisao-seguranca-basica-20261127.md)
 e o [checklist manual final](checklist-manual-final.md).
+
+## Revisão 16 — Gestão de cota e reserva de LLM
+
+Em `backend/`, usar o PostgreSQL de teste com `ACADEMIA_TEST_DATABASE_URL`:
+
+```powershell
+uv run --locked --env-file ../.env pytest -o addopts='' --tb=short tests/ai/test_quota_routing.py tests/ai/test_execution.py tests/ai/test_execution_contracts.py tests/ai/test_groq.py tests/ai/test_gemini.py tests/ai/test_chat_contracts.py tests/ai/test_followup_unit.py tests/ai/test_generation.py tests/ai/test_generation_concurrency.py tests/ai/test_chat_concurrency.py tests/ai/test_persistence_projection.py tests/database
+```
+
+Em `frontend/`, executar `npm test -- src/features/ai-training/AITraining.test.tsx src/features/training-chat/TrainingChat.test.tsx` e `npm run typecheck`.
+Os dublês verificam respostas 429 sem gastar cota. O [registro do
+cartão 16](revisao-cota-llm-20261205.md) inclui a repetição real dos casos
+pendentes do cartão 15. Qualificação de novo perfil segue o
+[roteiro independente de AI-06](ai06-enxuto.md).
 
 ## Revisão 17 — Designação automática e perfil
 

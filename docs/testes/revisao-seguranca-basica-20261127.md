@@ -2,7 +2,7 @@
 
 **27/11/2026 · revisão `3c9d785b5fb2cfb976f487d3bb448b83df09bc84` · APROVADA no recorte do cartão.**
 
-A [revisão 12](../prompts/revisao-manual/12-seguranca-basica.md) foi executada
+A [revisão 12](../prompts/testes-e-correcoes/12-seguranca-basica.md) foi executada
 em cópia isolada no Windows, com PostgreSQL `academia_test` em loopback,
 Mailpit de teste e contas sintéticas. As transações de teste foram revertidas
 e os processos isolados foram encerrados ao final.

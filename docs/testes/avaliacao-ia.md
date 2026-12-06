@@ -147,10 +147,12 @@ em caso de falha nem permite unir resultados de modelos diferentes.
 ## Integração Gemini e versão de código
 
 A [ADR-009](../arquitetura/decisoes/ADR-009-gemini-api.md) e o [ensaio separado](ai06-gemini.md)
-registram a integração nativa. O candidato ainda não foi qualificado: três lotes
-encerraram por HTTP 503. Configuração/fábrica/adaptadores/composição agora fazem
-parte da identidade; relatórios anteriores da Groq não aprovam o código novo e
-não podem ser unidos às novas partes. Principal permanece 120B, sem fallback.
+registram a integração nativa e a qualificação independente do Gemini na amostra
+v4 em 2026-12-06. Três lotes anteriores encerraram por HTTP 503 e permanecem
+no histórico. Configuração, fábrica, adaptadores e composição fazem parte da
+identidade do ensaio. O perfil principal permanece 120B. O
+[roteamento de reserva](../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa)
+requer demonstração sintética e configuração explícita por etapa.
 
 ## Escopo reduzido da amostra vigente
 

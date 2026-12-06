@@ -93,7 +93,7 @@ registra versão do navegador, tentativas, duração, persistência e rollback.
 |---|---|
 | E2E-01 | Bootstrap, funcionário/cliente, primeiro acesso via e-mail, designação, convite restrito, rascunho/conclusão, avaliação, equipamento/exercício e ficha manual, exportação, rejeição e persistência após novo login. |
 | E2E-02 | Dois clientes, troca de sessão, APIs/IDs alheios recusados, CSRF e HTML/script entregue pela API real sem execução no navegador. |
-| E2E-03 | Três estados de triagem com fixtures rotuladas; grave não publica, NAO_SEI/ausente insuficientes; consulta/chat sem aceite ou instrutor. |
+| E2E-03 | Caso grave e onboarding ausente impedem publicação. Com onboarding válido e “Não sei”, a ficha inicial é publicada com aviso persistido para cliente e instrutor designado. Consulta e chat também funcionam sem aceite ou instrutor. |
 | E2E-04 | Replay e consulta não duplicam ficha/aviso; nova versão do onboarding exige confirmação; adaptação explícita mantém outro dia e inicia parecer PENDENTE. |
 | E2E-05 | 16 → 15 versões completas; exclusão impede consulta/exportação; rejeição posterior substitui o conteúdo da rejeitada anterior. |
 | E2E-06 | Mudança do equipamento entre rascunho/publicação provoca 409; permissão do inventário é aplicada na API. |

@@ -23,18 +23,22 @@
 | M09 · Entrada e frequência | Como atendente, abra **Biometria catraca**, envie nova foto sintética e registre a entrada. Confira a lotação e use **Registrar saída** na seção **Saída da academia**. Tente nova entrada do mesmo cliente. | A matrícula vigente permite a entrada durante seu período, respeitando os limites. A entrada aparece no histórico do cliente e soma uma pessoa. A saída reduz a lotação sem atribuir um horário individual no histórico. O mesmo cliente não entra novamente antes de 12 horas e a saída com lotação zero é recusada. | ☐ |
 | M10 · Celular e teclado | Em janela estreita ou no modo responsivo do navegador, navegue por **Meus treinos**, **Assistente** e **Equipamentos disponíveis**. Use Tab e Enter para acessar ações. | Texto e botões são legíveis, o foco fica visível e as ações cabem na tela. No painel administrativo, confira a leitura dos gráficos semanal, diário e financeiro no celular. | ☐ |
 
+## Limites e exceções
+
+- [ ] Em cada formulário, compare os valores permitidos com entradas vazias, fora da faixa ou acima do tamanho esperado. Confira a mensagem e se o dado inválido deixou de ser gravado. Use o [cartão 13](../prompts/testes-e-correcoes/13-limites-e-excecoes.md) para a matriz completa da API e do banco de teste.
+
 ## Conferências de segurança
 
 - [ ] Na aba **Rede** do navegador, confira apenas os nomes dos campos das respostas de login e perfil. Senha, hash de senha e chave de provedor ficam ausentes do corpo. Evite copiar cabeçalhos, cookies ou valores.
 - [ ] Abra um recurso de B enquanto estiver autenticado como A, usando apenas os dois cadastros de teste. A tela deve negar o acesso ou indicar que o recurso não existe, sem exibir detalhes de B.
-- [ ] Verifique que mensagens de erro na interface são compreensíveis e não mostram caminhos, SQL ou stack trace. A falha controlada de banco e o Git são verificados no [cartão 12](../prompts/revisao-manual/12-seguranca-basica.md).
+- [ ] Verifique que mensagens de erro na interface são compreensíveis e não mostram caminhos, SQL ou stack trace. A falha controlada de banco e o Git são verificados no [cartão 12](../prompts/testes-e-correcoes/12-seguranca-basica.md).
 
 Se o resultado de IA ou CompreFace depender de um serviço indisponível, registre
-qual serviço e a mensagem exibida. Para conferir a triagem, use um caso sintético
-com informação essencial desconhecida. A tela deve indicar o campo pendente e
-preservar a ficha vigente. O desconhecimento isolado sobre medicação pode seguir
-para análise quando as demais respostas essenciais forem negativas e não houver
-observações.
+qual serviço e a mensagem exibida. Na geração inicial, use um perfil sintético
+com onboarding válido, respostas “Não sei” e sem alerta grave. Com os demais
+critérios atendidos, confira a publicação e o aviso na ficha para o cliente e o
+instrutor designado. Em um caso separado com alerta grave, confirme o bloqueio
+e a preservação da ficha vigente. Veja os [cenários do cartão 14](../prompts/testes-e-correcoes/14-ficha-com-saude-incompleta.md).
 
 Ao terminar, use **Encerrar sistema** no painel ou
 [Encerrar AcademIA.cmd](../../Encerrar%20AcademIA.cmd).

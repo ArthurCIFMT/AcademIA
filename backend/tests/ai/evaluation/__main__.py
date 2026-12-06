@@ -159,7 +159,8 @@ def main() -> int:
                 env={
                     k: v
                     for k, v in env.items()
-                    if k not in {"GROQ_API_KEY", "GEMINI_API_KEY"}
+                    if k
+                    not in {"GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"}
                 },
                 capture_output=True,
             )

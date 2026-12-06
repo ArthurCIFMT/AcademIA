@@ -20,6 +20,7 @@ const labels: Record<string, string> = {
 };
 const reasons = new Map([
   ["QUOTA_EXCEDIDA", "O limite de uso da IA gratuita foi atingido. Aguarde antes de preparar outra solicitação; atualizar a página não renova a quota."],
+  ["COTA_RESERVADA_PARA_FICHA", "A cota restante está reservada à geração de fichas. Tente novamente mais tarde."],
   ["PROVEDOR_INDISPONIVEL", "A IA está indisponível no momento. Tente mais tarde ou fale com seu instrutor sobre uma ficha manual."],
   ["RAG_INDISPONIVEL", "A consulta às fontes está indisponível no momento. Tente mais tarde."],
   ["REQUISICAO_PROVEDOR_RECUSADA", "O provedor recusou esta solicitação. O erro foi registrado para análise."],
@@ -163,6 +164,7 @@ export function AITrainingPage({ csrf }: { csrf: string }) {
       {id && valid && <>
         {result && <StatusMessage state={published ? "success" : running ? "loading" : "conflict"}
           title={labels[result.estado] ?? "Consulte o estado da solicitação"}>{reason}</StatusMessage>}
+        {result?.houve_troca_modelo && <p role="status">Troca de provedor por limite de cota. Modelo utilizado: {result.modelo}.</p>}
         {!result && !error && <StatusMessage state="loading"
           title={busy ? "Solicitando geração…" : "Consultando solicitação…"} />}
         {error && <StatusMessage state="error" title={error} />}

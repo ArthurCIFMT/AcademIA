@@ -17,7 +17,13 @@ As migrations, o backend da aplicação, as regras de matrícula e cobrança, a 
 
 ## Contexto e execução
 
-Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia RF-31, especialmente CA-31.1 e CA-31.5, RN-22, RN-24, MEM-01, FIN-02 e VAL-02. A variante sem financeiro monta `0024`, e o login do código atual consulta `usuario.endereco`, introduzida em `0028`. O HTTP 500 ocorre antes da matrícula. No schema atual, a auditoria já confirmou criação e renovação sem pagamento e sem consultas a tabelas financeiras.
+Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia RF-31,
+especialmente CA-31.1 e CA-31.5, RN-22, RN-24, MEM-01, FIN-02 e VAL-02.
+Na auditoria, a variante sem financeiro montava a revisão `0024`. O login
+esperava a coluna `usuario.endereco`, introduzida em `0028`, e retornava
+HTTP 500 antes da matrícula. A
+[fixture vigente](../../../backend/tests/memberships/test_memberships.py)
+aplica o head e isola a ausência das tabelas financeiras somente no banco de teste.
 
 1. Use a reprodução publicada como referência histórica. Execute a fixture vigente no head atual para as três variantes. Mantenha o login real da API e os papéis diferentes.
 2. Na variante sem módulo financeiro, isole a ausência na fixture de teste. Verifique que a fixture aplica o head, confirma o destino com `check_database` e remove somente as tabelas financeiras de `academia` dentro da transação que será revertida. Confira as dependências declaradas e remova dependentes antes da tabela referenciada. No schema auditado, são `pagamento`, `cobranca_revisao` e `cobranca`. Use nomes explícitos, sem `CASCADE`, e confirme a ausência por inspeção.
@@ -27,7 +33,7 @@ Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia RF-31, especialme
 
 - Com as tabelas financeiras ausentes, o login funciona e o atendente cria e
   renova pela API quando a foto de referência está confirmada conforme o
-  [cartão 18](../testes-e-correcoes/18-biometria-antes-da-matricula.md). A consulta confirma a
+  [cartão 18](18-biometria-antes-da-matricula.md). A consulta confirma a
   matrícula, o responsável, as datas e o histórico.
 - Pagamento pendente ou recusado não bloqueia criação ou renovação. Mantêm-se as verificações de replay, sobreposição, plano inativo e revisões.
 - Cliente, instrutor e administrador sem permissão de matrícula continuam recebendo a negativa prevista. Mutações mantêm sessão, origem e CSRF.
@@ -38,9 +44,9 @@ Depende da [auditoria de 27/11](auditoria-2026-11-27.md). Leia RF-31, especialme
 A partir de `backend/`, configure `ACADEMIA_TEST_DATABASE_URL` para o PostgreSQL isolado conforme `docs/testes/comandos.md`. Execute os testes relacionados com dados sintéticos.
 
 ```powershell
-uv run --locked pytest -o addopts='' --tb=short tests/memberships/test_memberships.py
+uv run --locked --env-file ../.env pytest -o addopts='' --tb=short tests/memberships/test_memberships.py
 $env:ACADEMIA_AUTH_ALLOW_LOCAL_HTTP = 'true'
-uv run --locked pytest -o addopts='' --tb=short tests/access/test_authorization.py tests/billing/test_checkout.py
+uv run --locked --env-file ../.env pytest -o addopts='' --tb=short tests/access/test_authorization.py tests/billing/test_checkout.py
 ```
 
 Rode `git diff --check` e a verificação documental se registrar evidência. Corrija somente o que estiver no escopo. O aceite de VAL-02 continua uma verificação própria após as duas correções.

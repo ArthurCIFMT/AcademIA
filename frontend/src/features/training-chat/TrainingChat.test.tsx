@@ -32,6 +32,12 @@ test("distingue uma dúvida sem evidência de uma falha técnica", async()=>{
  expect(screen.queryByRole("alert")).toBeNull();
 });
 
+test("mostra a resposta e identifica o modelo após trocar de provedor", async () => {
+  mount(async () => Response.json([{ ...turn, houve_troca_modelo: true, modelo: "openai/gpt-oss-120b" }]));
+  expect(await screen.findByText(/Troca de provedor por limite de cota.*openai\/gpt-oss-120b/)).toBeTruthy();
+  expect(screen.getByText(turn.resposta!.texto)).toBeTruthy();
+});
+
 test("dúvida sem ficha envia somente mensagem e texto retornado é inerte",async()=>{
  let sent=false;
  const fetcher=mount(async(url,options)=>{

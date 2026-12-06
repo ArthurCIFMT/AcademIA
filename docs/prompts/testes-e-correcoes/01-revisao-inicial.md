@@ -34,7 +34,7 @@ Como checagem inicial, rode apenas os seletores relacionados ao relato. Em `fron
 
 ```powershell
 npm test -- tests/auth/session.test.tsx
-uv run --locked pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private tests/ai/test_triage.py
+uv run --locked --env-file ../.env pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private tests/ai/test_triage.py
 ```
 
 O primeiro verifica restauração de sessão, troca de papéis e perfil. O segundo verifica titularidade do endereço e decisões de triagem. Use PostgreSQL isolado para o teste de perfil. Registre separadamente cenário aprovado, falha reproduzida e dependência indisponível. Encaminhe cada falha ao cartão correspondente.

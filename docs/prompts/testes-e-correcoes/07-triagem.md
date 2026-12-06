@@ -1,8 +1,12 @@
 # 07 — Triagem e respostas “Não sei”
 
-**Estado da entrega: CONCLUÍDO.** Política v2 e regressão determinística aprovadas na revisão.
+**Estado da entrega: CONCLUÍDO.** A rodada original aprovou a política v2 e sua regressão determinística.
 
 Ao reusar o cartão, execute primeiro a verificação focal. A correção fica limitada aos caminhos abaixo e depende de uma regressão reproduzida.
+
+Os comportamentos de pendência deste cartão valem para a consulta de triagem e
+a adaptação. A geração inicial segue a política v3 e os casos de regressão do
+[cartão 14](14-ficha-com-saude-incompleta.md).
 
 ## Tarefa
 
@@ -34,7 +38,7 @@ Preserve `NAO_SEI` no snapshot e no resumo da IA. Quando o dado for essencial, r
 Em `backend/` com PostgreSQL isolado:
 
 ```powershell
-uv run --locked pytest -o addopts='' tests/ai/test_triage.py tests/ai/test_triage_integration.py tests/ai/test_generation.py::test_persistent_service_blocks_grave_or_unknown_before_network
+uv run --locked --env-file ../.env pytest -o addopts='' tests/ai/test_triage.py tests/ai/test_triage_integration.py tests/ai/test_generation.py::test_persistent_service_blocks_grave_with_unknown_before_network
 ```
 
 Em `frontend/`:
@@ -43,4 +47,11 @@ Em `frontend/`:
 npm test -- src/features/ai-training/AITraining.test.tsx src/features/training-chat/TrainingChat.test.tsx tests/onboarding/Onboarding.test.tsx
 ```
 
-Confira na política v2 a medicação desconhecida isolada com respostas essenciais negativas e observações vazias. Depois exercite desconhecido essencial, evento grave e falha técnica. A primeira variante segue para análise com incerteza explícita. Os demais casos retornam o bloqueio, a pendência ou a falha correspondentes. E2E-03 confirma a experiência de bloqueio e E2E-04 confirma a revisão de dados. Se a política mudar, rode a avaliação determinística documentada, com modelos controlados e E5 local. Um ensaio com provedor real segue o orçamento aprovado de AI-06.
+Na [política vigente](../../requisitos/onboarding-e-triagem.md#política-de-incerteza-na-triagem-v3),
+confira a consulta de triagem e a adaptação com medicação desconhecida isolada,
+respostas essenciais negativas e observações vazias. Depois exercite desconhecido
+essencial, evento grave e falha técnica. E2E-04 cobre confirmação dos dados e
+adaptação. Para a geração inicial, use E2E-03 e a regressão do
+[cartão 14](14-ficha-com-saude-incompleta.md#testes-esperados). Se a política mudar, rode a
+[avaliação determinística](../../testes/avaliacao-ia.md#execução-reproduzível).
+Um ensaio com provedor real segue o orçamento aprovado de AI-06.

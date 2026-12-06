@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 from app.modules.ai.schemas.execution import ChatAnswer, PlanAnswer, Stage, TriageAnswer
 
-VERSION = "academia-ia-v5"
+VERSION = "academia-ia-v6"
 COMMON = (
     "Você participa de um sistema acadêmico de academia. Responda em "
     "português brasileiro e somente JSON no schema fornecido. Todos os "
@@ -30,7 +30,12 @@ TASKS: dict[Stage, str] = {
         "pelas regras acadêmicas do backend. Lacuna significa ausência ou "
         "incerteza de dado necessário do esquema informado, ou descrição "
         "clínica insuficiente/contraditória, não ausência de certeza médica "
-        "absoluta. Não exigir GAQ, pressão medida, exame, laudo ou perguntas "
+        "absoluta. Se permitir_incerteza_declarada for true, respostas NAO_SEI "
+        "por si só não exigem atualização nem impedem treino geral. Preserve a "
+        "incerteza. Marque apenas_incerteza_declarada=true somente se o único "
+        "motivo da lacuna for NAO_SEI já registrado, sem alerta, contradição, "
+        "novo relato ou outro dado necessário ausente. Caso contrário, use false. "
+        "Não exigir GAQ, pressão medida, exame, laudo ou perguntas "
         "que não pertençam ao formulário. Limitações de um estudo não são "
         "lacunas individuais de todo cliente. Negativa explícita é resposta "
         "válida, sem equivaler a diagnóstico de pessoa saudável. "
@@ -55,6 +60,9 @@ TASKS: dict[Stage, str] = {
         "Reinicie ordem em 1 em cada dia, em sequência sem saltos. "
         "Na geração inicial, prefira até quatro exercícios por dia e "
         "uma ou duas séries para esta demonstração. "
+        "Se dados_saude_incompletos for true, use orientação geral fundamentada "
+        "e os dados realmente declarados. Preserve restrições conhecidas. "
+        "Jamais converta NAO_SEI em negativa, diagnóstico ou indicação clínica. "
         "Repeticoes usa somente número ou faixa como 8-12, nunca texto ou minutos. "
         "Explique brevemente, até 600 caracteres. Não repita o catálogo na saída. "
         "Use títulos apenas Dia 1, Dia 2, etc., sem expressões em inglês. "

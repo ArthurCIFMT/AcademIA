@@ -27,6 +27,8 @@ class ChatView(StrictModel):
     versao_publicada_id: UUID | None
     versao_contexto_id: UUID | None = None
     contexto_anterior: bool = False
+    modelo: str | None = None
+    houve_troca_modelo: bool = False
 
 
 def present(
@@ -88,4 +90,6 @@ def present(
         versao_publicada_id=receipt.versao_publicada_id if receipt else None,
         versao_contexto_id=message.versao_contexto_id,
         contexto_anterior=message.versao_contexto_id != current,
+        modelo=receipt.modelo if receipt else None,
+        houve_troca_modelo=receipt.houve_troca_modelo if receipt else False,
     )

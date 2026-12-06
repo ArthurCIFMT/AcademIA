@@ -41,6 +41,12 @@ aceites correspondentes, registre a evidência das integrações selecionadas.
 O financeiro usa cenários sintéticos locais, e a caixa do Mailpit recebe os
 e-mails da demonstração.
 
+## Limites de entrada e exceções
+
+Use o [cartão 13 de revisão](../prompts/testes-e-correcoes/13-limites-e-excecoes.md)
+para atualizar o inventário de campos persistidos e verificar fronteiras,
+mensagens de erro e integridade dos dados em cada rodada local.
+
 ## IA e corpus
 
 Monte fixtures sintéticas rotuladas separadas do corpus de conhecimento.

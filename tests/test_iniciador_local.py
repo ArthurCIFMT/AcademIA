@@ -95,7 +95,13 @@ def test_remote_or_ambiguous_addresses_are_rejected(
         launcher.local_url(url)
 
 
-def test_backend_secrets_stay_out_of_frontend_environment(prepared: Any) -> None:
+def test_backend_secrets_stay_out_of_frontend_environment(
+    prepared: Any, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "credencial-cloudflare-sintetica")
+    prepared.configure()
+    assert prepared.backend_env["CLOUDFLARE_API_TOKEN"]
+    assert "CLOUDFLARE_API_TOKEN" not in prepared.frontend_env
     assert prepared.backend_env["GROQ_API_KEY"]
     for key in ("GROQ_API_KEY", "GEMINI_API_KEY", "ACADEMIA_DATABASE_URL"):
         assert key not in prepared.frontend_env

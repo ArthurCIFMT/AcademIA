@@ -67,6 +67,12 @@ A revisão `0026` cria [cobranças e revisões](../docs/arquitetura/cobrancas.md
 A revisão `0027` preserva o histórico da [compra simulada](../docs/arquitetura/compra-simulada.md) no pagamento. O downgrade é interrompido quando existem recibos simulados, para proteger o histórico.
 A revisão `0028` acrescenta o endereço opcional à identidade para a consulta e edição no [perfil próprio](../docs/arquitetura/clientes.md#perfil-próprio).
 A revisão `0029` adiciona a miniatura privada opcional do cadastro facial. As referências anteriores continuam válidas e podem permanecer sem miniatura.
+
+A revisão `0030` acrescenta o indicador de dados de saúde incompletos à versão
+da ficha. Fichas existentes recebem o padrão falso.
+A revisão `0031` registra provedor, modelo e metadados de cota saneados por
+tentativa LLM. Registros anteriores recebem tentativa 1 e mantêm o consumo.
+O downgrade é recusado se houver segundas tentativas para preservar o histórico.
 O downgrade remove o vínculo de confirmação e o motivo detalhado.
 Veja a [instalação do primeiro administrador](../docs/instalacao/primeiro-administrador.md).
 As tabelas dos módulos seguem as migrations das suas entregas. Modelos relacionais herdam de `app.database.base.Base`.

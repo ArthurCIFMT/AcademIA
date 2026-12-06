@@ -19,7 +19,11 @@ Mantenha a API de sessão, os papéis, a recuperação de senha e a edição adm
 
 ## Contexto e execução
 
-Depende de 01 e 02. Leia ADR-002, RF-04/05, RN-01/04/05 e a documentação de pessoas. Exiba no cabeçalho o link funcional **Meu perfil**. Mostre nome, e-mail e os campos já existentes que se apliquem a cada papel. Mostre dados cadastrais existentes em leitura. Defina no contrato o conjunto de campos de endereço antes de implementá-lo. Use validação e preserve a opção de deixar o endereço em branco.
+Depende de 01 e 02. Leia ADR-002, RF-04/05, RN-01/04/05 e o
+[contrato do perfil próprio](../../arquitetura/clientes.md#perfil-próprio).
+Exiba no cabeçalho o link funcional **Meu perfil**. Mostre nome, e-mail e os
+campos cadastrais já existentes que se apliquem a cada papel. Use a validação
+de endereço definida pelo contrato e preserve a opção de deixá-lo em branco.
 
 Use uma única associação à identidade `USUARIO`. Mudar de papel mantém o mesmo endereço. Use um contrato autenticado de perfil próprio, por exemplo `GET /api/v1/meu-perfil` e `PATCH /api/v1/meu-perfil/endereco`. Obtenha o titular da sessão. A escrita aceita só os campos de endereço e segue CSRF, origem e autorização usados no projeto. Retorno pessoal usa política de cache privada conforme o contrato vigente.
 
@@ -35,7 +39,7 @@ Use uma única associação à identidade `USUARIO`. Mudar de papel mantém o me
 Em `backend/` com PostgreSQL isolado e em `frontend/`, respectivamente:
 
 ```powershell
-uv run --locked pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private
+uv run --locked --env-file ../.env pytest -o addopts='' tests/people/test_clients.py::test_own_address_is_optional_and_private
 npm test -- tests/auth/session.test.tsx
 ```
 

@@ -175,6 +175,7 @@ Table versao_ficha {
   motivo_exclusao varchar(40)
   revision integer [not null]
   explicacao text
+  dados_saude_incompletos boolean [not null]
   indexes {
     (cliente_id, numero) [unique]
   }
@@ -378,10 +379,16 @@ Table etapa_ia {
   prompt_bytes integer [not null]
   prompt_sha256 char(64) [not null]
   enviada_em timestamptz
+  tentativa integer [not null]
+  provedor varchar(16)
+  modelo varchar(100)
+  quota jsonb
+  quota_observada_em timestamptz
   indexes {
-    (execucao_id, tipo) [unique]
+    (execucao_id, tipo, tentativa) [unique]
+    (provedor, quota_observada_em)
   }
-  Note: 'Migration 0016: consumo canônico nas colunas; DTO e total de tokens derivados; tokens de entrada/saída ambos nulos ou ambos conhecidos não negativos; sem JSON dados/chain-of-thought'
+  Note: 'Migration 0031: tentativas 1 ou 2, padrão 1; cota saneada por provedor. Consumo canônico nas colunas desde 0016, sem dados brutos ou raciocínio interno'
 }
 
 Table evidencia_execucao {

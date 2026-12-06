@@ -67,7 +67,12 @@ class TriageService:
         )
 
     def evaluate(
-        self, actor: Actor, client_id: UUID, *, evidences: tuple[Evidence, ...] = ()
+        self,
+        actor: Actor,
+        client_id: UUID,
+        *,
+        evidences: tuple[Evidence, ...] = (),
+        initial_generation: bool = False,
     ) -> TriageResult:
         with self.sessions.begin() as session:
             context = self._context(session, actor, client_id)
@@ -80,6 +85,7 @@ class TriageService:
             candidates=context.candidates,
             resources_hash=context.resources_hash,
             evidences=evidences,
+            initial_generation=initial_generation,
         )
         # Fora da transação: a análise não retém locks ou conexões SQL.
         with self.sessions.begin() as session:

@@ -45,7 +45,12 @@ class Double:
 
 
 def evaluate(
-    engine: Engine, data: object = None, age: object = 30, completed: bool = True
+    engine: Engine,
+    data: object = None,
+    age: object = 30,
+    completed: bool = True,
+    *,
+    initial_generation: bool = False,
 ) -> TriageResult:
     return engine.evaluate(
         snapshot=SnapshotRef(id=uuid4(), numero=1, revisao=2),
@@ -54,6 +59,7 @@ def evaluate(
         data=copy.deepcopy(BASE if data is None else data),
         candidates=1,
         resources_hash="0" * 64,
+        initial_generation=initial_generation,
     )
 
 
@@ -106,12 +112,15 @@ def test_missing_analyzer_never_invents_eligibility() -> None:
 
 def test_v2_keeps_isolated_medication_uncertainty_in_assisted_analysis() -> None:
     analyst = Double()
-    result = evaluate(Engine(analyst), data={**BASE, "usa_medicamentos": "NAO_SEI"})
+    policy = Policy(version=2, fonte_regras="onboarding-e-triagem-v2")
+    result = evaluate(
+        Engine(analyst, policy=policy), data={**BASE, "usa_medicamentos": "NAO_SEI"}
+    )
     assert result.regra_versao == 2 and result.geracao_permitida
     assert analyst.received[0].dados.usa_medicamentos == "NAO_SEI"
 
 
-def test_v2_identifies_the_field_and_refuses_combined_uncertainty() -> None:
+def test_adaptation_still_refuses_combined_uncertainty() -> None:
     analyst = Double()
     result = evaluate(
         Engine(analyst),
@@ -124,6 +133,32 @@ def test_v2_identifies_the_field_and_refuses_combined_uncertainty() -> None:
     assert result.estado == "DADOS_INSUFICIENTES"
     assert result.motivos == ["PENDENCIA_RESTRICAO"]
     assert not analyst.received
+
+
+@pytest.mark.parametrize("cause", ["unknown", "gap", "contradiction", "severe"])
+def test_initial_generation_preserves_other_triage_signals(cause: str) -> None:
+    analyst = Double(
+        Signals(
+            alerta_grave=cause == "severe",
+            lacuna=True,
+            contradicao=cause == "contradiction",
+            apenas_incerteza_declarada=cause != "gap",
+        )
+    )
+    result = evaluate(
+        Engine(analyst),
+        {**BASE, "possui_condicoes_saude": "NAO_SEI"},
+        initial_generation=True,
+    )
+    assert result.regra_versao == 3
+    expected = {
+        "unknown": "ELEGIVEL_PARA_GERACAO",
+        "gap": "DADOS_INSUFICIENTES",
+        "contradiction": "DADOS_INSUFICIENTES",
+        "severe": "BLOQUEADO_POR_SEGURANCA",
+    }[cause]
+    assert result.estado == expected
+    assert analyst.received[0].dados.possui_condicoes_saude == "NAO_SEI"
 
 
 def test_summary_preserves_fields_and_excludes_identity() -> None:

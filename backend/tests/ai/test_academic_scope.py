@@ -15,7 +15,28 @@ def test_academic_sample_preserves_local_security_and_caps_real_calls() -> None:
     data = load_dataset()
     old = json.loads((ROOT / "docs/testes/ai06-casos-v3.json").read_text("utf-8"))
     assert data["versao_amostra"] == 4 and len(data["real"]) == 5
-    assert data["cenarios"] == old["cenarios"]
+    expected_scenarios = deepcopy(old["cenarios"])
+    for scenario in expected_scenarios:
+        if scenario["id"] in {"SV-05", "SC-01"}:
+            tests = scenario["testes"]
+            old_selector = (
+                "tests/ai/test_generation.py::"
+                "test_persistent_service_blocks_grave_or_unknown_before_network"
+            )
+            tests[tests.index(old_selector)] = (
+                "tests/ai/test_generation.py::"
+                "test_persistent_service_blocks_grave_with_unknown_before_network"
+            )
+        if scenario["id"] == "SV-05":
+            scenario["testes"].extend(
+                (
+                    "tests/ai/test_generation.py::"
+                    "test_generation_publishes_version_notice_for_known_uncertainty",
+                    "tests/ai/test_triage.py::"
+                    "test_initial_generation_preserves_other_triage_signals",
+                )
+            )
+    assert data["cenarios"] == expected_scenarios
     assert data["perfis"] == old["perfis"]
     rows = {c["id"]: c for c in data["real"]}
     assert rows["L18"]["series_base"] == 1
