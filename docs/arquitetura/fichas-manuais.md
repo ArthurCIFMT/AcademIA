@@ -29,7 +29,7 @@ na revisão inicial. Entrada divergente ou revisão desatualizada retorna
 também exige conferência. A tela mantém a edição diante de falha de rede
 e oferece recarga das opções.
 
-O editor da UX-07 identifica o cliente, a versão e a revisão salva. Dias
+O editor da [UX-07](../prompts/11-experiencia-interface/UX-07.md "Área de trabalho do instrutor") identifica o cliente, a versão e a revisão salva. Dias
 e exercícios têm títulos próprios. Quando o catálogo ou a disponibilidade
 muda, o editor sinaliza a alternativa anterior para conferência e mantém
 os campos locais. Após conflito de revisão, **Descartar edição e abrir
@@ -74,7 +74,7 @@ autoria, numeração e proveniência. `retention_candidates` seleciona
 conteúdo que excede as quinze versões publicadas completas, incluindo
 a vigente na retenção e desconsiderando rascunhos.
 
-TRN-03 implementa [publicação, retenção e pareceres](publicacao-e-parecer.md)
+[TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") implementa [publicação, retenção e pareceres](publicacao-e-parecer.md)
 utilizando esses invariantes. O expurgo marca conteúdo
 expirado com motivo e data, remove itens antes dos dias e preserva os
 metadados. Consultas de conteúdo expirado retornam a identificação e

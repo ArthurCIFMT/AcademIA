@@ -76,6 +76,6 @@ Testar upgrade/downgrade com dados legados, abortar cópias divergentes antes de
 descarte, comparar schema e ORM, verificar contexto nulo/inexistente/alheio,
 pedidos inválidos, replay e fonte única de consumo/triagem. Executar regressão do
 MVP e checagens documentais com resultados atuais no relatório vinculado.
-Não herdar aprovação de testes antigos nem declarar nova qualificação AI-06/TST-01.
+Não herdar aprovação de testes antigos nem declarar nova qualificação [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP").
 Sem chamadas LLM extras, alteração de prompts enviados ao modelo, corpus, quotas,
 triagem, parecer posterior ou seleção de recursos disponíveis.

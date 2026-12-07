@@ -1,9 +1,10 @@
 # Simulador de catraca — ACS-07
 
 A catraca fictícia é um serviço Python/FastAPI em processo separado. Usa o
-ambiente Python do backend e escuta em `127.0.0.1:8011` por padrão. O [contrato
-do GATE-08](../arquitetura/preparacao-gate-08.md#contrato-da-catraca-fictícia)
-define o tráfego com o AcademIA. O simulador executa nativamente no Windows.
+ambiente Python do backend e escuta em `127.0.0.1:8011` por padrão.
+O simulador roda nativamente no Windows.
+[Contrato de comunicação com a aplicação](../arquitetura/preparacao-gate-08.md#contrato-da-catraca-fictícia) ·
+[Prompt do simulador de catraca (ACS-07)](../prompts/06-acesso/ACS-07.md).
 
 ## Configuração e início
 
@@ -34,8 +35,9 @@ inicialização normal abre apenas o armazenamento já preparado.
 
 ## Ensaio HTTP e retorno
 
-1. Envie `POST /commands` com Bearer de comando e JSON conforme GATE-08. O
-   retorno HTTP 202 contém `schema_version=1`, `request_id` e `status=ACCEPTED`.
+1. Envie `POST /commands` com Bearer de comando e JSON conforme o
+   [contrato de comunicação](../arquitetura/preparacao-gate-08.md#contrato-da-catraca-fictícia).
+   O retorno HTTP 202 contém `schema_version=1`, `request_id` e `status=ACCEPTED`.
    A aceitação registra o comando e aguarda uma operação de passagem separada.
 2. Simule a passagem com `POST /commands/{request_id}/passages`, usando o
    mesmo Bearer e JSON com `schema_version=1` e um UUID `event_id`. O simulador
@@ -61,8 +63,10 @@ Para testar falha do equipamento, configure `ACADEMIA_TURNSTILE_FAULT` como
 reinicie e envie um comando. Esses modos impedem registrar o comando. O
 padrão `NONE` mantém o fluxo normal.
 
-O [ensaio do simulador](../testes/comandos.md#acs-07--simulador-de-catraca)
-usa um receptor HTTP de teste. O [ACS-03](../arquitetura/autorizacao-acesso.md)
-integra a rota de recepção real do AcademIA. O primeiro registro precisa
+O ensaio do simulador usa um receptor HTTP de teste. A aplicação recebe
+os eventos pela integração de controle de acesso. O primeiro registro precisa
 chegar antes da expiração. Depois disso, o destino ainda reconhece reenvios
 idênticos de eventos já confirmados.
+[Prompt de autorização e registro de passagens (ACS-03)](../prompts/06-acesso/ACS-03.md) ·
+[Contrato de autorização](../arquitetura/autorizacao-acesso.md) ·
+[Resultado do ensaio do simulador](../testes/comandos.md#acs-07--simulador-de-catraca).

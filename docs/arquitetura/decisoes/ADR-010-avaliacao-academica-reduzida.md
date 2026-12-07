@@ -28,4 +28,4 @@ Não exigir ampla periodização, cargas individuais, rotina avançada ou cobert
 clínica de todas as doenças como condição da demonstração reduzida. Esses limites
 são declarados; não significam aprovação universal do modelo ou do treino.
 Continuam qualidade/latência reais, JSON, isolamento, segurança e equipamentos.
-Sem disponibilidade do provedor, registrar pendência de AI-06, não um sucesso.
+Sem disponibilidade do provedor, registrar pendência de [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"), não um sucesso.

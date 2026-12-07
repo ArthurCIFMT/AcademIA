@@ -26,7 +26,7 @@ com dados diferentes retorna 409.
 
 ## Fotos
 
-A UX-08 distingue o estado do cadastro da disponibilidade operacional no
+A [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") distingue o estado do cadastro da disponibilidade operacional no
 inventário e separa identificação, disponibilidade e imagem na edição.
 Quando a foto falta ou falha ao carregar, a interface informa a situação
 e mantém o equipamento legível pelo nome e pelos demais dados cadastrados.

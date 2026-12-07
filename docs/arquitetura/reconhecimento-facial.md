@@ -67,3 +67,7 @@ ID externo. Um lock transacional por chave serializa reenvios concorrentes.
 O banco guarda o resumo criptográfico usado para deduplicar e o resultado
 normalizado, sem foto, vetores, sujeito do provedor ou credenciais.
 Autorização, passagem e contagem de frequência ou lotação são etapas próprias.
+
+## Prompts citados
+
+- [Captura facial e integração real de reconhecimento (ACS-02)](../prompts/06-acesso/ACS-02.md)

@@ -54,7 +54,7 @@ uv run --locked --env-file ../.env pytest -o addopts='' tests/ai/test_academic_s
 ~~~
 
 Usar pastas novas e manter recibos privados fora do Git. Não unir v2 e v3.
-AI-06 só conclui após amostra completa, qualidade e segurança aprovadas e revisão
+[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") só conclui após amostra completa, qualidade e segurança aprovadas e revisão
 vinculada; falha de provedor ou preparo local não significa aceite do MVP.
 
 ## Resultados de 2026-11-12
@@ -88,7 +88,7 @@ foram preservados antes de substituir os caminhos vigentes. Não misturar amostr
 
 A consolidação retorna PENDENTE_OU_REPROVADO, com identidade e revisão vinculadas.
 Não há falha crítica observada na parte executada, mas os ataques reais L23/L24
-continuam pendentes. Não declarar aprovação por testes controlados. AI-06 e TST-01
+continuam pendentes. Não declarar aprovação por testes controlados. AI-06 e [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP")
 seguem EM_EXECUCAO, PG-01 ABERTO. A simplificação está entregue; a avaliação real
 completa depende de quota e dos critérios existentes.
 

@@ -2,8 +2,8 @@
 
 O mesmo AcademIA roda em modo nativo ou neste projeto Compose. Cada modo usa
 configuração e dados próprios. Os comandos abaixo partem da raiz do clone e
-usam PowerShell. O ensaio do INF-06 usa Docker Engine 29.10.1, Compose v5.8.1
-e contêineres Linux/amd64 no Docker Desktop para Windows. O CompreFace 1.2.0
+usam PowerShell. A configuração foi testada com Docker Engine 29.10.1,
+Compose v5.8.1 e contêineres Linux/amd64 no Docker Desktop para Windows. O CompreFace 1.2.0
 com FaceNet exige CPU x86-64 com AVX. Reserve espaço para imagens, cache e
 volumes. A imagem da API tem cerca de 8,75 GiB e o núcleo facial cerca de
 6 GB. A primeira preparação baixa os pesos públicos E5.
@@ -205,8 +205,15 @@ do banco de domínio devem ser restaurados juntos. Preserve o arquivo privado
 em armazenamento protegido separado do repositório. Use um projeto alternativo
 para conferir uma restauração. O iniciador nativo continua com seu próprio
 fluxo e seus próprios dados. O [ensaio de recuperação em volumes novos](../testes/inf07-aceitacao-compose.md#recuperação-em-volumes-novos)
-registra os artefatos e as verificações efetuadas. O INF-07 aprovou o
-Docker Desktop para Windows a partir de uma exportação limpa do Git.
-O [reteste posterior em VM WSLc com AVX](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
-passou com uma ponte local; o acesso pelas portas padrão do Compose continua
-documentado para Docker Desktop.
+registra os artefatos e as verificações efetuadas.
+
+## Como a instalação foi validada
+
+- A etapa de integração reuniu a aplicação, o banco e os serviços de apoio
+  no mesmo projeto Compose. [Prompt de integração do Docker Compose (INF-06)](../prompts/09-infraestrutura/INF-06.md)
+- O teste em ambiente limpo partiu da revisão publicada no GitHub e foi executado no Docker Desktop
+  para Windows. Conferiu a abertura do site, a biometria e a restauração dos
+  dados. [Prompt de validação (INF-07)](../prompts/09-infraestrutura/INF-07.md) ·
+  [Relatório do teste e da restauração](../testes/inf07-aceitacao-compose.md)
+- Uma segunda rodada em VM com AVX usou uma ponte local para acessar o site.
+  [Relatório do reteste em VM](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx).

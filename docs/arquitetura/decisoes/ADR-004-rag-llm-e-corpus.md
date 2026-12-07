@@ -14,7 +14,7 @@ ficam fora do escopo atual.
 
 Embeddings locais: intfloat/multilingual-e5-small, sentence-transformers, CPU,
 384 dimensões normalizadas, cosseno. Prefixos query: e passage:. Baixar pesos só
-na implementação RAG-04; registrar revisão exata do modelo e configuração.
+na implementação [RAG-04](../../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente"); registrar revisão exata do modelo e configuração.
 Chunks de até 300 tokens do tokenizer E5, sobreposição alvo 48; incluir prefixo e
 contexto de título no teto 512 do modelo. Respeitar página/seção, tabelas e ressalvas;
 não cortar negação/unidade para satisfazer tamanho. Tabela indivisível excessiva
@@ -47,5 +47,5 @@ Fontes: [Qdrant local](https://github.com/qdrant/qdrant-client#local-mode),
 [JSON](https://console.groq.com/docs/structured-outputs).
 São escolhas técnicas; velocidade e qualidade não foram ensaiadas nesta entrega.
 
-Atualização em AI-06: a escolha inicial do LLM foi substituída pela
+Atualização em [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"): a escolha inicial do LLM foi substituída pela
 [ADR-006](ADR-006-modelo-groq-vigente.md), sem modificar E5/Qdrant ou o fluxo fixo.

@@ -66,7 +66,7 @@ documentada e pasta temporária própria aprovou os 41 testes. Um erro de tipo n
 teste de frontend e um nome de variável no seed foram corrigidos antes do aceite.
 
 O E2E registra `testes_locais_aprovados=true` e não constitui novo aceite de LLM
-real. Não houve chamadas externas nem consumo de quota. Ensaios AI-06/TST-01
+real. Não houve chamadas externas nem consumo de quota. Ensaios [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP")
 anteriores permanecem como histórico; esta correção não reaprova o modelo.
 
 O [resumo estruturado](revisao-manual-20261119.json) conserva os resultados

@@ -10,3 +10,7 @@ v2. Para ler o resultado aprovado, abra a
 Cópias exatas dos relatórios vigentes antes da simplificação aprovada em 2026-11-12.
 Usam amostra v2 e identidade anterior; permanecem históricos e não podem ser
 unidos aos ensaios v3. [Escopo acadêmico anterior](../../ai06-academico.md).
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../../../prompts/05-ia-rag/AI-06.md)

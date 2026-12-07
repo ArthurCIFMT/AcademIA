@@ -11,7 +11,7 @@ automático que hoje acompanha a ficha.
 Rodada real-01 desta correção: 27 casos tecnicamente atendidos.
 O livro foi recuperado e títulos vieram em português, mas a revisão detectou
 justificativas inventadas no texto livre, incluindo confusão entre séries e
-sessões em L18. Esta rodada não aprovou AI-06.
+sessões em L18. Esta rodada não aprovou [AI-06](../../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 A correção posterior apresenta resumo factual produzido pelo backend a partir
 da ficha validada. O plano continua proposto pelo LLM. A rodada posterior
 precisa ser avaliada novamente, sem aproveitar esta como aceite.

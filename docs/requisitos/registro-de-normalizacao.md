@@ -24,7 +24,7 @@ prompts de implementação.
 | MRF08–MRF15 | Marcados como derivados e pendentes. | Foram propostos na análise, não fornecidos inicialmente como tabela aprovada. |
 
 O texto original permanece recuperável no histórico da conversa e no material
-fonte. Antes de FND-01 ser concluído, o responsável deve aceitar as normalizações
+fonte. Antes de [FND-01](../prompts/01-fundacao/FND-01-fontes-de-verdade.md "Validar fontes de verdade e glossário") ser concluído, o responsável deve aceitar as normalizações
 ou solicitar ajustes.
 
 > Registro cronológico: redações anteriores abaixo são históricas e não reabrem
@@ -49,7 +49,7 @@ as decisões acima quando produzirem o modelo lógico.
 |---|---|---|
 | RF-17/RN-38 | Até 15 versões publicadas completas por cliente, incluindo vigente | Publicar excedente exclui conteúdo mais antigo; preserva auditoria/execuções existentes e numeração crescente. |
 | RF-35 | Última rejeitada também está sujeita ao limite global | Substituição por nova rejeição continua; limite pode expirar antiga aceita/rejeitada independentemente do parecer. |
-| RF-15/RF-19/RF-32/RN-37 | Equipamentos e relação com exercícios no MVP | Inventário mantido por administrador restringe geração e publicação; EQP-01 é antecipado. |
+| RF-15/RF-19/RF-32/RN-37 | Equipamentos e relação com exercícios no MVP | Inventário mantido por administrador restringe geração e publicação; [EQP-01](../prompts/07-complementares/EQP-01.md "Equipamentos administrativos e catálogo público") é antecipado. |
 | RN-39/MRF02/MRF05/MRF11/MRF14 | Produto em português com fontes estrangeiras permitidas | Avaliar recuperação/tradução; originais preservados, sem traduzir todo o acervo nesta fase. |
 | MRF01–MRF15 | Tabela completa com atores, módulos e 75 critérios identificados | Completar especificação não fecha GATE-04 nem aprova critérios clínicos ainda indefinidos. |
 
@@ -76,7 +76,7 @@ de escopo. A revisão geral seguinte as corrige sem fechar gates técnicos.
 
 ## Revisão geral antes da implementação
 
-- Mestre, fundação, manifesto e VAL-01 passam a apontar MRF01–MRF19; origem
+- Mestre, fundação, manifesto e [VAL-01](../prompts/10-validacao-final/VAL-01.md "Rastreabilidade e escopo final") passam a apontar MRF01–MRF19; origem
   derivada não significa que a aprovação funcional atual precise ser pedida novamente.
 - RF-20 mantém seu ID e passa a nomear identificação facial, distinguindo-a da
   passagem de RF-37. Não é exigido webhook inexistente do provedor.
@@ -85,8 +85,8 @@ de escopo. A revisão geral seguinte as corrige sem fechar gates técnicos.
 - REC-007 é alinhada a DEC-008/RF-34, que já exigem responsável principal vigente.
 - O alcance de inativação de conta/perfil continua pendente; nenhuma opção foi
   escolhida nesta revisão. Esquema de onboarding também exige campos/unidades e
-  obrigatoriedade aprovados antes de ONB-02, sem fechar todo GATE-04 por inferência.
-- Pré-condições de FND-03, comandos de AI-01/INF-01 e escopos de manutenção DOC
+  obrigatoriedade aprovados antes de [ONB-02](../prompts/03-onboarding/ONB-02.md "Persistência do onboarding e avaliações versionadas"), sem fechar todo GATE-04 por inferência.
+- Pré-condições de [FND-03](../prompts/01-fundacao/FND-03-modelo-logico.md "Revisar MER e modelo lógico"), comandos de [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição")/[INF-01](../prompts/09-infraestrutura/INF-01.md "Pré-requisitos e build para instalação local") e escopos de manutenção DOC
   foram alinhados para eliminar dependências implícitas impossíveis de satisfazer.
 
 Ver [revisão vigente e checklist](../testes/revisao-dos-prompts.md). O histórico
@@ -115,7 +115,7 @@ Ver [achados e correções](../analises/2026-11-04-revisao-didatica-e-consistenc
 
 O responsável confirmou academia única e delegou frameworks, campos e regras.
 ADRs, onboarding v1, triagem/configuração e modelo lógico foram definidos, com
-FND-01–FND-03 concluídos documentalmente e FND-04/FND-07 prontos.
+FND-01–FND-03 concluídos documentalmente e [FND-04](../prompts/01-fundacao/FND-04.md "Scaffold do backend Python")/[FND-07](../prompts/01-fundacao/FND-07.md "Scaffold React, TypeScript e Vite") prontos.
 Sete documentos foram selecionados tecnicamente para ingestão, sem alterar PDFs.
 As pendências históricas de framework/auth/tenancy/campos não devem ser reabertas.
 Serviços/chaves e ensaios reais não foram inventados como concluídos.

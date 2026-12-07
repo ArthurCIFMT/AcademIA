@@ -121,12 +121,14 @@ mantêm autoria e histórico.
 
 ## 5. Capacidades e estágio da implementação
 
-- MVP aprovado em TST-01 e PG-01. Os cartões operacionais e a rastreabilidade
-  registram a revisão, o estágio de cada entrega e as evidências.
-- Windows nativo validado em VAL-02. Docker Desktop para Windows validado em
-  INF-07 com CompreFace, jornadas no Edge e restauração em volumes novos.
-- VAL-03 concluiu o roteiro de demonstração e o teste manual final está
-  disponível. O [reteste em VM WSLc com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+- O MVP foi aprovado no [teste integrado do núcleo acadêmico (TST-01)](docs/prompts/05-ia-rag/TST-01.md).
+  O [marco de aceite do MVP (PG-01)](docs/prompts/README.md#gates) foi fechado.
+  O manifesto e a rastreabilidade registram os critérios e as evidências.
+- A [regressão final (VAL-02)](docs/prompts/10-validacao-final/VAL-02.md) validou
+  o Windows nativo. A [validação da instalação Docker (INF-07)](docs/prompts/09-infraestrutura/INF-07.md)
+  cobriu CompreFace, jornadas no Edge e restauração em volumes novos.
+- O [roteiro de demonstração (VAL-03)](docs/prompts/10-validacao-final/VAL-03.md)
+  orienta o teste manual. O [reteste em VM WSLc com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
   confirmou as jornadas e a restauração via ponte local.
 - Avaliações com provedor real são vinculadas ao perfil, à amostra e à
   versão ensaiados. O chat e a geração em execução exigem chave configurada.

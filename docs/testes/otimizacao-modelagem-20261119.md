@@ -108,7 +108,7 @@ conta de desenvolvimento aparece na captura.
 PostgreSQL/Qdrant/E5/Mailpit reais na integração; LLM controlado. Nenhuma chamada
 externa nova, retry ou contratação de plano pago. Os três testes ignorados exigem
 ativação explícita de LLM real e não são aprovação por herança.
-Os relatórios AI-06/TST-01 antigos conservam a identidade originalmente exercitada.
+Os relatórios [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") antigos conservam a identidade originalmente exercitada.
 
 ## Reprodução
 

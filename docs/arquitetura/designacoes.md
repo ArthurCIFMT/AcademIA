@@ -1,6 +1,6 @@
 # Designação do instrutor responsável
 
-PES-03 monta o router e a dependência de autorização em
+[PES-03](../prompts/02-identidade-pessoas/PES-03.md "Designação de instrutor responsável") monta o router e a dependência de autorização em
 `backend/app/main.py`. O adaptador `backend/app/modules/people/assignment_directory.py`
 oferece nomes, elegibilidade e bloqueio de identidades do MOD-01 por contrato.
 O MOD-02 mantém a relação histórica em sua própria tabela. A SPA conecta as
@@ -35,7 +35,7 @@ precisa de conta ativa, perfil funcionário ativo e papel efetivo de instrutor.
 
 ## Leitura profissional
 
-Na administração, a UX-08 identifica o cliente e seu responsável atual
+Na administração, a [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") identifica o cliente e seu responsável atual
 antes da seleção, com pesquisa por nome ou e-mail e paginação dos instrutores
 e do histórico. A troca usa o identificador do vínculo vigente consultado.
 

@@ -18,7 +18,7 @@ dependem do escopo aprovado de GATE-07.
 - [Arquitetura e endpoints](../arquitetura/agenda.md).
 - RF-30 e RN-25 nos [requisitos](../requisitos/requisitos-funcionais.md) e
   [regras de negócio](../requisitos/regras-de-negocio.md).
-- [Manifesto](../prompts/README.md) para AUL-01 e GATE-07;
+- [Manifesto](../prompts/README.md) para [AUL-01](../prompts/07-complementares/AUL-01.md "Agenda de aulas por ocorrências") e GATE-07;
   [testes](../testes/comandos.md) e [checklist](../demonstracao/roteiro-final.md).
 
 Valide criação, intervalo inválido, edição concorrente, cancelamento e

@@ -63,3 +63,8 @@ Em `GET /api/v1/admin/dashboard`, o indicador `financeiro` retorna
 Cada bloco tem `cobrado`, `recebido`, `pendente` e `vencido` em strings
 decimais. Sem lançamentos, o resultado ativo retorna valores zero. Se a leitura
 financeira falhar, os demais indicadores permanecem disponíveis.
+
+## Prompts citados
+
+- [Dashboard administrativo base (DSH-01)](../prompts/07-complementares/DSH-01.md)
+- [Indicadores financeiros (FIN-03)](../prompts/08-financeiro/FIN-03.md)

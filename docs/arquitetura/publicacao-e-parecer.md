@@ -1,11 +1,11 @@
 # Publicação, parecer posterior e retenção
 
-TRN-03 implementa o fluxo manual do MOD-04. Em **Meus clientes → Fichas de
+[TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") implementa o fluxo manual do MOD-04. Em **Meus clientes → Fichas de
 treino**, o instrutor salva um rascunho e abre **Publicar ou avaliar a versão
 salva**. A tela mostra a prescrição persistida e o acesso às avaliações/onboarding.
 O instrutor confirma que conferiu suas restrições e solicita a publicação.
 
-A UX-07 liga a fila, as avaliações e as fichas do cliente pela navegação
+A [UX-07](../prompts/11-experiencia-interface/UX-07.md "Área de trabalho do instrutor") liga a fila, as avaliações e as fichas do cliente pela navegação
 profissional. A tela de revisão combina o detalhe da versão com o nome do
 cliente obtido do contexto autorizado de treinos. Autoria, revisão salva
 e estado do parecer identificam o conteúdo avaliado. A publicação e o
@@ -25,7 +25,7 @@ clínico implícito, seguindo a [triagem acadêmica](../requisitos/onboarding-e-
 A conferência técnica persiste em `validacao_ficha`, com revisão, responsável,
 solicitação e instante UTC. Essa validação estrutural e de referências não é
 parecer profissional nem avaliação clínica. O contrato de publicação manual
-recusa origem IA; AI-03 terá de integrar a triagem/evidências/validações do
+recusa origem IA; [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") terá de integrar a triagem/evidências/validações do
 MOD-06 antes de publicar. Esta entrega não implementa nem libera geração por IA.
 
 Na mesma transação, a vigente anterior passa a SUBSTITUIDO, o rascunho passa a
@@ -120,3 +120,8 @@ cópia da ficha na execução IA que possa restaurar conteúdo expirado.
 geração e mudanças posteriores, sem criar parecer paralelo. No aviso existente,
 tentativa_anterior=null permite envio inicial; 1/2 solicita repetir a tentativa
 falha exata. A tela lê o ledger atual antes do reenvio.
+
+## Prompts citados
+
+- [Solicitação, acompanhamento e comunicação com instrutor (AI-04)](../prompts/05-ia-rag/AI-04.md)
+- [Ficha atual no celular e exportação autorizada (TRN-04)](../prompts/04-treinos/TRN-04.md)

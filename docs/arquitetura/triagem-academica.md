@@ -21,9 +21,9 @@ fronteiras externas; chamadas internas não são serializadas artificialmente.
 O ponto de composição no main.py e o contrato compartilhado são ajustes equivalentes
 necessários ao cartão. Não houve dependência, migration ou frontend novos.
 
-AI-01 define a porta Analyst, testada com doubles rotulados. AI-02 entrega a composição
-por portas com RAG-05 e o adaptador do provedor gratuito, com timeouts;
-a ativação pública depende do estado durável de AI-03. Não há chamada LLM ou vetorial
+[AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") define a porta Analyst, testada com doubles rotulados. [AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") entrega a composição
+por portas com [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") e o adaptador do provedor gratuito, com timeouts;
+a ativação pública depende do estado durável de [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino"). Não há chamada LLM ou vetorial
 na rota de preparação desta entrega; importar/iniciar a API não cria sucesso falso.
 Sem Analyst, caso que precisa de análise retorna AGUARDANDO_ANALISE, estado de
 saúde null e geracao_permitida=false. É um estado técnico, sem quarto estado clínico.
@@ -90,7 +90,7 @@ pertence ao adaptador AI-02; AI-01 não cria thread de reparo nem loop.
 
 Geracao_permitida só pode ser true após decisão elegível concluída e existência
 de candidato viável. Não é autorização de publicar uma ficha: AI-03 ainda valida
-catálogo, equipamentos, restrições, fontes, JSON e versão-base antes de TRN-03.
+catálogo, equipamentos, restrições, fontes, JSON e versão-base antes de [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha").
 A rota entregue não tem Analyst configurado e não retorna elegibilidade presumida.
 
 ## Concorrência, registro e persistência
@@ -137,6 +137,6 @@ critérios de AI-03/RAG-05, sem antecipar publicação nesta etapa. T10 usa limi
 teste reduzido e há também teste de excesso real acima de 2400 caracteres.
 
 Doubles não comprovam identificação semântica de alertas no provedor real.
-AI-06 verificará o modelo, latência e qualidade integrada. Nenhuma aprovação manual
+[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") verificará o modelo, latência e qualidade integrada. Nenhuma aprovação manual
 do responsável é necessária entre esses testes; ele fará a revisão manual no MVP,
-conforme a orientação vigente. O aceite integrado e o E2E continuam em TST-01.
+conforme a orientação vigente. O aceite integrado e o E2E continuam em [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP").

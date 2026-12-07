@@ -28,7 +28,7 @@ Mantém convites, rascunhos, versões concluídas e avaliações autorizadas.
 
 ## Aceite
 
-ONB e jornadas TST-01/VAL-03. Cubra convite válido, expirado e de outro
+ONB e jornadas [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP")/[VAL-03](../prompts/10-validacao-final/VAL-03.md "Documentação e roteiro de demonstração acadêmica"). Cubra convite válido, expirado e de outro
 cliente, dados físicos inválidos, retomada do rascunho, conclusão e
 versões anteriores. Exercite autorização do instrutor, idade derivada e
 bloqueio determinístico no cenário sintético rotulado.

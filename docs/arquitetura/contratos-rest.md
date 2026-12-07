@@ -1,6 +1,6 @@
 # Convenções REST
 
-FND-06 usa `backend/app/main.py` como ponto de composição para registrar
+[FND-06](../prompts/01-fundacao/FND-06.md "Convenções REST, contratos e testes de API") usa `backend/app/main.py` como ponto de composição para registrar
 handlers e middleware de `app/core/`. Os modelos JSON vivem em `app/contracts/`.
 
 `GET /health` é a rota técnica da fundação. Rotas de domínio usam `/api/v1`

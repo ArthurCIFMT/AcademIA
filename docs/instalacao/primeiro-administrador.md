@@ -41,7 +41,8 @@ $senha = $null
 $corpo = $null
 ```
 
-A interface do IAM-04 vai usar os mesmos contratos. O provisionamento de
-outras contas gera um token de primeiro acesso para o funcionário autorizado
-encaminhar pelo módulo responsável. O cliente define a senha usando esse
-token antes de entrar. [Contratos de autenticação](../arquitetura/autenticacao.md)
+A tela **Entrar** usa o mesmo contrato de autenticação acima. No cadastro de
+outras contas, o cliente recebe um link de primeiro acesso para definir a senha.
+[Prompt das telas de login (IAM-04)](../prompts/02-identidade-pessoas/IAM-04.md) ·
+[Contratos de autenticação](../arquitetura/autenticacao.md) ·
+[Primeiro acesso no manual](../operacao/README.md#primeiro-acesso).

@@ -32,7 +32,7 @@ fixa; retomam apenas falha de provedor/pendente, preservando respostas concluíd
 A seleção explícita nas ADRs 008/009 permanece válida para ensaios. O
 [Cartão 16](../../prompts/testes-e-correcoes/16-reserva-de-llm.md) implementa a
 alternância Groq/Gemini por cota para chat e ficha inicial, com registro de
-modelo, tentativa e consumo. A ativação exige resultado próprio de AI-06
+modelo, tentativa e consumo. A ativação exige resultado próprio de [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")
 para a etapa e ambiente sintético. Sem reserva elegível, há erro controlado
 e o fluxo de treino manual permanece disponível.
 

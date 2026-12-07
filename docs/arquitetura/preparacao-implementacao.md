@@ -25,9 +25,9 @@ integrados indicados no [manifesto](../prompts/README.md).
 
 ## Entregas documentais efetivamente executadas
 
-- FND-01: fontes consolidadas, pendências técnicas agora resolvidas por delegação.
-- FND-02A/FND-02B: cinco ADRs aceitos com origem, alternativas e consequências.
-- FND-03: modelo lógico DBML/JSON, dicionário, invariantes/estados e XML de origem
+- [FND-01](../prompts/01-fundacao/FND-01-fontes-de-verdade.md "Validar fontes de verdade e glossário"): fontes consolidadas, pendências técnicas agora resolvidas por delegação.
+- [FND-02A](../prompts/01-fundacao/FND-02A-propostas-de-adrs.md "Elaborar propostas de ADR")/[FND-02B](../prompts/01-fundacao/FND-02B-aprovacao-dos-gates.md "Aprovar ADRs e fechar gates"): cinco ADRs aceitos com origem, alternativas e consequências.
+- [FND-03](../prompts/01-fundacao/FND-03-modelo-logico.md "Revisar MER e modelo lógico"): modelo lógico DBML/JSON, dicionário, invariantes/estados e XML de origem
   extraído sem regravar o PNG. São 42 tabelas lógicas (inclui fases posteriores);
   migrations físicas pertencem aos prompts respectivos.
 
@@ -42,11 +42,11 @@ integrados indicados no [manifesto](../prompts/README.md).
 ## Continuidade da implementação
 
 A fundação, identidade/pessoas, notificações, onboarding/avaliações, equipamentos
-e treino manual até TRN-04 foram entregues. RAG-01 concluiu a curadoria e
-RAG-02 entregou a conexão Qdrant persistente; RAG-03 entregou extração e
-proveniência, com pendências de qualidade registradas. RAG-04 entregou chunking,
+e treino manual até [TRN-04](../prompts/04-treinos/TRN-04.md "Ficha atual no celular e exportação autorizada") foram entregues. [RAG-01](../prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental") concluiu a curadoria e
+[RAG-02](../prompts/05-ia-rag/RAG-02.md "Conexão ao banco vetorial especializado") entregou a conexão Qdrant persistente; [RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência") entregou extração e
+proveniência, com pendências de qualidade registradas. [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente") entregou chunking,
 embeddings locais e indexação idempotente com migration 0013. A sequência segue
-em AI-02, após RAG-05 entregar recuperação/citações e AI-01 entregar as regras
+em [AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador"), após [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") entregar recuperação/citações e [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") entregar as regras
 e a preparação autorizada de triagem, com avaliação delimitada.
 Quatro fontes de extração pendente seguem preservadas; o livro Nahas foi escolhido
 como apoio e aguarda validação de extração, sem promoção automática.

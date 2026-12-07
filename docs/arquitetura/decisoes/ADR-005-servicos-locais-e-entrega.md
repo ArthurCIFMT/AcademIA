@@ -11,7 +11,7 @@ uma etapa posterior, sem substituir esta instalação.
 
 Decisão: execução local nativa no Windows. PostgreSQL 17, host
 127.0.0.1:5432, bancos separados academia_dev e academia_test; usuário da aplicação
-não-superusuário e configuração por ambiente. FND-05 cria/aplica migrations e
+não-superusuário e configuração por ambiente. [FND-05](../../prompts/01-fundacao/FND-05.md "PostgreSQL de teste, ORM e migrations") cria/aplica migrations e
 verifica banco real; não substituir integração por SQLite.
 FastAPI/Uvicorn em 127.0.0.1:8000, um worker. Vite em 127.0.0.1:5173, proxy /api.
 Qdrant local persistente só é aberto pelo backend (comandos de ingestão offline
@@ -22,7 +22,7 @@ Cargas/pesos, fotos e uploads são privados, via armazenamento local protegido;
 imagens públicas de equipamentos são expostas por rota controlada, sem caminho livre.
 
 Instalar/configurar esses recursos pertence aos prompts de implementação, não foi
-feito por estes ADRs. FND-04/FND-05 registram comandos reais e versões travadas.
+feito por estes ADRs. [FND-04](../../prompts/01-fundacao/FND-04.md "Scaffold do backend Python")/FND-05 registram comandos reais e versões travadas.
 GATE-06 fechado documentalmente significa estratégia local definida, não serviços
 já instalados ou testes aprovados. Ausência de recurso impede só seu ensaio dependente.
 

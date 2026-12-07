@@ -28,7 +28,7 @@ aceita zero. Datas civis de vencimento são interpretadas em São Paulo.
 | Quitada | Lançamento aberto, com valor integral coberto ou de valor zero. |
 | Cancelada | Lançamento cancelado, com saldo exigível zero e pagamentos preservados. |
 
-**Registrar pagamento** na cobrança abre o formulário do MEM-00 já associado.
+**Registrar pagamento** na cobrança abre o formulário do [MEM-00](../prompts/06-acesso/MEM-00.md "Registro manual opcional de pagamento") já associado.
 O valor pago soma pagamentos com estado `CONFIRMADO` e instante de confirmação
 registrado. Pagamentos parciais reduzem o saldo. Anulação e correção recalculam
 o valor pago na próxima consulta. Tentativas e pagamentos anteriores são
@@ -60,3 +60,7 @@ Reenvio da criação devolve o registro existente sem repetir a auditoria.
 Revisão desatualizada e UUID conflitante retornam HTTP 409. Dados inválidos
 e vínculo de matrícula com outro cliente retornam HTTP 422. A migração `0026`
 adiciona vínculos com integridade de cliente e mantém os dados da revisão anterior.
+
+## Prompts citados
+
+- [Cobranças e consulta financeira (FIN-01)](../prompts/08-financeiro/FIN-01.md)

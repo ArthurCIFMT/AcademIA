@@ -28,7 +28,7 @@ e-mails sintéticos do ensaio. As capturas abaixo são da SPA atual.
   desconhecido. A jornada de troca real de senha verifica o link no Mailpit
   e a revogação da sessão anterior. Logout e isolamento entre contas são
   verificados nas demais jornadas. O LLM usado na regressão é controlado.
-- **Responsividade** com as mesmas oito rotas de UX-02 a 320, 390, 768 e
+- **Responsividade** com as mesmas oito rotas de [UX-02](../prompts/11-experiencia-interface/UX-02.md "Tokens visuais e componentes comuns acessíveis") a 320, 390, 768 e
   1440 CSS px. A rodada serviu o build atualizado com HTTP interceptado e
   mediu largura do documento e alvos das ações. Toque no E2E foi emulado
   pelo Edge. O iniciador segue compatível com a operação local.
@@ -70,6 +70,6 @@ git diff --check
 ```
 
 Os relatórios brutos e as credenciais sintéticas do E2E ficam na pasta
-ignorada de execução. A rodada de UX-03 verifica a regressão do frontend e
+ignorada de execução. A rodada de [UX-03](../prompts/11-experiencia-interface/UX-03.md "Navegação por perfil e telas de acesso") verifica a regressão do frontend e
 as jornadas integradas atuais. Os recibos históricos de aceite do MVP e
 do provedor real conservam sua versão original.

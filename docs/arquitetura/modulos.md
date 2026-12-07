@@ -13,7 +13,7 @@
 | MOD-08 | Planos, matrícula e financeiro | Matrículas e renovações registradas no atendimento, com vigência e limites. Pagamentos simulados e cobranças têm registros próprios. |
 | MOD-09 | Agenda e reservas | [Ocorrências e agenda pública](agenda.md). Capacidade e reservas dependem do escopo aprovado. |
 | MOD-10 | Equipamentos | MVP: cadastro administrativo, disponibilidade e contrato de recursos para prescrição. |
-| MOD-11 | Dashboard e relatórios | [Indicadores administrativos](painel-administrativo.md) de clientes, funcionários, frequência e lotação. Receita em FIN-03. |
+| MOD-11 | Dashboard e relatórios | [Indicadores administrativos](painel-administrativo.md) de clientes, funcionários, frequência e lotação. Receita em [FIN-03](../prompts/08-financeiro/FIN-03.md "Indicadores financeiros"). |
 | MOD-12 | Auditoria e notificações | Evidências, entrega de avisos, eventos duráveis e rastreabilidade. |
 
 ## Resultado da revisão de cobertura

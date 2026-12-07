@@ -21,8 +21,8 @@ Referências efetivamente usadas e proveniência permanecem na execução.
 [Orquestrador AI-02](orquestracao-ia.md) e seus prompts são reutilizados. A ficha
 inicial usa até uma análise e uma geração. Com reserva qualificada, uma recusa
 de cota permite uma única troca e até três chamadas físicas no mesmo prazo.
-Uma triagem já válida é preservada. AI-04 entrega acompanhamento, AI-05 cobre
-chat e adaptação e AI-06 mede qualidade e tempo por perfil.
+Uma triagem já válida é preservada. [AI-04](../prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor") entrega acompanhamento, [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino") cobre
+chat e adaptação e [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") mede qualidade e tempo por perfil.
 
 ## API do cliente
 
@@ -75,11 +75,11 @@ O prazo é conferido novamente após a publicação, ainda dentro do savepoint:
 se ultrapassado, desfazer ficha/aviso e conservar falha auditável.
 Publicação, vínculo à execução, troca de vigente, validação, retenção e aviso
 interno são atômicos. Falha não altera a vigente. O aviso interno reutiliza o evento
-de TRN-03 e a fila de parecer funciona independentemente do envio SMTP.
+de [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") e a fila de parecer funciona independentemente do envio SMTP.
 
-Graves/dados insuficientes são barrados pelo mesmo motor de AI-01. Ausente não é
+Graves/dados insuficientes são barrados pelo mesmo motor de [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição"). Ausente não é
 saudável. Para saúde declarada, a porta de contexto exige escopo técnico curado
-que cubra as restrições e RAG-05 deve retornar suporte pertinente; fonte genérica
+que cubra as restrições e [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") deve retornar suporte pertinente; fonte genérica
 ou pontuação alta não basta. Sem esse mapeamento/evidência, abster-se.
 Não inventar mapeamentos clínicos para ativar casos. AI-05 acrescenta o
 [mapeamento técnico opcional de cenários](chat-e-adaptacao.md#suporte-técnico-para-cenários-de-saúde);
@@ -114,3 +114,8 @@ Isso comprova integração de código/contratos, não adequação clínica, fide
 semântica da resposta real ou desempenho do provedor gratuito. E5/Mailpit reais
 continuam na regressão dos módulos anteriores. A extração/revisão pendente de
 materiais não foi declarada concluída nem substituída por fontes inventadas.
+
+## Prompts citados
+
+- [Schemas, prompts de execução da IA e orquestrador (AI-02)](../prompts/05-ia-rag/AI-02.md)
+- [Geração e persistência de proposta de treino (AI-03)](../prompts/05-ia-rag/AI-03.md)

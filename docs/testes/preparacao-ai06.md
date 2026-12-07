@@ -84,7 +84,7 @@ Duas referências textuais antigas à configuração v1 foram alinhadas à v2 vi
 O [resultado sem LLM](ai06-corpus-verificacao.json) e o [resumo real](ai06-resumo.json)
 registram as verificações; a [revisão](ai06-revisao-tecnica.json) reprovou a
 fundamentação das cinco gerações e idioma de L16. O preparo está entregue, mas
-AI-06 continua em execução. Não confundir sucesso técnico com aceite de qualidade.
+[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") continua em execução. Não confundir sucesso técnico com aceite de qualidade.
 
 ## Atualização posterior: livro e prompt
 Esta preparação registra o estado anterior à correção. A [correção vigente](ai06-correcao-fundamentacao.md)

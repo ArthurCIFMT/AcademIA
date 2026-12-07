@@ -28,3 +28,7 @@ resultados selecionados/17.142 tokens conhecidos; dez chamadas/18.937 tokens
 conhecidos e dois consumos desconhecidos incluindo as duas recusas antigas.
 Não repetir casos concluídos ou unir modelos/versões. Relatório unido não é
 parte original de uma futura união. [Guia e limites](../ai06-enxuto.md).
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../../prompts/05-ia-rag/AI-06.md)

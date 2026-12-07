@@ -96,10 +96,16 @@ visível, ficha e formulário empilhados e ações que quebram linha. Em **320 p
 é preservada com quebra de texto e células estreitas. O breakpoint de 47 rem
 troca o menu para a disposição superior. O de 63 rem empilha os painéis.
 
-UX-02 implementou tokens, formulário e estados comuns. UX-03 aplicou o menu
-por perfil e as telas de entrada. UX-04–UX-08 integram os fluxos por área.
+[UX-02](../prompts/11-experiencia-interface/UX-02.md "Tokens visuais e componentes comuns acessíveis") implementou tokens, formulário e estados comuns. [UX-03](../prompts/11-experiencia-interface/UX-03.md "Navegação por perfil e telas de acesso") aplicou o menu
+por perfil e as telas de entrada. [UX-04](../prompts/11-experiencia-interface/UX-04.md "Onboarding por etapas com privacidade preservada")–[UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") integram os fluxos por área.
 O [aceite de UX-09](../testes/ux09-aceite-visual.md) compara a aplicação real
 com esta linha de base. Preservar restrições de saúde, recursos, avisos,
 autorização e status da IA nas próximas interfaces.
 Estado salvo e nova solicitação continuam operações diferentes. As respostas
 do assistente no protótipo são estáticas e não geram ou alteram fichas.
+
+## Prompts citados
+
+- [Plano visual, mapa de navegação e protótipos (UX-01)](../prompts/11-experiencia-interface/UX-01.md)
+- [Aceitação visual, acessibilidade e regressão integrada (UX-09)](../prompts/11-experiencia-interface/UX-09.md)
+- [Identidade visual com fotografias e catálogo de demonstração (UX-10)](../prompts/11-experiencia-interface/UX-10.md)

@@ -30,3 +30,8 @@ A SPA é responsiva, em português, com menus por papel e estado de sessão.
 - [Comandos](../testes/comandos.md) para FE, E2E e regressões de upload.
   Teste estados vazio/carregando/erro/sucesso, mobile, foco, teclado e
   autorização na API. Use as evidências visuais e limites da revisão.
+
+## Prompts citados
+
+- [Aceitação visual, acessibilidade e regressão integrada (UX-09)](../prompts/11-experiencia-interface/UX-09.md)
+- [Identidade visual com fotografias e catálogo de demonstração (UX-10)](../prompts/11-experiencia-interface/UX-10.md)

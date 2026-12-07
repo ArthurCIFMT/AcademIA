@@ -125,7 +125,7 @@ foi alterada. Upgrade/downgrade e comparação ORM/schema são testados em Postg
 (entrada privada, estado, pedido congelado e versão de contexto).
 Unicidade conversa/solicitação e FK composta cliente/versão impedem mistura
 de contextos. Resposta fica na execução IA existente; ficha não é duplicada.
-A manutenção de AI-03 remove mensagens após 90 dias e preserva recibos.
+A manutenção de [AI-03](../docs/prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") remove mensagens após 90 dias e preserva recibos.
 Upgrade/downgrade e comparação ORM/schema integram os testes relacionados.
 MER original e migrations anteriores preservados; modelo lógico/dicionário
 registram essa normalização. [Contrato](../docs/arquitetura/chat-e-adaptacao.md).
@@ -181,3 +181,7 @@ A revisão 0032 acrescenta as sessões de treino, o snapshot dos itens e
 o histórico de correções. O upgrade é aditivo. A volta para 0031 é
 permitida em uma base sem sessões, pois a versão anterior não pode
 preservá-las. Use o procedimento explícito de atualização da instalação.
+
+## Prompts citados
+
+- [Chat e adaptação versionada do treino (AI-05)](../docs/prompts/05-ia-rag/AI-05.md)

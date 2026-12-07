@@ -60,7 +60,7 @@ pertencem à configuração e ao plano de indexação.
 
 ## Aceite
 
-Use RAG-01–05 e testes de corpus/retrieval. Verifique aprovação e revogação,
+Use [RAG-01](../prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental")–05 e testes de corpus/retrieval. Verifique aprovação e revogação,
 retomada, dimensão, latência, proveniência, isolamento e abstenção sob
 insuficiência. E5 real exige pesos provisionados e a flag da suite.
 Fixtures isoladas deixam o corpus de desenvolvimento intacto.

@@ -25,7 +25,8 @@ aplica bloqueios determinísticos e valida as referências e restrições.
 - Dúvida usa até uma etapa LLM de resposta. Ficha/adaptação usam até
   uma análise de triagem e uma geração. Na geração as duas consultas
   semânticas fixas tratam prescrição e descanso, com até cinco trechos finais.
-- O cartão 16 permite uma troca elegível na ficha inicial e no chat após
+- O [cartão de reserva de LLM (16)](../prompts/testes-e-correcoes/16-reserva-de-llm.md)
+  permite uma troca elegível na ficha inicial e no chat após
   cota confirmada do provedor. Máximo físico com recusas: duas chamadas no
   chat e três na ficha inicial. Adaptação mantém uma tentativa por etapa.
   Replay não despacha. Erro técnico ou JSON inválido encerra sem troca.
@@ -45,7 +46,7 @@ aplica bloqueios determinísticos e valida as referências e restrições.
 | Comportamento e limites | [MRFs](../requisitos/macrorequisitos-ia-rag.md), [configuração](../requisitos/configuracao-ia-rag.md), [escopo do ensaio](../requisitos/escopo-ia-academico.md) |
 | Fluxo vigente e triagem | [IA/RAG](../arquitetura/funcionamento-ia-rag.md), [triagem](../arquitetura/triagem-academica.md), [orquestração](../arquitetura/orquestracao-ia.md) |
 | Chats, jobs, segurança e contexto | [Chat/adaptação](../arquitetura/chat-e-adaptacao.md), [geração persistente](../arquitetura/geracao-persistente.md), [acompanhamento](../arquitetura/solicitacao-e-acompanhamento-ia.md) |
-| Provedores, schemas e avaliação | [ADRs](../arquitetura/decisoes/README.md), [schemas](../requisitos/schemas/), [AI-06](../prompts/05-ia-rag/AI-06.md), [cartão 16](../prompts/testes-e-correcoes/README.md) |
+| Provedores, schemas e avaliação | [ADRs](../arquitetura/decisoes/README.md), [schemas](../requisitos/schemas/), [AI-06](../prompts/05-ia-rag/AI-06.md), [reserva de LLM (cartão 16)](../prompts/testes-e-correcoes/16-reserva-de-llm.md) |
 
 ## Aceite
 

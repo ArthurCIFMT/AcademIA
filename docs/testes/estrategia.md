@@ -24,13 +24,13 @@ o [registro de comandos](comandos.md) para as evidências por entrega.
 ## Distribuição
 
 - Cada prompt testa o comportamento que introduz; teste não é só uma etapa final.
-- FND-04/06 configuram testes Python e contratos; FND-05 configura banco de teste.
-- FND-07 configura componentes, tipos, lint e build do frontend.
-- TST-01 configura/executa o roteiro E2E do MVP.
-- RAG-05 mede recuperação e AI-06 executa o conjunto de avaliação da IA.
-- VAL-02 reúne aceitação dos módulos finais, sem substituir testes anteriores.
+- [FND-04](../prompts/01-fundacao/FND-04.md "Scaffold do backend Python")/06 configuram testes Python e contratos; [FND-05](../prompts/01-fundacao/FND-05.md "PostgreSQL de teste, ORM e migrations") configura banco de teste.
+- [FND-07](../prompts/01-fundacao/FND-07.md "Scaffold React, TypeScript e Vite") configura componentes, tipos, lint e build do frontend.
+- [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") configura/executa o roteiro E2E do MVP.
+- [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") mede recuperação e [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") executa o conjunto de avaliação da IA.
+- [VAL-02](../prompts/10-validacao-final/VAL-02.md "Aceitação e regressão dos módulos finais") reúne aceitação dos módulos finais, sem substituir testes anteriores.
 - Os testes nativos usam serviços locais e a instância Docker dedicada de
-  CompreFace do GATE-08. INF-05–INF-07 acrescentam ensaios independentes de
+  CompreFace do GATE-08. [INF-05](../prompts/09-infraestrutura/INF-05.md "Imagens portáteis do frontend e backend")–[INF-07](../prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo") acrescentam ensaios independentes de
   Compose, com volumes sintéticos e ambiente limpo. VAL-02 preserva a evidência
   original nativa. [Escopo e roteiro](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
@@ -122,7 +122,7 @@ cliente, instrutor não designado, bloqueio de saúde e conteúdo publicado imut
 de alertas, triagem assistida, geração LLM, contexto curto, fontes, falhas e limites.
 MRF01–MRF15 e seus 67 critérios são a referência atual; não há teste obrigatório
 de planner, escolha dinâmica de ferramentas ou pesquisa iterativa.
-AI-01/AI-02 testam regras/projeção/orquestrador com doubles; AI-03 integra persistência;
+[AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição")/[AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") testam regras/projeção/orquestrador com doubles; [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") integra persistência;
 AI-06 executa ensaio real e mede p50/p95 por rota, busca, chamadas e tokens.
 p95 ≤ 2 s é da busca vetorial, não da geração completa. Os 32 casos documentais
 anteriores exigem revisão antes do aceite. Não declarar aplicação testada só por
@@ -162,7 +162,7 @@ novamente executados. Mudanças futuras invalidam evidências incompatíveis.
 ## Experiência e qualidade visual
 
 RNF-19/RNF-20 e [critérios de interface](../requisitos/experiencia-e-interface.md)
-orientam UX-01–UX-09. A [matriz visual](reformulacao-visual.md) complementa FE/E2E
+orientam [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos")–[UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada"). A [matriz visual](reformulacao-visual.md) complementa FE/E2E
 com inspeção no navegador, contraste, teclado, ampliação, viewports e capturas
 sintéticas antes/depois. Testes verdes não bastam para declarar boa aparência;
 mockups e inspeção visual também não substituem os testes de autorização/fluxo.

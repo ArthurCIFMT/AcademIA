@@ -58,4 +58,8 @@ deste Windows tentou injetar uma URL de script. O pedido foi bloqueado
 sem mexer no antivírus e a captura foi repetida com política de conteúdo
 local. PostgreSQL, API real, iniciador, Mailpit e LLM ficaram fora da
 execução. A comparação visual da aplicação redesenhada e a regressão
-integrada pertencem às entregas que mudarem o frontend e a UX-09.
+integrada pertencem às entregas que mudarem o frontend e a [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada").
+
+## Prompts citados
+
+- [Plano visual, mapa de navegação e protótipos (UX-01)](../prompts/11-experiencia-interface/UX-01.md)

@@ -34,10 +34,10 @@ nem vai ao CompreFace, aos relatórios ou à IA.
 edição de endereço e foto. O layout se ajusta à largura da tela e a foto ou as
 iniciais ocupam um espaço fixo no cabeçalho.
 
-PES-02 monta as rotas no ponto de composição `backend/app/main.py` e liga
+[PES-02](../prompts/02-identidade-pessoas/PES-02.md "Cadastro e manutenção de clientes") monta as rotas no ponto de composição `backend/app/main.py` e liga
 a tela às áreas administrativa e de atendimento em `frontend/src/app/AppRoutes.tsx`.
 O módulo reutiliza o cliente HTTP da SPA e a tela pública de primeiro acesso.
-Os serviços de convite de PES-01 e PES-02 ficam em `backend/app/modules/people/`
+Os serviços de convite de [PES-01](../prompts/02-identidade-pessoas/PES-01.md "Cadastro e manutenção de funcionários") e PES-02 ficam em `backend/app/modules/people/`
 e usam as portas de identidade e notificações. A alteração de PES-01 se limita
 a essa extração e mantém o contrato de funcionários.
 
@@ -91,7 +91,7 @@ biometria. O cadastro pode ser iniciado antes da matrícula, foto e onboarding.
 
 ## Primeiro acesso
 
-A UX-08 organiza resultados por nome, idade, e-mail e situação do perfil.
+A [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") organiza resultados por nome, idade, e-mail e situação do perfil.
 A busca mantém o filtro ao paginar. Na edição, dados cadastrais, conta e
 convite aparecem em áreas próprias. **Convite de primeiro acesso** mostra
 o estado retornado pelo servidor e orienta como consultar o Mailpit. As
@@ -108,4 +108,4 @@ convite usa o [Mailpit local](notificacoes.md#ensaio-local-com-mailpit).
 
 O convite de credencial abre `/primeiro-acesso` e expira em 24 horas.
 O backend exige a finalidade `PRIMEIRO_ACESSO` para definir a senha.
-O convite de onboarding pertence a ONB-01 e tem finalidade e sessão próprias.
+O convite de onboarding pertence a [ONB-01](../prompts/03-onboarding/ONB-01.md "Convite e acesso por link seguro") e tem finalidade e sessão próprias.

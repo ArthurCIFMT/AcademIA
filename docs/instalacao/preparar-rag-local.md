@@ -32,9 +32,11 @@ O comando:
    este preparo e retirada do plano fica REVOGADA, com auditoria e vetores
    históricos preservados. Ingestões externas ao preparo não são alteradas.
 
-O plano usa os JSONs de seleção revisados de RAG-05/AI-06 como dados de curadoria,
-sem importar código, pessoas, documentos artificiais ou ataques dos testes.
-O texto dos PDFs e a origem bibliográfica permanecem inalterados.
+O plano reaproveita as seleções de trechos verificadas nos ensaios de busca
+e de resposta da IA. O texto dos PDFs e a origem bibliográfica permanecem
+inalterados. Os dados sintéticos ficam nas suítes de teste.
+[Prompt do teste de busca semântica (RAG-05)](../prompts/05-ia-rag/RAG-05.md) ·
+[Prompt de avaliação da IA (AI-06)](../prompts/05-ia-rag/AI-06.md).
 
 ## Conteúdo ativo e limites
 
@@ -56,8 +58,9 @@ O plano reúne 24 ingestões e 190 fragmentos ativos. O chat consulta 173;
 15 são para geração geral e dois para triagem. Cada consulta recupera até
 cinco trechos.
 Documentos aprovados sem seleção/indexação completa continuam fora da busca.
-As extrações integrais pendentes do RAG-03 permanecem pendentes. As seleções
-do guia brasileiro têm escopo físico próprio e passaram por revisão parcial.
+A extração integral de parte do acervo ainda está pendente. As seleções
+do guia brasileiro passaram por revisão parcial e usam páginas específicas.
+[Prompt de extração dos documentos (RAG-03)](../prompts/05-ia-rag/RAG-03.md).
 O livro apoia a geração; o catálogo relacional fornece exercícios/equipamentos.
 Este preparo não adiciona cobertura para adaptação clínica por condição.
 Ausência de evidência pertinente continua exigindo abstenção.

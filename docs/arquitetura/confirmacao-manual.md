@@ -42,3 +42,7 @@ A passagem permanece no contrato autenticado da catraca. O vínculo pelo
 comando e pela decisão qualifica a origem manual, e o mesmo evento de passagem
 é contabilizado uma só vez. A falha biométrica e a confirmação continuam
 consultáveis tecnicamente no histórico vinculado.
+
+## Prompts citados
+
+- [Liberação manual auditada (ACS-04)](../prompts/06-acesso/ACS-04.md)

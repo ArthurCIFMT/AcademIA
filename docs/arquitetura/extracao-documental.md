@@ -134,7 +134,7 @@ registra contagens e estados, sem textos integrais ou vetores.
 | INT-SPMED-001 | REVISAO_NECESSARIA, 17 páginas | Aviso de layout ao incluir texto girado |
 | BR-SBC-001 | REVISAO_NECESSARIA, 154 páginas | Avisos de layout ao incluir texto girado |
 
-Os quatro documentos pendentes não devem entrar como extração pronta no RAG-04
+Os quatro documentos pendentes não devem entrar como extração pronta no [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente")
 até revisão técnica/tratamento explícito de páginas/layout. Revisão é do projeto,
 sem novo gate médico/jurídico. Não alterar originais, desabilitar avisos ou aceitar
 resultado parcial só para ativar todas as fontes. RAG-04 pode avançar nas partes
@@ -156,3 +156,7 @@ CONCLUIDA em extração parcial refere-se apenas às páginas declaradas na pol�
 com número físico preservado. Não reclassifica pendência no restante do arquivo.
 A política muda o fingerprint/cache. Páginas inválidas selecionadas continuam
 bloqueantes; TXT não aceita selected_pages. A CLI de indexação aceita --policy.
+
+## Prompts citados
+
+- [Extração PDF e TXT com proveniência (RAG-03)](../prompts/05-ia-rag/RAG-03.md)

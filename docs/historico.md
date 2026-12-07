@@ -16,3 +16,7 @@ uma rodada nas condições registradas.
 Os documentos dos cartões preservam o escopo e as dependências das entregas.
 Consulte o [manifesto operacional](prompts/README.md) para o estado registrado
 e o [checklist final](demonstracao/roteiro-final.md) para demonstrar o sistema.
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](prompts/05-ia-rag/AI-06.md)

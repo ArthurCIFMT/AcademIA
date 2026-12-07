@@ -66,10 +66,10 @@ executado. A redução de uma tarefa por contexto não elimina seus critérios.
 | Tema | Definido | Falta fechar antes da capacidade dependente |
 |---|---|---|
 | Reserva de aulas | Agenda básica; capacidade só se reservas forem oferecidas | GATE-07: escopo opcional e regras de reserva/exceção |
-| Biometria | [GATE-08](../arquitetura/preparacao-gate-08.md) fechado com CompreFace 1.2.0 e FaceNet. Limiar inicial de similaridade 0,95 | Integração e ensaio do fluxo completo em ACS-01/02 |
-| Matrícula/acesso | Matrícula pelo atendente sem pagamento obrigatório, limite diário, renovação sem sobreposição e identificação manual sob as mesmas regras | MEM-01 implementa os planos e as matrículas. ACS-03/04 implementam autorização e alternativa manual |
-| Catraca | Entrada biométrica local, janela de 12 horas e saída anônima | ACS-08, com legado ACS-03/05/07 |
-| Financeiro simulado | GATE-09: simulação local independente da matrícula | Implementar compra simulada e indicadores em FIN-02/03 |
+| Biometria | [GATE-08](../arquitetura/preparacao-gate-08.md) fechado com CompreFace 1.2.0 e FaceNet. Limiar inicial de similaridade 0,95 | Integração e ensaio do fluxo completo em [ACS-01](../prompts/06-acesso/ACS-01.md "Cadastro e substituição da referência biométrica")/02 |
+| Matrícula/acesso | Matrícula pelo atendente sem pagamento obrigatório, limite diário, renovação sem sobreposição e identificação manual sob as mesmas regras | [MEM-01](../prompts/06-acesso/MEM-01.md "Planos e matrícula manual mínima") implementa os planos e as matrículas. [ACS-03](../prompts/06-acesso/ACS-03.md "Motor de autorização de entrada")/04 implementam autorização e alternativa manual |
+| Catraca | Entrada biométrica local, janela de 12 horas e saída anônima | [ACS-08](../prompts/06-acesso/ACS-08.md "Biometria catraca e lotação acadêmica"), com legado ACS-03/05/07 |
+| Financeiro simulado | GATE-09: simulação local independente da matrícula | Implementar compra simulada e indicadores em [FIN-02](../prompts/08-financeiro/FIN-02.md "Registro local de pagamento de plano")/03 |
 | IA/RAG real | Modelos/configuração/corpus iniciais definidos | Provisionar recursos e executar avaliação de relevância, qualidade e latência nos cartões próprios |
 
 Essas pendências não impedem a reconstrução do fluxo manual nem as etapas
@@ -91,16 +91,16 @@ silenciosamente o limite do gerador para o limite de armazenamento/editor.
 Use dados sintéticos para testar instalação, cadastro, designação, onboarding,
 prescrição manual, publicação PENDENTE, consulta/exportação, parecer/expurgo,
 recursos indisponíveis e isolamento. Para o MVP completo, executar também os
-cenários de RAG/IA e TST-01 antes de declarar sua conclusão.
+cenários de RAG/IA e [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") antes de declarar sua conclusão.
 
 ## Reformulação visual incremental
 
-Após reproduzir o MVP funcional, executar UX-01–UX-09 conforme o manifesto e os
+Após reproduzir o MVP funcional, executar [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos")–[UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada") conforme o manifesto e os
 cartões versionados. Não tratar CSS/acabamento como consequência automática de
 outros prompts. A especificação de experiência traz RNF-19/RNF-20, jornadas,
 limites e critérios mensuráveis; UX-01 materializa a referência visual antes da
 migração das telas. No repositório atual, UX-09 já concluiu a trilha e o
-manifesto indica os próximos cartões elegíveis. Para reproduzir UX-10, use a
+manifesto indica os próximos cartões elegíveis. Para reproduzir [UX-10](../prompts/11-experiencia-interface/UX-10.md "Identidade visual com fotografias e catálogo de demonstração"), use a
 [arte de fundo e as fotos licenciadas](../interface/creditos-de-imagens.md) incluídas
 com o frontend. As ilustrações de fundo não trazem pessoas nem texto. As fotos
 e ilustrações do catálogo mostram os aparelhos e servem como exemplo para
@@ -115,7 +115,7 @@ de MER, banco, políticas clínicas ou fornecedor de IA é exigida pelo redesenh
 
 ## Instalação portátil antes da documentação final
 
-A ordem após a validação nativa é UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
+A ordem após a validação nativa é UX-10 → [TRN-05](../prompts/04-treinos/TRN-05.md "Registrar exercícios realizados e consultar histórico") → [INF-05](../prompts/09-infraestrutura/INF-05.md "Imagens portáteis do frontend e backend") → [INF-06](../prompts/09-infraestrutura/INF-06.md "Orquestração local de todos os serviços com Compose") → [INF-07](../prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo") → [VAL-03](../prompts/10-validacao-final/VAL-03.md "Documentação e roteiro de demonstração acadêmica").
 TRN-05 acrescenta registro de sessões de treino para o titular e o instrutor
 designado. Reproduzir o histórico de execução separado da prescrição e testar
 preservação dos registros após a retenção de fichas.

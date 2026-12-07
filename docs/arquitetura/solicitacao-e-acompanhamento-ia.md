@@ -8,7 +8,7 @@ ou contexto em localStorage. Recarregar, retomar a URL ou focar a janela apenas
 consulta; nunca dispara outra geração automaticamente. Nova geração é uma ação
 explícita com outro UUID. O backend resolve o titular pela sessão.
 
-AI-03 continua responsável por gerar/publicar e TRN-03 por parecer, retenção e
+[AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") continua responsável por gerar/publicar e [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") por parecer, retenção e
 aviso. Não há outra publicação ou entidade de aprovação neste cartão.
 [Contrato de geração](geracao-persistente.md), [parecer](publicacao-e-parecer.md)
 e [schemas portáveis](../requisitos/schemas/acompanhamento-ia-v1.schema.json).
@@ -39,7 +39,7 @@ cadência, séries/repetições/intervalo, parecer, responsável, motivo e data.
 Parecer PENDENTE/REJEITADO não bloqueia consulta de conteúdo ainda retido. Expurgado
 não reaparece via execução: a tela mostra metadados/aviso e link para histórico.
 Sem instrutor, indicar pendência de designação e manter acesso à ficha.
-O chat público continua em AI-05; esta entrega não o declara implementado.
+O chat público continua em [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino"); esta entrega não o declara implementado.
 
 Fontes mostram título/link seguro, idioma, página/linhas e seção. IDs e versão
 documental ficam em detalhe expandível. Texto não é interpretado como HTML;
@@ -100,4 +100,9 @@ Testes React verificam ações, retomada, bloqueios, cancelamento e limpeza de a
 Integrações PostgreSQL/Qdrant exercitam fontes reais da fixture, registro único,
 falha/reenvio SMTP controlado, designação, parecer e endpoints autenticados.
 O contrato Groq e o transporte do aviso são controlados nas integrações novas;
-qualidade/latência reais do provedor ficam em AI-06, e o E2E do MVP em TST-01.
+qualidade/latência reais do provedor ficam em [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"), e o E2E do MVP em [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP").
+
+## Prompts citados
+
+- [Solicitação, acompanhamento e comunicação com instrutor (AI-04)](../prompts/05-ia-rag/AI-04.md)
+- [Experiência unificada do assistente e da geração de treino (UX-05)](../prompts/11-experiencia-interface/UX-05.md)

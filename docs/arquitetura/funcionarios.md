@@ -1,6 +1,6 @@
 # Cadastro e manutenção de funcionários
 
-PES-01 monta o router no ponto de composição `backend/app/main.py` e
+[PES-01](../prompts/02-identidade-pessoas/PES-01.md "Cadastro e manutenção de funcionários") monta o router no ponto de composição `backend/app/main.py` e
 integra a tela à área administrativa em `frontend/src/app/AppRoutes.tsx`.
 A tela reaproveita o cliente HTTP de `frontend/src/lib/api/auth.ts` e a
 confirmação de senha em `frontend/src/features/auth/RecoveryPages.tsx`.
@@ -42,7 +42,7 @@ A entrega reutiliza as tabelas instaladas nas revisões 0003 e 0004.
 
 ## Convite e primeiro acesso
 
-A UX-08 agrupa dados do funcionário e cargos. Cada cargo é uma opção
+A [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") agrupa dados do funcionário e cargos. Cada cargo é uma opção
 selecionável de papel do sistema. O estado do convite fica separado da
 confirmação de cadastro e inclui a validade e o reenvio autorizado.
 

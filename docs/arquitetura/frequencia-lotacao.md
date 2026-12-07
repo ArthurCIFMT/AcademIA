@@ -90,3 +90,9 @@ O [painel administrativo](painel-administrativo.md) consome a lotação e a freq
 A migration `0024` preenche a projeção a partir de passagens já confirmadas.
 Seu downgrade elimina a projeção. Os eventos e comandos continuam disponíveis
 para reconstrução em nova aplicação da migration.
+
+## Prompts citados
+
+- [Frequência e lotação consistentes (ACS-05)](../prompts/06-acesso/ACS-05.md)
+- [Interfaces de acesso, frequência e lotação (ACS-06)](../prompts/06-acesso/ACS-06.md)
+- [Biometria catraca e lotação acadêmica (ACS-08)](../prompts/06-acesso/ACS-08.md)

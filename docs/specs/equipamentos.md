@@ -29,3 +29,7 @@ recurso e consulta esta disponibilidade por contrato.
 Exercite cadastro, permissões, disponibilidade após alteração, listagem
 pública/móvel e publicação impedida por recurso indisponível. Verifique
 imagens antes e depois de recarregar.
+
+## Prompts citados
+
+- [Identidade visual com fotografias e catálogo de demonstração (UX-10)](../prompts/11-experiencia-interface/UX-10.md)

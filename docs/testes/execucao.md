@@ -73,3 +73,8 @@ incluindo seleção, cancelamento, retorno de foco, persistência e arquivo inv�
 
 Registre modo, revisão, dependências reais ou dublês, comandos, critérios,
 resultados, casos pulados e o motivo. Use dados sintéticos nos ensaios.
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../prompts/05-ia-rag/AI-06.md)
+- [Aceite da instalação Docker em ambiente limpo (INF-07)](../prompts/09-infraestrutura/INF-07.md)

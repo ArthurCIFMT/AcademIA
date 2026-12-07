@@ -97,6 +97,10 @@ recuperado no reenvio da correção com os mesmos dados e responsável.
 recebe um instante com fuso e devolve `ValidMembership` com ID e
 limites contratados, ou `None` quando não há matrícula ativa no dia consultado.
 A autorização de entrada combina essa consulta com conta, identidade
-e uso diário no motor do ACS-03. A contagem das passagens confirmadas
+e uso diário no motor do [ACS-03](../prompts/06-acesso/ACS-03.md "Motor de autorização de entrada"). A contagem das passagens confirmadas
 pertence ao módulo de acesso e continua por cliente e dia civil, inclusive em
 caso de renovação. [Decisões do GATE-08](preparacao-gate-08.md).
+
+## Prompts citados
+
+- [Planos e matrícula manual mínima (MEM-01)](../prompts/06-acesso/MEM-01.md)

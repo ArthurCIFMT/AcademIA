@@ -2,7 +2,7 @@
 
 Origem: correções explícitas do responsável após a revisão do planejamento.
 Este documento atualiza a especificação e os prompts; não comprova implementação.
-O MER original permanece preservado e será revisado em FND-03.
+O MER original permanece preservado e será revisado em [FND-03](../prompts/01-fundacao/FND-03-modelo-logico.md "Revisar MER e modelo lógico").
 
 ## Treino disponível antes do parecer
 
@@ -56,14 +56,14 @@ substituir evidência pela memória do modelo. Regras de bloqueio continuam prev
 Fluxo confirmado: cliente cadastrado → atendente autorizado confirma a foto de
 referência → registra a matrícula sem exigir pagamento → nova captura para acesso.
 
-A matrícula manual (MEM-01) funciona independentemente de cobranças e pagamentos
+A matrícula manual ([MEM-01](../prompts/06-acesso/MEM-01.md "Planos e matrícula manual mínima")) funciona independentemente de cobranças e pagamentos
 simulados. O atendente escolhe o plano ativo e o início da vigência. O sistema
 registra os limites do plano, o responsável e o histórico, inclusive nas renovações.
 Ausência de pagamento, pagamento pendente/recusado ou falha do serviço financeiro
 não impedem essa operação nem invalidam automaticamente uma matrícula vigente.
 
-O [registro de pagamentos manuais](pagamentos-manuais.md) do MEM-00 é opcional
-e didático. Em FIN-02, o atendente registra o pagamento local do plano na ficha
+O [registro de pagamentos manuais](pagamentos-manuais.md) do [MEM-00](../prompts/06-acesso/MEM-00.md "Registro manual opcional de pagamento") é opcional
+e didático. Em [FIN-02](../prompts/08-financeiro/FIN-02.md "Registro local de pagamento de plano"), o atendente registra o pagamento local do plano na ficha
 do cliente. A operação atualiza o financeiro; matrícula e acesso seguem seus fluxos.
 
 Conta ativa, matrícula válida e referência facial são estados diferentes. Um
@@ -107,7 +107,7 @@ e [limiar de similaridade](https://github.com/exadel-inc/CompreFace/blob/master/
 
 A distribuição oficial do serviço usa Docker/Compose. Em 22/11/2026 o
 responsável autorizou uma instância local dedicada do CompreFace em Docker.
-O AcademIA e o simulador executam nativamente. Os cartões INF-01–INF-04 validam
+O AcademIA e o simulador executam nativamente. Os cartões [INF-01](../prompts/09-infraestrutura/INF-01.md "Pré-requisitos e build para instalação local")–[INF-04](../prompts/09-infraestrutura/INF-04.md "Instalação local e teste integrado") validam
 a instalação local.
 
 ## Catraca fictícia — serviço externo de teste
@@ -138,7 +138,7 @@ deve impedir saída. Registrar sempre quando o evento é simulado.
 
 Fluxo de demonstração: foto nova → API facial real → identidade local → motor
 valida conta/vigência da matrícula/limites → comando à API fictícia → confirmação
-de passagem simulada → [frequência e lotação](frequencia-lotacao.md). Na demonstração padrão, ACS-08 registra a entrada aprovada e a saída anônima diretamente no atendimento.
+de passagem simulada → [frequência e lotação](frequencia-lotacao.md). Na demonstração padrão, [ACS-08](../prompts/06-acesso/ACS-08.md "Biometria catraca e lotação acadêmica") registra a entrada aprovada e a saída anônima diretamente no atendimento.
 A [confirmação manual](confirmacao-manual.md)
 registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 
@@ -156,8 +156,8 @@ registra o atendente e o motivo e aproveita as mesmas regras de autorização.
 - Testes unitários usam mocks; biometria exige ensaio real com provedor configurado.
 - Catraca e passagens continuam explicitamente simuladas, sem hardware físico.
 
-IDs afetados: RF-15–RF-19, RF-22, RF-31, RF-35–RF-37; TRN-02–04, AI-03–05,
-TST-01, MEM-01, ACS-01–03/07, MEM-00 (financeiro opcional) e FIN-02. São refinamentos de MOD-04/06/07/08,
+IDs afetados: RF-15–RF-19, RF-22, RF-31, RF-35–RF-37; [TRN-02](../prompts/04-treinos/TRN-02.md "Ficha manual e versões imutáveis")–04, [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino")–05,
+[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP"), MEM-01, [ACS-01](../prompts/06-acesso/ACS-01.md "Cadastro e substituição da referência biométrica")–03/07, MEM-00 (financeiro opcional) e FIN-02. São refinamentos de MOD-04/06/07/08,
 sem necessidade de criar outro módulo de domínio.
 
 ## Equipamentos, retenção e idioma no MVP
@@ -182,5 +182,5 @@ tentativas e registros/snapshots de execuções não entram na contagem. Conteú
 excedente é removido também de exportação/cache/contexto ativo. Auditoria guarda
 identificação, autoria, parecer, datas e motivo, sem reexpor a prescrição excluída.
 O [registro de execução por sessão](execucoes-de-treino.md) é evolução prevista
-em MOD-04 por TRN-05. A execução registra os valores realizados e o
+em MOD-04 por [TRN-05](../prompts/04-treinos/TRN-05.md "Registrar exercícios realizados e consultar histórico"). A execução registra os valores realizados e o
 estado de cada item, com histórico próprio e acesso autorizado.

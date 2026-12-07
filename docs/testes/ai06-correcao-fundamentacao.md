@@ -15,7 +15,7 @@ que não sustentavam várias justificativas quantitativas.
 O primeiro ensaio com o livro melhorou seleção/doses e idioma, mas o texto livre
 ainda apresentava remissões imprecisas e uma comparação inválida entre séries
 e sessões em L18. Esse ensaio ficou no [histórico](historico/ai06-2026-11-12-livro-v2/README.md)
-e não aprovou AI-06.
+e não aprovou [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 ## Correções
 - Livro Nahas em português incorporado ao catálogo com original/hash/direitos.

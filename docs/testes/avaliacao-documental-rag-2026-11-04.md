@@ -28,7 +28,7 @@ Essas contagens descrevem uma amostra intencional, sem representatividade estat�
 4. Formulação manual de 32 respostas de referência, sem completar lacunas com conhecimento presumido de um LLM. Os termos de busca e páginas candidatas podem ajudar a reproduzir a localização, mas não simulam embeddings.
 5. Conferência visual de quatro páginas: ACSM p. PDF 6, hipertensão p. PDF 56 e OMS p. PDF 78 e 219. As três primeiras contêm tabelas/recomendação relevantes; a última foi inspecionada por ter pouco texto extraível e é uma abertura de seção, sem recomendação perdida.
 
-A revisão leu páginas selecionadas e buscou no texto completo, não realizou leitura clínica integral das 783 páginas. Não houve pesquisa de novas fontes, revisão completa de vigência/retrações, execução de embeddings, chamada a API LLM, medição de latência, teste do orquestrador ou aprovação profissional. O conjunto precisa de revisão de conteúdo antes de virar referência de aceite do RAG-05/AI-06.
+A revisão leu páginas selecionadas e buscou no texto completo, não realizou leitura clínica integral das 783 páginas. Não houve pesquisa de novas fontes, revisão completa de vigência/retrações, execução de embeddings, chamada a API LLM, medição de latência, teste do orquestrador ou aprovação profissional. O conjunto precisa de revisão de conteúdo antes de virar referência de aceite do [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial")/[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 Todas as páginas abaixo são contadas a partir de 1 no arquivo PDF. Exemplo: a p. PDF 78 da OMS corresponde à página impressa 48. É a posição física, não o número impresso, que consta no JSON.
 

@@ -1,9 +1,9 @@
 # Adaptador de autenticação
 
-IAM-01 entrega autenticação em Python com Argon2id pelo pwdlib, sessão opaca
+[IAM-01](../prompts/02-identidade-pessoas/IAM-01.md "Adaptador de autenticação") entrega autenticação em Python com Argon2id pelo pwdlib, sessão opaca
 e portas de persistência. O adaptador HTTP é montado por `BrowserAuth.router()`
 quando recebe uma unidade de trabalho capaz de fornecer `AuthService`.
-IAM-02 compõe esse adaptador com os repositórios PostgreSQL. A montagem passa
+[IAM-02](../prompts/02-identidade-pessoas/IAM-02.md "Usuário, papéis e perfis de domínio") compõe esse adaptador com os repositórios PostgreSQL. A montagem passa
 por `backend/app/main.py` e a migration `0003` inclui a ligação entre auditoria
 e usuários. A referência preserva eventos históricos e exige ator válido
 nos novos eventos.
@@ -54,7 +54,7 @@ A consulta da sessão recalcula `roles`. Rotas protegidas aplicam a
 ## Integração com a interface (IAM-04)
 
 A composição existente em `frontend/src/App.tsx` liga o scaffold às rotas em
-`frontend/src/app/`. O `frontend/tsconfig.json` inclui os testes do IAM-04 na
+`frontend/src/app/`. O `frontend/tsconfig.json` inclui os testes do [IAM-04](../prompts/02-identidade-pessoas/IAM-04.md "Login e sessão no frontend") na
 verificação de tipos. Esses são caminhos equivalentes de ligação e teste
 da entrega.
 
@@ -108,3 +108,9 @@ consome o token, invalida os outros links de recuperação, atualiza a senha
 Argon2id e sua revisão e revoga as sessões da conta. Os cookies da sessão
 são removidos do navegador que confirmou a troca, e a tela oferece voltar ao
 login. Links de primeiro acesso continuam com finalidade separada.
+
+## Prompts citados
+
+- [Recuperação de acesso por e-mail (IAM-05)](../prompts/02-identidade-pessoas/IAM-05.md)
+- [Notificações e adaptador de e-mail (NTF-01)](../prompts/02-identidade-pessoas/NTF-01.md)
+- [Navegação por perfil e telas de acesso (UX-03)](../prompts/11-experiencia-interface/UX-03.md)

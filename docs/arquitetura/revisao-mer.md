@@ -16,7 +16,7 @@ SHA-256 de referência:
 
 Nenhum PNG, XML, .drawio, DBML, schema ou migration foi criado ou alterado por esta
 análise. Este relatório é uma recomendação de evolução, não um modelo aprovado.
-Seu conteúdo serviu de entrada ao FND-03, concluído na preparação delegada.
+Seu conteúdo serviu de entrada ao [FND-03](../prompts/01-fundacao/FND-03-modelo-logico.md "Revisar MER e modelo lógico"), concluído na preparação delegada.
 Modelo lógico vigente: [DBML](modelo-de-dados/modelo-logico.dbml),
 [dicionário](modelo-de-dados/dicionario.md) e [invariantes](modelo-de-dados/invariantes-e-estados.md).
 As observações abaixo descrevem a comparação com o PNG de origem.
@@ -132,13 +132,13 @@ na preparação delegada em onboarding-e-triagem.md; ensaio real ainda será exe
 
 | Evidência atual | Evolução recomendada | Momento |
 |---|---|---|
-| REGISTRO_ACESSO está obrigatoriamente ligado a cliente | Separar evento recebido, identidade/decisão e passagem; desconhecido também pode ser registrado | Antes de ACS-02/ACS-03 |
+| REGISTRO_ACESSO está obrigatoriamente ligado a cliente | Separar evento recebido, identidade/decisão e passagem; desconhecido também pode ser registrado | Antes de [ACS-02](../prompts/06-acesso/ACS-02.md "Captura facial e integração real de reconhecimento")/[ACS-03](../prompts/06-acesso/ACS-03.md "Motor de autorização de entrada") |
 | Registro só possui tipo, data/hora e status | Acrescentar origem, confiança, motivo, correlação, identificador e, quando aplicável, autor de liberação manual | Controle de acesso |
-| BIOMETRIA admite até uma referência por cliente | Referência da API real, estado técnico, matrícula prévia e autor; validar captura nova no reconhecimento | ACS-01/ACS-02 |
-| ASSINATURA já liga cliente, plano e validade | Pode ser matrícula; incluir atendente, limites e histórico, sem exigir relação com pagamento | MEM-01 |
-| Não há comando/retorno da catraca simulada | Representar correlação, validade e idempotência; comando aceito é distinto de passagem simulada | ACS-07/ACS-03 |
-| AULA DE GINÁSTICA usa dia_semana e horas | Acrescentar data de ocorrência ou separar aula/ocorrência, conforme RF-30 | AUL-01 |
-| EQUIPAMENTO já possui situação e imagem | MVP: disponibilidade operacional e vínculo com exercício/variação são obrigatórios para prescrição | EQP-01; TRN-01; RN-37 |
+| BIOMETRIA admite até uma referência por cliente | Referência da API real, estado técnico, matrícula prévia e autor; validar captura nova no reconhecimento | [ACS-01](../prompts/06-acesso/ACS-01.md "Cadastro e substituição da referência biométrica")/ACS-02 |
+| ASSINATURA já liga cliente, plano e validade | Pode ser matrícula; incluir atendente, limites e histórico, sem exigir relação com pagamento | [MEM-01](../prompts/06-acesso/MEM-01.md "Planos e matrícula manual mínima") |
+| Não há comando/retorno da catraca simulada | Representar correlação, validade e idempotência; comando aceito é distinto de passagem simulada | [ACS-07](../prompts/06-acesso/ACS-07.md "API externa fictícia de catraca")/ACS-03 |
+| AULA DE GINÁSTICA usa dia_semana e horas | Acrescentar data de ocorrência ou separar aula/ocorrência, conforme RF-30 | [AUL-01](../prompts/07-complementares/AUL-01.md "Agenda de aulas por ocorrências") |
+| EQUIPAMENTO já possui situação e imagem | MVP: disponibilidade operacional e vínculo com exercício/variação são obrigatórios para prescrição | [EQP-01](../prompts/07-complementares/EQP-01.md "Equipamentos administrativos e catálogo público"); [TRN-01](../prompts/04-treinos/TRN-01.md "Catálogo de exercícios"); RN-37 |
 | COBRANÇA–PAGAMENTO está 1 : 0..1 | Prever múltiplas tentativas/transações e confirmação idempotente por provedor | Financeiro tardio |
 | ACADEMIA existe como entidade | Definir se é configuração de estabelecimento único ou escopo multitenant | GATE-03, antes do modelo lógico |
 

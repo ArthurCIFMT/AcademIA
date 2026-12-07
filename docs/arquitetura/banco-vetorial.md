@@ -13,17 +13,17 @@ e [distribuição Python](https://pypi.org/project/qdrant-client/1.20.0/).
 A porta interna VectorStore fornece check() → CollectionStatus e close().
 QdrantStore implementa essa porta; tipos públicos não importam classes Qdrant.
 O estado informa coleção, modelo/revisão, dimensão, métrica, fingerprint e contagem.
-RAG-02 não criou rota REST ou tabela PostgreSQL. RAG-04 estende a porta
+[RAG-02](../prompts/05-ia-rag/RAG-02.md "Conexão ao banco vetorial especializado") não criou rota REST ou tabela PostgreSQL. [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente") estende a porta
 VectorIndex com present(payloads esperados) e upsert(points), sem expor tipos SDK;
 a migration 0013 registra plano e checkpoints no PG. Não há busca pública nesta fase.
 A composição do FastAPI fecha o recurso no shutdown; esse ponto fora da pasta
 vector/ é necessário ao ciclo de vida da conexão previsto pelo cartão.
 
-RAG-03 entregou extração e RAG-04 entregou [embeddings/indexação](indexacao-documental.md).
+[RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência") entregou extração e RAG-04 entregou [embeddings/indexação](indexacao-documental.md).
 Payload versionado e seu checksum ligam cada vetor ao texto/hash e à versão,
 configuração, finalidade, página/linhas e seção. present verifica esses vínculos,
 dimensão e normalização; upsert é idempotente por ID. Nenhuma dessas operações
-aprova a literatura. RAG-05 entrega [SearchIndex e recuperação](recuperacao-semantica.md),
+aprova a literatura. [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") entrega [SearchIndex e recuperação](recuperacao-semantica.md),
 com query_points/cosseno, filtros de ingestão/espaço/finalidade e revalidação PG.
 Testes usam diretórios temporários; o ensaio E5 real não publica literatura
 sintética no banco de desenvolvimento. Esta entrega não chama LLM.

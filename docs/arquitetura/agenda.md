@@ -1,6 +1,6 @@
 # Agenda de aulas — MOD-09
 
-O AUL-01 implementa o RF-30. Cada registro de `aula_ocorrencia` tem nome,
+O [AUL-01](../prompts/07-complementares/AUL-01.md "Agenda de aulas por ocorrências") implementa o RF-30. Cada registro de `aula_ocorrencia` tem nome,
 descrição opcional, início, fim, estado e revisão. Nome e descrição pertencem
 à ocorrência no modelo lógico aceito. Para anunciar duas sessões da mesma
 aula, cadastrar duas ocorrências. Inscrições, lotação e recorrência ficam

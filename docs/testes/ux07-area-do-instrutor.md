@@ -52,3 +52,7 @@ Em `frontend/`, executar `npm test -- --maxWorkers=2`,
 Para repetir as jornadas, usar o [runner E2E](aceitacao-mvp.md) com
 uma pasta nova. O [verificador visual](../interface/verificar-ux02.cjs)
 complementa os testes em quatro larguras.
+
+## Prompts citados
+
+- [Área de trabalho do instrutor (UX-07)](../prompts/11-experiencia-interface/UX-07.md)

@@ -27,8 +27,8 @@ frontend correspondentes.
 
 Em backend/, execute `uv run --locked pytest -q` e, com PostgreSQL de teste,
 `uv run --locked --env-file ../.env pytest -m "database or integration" -q`.
-PES-02 cobre o limite de 100 anos completos e a virada da data em São Paulo.
-A regressão de AI-03 começa com ficha manual vigente, publica por IA e
+[PES-02](../prompts/02-identidade-pessoas/PES-02.md "Cadastro e manutenção de clientes") cobre o limite de 100 anos completos e a virada da data em São Paulo.
+A regressão de [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") começa com ficha manual vigente, publica por IA e
 confere a ficha manual no histórico. Os ensaios de integração usam LLM controlado.
 
 Em frontend/, execute `npm test`, `npm run lint`, `npm run typecheck` e
@@ -43,7 +43,7 @@ Um ensaio real à parte usou corpus local, E5/Qdrant e uma chamada ao GPT-OSS
 120B no prompt v5 para uma pergunta geral sintética sobre atividade aeróbica.
 A busca devolveu cinco trechos. O modelo respondeu com uma citação válida
 e distinguiu a recomendação semanal de uma meta diária fixa na esteira.
-Este teste pontual não constitui nova qualificação AI-06.
+Este teste pontual não constitui nova qualificação [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 ## Corpus local e área técnica — 2026-11-19
 
@@ -80,7 +80,7 @@ Resultado: 41 testes aprovados. A carga de desenvolvimento é opt-in e está no
 
 Em frontend/: `npm test -- src/features/staff/StaffDirectory.test.tsx src/features/clients/ClientDirectory.test.tsx src/features/auth/RecoveryPages.test.tsx src/features/notifications/LocalEmailNotice.test.tsx`.
 Resultado: 14 testes aprovados; lint, typecheck e build também aprovados.
-O runner documentado de TST-01 foi repetido em diretório novo: oito E2E aprovados
+O runner documentado de [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") foi repetido em diretório novo: oito E2E aprovados
 com IA controlada, sem chamadas ao provedor e sem nova qualificação de AI-06.
 
 BE, DB e INT cobrem a base do backend e do banco. DOC verifica os artefatos
@@ -92,14 +92,14 @@ RAG verifica ferramentas/recuperação sem exigir o orquestrador LLM.
 
 | Suite | Estado | Prompt que registra o comando real |
 |---|---|---|
-| DOC | `python scripts/verificar_documentacao.py` na raiz + `git diff --check` | Disponível; FND-01 mantém o verificador |
-| BE | `uv run --locked pytest` em `backend/` | Disponível no FND-04 |
-| INT | `uv run --locked --env-file ../.env pytest -m integration` em `backend/` | Disponível no FND-05 com PostgreSQL de teste |
-| API | `uv run --locked pytest tests/contracts` em `backend/` | Disponível no FND-06 |
-| FE | `npm test` em `frontend/` | Disponível no FND-07 |
+| DOC | `python scripts/verificar_documentacao.py` na raiz + `git diff --check` | Disponível; [FND-01](../prompts/01-fundacao/FND-01-fontes-de-verdade.md "Validar fontes de verdade e glossário") mantém o verificador |
+| BE | `uv run --locked pytest` em `backend/` | Disponível no [FND-04](../prompts/01-fundacao/FND-04.md "Scaffold do backend Python") |
+| INT | `uv run --locked --env-file ../.env pytest -m integration` em `backend/` | Disponível no [FND-05](../prompts/01-fundacao/FND-05.md "PostgreSQL de teste, ORM e migrations") com PostgreSQL de teste |
+| API | `uv run --locked pytest tests/contracts` em `backend/` | Disponível no [FND-06](../prompts/01-fundacao/FND-06.md "Convenções REST, contratos e testes de API") |
+| FE | `npm test` em `frontend/` | Disponível no [FND-07](../prompts/01-fundacao/FND-07.md "Scaffold React, TypeScript e Vite") |
 | E2E | `ACADEMIA_E2E=1` + `uv run --locked --env-file ../.env python -m tests.acceptance --output ./data/e2e/rodada-N` em backend/ | TST-01 concluído; [aceite consolidado do MVP](tst01-consolidacao.json) |
 | DB | `uv run --locked --env-file ../.env pytest -m database` em `backend/` | Disponível no FND-05 com PostgreSQL de teste |
-| RAG | `uv run --locked --env-file ../.env pytest -o addopts='' tests/knowledge/test_retrieval.py tests/knowledge/test_retrieval_evaluation.py` em backend/; exige flag E5 real e pesos locais | Disponível no RAG-05; configuração abaixo |
+| RAG | `uv run --locked --env-file ../.env pytest -o addopts='' tests/knowledge/test_retrieval.py tests/knowledge/test_retrieval_evaluation.py` em backend/; exige flag E5 real e pesos locais | Disponível no [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial"); configuração abaixo |
 | IA | `uv run --locked --env-file ../.env python -m tests.ai.evaluation --mode deterministic --output ./data/avaliacao/det-N`; modo real/revisão no guia | AI-06: [runner e pré-condições](avaliacao-ia.md) |
 | INF | `uv sync --locked` em `backend/`. `npm ci` e `npm run build` em `frontend/`. Seguir a [instalação limpa](../instalacao/instalacao-local.md#verificação-em-uma-instalação-limpa) e os comandos do [INF-04](#inf-04--instalação-local-e-teste-integrado). | [INF-01](#inf-01--pré-requisitos-e-build-local) verificou build e API. [INF-02](#inf-02--comunicação-e-prontidão-dos-serviços-locais) verificou serviços e proxy. [INF-03](#inf-03--segurança-e-persistência-locais) verificou loopback, prontidão e persistência. |
 
@@ -154,9 +154,9 @@ uv run --locked mypy app tests ../database/migrations
 
 A partir de `backend/`, use `uv run --locked pytest tests/identity` para
 testes unitários e `uv run --locked pytest -m integration tests/identity`
-para o fluxo HTTP com Argon2id e repositórios de teste de IAM-01, passando
+para o fluxo HTTP com Argon2id e repositórios de teste de [IAM-01](../prompts/02-identidade-pessoas/IAM-01.md "Adaptador de autenticação"), passando
 `tests/identity/test_identity.py` no lugar do diretório. Os ensaios
-persistentes de IAM-02 usam `uv run --locked --env-file ../.env pytest -m
+persistentes de [IAM-02](../prompts/02-identidade-pessoas/IAM-02.md "Usuário, papéis e perfis de domínio") usam `uv run --locked --env-file ../.env pytest -m
 integration tests/identity` e o PostgreSQL de teste.
 
 ## Verificações de autorização
@@ -186,7 +186,7 @@ A validação documental dos exemplos do onboarding é separada das suites da ap
 
 ## Notificações
 
-A integração PostgreSQL do NTF-01 está em `backend/tests/notifications/`.
+A integração PostgreSQL do [NTF-01](../prompts/02-identidade-pessoas/NTF-01.md "Notificações e adaptador de e-mail") está em `backend/tests/notifications/`.
 No diretório `backend/`, execute:
 
 ```powershell
@@ -456,7 +456,7 @@ Para incluir o ensaio de e-mail já existente, mantenha Mailpit local ativo e
 defina `ACADEMIA_TEST_MAILPIT=1`. Os testes desta entrega também simulam falha SMTP
 controlada, verificando persistência da ficha, fila e estado/reenvio do aviso.
 
-TRN-03 verifica publicação com PENDENTE, isolamento, troca/ausência de instrutor,
+[TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") verifica publicação com PENDENTE, isolamento, troca/ausência de instrutor,
 revisão/snapshot/catálogo/inventário superados, motivo obrigatório, replay, parecer
 imutável e rejeição fora de ordem. A retenção cruza 15 → 16 com primeira versão
 aceita ou rejeitada. Falhas injetadas após expurgo demonstram rollback da
@@ -490,7 +490,7 @@ uv run --locked pytest tests/contracts
 uv run --locked --env-file ../.env pytest -o addopts='' tests/training
 ```
 
-TRN-04 verifica estado vazio, rascunho invisível, ficha PENDENTE/ACEITA/REJEITADA,
+[TRN-04](../prompts/04-treinos/TRN-04.md "Ficha atual no celular e exportação autorizada") verifica estado vazio, rascunho invisível, ficha PENDENTE/ACEITA/REJEITADA,
 dois dias de prescrição, recursos indisponíveis sem alterar snapshots,
 exportação JSON/headers, histórico limitado e conteúdo expirado por ambas as
 regras. Dois clientes reais de teste comprovam recusa ao trocar cliente ou
@@ -547,7 +547,7 @@ validar esta consolidação; os resultados dessas entregas permanecem histórico
 
 ## Corpus documental
 
-RAG-01 implementa [curadoria e proveniência](../arquitetura/corpus.md), sem
+[RAG-01](../prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental") implementa [curadoria e proveniência](../arquitetura/corpus.md), sem
 extração/indexação/busca antecipadas. A partir de backend/, com PostgreSQL de teste:
 
 ```powershell
@@ -584,7 +584,7 @@ administrador pela tela; os testes não alteram o corpus do banco de desenvolvim
 
 ## Conexão vetorial local
 
-RAG-02 usa o [Qdrant local persistente](../arquitetura/banco-vetorial.md).
+[RAG-02](../prompts/05-ia-rag/RAG-02.md "Conexão ao banco vetorial especializado") usa o [Qdrant local persistente](../arquitetura/banco-vetorial.md).
 A partir de backend/, sem servidor Qdrant, Docker, PostgreSQL ou pesos de embeddings
 para os testes específicos deste adaptador:
 
@@ -628,7 +628,7 @@ o índice, inclusive com configuração vetorial inválida.
 Frontend e schema PostgreSQL não foram alterados; não há nova migration ou rota
 vetorial REST. A dependência qdrant-client e suas transitivas foram travadas sem
 atualizar versões preexistentes. Extração/indexação/busca e fixação da revisão dos
-pesos ficam para RAG-03–RAG-05; sem novo ensaio de qualidade de IA nesta entrega.
+pesos ficam para [RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência")–RAG-05; sem novo ensaio de qualidade de IA nesta entrega.
 
 ## Extração PDF e TXT
 
@@ -666,7 +666,7 @@ Os 11 documentos de reserva não foram promovidos nem extraídos para ingestão.
 
 Schema PostgreSQL e frontend permanecem fora desta entrega; não há migration ou
 novo endpoint. A persistência da extração é um artefato privado versionado por
-UUID/hash/configuração; ativação do índice pertence ao RAG-04.
+UUID/hash/configuração; ativação do índice pertence ao [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente").
 
 Evidência de 2026-11-11: 34 testes específicos (24 unitários/10 integrações)
 aprovados; regressão com 135 BE, 9 API e 97 DB/INT, incluindo Mailpit, aprovada.
@@ -785,7 +785,7 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 ~~~
 
-Não requer chave Groq, pesos ou Qdrant para os testes AI-01. O Analyst é um double
+Não requer chave Groq, pesos ou Qdrant para os testes [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição"). O Analyst é um double
 rotulado de contrato; a API, sessões/papéis e PostgreSQL são reais. A suíte geral
 DB/INT continua incluindo opt-ins E5/Mailpit dos módulos anteriores quando ativados.
 Testes novos verificam os 19 casos aplicáveis da tabela de triagem, tamanho real
@@ -895,8 +895,8 @@ integrações complementares executadas após a regressão geral.
 239 BE, 134 DB/INT na regressão com E5/Mailpit, mais as quatro integrações novas
 (138 DB/INT verificados ao todo); 9 API aprovados, incluídos em BE.
 Ruff/formato e mypy em 182 arquivos aprovados; SPEC/DOC verificados.
-Frontend não executado pois nenhuma interface mudou. AI-04 entregará a tela;
-AI-05 chat/adaptação públicos; AI-06 provedor real/qualidade/latência, sem dispensar
+Frontend não executado pois nenhuma interface mudou. [AI-04](../prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor") entregará a tela;
+[AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino") chat/adaptação públicos; AI-06 provedor real/qualidade/latência, sem dispensar
 o E2E e o aceite do MVP em TST-01. Pendências anteriores do corpus permanecem.
 
 ## Acompanhamento e interface AI-04
@@ -1496,7 +1496,7 @@ revalida por herança todos os resultados históricos de AI-06/TST-01.
 [matriz de validação](reformulacao-visual.md). Estado: PLANEJADO.
 Os cartões definem testes FE, lint/tipos/build e navegador por etapa, reaproveitando
 os comandos existentes. Não declarar novas capturas, seletores ou cenários como
-executados nesta manutenção documental. A próxima etapa visual é UX-01; testes
+executados nesta manutenção documental. A próxima etapa visual é [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos"); testes
 da aplicação serão executados quando uma entrega alterar interface/interação.
 
 
@@ -1689,7 +1689,7 @@ uv run --locked mypy
 
 A rodada usou o Python 3.12 de `.venv` com dotenv no Windows. Para o caso
 real, habilite `ACADEMIA_TEST_COMPREFACE=1` e injete no processo as chaves
-da coleção vazia e isolada de ACS-02. A detecção usa o serviço de ensaio do
+da coleção vazia e isolada de [ACS-02](../prompts/06-acesso/ACS-02.md "Captura facial e integração real de reconhecimento"). A detecção usa o serviço de ensaio do
 GATE-08. A chave de reconhecimento vem de uma coleção dedicada ao ACS-02,
 com credenciais privadas e amostras sintéticas no mesmo diretório do ensaio.
 O teste verifica que a coleção está vazia e limpa o exemplo criado ao final.
@@ -1762,7 +1762,7 @@ autenticação, ALLOW/DENY, timeout, reenvio com o mesmo UUID, passagem única,
 direção incompatível, expiração e virada do dia civil. A aceitação no
 simulador preservou a contagem de passagens até o retorno autenticado.
 
-A regressão adicional do ACS-07 passou em **14 testes focados**. Incluiu
+A regressão adicional do [ACS-07](../prompts/06-acesso/ACS-07.md "API externa fictícia de catraca") passou em **14 testes focados**. Incluiu
 reinício entre falha e reenvio, preservando instante e UUID, e duas
 passagens concorrentes com IDs diferentes, com uma única aceitação.
 Os dois testes fazem parte da bateria de 70 e também foram executados
@@ -1829,7 +1829,7 @@ uv run --locked --env-file ../.env pytest -o addopts= -s tests/access/test_brows
 Remove-Item Env:ACADEMIA_E2E_ACCESS
 ```
 
-O cenário ACS-06 usa Edge (canal `msedge`), três sessões independentes,
+O cenário [ACS-06](../prompts/06-acesso/ACS-06.md "Interfaces de acesso, frequência e lotação") usa Edge (canal `msedge`), três sessões independentes,
 API, PostgreSQL e simulador de catraca em HTTP. A referência e o resultado da
 biometria são sintéticos. O administrador cria um plano e consulta a frequência;
 o atendente matricula, solicita a autorização e consulta a passagem; o cliente
@@ -2198,7 +2198,7 @@ arquivos foram conferidos.
 
 Os arquivos privados do ensaio ficaram fora do repositório. A rodada usou
 LLM, corpus e reconhecimento facial sintéticos, com PostgreSQL, Qdrant,
-Mailpit, catraca fictícia e navegador reais. O INF-04 verifica a integração
+Mailpit, catraca fictícia e navegador reais. O [INF-04](../prompts/09-infraestrutura/INF-04.md "Instalação local e teste integrado") verifica a integração
 local, sem substituir as evidências de AI-06 e GATE-08.
 
 ## VAL-01 — Conferência documental e do modelo
@@ -2206,7 +2206,7 @@ local, sem substituir as evidências de AI-06 e GATE-08.
 Em 2026-11-25, a [matriz de rastreabilidade](../arquitetura/rastreabilidade.md)
 reuniu evidências para os 38 RF, 39 RN, 20 RNF e 15 MRF, incluindo as
 condições, recortes de validação e pendências. O PG-02 foi conferido com as
-evidências de UX-09, INF-04 e dos módulos complementares. AUL-02 está
+evidências de [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada"), INF-04 e dos módulos complementares. [AUL-02](../prompts/07-complementares/AUL-02.md "Reserva e capacidade de aulas opcionais") está
 dispensado da entrega local. GATE-07 continua aplicável à eventual expansão.
 
 - O verificador documental confirma o hash do MER original, os links e as
@@ -2221,7 +2221,7 @@ dispensado da entrega local. GATE-07 continua aplicável à eventual expansão.
   `test_migration_roundtrip_and_metadata` falhou na asserção final
   do número da revisão. Ele atualiza a `head` e espera literalmente 0026,
   enquanto a revisão vigente é 0027. A falha foi reproduzida e permanece
-  registrada para correção no escopo de testes de VAL-02.
+  registrada para correção no escopo de testes de [VAL-02](../prompts/10-validacao-final/VAL-02.md "Aceitação e regressão dos módulos finais").
 
 Verificação documental na raiz:
 
@@ -2324,8 +2324,8 @@ uv run --locked --env-file ../.env pytest -o addopts='' --tb=short tests/ai/test
 
 Em `frontend/`, executar `npm test -- src/features/ai-training/AITraining.test.tsx src/features/training-chat/TrainingChat.test.tsx` e `npm run typecheck`.
 Os dublês verificam respostas 429 sem gastar cota. O [registro do
-cartão 16](revisao-cota-llm-20261205.md) inclui a repetição real dos casos
-pendentes do cartão 15. Qualificação de novo perfil segue o
+[cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md "16 — Gestão de cota e reserva de LLM")](revisao-cota-llm-20261205.md) inclui a repetição real dos casos
+pendentes do [cartão 15](../prompts/testes-e-correcoes/15-testes-onboarding-e-ia.md "15 — Testes de onboarding, RAG e geração de fichas"). Qualificação de novo perfil segue o
 [roteiro independente de AI-06](ai06-enxuto.md).
 
 ## Revisão 17 — Designação automática e perfil
@@ -2416,7 +2416,7 @@ uv run --locked --env-file ../.env pytest -o addopts='' tests/access/test_local_
 
 A jornada usa `ACADEMIA_E2E_ACCESS=1`, Edge e dados sintéticos, com simulador
 externo desligado. O ensaio facial usa a coleção de reconhecimento dedicada
-do ACS-02 ou ACS-01, previamente vazia, com `ACADEMIA_TEST_COMPREFACE=1`. O teste remove a referência sintética ao fim
+do ACS-02 ou [ACS-01](../prompts/06-acesso/ACS-01.md "Cadastro e substituição da referência biométrica"), previamente vazia, com `ACADEMIA_TEST_COMPREFACE=1`. O teste remove a referência sintética ao fim
 do teste. Consulte [ACS-02](#acs-02--reconhecimento-facial-e-eventos) para
 preparar as variáveis locais da coleção. Não use a coleção de desenvolvimento.
 
@@ -2453,7 +2453,7 @@ persistida e isolamento entre contas. O ensaio usa diretório temporário e banc
 de teste. O caso comprova que a referência facial ativa permanece intacta.
 
 `frontend/tests/auth/session.test.tsx` verifica seleção, rejeição de formato e envio
-do perfil de atendente. A jornada de ACS-08 no Edge verifica também o novo avatar
+do perfil de atendente. A jornada de [ACS-08](../prompts/06-acesso/ACS-08.md "Biometria catraca e lotação acadêmica") no Edge verifica também o novo avatar
 após recarga e o acesso à catraca depois que o cliente troca sua foto própria.
 
 ## Revisão 20 — Perfil, recibos e saída da catraca
@@ -2487,7 +2487,7 @@ saída legado. Visitas da catraca acadêmica apresentam apenas o horário de
 entrada na ficha individual.
 
 Execute também os testes de `backend/tests/dashboard` e os testes de
-frequência do ACS-05 e ACS-06 em PostgreSQL de teste. A jornada
+frequência do [ACS-05](../prompts/06-acesso/ACS-05.md "Frequência e lotação consistentes") e ACS-06 em PostgreSQL de teste. A jornada
 [ACS-08 no Edge](#acs-08--biometria-catraca-e-lotação-acadêmica) verifica
 que as barras de dados reais do ensaio aparecem no espaço disponível em
 375 e 1280 px e que o registro anônimo de saída segue reduzindo a lotação.
@@ -2540,7 +2540,7 @@ A partir da raiz, com Docker Linux e BuildKit:
 
 Ensaio em Docker Engine 29.10.1 (Linux/amd64) no Docker Desktop em Windows.
 Os builds finais usaram uma exportação dos arquivos do Git e dos arquivos
-do INF-05 em diretório separado, sem .git, .env, dependências ou dados do host.
+do [INF-05](../prompts/09-infraestrutura/INF-05.md "Imagens portáteis do frontend e backend") em diretório separado, sem .git, .env, dependências ou dados do host.
 Imagem web: 90.1 MiB. Imagem API: 8.75 GiB segundo docker image inspect,
 incluindo as dependências Linux transitivas do PyTorch fixadas em uv.lock.
 
@@ -2548,7 +2548,7 @@ incluindo as dependências Linux transitivas do PyTorch fixadas em uv.lock.
   ativos e WebP do catálogo passaram. O primeiro teste flagrou tipo MIME
   herdado de ativo ausente. A correção foi retestada para 404 de ativos,
   413 local e 502 quando a API está ausente, todos com JSON.
-- API: saúde e OpenAPI (incluindo TRN-05) pelo proxy, 404 autêntico, CPU
+- API: saúde e OpenAPI (incluindo [TRN-05](../prompts/04-treinos/TRN-05.md "Registrar exercícios realizados e consultar histórico")) pelo proxy, 404 autêntico, CPU
   do PyTorch e leitura dos insumos empacotados passaram. Banco PostgreSQL
   17 descartável permaneceu vazio na subida. Aplicaram-se explicitamente
   migrations até 0032, primeiro administrador e seed de demonstração.
@@ -2558,7 +2558,7 @@ incluindo as dependências Linux transitivas do PyTorch fixadas em uv.lock.
   inválido foi recusado com 422 e preservou a foto anterior.
 - Lockfiles, ESLint, TypeScript, build de produção, documentação, SPEC
   e diff passaram. O iniciador nativo preserva seus caminhos e serviços
-  e não foi afetado. A instalação integrada segue em INF-06 e INF-07.
+  e não foi afetado. A instalação integrada segue em [INF-06](../prompts/09-infraestrutura/INF-06.md "Orquestração local de todos os serviços com Compose") e [INF-07](../prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo").
 
 [Configuração, imagens e limites](../../infra/docker/README.md).
 
@@ -2674,3 +2674,22 @@ O ensaio injetou uma credencial sintética no processo de teste e manteve o
 navegador fechado. Em uma retomada, o comando opcional preparou 24 ingestões
 reais com E5/Qdrant, sem chamada a LLM. Credenciais de serviços e a operação
 biométrica continuam cobertas pelos ensaios próprios.
+
+## Prompts citados
+
+- [Motor de autorização de entrada (ACS-03)](../prompts/06-acesso/ACS-03.md)
+- [Liberação manual auditada (ACS-04)](../prompts/06-acesso/ACS-04.md)
+- [Schemas, prompts de execução da IA e orquestrador (AI-02)](../prompts/05-ia-rag/AI-02.md)
+- [Agenda de aulas por ocorrências (AUL-01)](../prompts/07-complementares/AUL-01.md)
+- [Dashboard administrativo base (DSH-01)](../prompts/07-complementares/DSH-01.md)
+- [Cobranças e consulta financeira (FIN-01)](../prompts/08-financeiro/FIN-01.md)
+- [Registro local de pagamento de plano (FIN-02)](../prompts/08-financeiro/FIN-02.md)
+- [Indicadores financeiros (FIN-03)](../prompts/08-financeiro/FIN-03.md)
+- [Pré-requisitos e build para instalação local (INF-01)](../prompts/09-infraestrutura/INF-01.md)
+- [Comunicação e prontidão dos serviços locais (INF-02)](../prompts/09-infraestrutura/INF-02.md)
+- [Segurança e persistência locais (INF-03)](../prompts/09-infraestrutura/INF-03.md)
+- [Registro manual opcional de pagamento (MEM-00)](../prompts/06-acesso/MEM-00.md)
+- [Planos e matrícula manual mínima (MEM-01)](../prompts/06-acesso/MEM-01.md)
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)
+- [Navegação por perfil e telas de acesso (UX-03)](../prompts/11-experiencia-interface/UX-03.md)
+- [Rastreabilidade e escopo final (VAL-01)](../prompts/10-validacao-final/VAL-01.md)

@@ -83,7 +83,7 @@ Na rodada da ADR-008, o responsável ainda não possuía chave de outro provedor
 contratado plano ou inventada credencial. Uma próxima opção para avaliar é a
 [Gemini API no nível gratuito](https://ai.google.dev/gemini-api/docs/pricing),
 com modelo elegível e [quota real da conta](https://ai.google.dev/gemini-api/docs/rate-limits).
-Isso exige chave própria local, adaptador/contrato versionados e AI-06 completo.
+Isso exige chave própria local, adaptador/contrato versionados e [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") completo.
 Não prometer que seus resultados serão melhores ou que a quota é ilimitada.
 
 OpenRouter também tem [modelos gratuitos com limites](https://openrouter.ai/docs/api_reference/limits),

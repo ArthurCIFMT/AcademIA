@@ -81,3 +81,8 @@ protegidos. Nenhum final de linha do projeto foi alterado por esta limpeza.
 
 A verificação de referências é local. URLs externas não foram consultadas nesta
 limpeza; não se alteraram fontes ou citações bibliográficas.
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../prompts/05-ia-rag/AI-06.md)
+- [Aceitação ponta a ponta do MVP (TST-01)](../prompts/05-ia-rag/TST-01.md)

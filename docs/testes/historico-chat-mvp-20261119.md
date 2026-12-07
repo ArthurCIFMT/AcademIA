@@ -15,7 +15,7 @@ idempotência. Conta de outro cliente permanece sem acesso. Se a ficha de origem
 foi expurgada ou sua evidência foi revogada, a resposta/fontes ficam ocultas;
 a pergunta/recibo continuam conforme o prazo do chat. Não se restaura conteúdo.
 
-CA-18.9/CA-18.10, MRF14.5, arquitetura, AI-05, schema JSON e SPEC acompanham a
+CA-18.9/CA-18.10, MRF14.5, arquitetura, [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino"), schema JSON e SPEC acompanham a
 correção. Campos aditivos opcionais: versao_contexto_id e contexto_anterior.
 Sem migration, novo modelo LLM, mudança de prompt enviado ao LLM, corpus ou UX
 planejada. Os testes também continuam verificando exercícios por ID e recursos
@@ -45,7 +45,7 @@ incluindo isolamento, concorrência e idempotência dos cenários existentes.
 Os provedores LLM usam respostas controladas nesta regressão. Três testes
 opt-in de provedor real foram ignorados intencionalmente; chaves Groq/Gemini
 removidas do processo. Nenhuma quota foi consumida. Não mede disponibilidade,
-qualidade ou latência atuais do modelo gratuito; não é novo aceite AI-06/TST-01,
+qualidade ou latência atuais do modelo gratuito; não é novo aceite [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP"),
 ensaio de carga ou nova navegação E2E. Evidências históricas não foram substituídas.
 
 Falhas intermediárias preservadas: a primeira execução unitária teve 46 erros de

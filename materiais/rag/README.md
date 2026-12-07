@@ -185,8 +185,8 @@ A seleção vigente está em [corpus-inicial.json](corpus-inicial.json) e no cat
 em quarentena. Não confundir seleção com chunks/índice pronto
 ou qualidade de geração comprovada. O material especializado inicial é esse
 conjunto. A referência em livro foi escolhida posteriormente, conforme abaixo.
-RAG-01 importa aprovação/proveniência;
-RAG-03/04 validam extração/indexação e RAG-05 mede recuperação.
+[RAG-01](../../docs/prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental") importa aprovação/proveniência;
+[RAG-03](../../docs/prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência")/04 validam extração/indexação e [RAG-05](../../docs/prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") mede recuperação.
 
 ## Livro de apoio escolhido
 
@@ -216,3 +216,7 @@ com extração/indexação apenas das páginas explicitamente revisadas, conform
 [correção do AI-06](../../docs/testes/ai06-correcao-fundamentacao.md). A página 8
 continua pendente na extração integral. A seleção vigente tem 24 documentos
 e 13 em reserva; seleção não significa indexação integral ou validação clínica.
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../../docs/prompts/05-ia-rag/AI-06.md)

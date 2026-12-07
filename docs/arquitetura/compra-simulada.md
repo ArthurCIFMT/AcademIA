@@ -39,3 +39,8 @@ O registro usa `pagamento` com origem `SIMULACAO`, estado `CONFIRMADO`, instant�
 do nome do plano e vínculo `registrado_por_id` existente. `pago_em` é a data civil
 do recebimento; `simulado_em` e `confirmado_em` registram o instante UTC da inclusão.
 A tabela e a revisão `0027` comportam o registro. Os totais usam a data do recebimento.
+
+## Prompts citados
+
+- [Registro local de pagamento de plano (FIN-02)](../prompts/08-financeiro/FIN-02.md)
+- [19 — Registro de planos pagos pelo atendimento (cartão 19)](../prompts/testes-e-correcoes/19-planos-pagos-no-atendimento.md)

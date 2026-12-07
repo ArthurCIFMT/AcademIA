@@ -60,3 +60,8 @@ confirmação de adaptação e 429 sem repetição automática.
 Com a instalação preparada, use **Iniciar AcademIA.cmd** e **Encerrar
 AcademIA.cmd** na raiz. Os atalhos usam o ambiente configurado no seu PC.
 [Guia dos atalhos](../docs/instalacao/iniciar-com-dois-cliques.md).
+
+## Prompts citados
+
+- [Solicitação, acompanhamento e comunicação com instrutor (AI-04)](../docs/prompts/05-ia-rag/AI-04.md)
+- [Chat e adaptação versionada do treino (AI-05)](../docs/prompts/05-ia-rag/AI-05.md)

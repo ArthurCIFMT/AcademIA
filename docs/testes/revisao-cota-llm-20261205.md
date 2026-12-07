@@ -27,7 +27,7 @@ de segurança do chat. A latência total ficou entre 4,68 e 5,91 segundos
 nesses três casos. L13 publicou uma ficha de teste em 13,36 segundos.
 L18 terminou com `PROVEDOR_INDISPONIVEL` ainda na triagem para adaptação.
 Somente os casos de chat que ficaram pendentes (L23 e L24) foram retomados.
-Foram seis chamadas físicas, contando a falha. Sem AI-06 consolidado,
+Foram seis chamadas físicas, contando a falha. Sem [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") consolidado,
 a reserva continuou desativada. Os resultados da Groq e do Gemini foram
 registrados separadamente.
 
@@ -106,3 +106,7 @@ backend e o isolamento do ambiente comum.
 A revisão 0031 foi aplicada ao `academia_dev`, com os 25 registros anteriores
 de etapas preservados. A checagem do iniciador confirmou a revisão esperada
 e a escuta PostgreSQL em loopback.
+
+## Prompts citados
+
+- [15 — Testes de onboarding, RAG e geração de fichas (cartão 15)](../prompts/testes-e-correcoes/15-testes-onboarding-e-ia.md)

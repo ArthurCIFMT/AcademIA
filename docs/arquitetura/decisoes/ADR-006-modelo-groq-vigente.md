@@ -1,7 +1,7 @@
 # ADR-006 — Migração explícita do modelo Groq
 
 Status: ACEITA por autorização expressa do responsável em 2026-11-11.
-Escopo adicional ao AI-06: migrar para GPT-OSS 120B e repetir a avaliação.
+Escopo adicional ao [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"): migrar para GPT-OSS 120B e repetir a avaliação.
 
 O ensaio autenticado retornou 404/model_not_found para o modelo anterior.
 A Groq [documenta sua retirada dos planos gratuito/developer](https://console.groq.com/docs/deprecations)
@@ -29,7 +29,7 @@ TLS continua validado, redirects desabilitados e retries de transporte LLM=0.
 Configuração local do proxy não é serviço pago alternativo.
 
 A aprovação do modelo/configuração não aprova qualidade, latência ou segurança
-semântica. Esses critérios continuam sujeitos ao AI-06 e TST-01.
+semântica. Esses critérios continuam sujeitos ao AI-06 e [TST-01](../../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP").
 
 Em 2026-11-19, a [ADR-012](ADR-012-estabilidade-ia-e-cobertura-aerobica.md)
 substituiu JSON Object Mode e os orçamentos do perfil principal. O modelo desta

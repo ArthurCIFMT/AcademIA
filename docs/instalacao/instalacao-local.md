@@ -2,11 +2,10 @@
 
 Prepare o ambiente uma vez. Depois use [Iniciar AcademIA e Encerrar
 AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
-os comandos do modo nativo validado. O [guia do Docker Compose](instalacao-compose.md)
-documenta o modo portátil integrado em INF-06, com aceite em INF-07.
-[Decisão e sequência](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
-Depois de preparar o ambiente, siga o
-[checklist do teste manual final](../demonstracao/roteiro-final.md).
+os comandos para rodar a aplicação com serviços locais no Windows. Para
+instalar com contêineres, siga o guia do Docker Desktop. Depois de preparar
+o ambiente escolhido, abra o checklist para testar o site.
+[Guia Docker Desktop](instalacao-compose.md) · [Checklist do teste manual](../demonstracao/roteiro-final.md).
 
 ## Pré-requisitos
 
@@ -138,9 +137,10 @@ O endpoint `/health` confirma que a API responde. A prontidão do corpus
 depende do [preparo do RAG](preparar-rag-local.md). Encerre a API antes de
 rodar a CLI ou preparar o índice no mesmo diretório.
 
-O [ensaio INF-02](../testes/comandos.md#inf-02--comunicação-e-prontidão-dos-serviços-locais)
-registra verificações de inicialização, envio SMTP, retorno da catraca,
-persistência do Qdrant e encerramento.
+Os testes de comunicação verificaram a inicialização e o encerramento
+dos serviços, o e-mail de teste, o retorno da catraca e a persistência
+do índice de busca. [Prompt de comunicação e prontidão (INF-02)](../prompts/09-infraestrutura/INF-02.md) ·
+[Resultados](../testes/comandos.md#inf-02--comunicação-e-prontidão-dos-serviços-locais).
 
 ## Segurança e persistência locais
 
@@ -243,4 +243,6 @@ falhas aparecem no fluxo de IA ou na verificação offline. A catraca
 fictícia pode responder enquanto o CompreFace está desligado. A verificação
 facial usa o [procedimento próprio](../arquitetura/preparacao-gate-08.md).
 
-[Evidências do INF-03](../testes/comandos.md#inf-03--segurança-e-persistência-locais).
+Veja como foram verificados o isolamento da rede e a preservação dos dados.
+[Prompt de segurança e persistência (INF-03)](../prompts/09-infraestrutura/INF-03.md) ·
+[Resultados da verificação](../testes/comandos.md#inf-03--segurança-e-persistência-locais).

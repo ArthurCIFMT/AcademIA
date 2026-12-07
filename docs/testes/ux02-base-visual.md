@@ -38,7 +38,7 @@ para a inspeção dos componentes.
 
 As capturas e interações usaram o código React construído e dados sintéticos.
 O cenário móvel foi emulado no Edge. A inspeção de tela e semântica no
-navegador complementa a validação UX-09 e não substitui testes com leitores
+navegador complementa a validação [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada") e não substitui testes com leitores
 ou dispositivos físicos. A tabela bidimensional foi exercitada no mostruário,
 pois o MVP exibe esses dados em listas.
 
@@ -62,8 +62,12 @@ python scripts/verificar_documentacao.py
 git diff --check
 ```
 
-O executor reaproveita as fixtures de UX-01 e serve o build em loopback.
+O executor reaproveita as fixtures de [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos") e serve o build em loopback.
 HTTP do aplicativo é interceptado, as conexões externas são bloqueadas e
 o mostruário funciona com estado local. A entrega não afeta serviços,
 portas, healthchecks, dependências ou o iniciador. PostgreSQL, Mailpit,
 API real e LLM não foram necessários para essa verificação.
+
+## Prompts citados
+
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)

@@ -45,7 +45,11 @@ Registro e substituição usam `solicitacao_id`, `valor`, `pago_em`, `metodo` e
 cliente na rota de ajuste retornam HTTP 404. Duplicidade e estado incompatível
 retornam HTTP 409, e dados inválidos retornam HTTP 422.
 
-A migration `0025` cria a base `pagamento`. O FIN-01 acrescenta o vínculo
+A migration `0025` cria a base `pagamento`. O [FIN-01](../prompts/08-financeiro/FIN-01.md "Cobranças e consulta financeira") acrescenta o vínculo
 opcional `cobranca_id` com a [cobrança](cobrancas.md) do mesmo cliente. A
 correção preserva o vínculo. Matrícula, renovação e acesso continuam
 independentes da confirmação financeira.
+
+## Prompts citados
+
+- [Registro manual opcional de pagamento (MEM-00)](../prompts/06-acesso/MEM-00.md)

@@ -32,3 +32,8 @@ migration e a [rastreabilidade](../arquitetura/rastreabilidade.md).
 - Use seeds sintéticos, banco de teste e comandos de migration/integração.
   Restaure backup em volumes separados para testar recuperação.
   [Comandos](../testes/comandos.md) e [restauração INF-07](../testes/inf07-aceitacao-compose.md).
+
+## Prompts citados
+
+- [Aceite da instalação Docker em ambiente limpo (INF-07)](../prompts/09-infraestrutura/INF-07.md)
+- [Registrar exercícios realizados e consultar histórico (TRN-05)](../prompts/04-treinos/TRN-05.md)

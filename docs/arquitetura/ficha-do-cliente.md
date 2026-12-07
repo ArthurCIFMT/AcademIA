@@ -1,6 +1,6 @@
 # Consulta e exportação da ficha pelo cliente
 
-TRN-04 acrescenta leitura e exportação ao MOD-04 em
+[TRN-04](../prompts/04-treinos/TRN-04.md "Ficha atual no celular e exportação autorizada") acrescenta leitura e exportação ao MOD-04 em
 `backend/app/modules/training/` e `frontend/src/features/my-training/`.
 A integração de entrada altera apenas a rota e o link na área do cliente em
 `frontend/src/app/AppRoutes.tsx`, caminho equivalente necessário para a tela.
@@ -77,7 +77,7 @@ A API entrega JSON, `Content-Disposition: attachment` e `nosniff`.
 O frontend libera a URL temporária do arquivo depois de iniciar o download.
 Recusa por autorização/expiração também limpa a ficha anteriormente exibida.
 
-As rotas de metadados de TRN-03 continuam preservando auditoria de versões
+As rotas de metadados de [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") continuam preservando auditoria de versões
 expiradas com dias vazios. As novas rotas de ficha/exportação exigem conteúdo
 retido. Não alterar a retenção nem remover pareceres/validações históricos.
 

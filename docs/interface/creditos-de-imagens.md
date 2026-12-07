@@ -51,3 +51,7 @@ apoios, o encosto, os roletes ou as polias relevantes para cada um.
 | `equipamento-polia.webp` | Estação de polia alta e baixa | 10576 |
 
 Tamanho total das imagens: 500150 bytes.
+
+## Prompts citados
+
+- [Identidade visual com fotografias e catálogo de demonstração (UX-10)](../prompts/11-experiencia-interface/UX-10.md)

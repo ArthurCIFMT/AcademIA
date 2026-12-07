@@ -7,7 +7,7 @@ arquivos listados para conferir respostas e falhas daquela rodada.
 **Para usar o site** · [Instalação guiada](../../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../../operacao/README.md)
 
 Retrato preservado antes de incorporar L13 concluído e a nova recusa TPD de L14.
-Não é a consolidação vigente, nem aprovação de AI-06.
+Não é a consolidação vigente, nem aprovação de [AI-06](../../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 - [Ensaio real](ai06-ensaio-real.json)
 - [Resumo](ai06-resumo.json)

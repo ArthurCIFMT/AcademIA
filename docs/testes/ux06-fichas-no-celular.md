@@ -51,3 +51,7 @@ Em `frontend/`, executar `npm test -- --maxWorkers=2`, `npm run lint`,
 usar o [runner E2E](aceitacao-mvp.md) com uma pasta de saída nova.
 O [verificador visual](../interface/verificar-ux02.cjs) usa builds
 e capturas em pastas novas para conferir as quatro larguras.
+
+## Prompts citados
+
+- [Fichas e histórico do cliente no celular (UX-06)](../prompts/11-experiencia-interface/UX-06.md)

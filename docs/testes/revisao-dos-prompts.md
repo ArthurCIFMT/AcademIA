@@ -10,7 +10,7 @@ Registro histórico. Consulte o [manifesto atual](../prompts/README.md) e o
 Uma academia. FastAPI/Pydantic/SQLAlchemy/Alembic/uv; React/TS/Vite; sessão integrada;
 PostgreSQL nativo e Qdrant local antes do Docker; E5-small e Groq/Llama como defaults.
 Campos, validações, estados de perfis, triagem, limites e avaliação foram definidos.
-GATE-01–GATE-06 fechados documentalmente. FND-01–FND-03 concluídos; FND-04/FND-07 prontos.
+GATE-01–GATE-06 fechados documentalmente. [FND-01](../prompts/01-fundacao/FND-01-fontes-de-verdade.md "Validar fontes de verdade e glossário")–[FND-03](../prompts/01-fundacao/FND-03-modelo-logico.md "Revisar MER e modelo lógico") concluídos; [FND-04](../prompts/01-fundacao/FND-04.md "Scaffold do backend Python")/[FND-07](../prompts/01-fundacao/FND-07.md "Scaffold React, TypeScript e Vite") prontos.
 Sem instalação de aplicação ou testes reais de PostgreSQL/LLM/CompreFace nesta fase.
 
 ## Contratos e consistência
@@ -23,9 +23,9 @@ Sem instalação de aplicação ou testes reais de PostgreSQL/LLM/CompreFace nes
 [dicionário](../arquitetura/modelo-de-dados/dicionario.md),
 [invariantes](../arquitetura/modelo-de-dados/invariantes-e-estados.md).
 
-TRN-02 entrega rascunho/editor e estrutura de versões; TRN-03 publica/retem/revisa,
-sem exigir publicação completa no cartão anterior. AI-03 usa TRN-03 e AI-04 só
-acompanha, sem nova publicação/aviso. AI-05 usa formulário ONB-03 para confirmação.
+[TRN-02](../prompts/04-treinos/TRN-02.md "Ficha manual e versões imutáveis") entrega rascunho/editor e estrutura de versões; [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") publica/retem/revisa,
+sem exigir publicação completa no cartão anterior. [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") usa TRN-03 e [AI-04](../prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor") só
+acompanha, sem nova publicação/aviso. [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino") usa formulário [ONB-03](../prompts/03-onboarding/ONB-03.md "Formulário e consulta responsivos do onboarding") para confirmação.
 Dúvida geral sem onboarding; dado ausente não é saudável; sem laudo obrigatório.
 Módulos continuam independentes por contrato, não por acesso livre às tabelas.
 

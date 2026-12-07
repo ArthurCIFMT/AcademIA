@@ -2,7 +2,7 @@
 
 MOD-05 mantém literatura e proveniência para o RAG semântico. Esta entrega
 implementa curadoria, arquivos e versões; busca, extração, fragmentos e vetores
-pertencem a RAG-02–RAG-05. Requisitos: MRF01, MRF11 e MRF15; RN-23 e RN-28.
+pertencem a [RAG-02](../prompts/05-ia-rag/RAG-02.md "Conexão ao banco vetorial especializado")–[RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial"). Requisitos: MRF01, MRF11 e MRF15; RN-23 e RN-28.
 
 ## Responsável e acesso
 
@@ -82,7 +82,7 @@ limpeza desses órfãos não é automática nesta entrega.
 
 Limite: 25 MiB por arquivo, PDF ou TXT UTF-8 não vazio. JSON transporta bytes em
 base64 estrito, sem alterar o original. O limite do corpo inclui base64 e metadados.
-PDF é conferido pela assinatura inicial; validação de extração/OCR é RAG-03.
+PDF é conferido pela assinatura inicial; validação de extração/OCR é [RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência").
 Páginas/seções declaradas não são páginas extraídas e não simulam citações prontas.
 A URL é apenas metadado: o servidor não busca o endereço informado no cadastro.
 
@@ -107,7 +107,7 @@ com revisão, hash e metadados. is_approved consulta o estado atual no PostgreSQ
 para cada novo uso, inclusive cache. Revogação aumenta a revisão e retorna falso
 para a referência antiga sem apagar o arquivo ou fontes históricas.
 
-Os consumidores RAG-04/RAG-05 devem usar essa porta e exigir também extração/indexação completa,
+Os consumidores [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente")/RAG-05 devem usar essa porta e exigir também extração/indexação completa,
 validando antes de entregar trechos. Um vetor ainda existente no Qdrant não torna
 a versão autorizada. Nesta etapa não existe busca/cache ativo para invalidar.
 Não há LLM, embeddings, contexto de cliente ou acesso direto a outro módulo.
@@ -123,4 +123,8 @@ Consulte os [comandos](../testes/comandos.md#corpus-documental).
 A tela integra os pontos de composição existentes de rotas, navegação e políticas;
 essas alterações equivalentes são necessárias ao escopo funcional do cartão.
 Nenhuma dependência nova foi adicionada. A qualidade de extração, busca e respostas
-permanece nos cartões posteriores, incluindo o ensaio real de AI-06.
+permanece nos cartões posteriores, incluindo o ensaio real de [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
+
+## Prompts citados
+
+- [Corpus, versões e aprovação documental (RAG-01)](../prompts/05-ia-rag/RAG-01.md)

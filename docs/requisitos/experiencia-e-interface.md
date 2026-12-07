@@ -1,7 +1,7 @@
 # Experiência, navegação e qualidade visual
 
 Status: [aceite visual das telas existentes concluído em UX-09](../testes/ux09-aceite-visual.md),
-com [referência visual](../interface/README.md) definida em UX-01.
+com [referência visual](../interface/README.md) definida em [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos").
 A [base visual foi aplicada em UX-02](../interface/componentes.md) e a
 [navegação por perfil e telas de acesso em UX-03](../interface/navegacao-e-acesso.md).
 Solicitação do responsável em
@@ -69,7 +69,7 @@ oculto como autorização. A curadoria técnica RAG permanece oculta por padrão
 | Cliente | Meus treinos; Assistente; Meus dados de treino (onboarding); equipamentos; agenda de aulas; conta/sair. |
 | Instrutor | Meus clientes; fichas e editor manual; revisões pendentes; avaliações; catálogo autorizado. |
 | Atendente | Clientes e convites; outras operações apenas quando seus módulos forem entregues. |
-| Administrador | Clientes; funcionários; designações; equipamentos; exercícios; gestão da agenda. Indicadores somente com DSH-01 entregue. |
+| Administrador | Clientes; funcionários; designações; equipamentos; exercícios; gestão da agenda. Indicadores somente com [DSH-01](../prompts/07-complementares/DSH-01.md "Dashboard administrativo base") entregue. |
 
 Os rótulos podem ficar mais naturais, sem prometer alteração de dados inexistente.
 O formulário de convite já pode abrir em página dedicada fora dos menus da conta,
@@ -129,7 +129,7 @@ Fontes: [contraste](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
 
 ## Execução e manutenção
 
-UX-01 a UX-09 estão no [manifesto](../prompts/README.md). Executar um cartão por
+UX-01 a [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada") estão no [manifesto](../prompts/README.md). Executar um cartão por
 vez, começando por UX-01. Esta evolução pode preceder os demais módulos pós-MVP;
 não depende de Docker, biometria, pagamentos ou contratação de ferramenta visual.
 Cada novo módulo posteriormente entregue aplica os mesmos componentes e critérios.
@@ -140,3 +140,8 @@ testes e revisão visual. A validação final do projeto considera esse acabamen
 [protótipos e a linha de base de UX-01](../testes/ux01-referencia-visual.md).
 Atualizações entram nesta fonte, nos cartões afetados e no SPEC gerado,
 preservando RF/RN/MRF e o MER.
+
+## Prompts citados
+
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)
+- [Navegação por perfil e telas de acesso (UX-03)](../prompts/11-experiencia-interface/UX-03.md)

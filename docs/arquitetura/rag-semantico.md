@@ -96,7 +96,7 @@ Preservar retenção de 15 e substituição de rejeitada. Falha da IA mantém vi
 ## Orçamento e desempenho
 
 Até uma etapa LLM por dúvida; até uma análise de triagem e uma geração por
-ficha/adaptação. Em chat e ficha inicial, o Cartão 16 permite uma troca por cota
+ficha/adaptação. Em chat e ficha inicial, o [Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md "16 — Gestão de cota e reserva de LLM") permite uma troca por cota
 do provedor, com até duas e três chamadas físicas, respectivamente. A adaptação
 mantém uma tentativa por etapa. Pedido repetido com a mesma chave reusa a
 execução. Ingestão/busca podem repetir transporte sob orçamento.
@@ -118,12 +118,12 @@ Não executar implementação por apenas ler esta especificação.
 
 ## Conexão vetorial implementada
 
-RAG-02 entregou a [porta Qdrant local persistente](banco-vetorial.md), com
+[RAG-02](../prompts/05-ia-rag/RAG-02.md "Conexão ao banco vetorial especializado") entregou a [porta Qdrant local persistente](banco-vetorial.md), com
 identidade por coleção, conexão sob demanda, singleton e erros controlados.
-RAG-03 entregou [extração offline e proveniência](extracao-documental.md), com
-pendências de OCR/revisão explícitas. RAG-04 entregou
+[RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência") entregou [extração offline e proveniência](extracao-documental.md), com
+pendências de OCR/revisão explícitas. [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente") entregou
 [indexação idempotente e E5 CPU](indexacao-documental.md), seleção técnica de
-trechos, checkpoints e ativação condicionada à aprovação vigente. RAG-05 entregou
+trechos, checkpoints e ativação condicionada à aprovação vigente. [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") entregou
 [recuperação/citações](recuperacao-semantica.md), estados de evidência, cache de
 vetores isolado por contexto e ensaio real de relevância/latência. O ensaio é
 pequeno e não representa cobertura de todo o corpus nem desempenho do LLM.
@@ -138,8 +138,8 @@ especializada persistente para protótipo; modo servidor só na fase apropriada.
 
 ## Triagem implementada
 
-AI-01 entrega a [política acadêmica, projeção e porta assistida](triagem-academica.md),
+[AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") entrega a [política acadêmica, projeção e porta assistida](triagem-academica.md),
 com API de preparação própria e revalidação de permissões/snapshot/recursos.
 Sem adaptador de análise, há AGUARDANDO_ANALISE e estado de saúde null, sem geração.
-AI-02 fará a ligação com RAG-05 e o provedor; AI-03 gera/publica. Os testes AI-01
+[AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") fará a ligação com RAG-05 e o provedor; [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") gera/publica. Os testes AI-01
 usam doubles rotulados e PostgreSQL/API reais, sem comprovar qualidade do LLM.

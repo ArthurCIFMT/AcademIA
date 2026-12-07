@@ -7,7 +7,7 @@ A aprovação anterior do modelo principal e o
 ## Qualificação na amostra v4
 
 Em 2026-12-06, o perfil `reserva-gemini` com `gemini-3.5-flash-lite` foi
-**aprovado no AI-06 acadêmico** em PostgreSQL de teste, Qdrant temporário e
+**aprovado no [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") acadêmico** em PostgreSQL de teste, Qdrant temporário e
 E5 local, com dados sintéticos. O L18 foi retomado primeiro. Os outros
 quatro cenários foram repetidos com os mesmos hashes da retomada porque
 o código havia mudado desde a rodada anterior.
@@ -101,7 +101,7 @@ perfil. Fixtures de domínio suportam as duas representações HTTP para exercit
 a configuração selecionada. Esses testes não enviam dados a LLM real.
 [Regressão E2E controlada](ai06-gemini/e2e-controlado.json): oito jornadas
 aprovadas em navegador/API/PostgreSQL/SMTP locais, sem chamada de provedor;
-rollback confirmado. Não substitui o ensaio real nem encerra TST-01.
+rollback confirmado. Não substitui o ensaio real nem encerra [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP").
 Ruff/formato e mypy (224 fontes) aprovados. Sem dependência nova ou migration.
 
 ## Reprodução

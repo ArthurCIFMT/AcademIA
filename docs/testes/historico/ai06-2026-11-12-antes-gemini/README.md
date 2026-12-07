@@ -8,6 +8,6 @@ momento. [Avaliação do Gemini](../../ai06-gemini.md) ·
 **Para usar o site** · [Instalação guiada](../../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../../operacao/README.md)
 
 [Consolidação preservada](consolidacao.json), produzida antes da ampliação da
-identidade para incluir adaptadores/fábrica/composição. Já não aprovava AI-06.
+identidade para incluir adaptadores/fábrica/composição. Já não aprovava [AI-06](../../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 As partes originais continuam no repositório. Não são perdidas ou convertidas em
 aceite da integração posterior.

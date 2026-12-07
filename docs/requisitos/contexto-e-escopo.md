@@ -97,16 +97,16 @@ A entrega inclui o MVP, as telas revisadas, planos e matrícula manual,
 biometria com CompreFace, catraca fictícia, frequência e lotação, agenda por
 ocorrências, painel administrativo e financeiro simulado. A matrícula continua
 independente de pagamento. O acompanhamento de exercícios realizados e o
-histórico por sessão são a evolução de RF-39/TRN-05. A instalação nativa no
+histórico por sessão são a evolução de RF-39/[TRN-05](../prompts/04-treinos/TRN-05.md "Registrar exercícios realizados e consultar histórico"). A instalação nativa no
 Windows usa CompreFace em Docker e já foi validada. O modo Docker Compose para uma instalação local
-portátil depende de INF-05–INF-07.
+portátil depende de [INF-05](../prompts/09-infraestrutura/INF-05.md "Imagens portáteis do frontend e backend")–[INF-07](../prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo").
 [Evidências e rastreabilidade](../arquitetura/rastreabilidade.md) e
 [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 Reserva e controle de capacidade ficam dispensados nesta entrega. A agenda de
-eventos permanece disponível conforme RF-30 e AUL-01. A condição de RN-25
+eventos permanece disponível conforme RF-30 e [AUL-01](../prompts/07-complementares/AUL-01.md "Agenda de aulas por ocorrências"). A condição de RN-25
 continua registrada para eventual oferta de aulas com reservas. O cartão
-AUL-02 mantém seus requisitos de aprovação de escopo pelo GATE-07.
+[AUL-02](../prompts/07-complementares/AUL-02.md "Reserva e capacidade de aulas opcionais") mantém seus requisitos de aprovação de escopo pelo GATE-07.
 [Decisão sobre extensões opcionais](../arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md).
 
 ## Glossário

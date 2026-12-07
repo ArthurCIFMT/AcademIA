@@ -68,9 +68,9 @@ coleção versionada, persistência, falhas e exclusão entre processos. Não é
 necessário instalar um servidor nem Docker. A API fecha a conexão no shutdown;
 suas rotas manuais não dependem de abrir o índice. A [extração offline](../docs/arquitetura/extracao-documental.md)
 já oferece serviço interno com proveniência e registro privado de estados.
-RAG-04 entrega [chunking e indexação com E5 CPU](../docs/arquitetura/indexacao-documental.md).
-RAG-05 entrega [recuperação semântica/citações](../docs/arquitetura/recuperacao-semantica.md),
-sem LLM. Geração, triagem e chat foram integrados pelos cartões AI-01–AI-05;
+[RAG-04](../docs/prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente") entrega [chunking e indexação com E5 CPU](../docs/arquitetura/indexacao-documental.md).
+[RAG-05](../docs/prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") entrega [recuperação semântica/citações](../docs/arquitetura/recuperacao-semantica.md),
+sem LLM. Geração, triagem e chat foram integrados pelos cartões [AI-01](../docs/prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição")–[AI-05](../docs/prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino");
 [AI-06](../docs/testes/ai06-enxuto.md) e
 [TST-01](../docs/testes/aceitacao-mvp.md) registram os aceites concluídos do MVP.
 
@@ -125,9 +125,9 @@ não habilitar doubles por variável de ambiente ou entrada do cliente.
 
 [Contrato e limites](../docs/arquitetura/orquestracao-ia.md). Schemas e prompts
 versionados, adaptador HTTP Groq e pontes de contexto/RAG estão implementados.
-A composição exige StatePort explícito, implementado com PostgreSQL no AI-03.
+A composição exige StatePort explícito, implementado com PostgreSQL no [AI-03](../docs/prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino").
 Não há armazenamento volátil de produção; a API de execução está descrita abaixo.
-GET de preparação continua sem LLM. Testes AI-02 usam MockTransport, sem chave
+GET de preparação continua sem LLM. Testes [AI-02](../docs/prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") usam MockTransport, sem chave
 pessoal/rede Groq. Qualidade e latência reais foram avaliadas na
 [amostra acadêmica de AI-06](../docs/testes/ai06-enxuto.md).
 HTTPX passou de dependência de teste a runtime, sem alterar sua versão.
@@ -144,8 +144,8 @@ GET/DELETE da própria solicitação consultam/cancelam sem repetir LLM.
 Publicação cria origem IA/parecer PENDENTE e aplica retenção pelo MOD-04.
 O uso real requer corpus, embeddings e credencial do perfil de IA
 configurado. A geração se abstém quando a evidência é insuficiente.
-A interface foi entregue em AI-04.
-O aceite de qualidade/latência está na amostra aprovada de AI-06; os testes
+A interface foi entregue em [AI-04](../docs/prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor").
+O aceite de qualidade/latência está na amostra aprovada de [AI-06](../docs/prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"); os testes
 controlados deste módulo são evidência separada.
 
 ## Acompanhamento AI-04
@@ -153,7 +153,7 @@ controlados deste módulo são evidência separada.
 GET próprio de execucoes/{id}/acompanhamento e contexto de versão IA para titular/
 instrutor designado, sob /api/v1/ia/fichas, sem resumo privado.
 [Contrato](../docs/arquitetura/solicitacao-e-acompanhamento-ia.md). O aviso usa o
-mesmo evento de TRN-03 e SMTP fora da transação; GET não tenta envio.
+mesmo evento de [TRN-03](../docs/prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") e SMTP fora da transação; GET não tenta envio.
 
 ## Chat e adaptação — AI-05
 
@@ -191,3 +191,7 @@ Falha ou abstenção permanece no relatório; o runner não repara resultados.
 Com a instalação preparada, use **Iniciar AcademIA.cmd** e **Encerrar
 AcademIA.cmd** na raiz. Os atalhos usam o ambiente configurado no seu PC.
 [Guia dos atalhos](../docs/instalacao/iniciar-com-dois-cliques.md).
+
+## Prompts citados
+
+- [Aceitação ponta a ponta do MVP (TST-01)](../docs/prompts/05-ia-rag/TST-01.md)

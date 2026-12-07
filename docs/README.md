@@ -35,6 +35,8 @@ Escolha o caminho pela tarefa que você quer fazer no AcademIA.
 ## Evidências e versões anteriores
 
 - [Aceitação do MVP](testes/aceitacao-mvp.md) e [regressão final](testes/val02-aceitacao-final.md).
-- [Aceite no Docker Desktop e reteste em VM com AVX](testes/inf07-aceitacao-compose.md).
+- A instalação no Docker Desktop passou por um teste em ambiente limpo, com
+  biometria e restauração dos dados. [Prompt da validação Docker (INF-07)](prompts/09-infraestrutura/INF-07.md) ·
+  [Relatório com o reteste em VM](testes/inf07-aceitacao-compose.md).
 - [Demonstração no navegador](demonstracao/roteiro-final.md#evidência-do-val-03) e [avaliação acadêmica de IA](testes/ai06-enxuto.md).
 - [Histórico de análises, decisões substituídas e evidências](historico.md) e [registro da preparação inicial](arquitetura/preparacao-implementacao.md).

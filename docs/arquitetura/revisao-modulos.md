@@ -33,8 +33,8 @@ tabela ou mecanismo de segurança. Subcomponentes cabem nas responsabilidades ac
 
 ### Bootstrap e primeiro acesso
 
-IAM-02 precisa explicar como a instalação vazia ganha seu primeiro administrador.
-PES-01/PES-02 precisam fechar o vínculo entre cadastro e credencial/convite inicial.
+[IAM-02](../prompts/02-identidade-pessoas/IAM-02.md "Usuário, papéis e perfis de domínio") precisa explicar como a instalação vazia ganha seu primeiro administrador.
+[PES-01](../prompts/02-identidade-pessoas/PES-01.md "Cadastro e manutenção de funcionários")/[PES-02](../prompts/02-identidade-pessoas/PES-02.md "Cadastro e manutenção de clientes") precisam fechar o vínculo entre cadastro e credencial/convite inicial.
 O mecanismo depende de GATE-02; não se presume senha temporária fixa nem conta
 duplicada. Esses itens são refinamentos para tornar RF-01/RF-04/RF-07 executáveis,
 e não funcionalidades comerciais adicionais.
@@ -42,7 +42,7 @@ e não funcionalidades comerciais adicionais.
 ### Atualidade do contexto antes da publicação
 
 Uma proposta pode estar correta para o snapshot usado e ficar desatualizada quando
-o onboarding muda. TRN-03/AI-04 devem verificar versão-base e restrições antes de
+o onboarding muda. [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha")/[AI-04](../prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor") devem verificar versão-base e restrições antes de
 publicar; o parecer posterior identifica a versão e o instrutor designado.
 O tratamento exato de alteração relevante é uma política
 a definir; simples igualdade do JSON não é critério clínico.
@@ -50,8 +50,8 @@ Não se presume suspensão automática da ficha já ativa por qualquer edição 
 
 ### Dependência da interface de notificações
 
-NTF-01 inclui frontend e exige sessão, mas originalmente só dependia de FND-08 e
-IAM-02. Acrescentar IAM-04 fecha a dependência sem introduzir ciclo.
+[NTF-01](../prompts/02-identidade-pessoas/NTF-01.md "Notificações e adaptador de e-mail") inclui frontend e exige sessão, mas originalmente só dependia de [FND-08](../prompts/01-fundacao/FND-08.md "Auditoria e eventos duráveis mínimos") e
+IAM-02. Acrescentar [IAM-04](../prompts/02-identidade-pessoas/IAM-04.md "Login e sessão no frontend") fecha a dependência sem introduzir ciclo.
 
 ### Grafo e ownership
 
@@ -85,12 +85,12 @@ proposta, revisão e RAG antes de criar migrations.
 
 A revisão posterior incorporou as correções do responsável em
 [fluxos atualizados](fluxos-atualizados.md), sem criar módulos adicionais.
-Foram acrescentados os cartões MEM-00 (registro financeiro opcional e tardio) e
-ACS-07 (catraca fictícia). MEM-01 não depende de MEM-00 nem de pagamento.
+Foram acrescentados os cartões [MEM-00](../prompts/06-acesso/MEM-00.md "Registro manual opcional de pagamento") (registro financeiro opcional e tardio) e
+[ACS-07](../prompts/06-acesso/ACS-07.md "API externa fictícia de catraca") (catraca fictícia). [MEM-01](../prompts/06-acesso/MEM-01.md "Planos e matrícula manual mínima") não depende de MEM-00 nem de pagamento.
 
 ## Decisões adicionais incorporadas
 
 Equipamentos no MVP e restrição ao gerador foram confirmados pelo responsável;
-EQP-01 precede TRN-01/AI-01 e TST-01. Retenção de 15 versões publicadas completas
+[EQP-01](../prompts/07-complementares/EQP-01.md "Equipamentos administrativos e catálogo público") precede [TRN-01](../prompts/04-treinos/TRN-01.md "Catálogo de exercícios")/[AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") e [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP"). Retenção de 15 versões publicadas completas
 pertence a MOD-04 (RF-17/RN-38), sem novo módulo. Saída em português com fontes
 estrangeiras permitidas pertence a MOD-05/MOD-06/MOD-04 (RN-39).

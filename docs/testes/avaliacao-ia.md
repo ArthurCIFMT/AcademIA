@@ -21,7 +21,7 @@ provedor no produto, consulte a
 ## Execução reproduzível
 
 A partir de backend/, com uv/Python 3.12, PostgreSQL academia_test dedicado,
-E5 local conforme RAG-04 e Node/dependências frontend já instalados:
+E5 local conforme [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente") e Node/dependências frontend já instalados:
 
 ~~~powershell
 uv run --locked --env-file ../.env python -m tests.ai.evaluation --mode deterministic --output ./data/avaliacao/det-N
@@ -114,8 +114,8 @@ A consolidação verifica identidade dos conjuntos/configuração, todos os IDs
 distintos, falhas críticas, geração válida, recuperação e revisão vinculada.
 Não exige médico, laudo, assinatura ou auditoria jurídica.
 
-Falha obrigatória ou etapa real não exercitada impede concluir AI-06.
-TST-01 permanece separado: navegador/API reais, troca de sessão, renderização,
+Falha obrigatória ou etapa real não exercitada impede concluir [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
+[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") permanece separado: navegador/API reais, troca de sessão, renderização,
 instalação e aceite ponta a ponta do MVP.
 
 ## Evidências desta entrega

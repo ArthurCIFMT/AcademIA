@@ -1,6 +1,6 @@
 # Notificações e e-mail local
 
-A composição de NTF-01 usa caminhos de ligação existentes. `backend/app/main.py`
+A composição de [NTF-01](../prompts/02-identidade-pessoas/NTF-01.md "Notificações e adaptador de e-mail") usa caminhos de ligação existentes. `backend/app/main.py`
 monta a rota, `backend/app/modules/identity/composition.py` compartilha a fábrica
 de sessões e `backend/app/modules/identity/roles.py` fornece a leitura de papéis
 efetivos. `frontend/src/app/AppRoutes.tsx` conecta a lista às áreas protegidas.

@@ -1,7 +1,7 @@
 # ADR-008 — Modelo de reserva explícito para avaliação
 
 Status: ACEITA quanto ao mecanismo por solicitação do responsável em 2026-11-12.
-A qualificação do modelo de reserva depende de seu próprio AI-06.
+A qualificação do modelo de reserva depende de seu próprio [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 O responsável autorizou retomar AI-06 e avaliar outras LLMs gratuitas se necessário.
 A Groq voltou a recusar o GPT-OSS 120B por tokens diários, mesmo com tokens por

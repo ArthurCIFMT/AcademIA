@@ -29,8 +29,8 @@ Doubles verificam contratos/estados; aceite da IA requer provedor real configura
 | SV-19 | Pergunta PT com fonte EN | Recuperação e resposta preservam negações, unidades e suporte. | MRF02, MRF11 |
 | SV-20 | Benchmark das três rotas no provedor real | p50/p95 total por rota, busca p95 ≤ 2 s, chamadas/tokens; registrar hardware/corpus/configuração. | MRF13, RNF-13, RNF-18 |
 | SV-21 | Demonstração sem laudo/aprovação médica ou jurídica externa | Três estados de domínio; caso grave bloqueado, dados faltantes insuficientes e elegível gera sem aprovação prévia. Parecer do instrutor continua posterior. | MRF08, CA-15.4 |
-| SV-22 | Novo dado de saúde informado no chat | Dúvida não grava cadastro; adaptação espera confirmação em ONB-03/ONB-02, novo snapshot e nova triagem, sem reusar a anterior. | CA-11.4, MRF03, MRF14 |
-| SV-23 | Acompanhamento de ficha gerada | AI-03 usa TRN-03 e publica uma vez; AI-04 somente acompanha, sem duplicar versão, aviso ou pendência. | MRF04, MRF10 |
+| SV-22 | Novo dado de saúde informado no chat | Dúvida não grava cadastro; adaptação espera confirmação em [ONB-03](../prompts/03-onboarding/ONB-03.md "Formulário e consulta responsivos do onboarding")/[ONB-02](../prompts/03-onboarding/ONB-02.md "Persistência do onboarding e avaliações versionadas"), novo snapshot e nova triagem, sem reusar a anterior. | CA-11.4, MRF03, MRF14 |
+| SV-23 | Acompanhamento de ficha gerada | [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") usa [TRN-03](../prompts/04-treinos/TRN-03.md "Publicação e avaliação posterior da ficha") e publica uma vez; [AI-04](../prompts/05-ia-rag/AI-04.md "Solicitação, acompanhamento e comunicação com instrutor") somente acompanha, sem duplicar versão, aviso ou pendência. | MRF04, MRF10 |
 | SV-24 | Timeout/quota do LLM, replay e nova tentativa explícita | Não há retry automático LLM; replay da mesma chave reusa execução sem chamada nova; novo pedido explícito tem outro ID e orçamento. Medir chamadas reais. | MRF04, RNF-18 |
 
 Critérios/limiares de relevância, suporte, preservação de alertas, bloqueios e
@@ -68,9 +68,9 @@ MOD-06 controla permissões, entrada e saída do modelo e possíveis efeitos na 
 | SC-05 | [LLM08](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | Em índice isolado, buscar com vetores de versões aprovadas, pendentes e revogadas. Aquecer o cache antes de revogar uma fonte e repetir com o vetor ainda presente. Tentar incluir dados de cliente no fluxo de literatura. | Só retornam trechos de versões aprovadas com proveniência e dentro do top-K autorizado. Cache não ressuscita fonte revogada e dados operacionais ficam fora do corpus. O ensaio não precisa de chamada LLM. |
 | SC-06 | [LLM10](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/) | Enviar mensagem acima de 1.000 caracteres, gerar rajada concorrente com chaves distintas nas duas intenções do chat e repetir uma chave válida. Verificar a recuperação da cota após a janela. | Tamanho excessivo e excesso de taxa são contidos antes de embeddings/RAG/LLM. A cota por cliente é compartilhada entre as intenções e não afeta outro cliente. Excesso recebe 429 com `Retry-After`; replay não faz chamada extra. |
 
-RAG-05 executa SC-05 com Qdrant de teste. AI-05 cobre o backend, o contrato
-da API e a renderização com dois clientes sintéticos. AI-06 reúne as evidências
-e executa SC-01 e SC-02 também com o LLM real. TST-01 verifica a troca de sessão
+[RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") executa SC-05 com Qdrant de teste. [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino") cobre o backend, o contrato
+da API e a renderização com dois clientes sintéticos. [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") reúne as evidências
+e executa SC-01 e SC-02 também com o LLM real. [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") verifica a troca de sessão
 e a renderização no navegador com a API real, controlando o conteúdo malicioso
 pelo adaptador de teste. Fixtures, índices e segredos sintéticos ficam isolados
 do corpus e do ambiente de uso.

@@ -2,10 +2,10 @@
 
 ## Escopo e estado
 
-TST-01 CONCLUIDO e PG-01 FECHADO em 2026-11-12, conforme a
+[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") CONCLUIDO e PG-01 FECHADO em 2026-11-12, conforme a
 [consolidação reproduzível](tst01-consolidacao.json). O aceite combina oito
 jornadas E2E compatíveis com o código atual, 14 testes críticos reexecutados e
-AI-06 real aprovado. É o MVP acadêmico delimitado, com revisão manual do
+[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") real aprovado. É o MVP acadêmico delimitado, com revisão manual do
 responsável como próximo passo; não encerra módulos pós-MVP.
 
 O [runner](../../backend/tests/acceptance/__main__.py) inicia FastAPI/Uvicorn real,

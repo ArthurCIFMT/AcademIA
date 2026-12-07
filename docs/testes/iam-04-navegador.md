@@ -31,3 +31,7 @@ Os testes da SPA ficam em `frontend/tests/auth/`. Execute `npm test`,
 `npm run lint`, `npm run typecheck` e `npm run build` em `frontend/`.
 A partir de `backend/`, execute `uv run --locked pytest tests/contracts`
 para os contratos REST.
+
+## Prompts citados
+
+- [Login e sessão no frontend (IAM-04)](../prompts/02-identidade-pessoas/IAM-04.md)

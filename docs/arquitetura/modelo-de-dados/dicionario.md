@@ -283,7 +283,7 @@ estado difere de PENDENTE. Rejeição exige motivo; nova versão não herda acei
 
 ## documento — MOD-05
 
-Curadoria RAG-01; identidade e origem iniciais imutáveis; edições possuem snapshot bibliográfico próprio
+Curadoria [RAG-01](../../prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental"); identidade e origem iniciais imutáveis; edições possuem snapshot bibliográfico próprio
 
 Unicidades: ambiente+catalogo_id; id+ambiente.
 

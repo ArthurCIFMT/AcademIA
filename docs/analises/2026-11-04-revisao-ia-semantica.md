@@ -18,10 +18,10 @@ interrompida que proibiam geração por IA. Nenhuma aplicação existia nessa tr
 | MRF01–MRF15 de prescrição multiagente / versão parcial de chat exclusivo | 15 MRFs reescritos, 67 critérios | Dúvidas, resumo/triagem, geração e revisão profissional separados |
 | MRF16–MRF19 de pesquisa agentiva | Retirados do escopo; histórico no Git | Não implementar planner LLM, ferramentas autônomas ou loop de pesquisa |
 | RF-13/RF-15/RF-18/RF-19 | Snapshot/resumo, geração LLM, chat curto e adaptação explícita | Origem, suporte, bloqueios e isolamento rastreáveis |
-| Catálogo implícito | RF-38 / TRN-01 / EQP-01 | Exercícios em PostgreSQL vinculados aos recursos; prescrição no item de ficha |
-| Orçamento sem alvo de simplicidade | RNF-18 / AI-02 / AI-06 | Até uma geração no chat; ficha até uma análise + uma geração; medir tempo total |
+| Catálogo implícito | RF-38 / [TRN-01](../prompts/04-treinos/TRN-01.md "Catálogo de exercícios") / [EQP-01](../prompts/07-complementares/EQP-01.md "Equipamentos administrativos e catálogo público") | Exercícios em PostgreSQL vinculados aos recursos; prescrição no item de ficha |
+| Orçamento sem alvo de simplicidade | RNF-18 / [AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") / [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") | Até uma geração no chat; ficha até uma análise + uma geração; medir tempo total |
 | Arquitetura/extensão/testes agentivos | rag-semantico.md / dados-rag-ia.md / rag-ia-semantico.md | Arquivos antigos são pontes históricas, sem instruções ativas |
-| Prompts de RAG/IA | Mesmos IDs RAG-01–RAG-05 / AI-01–AI-06 / TST-01 | Dependências mantidas; entregáveis e testes adequados |
+| Prompts de RAG/IA | Mesmos IDs [RAG-01](../prompts/05-ia-rag/RAG-01.md "Corpus, versões e aprovação documental")–[RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial") / [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição")–AI-06 / [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") | Dependências mantidas; entregáveis e testes adequados |
 | Referências gerais | Mestre, contexto, fundação, módulos, matrizes e testes atualizados | Sem referências normativas executáveis aos MRFs retirados |
 
 ## Limites preservados

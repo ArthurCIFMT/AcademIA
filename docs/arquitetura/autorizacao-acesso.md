@@ -1,7 +1,7 @@
 # Decisão de acesso e passagem simulada — ACS-03
 
 O motor consome o identificador interno de uma tentativa de reconhecimento
-gravada por ACS-02. A sessão de atendente e o CSRF protegem a operação.
+gravada por [ACS-02](../prompts/06-acesso/ACS-02.md "Captura facial e integração real de reconhecimento"). A sessão de atendente e o CSRF protegem a operação.
 O cliente e a direção vêm da identificação persistida. Na tela de reconhecimento,
 o atendente solicita a autorização após a identificação positiva e acompanha o
 [estado da passagem](frequencia-lotacao.md#consultas-e-telas--acs-06). O [ACS-04](confirmacao-manual.md)
@@ -49,3 +49,8 @@ comandos usa `ACADEMIA_TURNSTILE_URL` e só aceita loopback. A configuração
 de janela, validade e timeout está no `.env.example`.
 O [guia da catraca](../instalacao/catraca-ficticia.md) descreve a operação
 nativa com o iniciador e como provocar uma passagem simulada.
+
+## Prompts citados
+
+- [Motor de autorização de entrada (ACS-03)](../prompts/06-acesso/ACS-03.md)
+- [Liberação manual auditada (ACS-04)](../prompts/06-acesso/ACS-04.md)

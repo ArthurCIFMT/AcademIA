@@ -95,3 +95,8 @@ a coleção de testes separada. A URL aceita HTTPS ou HTTP de loopback.
 e `ACADEMIA_COMPREFACE_MAX_IMAGE_BYTES` têm os valores iniciais em `.env.example`.
 O iniciador lê essas variáveis. A instância já provisionada do CompreFace é
 ligada separadamente conforme o [GATE-08](preparacao-gate-08.md#execução-local-da-instância-dedicada).
+
+## Prompts citados
+
+- [Cadastro e substituição da referência biométrica (ACS-01)](../prompts/06-acesso/ACS-01.md)
+- [Captura facial e integração real de reconhecimento (ACS-02)](../prompts/06-acesso/ACS-02.md)

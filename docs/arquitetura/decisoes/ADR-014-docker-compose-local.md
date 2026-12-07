@@ -49,7 +49,7 @@ A sequência é [UX-10](../../prompts/11-experiencia-interface/UX-10.md) →
 [INF-06](../../prompts/09-infraestrutura/INF-06.md) →
 [INF-07](../../prompts/09-infraestrutura/INF-07.md) →
 [VAL-03](../../prompts/10-validacao-final/VAL-03.md).
-A rodada nativa de VAL-02 permanece associada à revisão que exercitou.
+A rodada nativa de [VAL-02](../../prompts/10-validacao-final/VAL-02.md "Aceitação e regressão dos módulos finais") permanece associada à revisão que exercitou.
 O modo Docker será declarado utilizável apenas nas plataformas comprovadas.
 As imagens oficiais do CompreFace têm requisitos de CPU/arquitetura a conferir
 na entrega. Referências técnicas:

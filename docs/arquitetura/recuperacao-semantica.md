@@ -2,8 +2,8 @@
 
 MOD-05 recupera evidências para dúvidas, triagem e geração. MRF02/MRF11/MRF12/MRF15,
 RN-29/RN-39 e RNF-13 governam esta entrega. O serviço não chama LLM, cria ficha
-ou decide elegibilidade. AI-01 entregou regras/projeção; a integração do adaptador
-LLM e a orquestração permanecem AI-02–AI-06.
+ou decide elegibilidade. [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") entregou regras/projeção; a integração do adaptador
+LLM e a orquestração permanecem [AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador")–[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 ## Contratos e fronteiras
 
@@ -71,7 +71,7 @@ não aptidão do cliente nem validação universal da dose.
 A CLI técnica não fornece anotações de saúde e se abstém desses pedidos sem
 suporte configurado. Um chamador que omitir escopo recebe candidatos gerais,
 com suporte_saude=NAO_SOLICITADO; não pode usar esse estado para afirmar adaptação
-por condição. AI-01/AI-03 devem exigir os contratos e bloqueios de saúde previstos.
+por condição. AI-01/[AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino") devem exigir os contratos e bloqueios de saúde previstos.
 
 ## Estados e falhas
 
@@ -87,7 +87,7 @@ Falha não vira ausência de evidência, diagnóstico ou elegibilidade. Há uma 
 por operação de busca nesta implementação (abaixo do teto de três de transporte),
 sem fallback ou reparo LLM. Orçamento padrão 60 s; retorno depois do orçamento é
 recusado. Isso não é uma promessa de que toda operação bloqueante termina em 60 s.
-Embeddings têm encerramento de worker conforme RAG-04. PG usa transações curtas,
+Embeddings têm encerramento de worker conforme [RAG-04](../prompts/05-ia-rag/RAG-04.md "Chunking, embeddings e indexação idempotente"). PG usa transações curtas,
 sem segurar conexão enquanto roda o modelo ou Qdrant. Falha não impede ficha manual.
 
 ## Cache e minimização
@@ -139,6 +139,10 @@ planejamento geral, sem substituir catálogo/equipamentos ou literatura pertinen
 à saúde. A política v2 valida explicitamente quatro páginas físicas; não
 autoriza extração integral. O [preparo offline](../instalacao/preparar-rag-local.md)
 ativa cinco trechos revisados para geração geral, preservando os ensaios originais.
-No chat são usados os sete recortes de conceitos avaliados em RAG-05.
-Os quatro PDFs pendentes do RAG-03 seguem fora da recuperação ativa; o responsável
+No chat são usados os sete recortes de conceitos avaliados em [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial").
+Os quatro PDFs pendentes do [RAG-03](../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência") seguem fora da recuperação ativa; o responsável
 aceitou tratar essas revisões após o MVP, condicionado à cobertura do aceite.
+
+## Prompts citados
+
+- [Aceitação e regressão dos módulos finais (VAL-02)](../prompts/10-validacao-final/VAL-02.md)

@@ -4,9 +4,11 @@
 
 Implemente e mantenha o AcademIA, aplicação web de uma academia em português.
 O [SPEC](SPEC.md) é o mapa de arquitetura, fluxos, módulos e regras essenciais.
-MVP, VAL-02, INF-07 e VAL-03 estão concluídos. Consulte o
-[manifesto](docs/prompts/README.md) para entregas e o
-[checklist final](docs/demonstracao/roteiro-final.md) para demonstração.
+O MVP, a [regressão final (VAL-02)](docs/prompts/10-validacao-final/VAL-02.md),
+a [validação Docker (INF-07)](docs/prompts/09-infraestrutura/INF-07.md) e o
+[roteiro de demonstração (VAL-03)](docs/prompts/10-validacao-final/VAL-03.md)
+estão concluídos. Consulte o [manifesto](docs/prompts/README.md) e o
+[checklist final](docs/demonstracao/roteiro-final.md).
 O [reteste em outra VM com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx) passou via ponte local.
 
 1. Leia este arquivo e o [SPEC](SPEC.md). Localize a sub-spec da tarefa.
@@ -72,6 +74,9 @@ materiais e pause somente a parte que depende de resolução.
 - Se mudar comportamento aprovado, atualize a fonte canônica e as sub-specs,
   contratos, critérios e rastreabilidade afetados no mesmo diff. Atualize o
   mapa quando a navegação, decisões gerais ou o estágio mudarem.
+- Nos guias, descreva em palavras o que cada etapa fez e vincule o código
+  citado ao cartão operacional. Quando houver evidência, vincule também
+  o relatório de resultado.
 - Preserve o MER original e a sequência de evidências. Mantenha o SPEC em até
   500 linhas, este arquivo em até 200 e cada sub-spec em até 600. Rode a
   verificação documental. Exemplos extensos, schemas e relatórios ficam nas
@@ -93,9 +98,10 @@ materiais e pause somente a parte que depende de resolução.
 - O backend valida schemas e disponibilidade dos recursos antes de publicar.
   Modelo não escreve no domínio, executa SQL livre nem atribui parecer humano.
   Falha de IA, embeddings ou Qdrant preserva criação manual.
-- Use perfis gratuitos qualificados e orçamentos da etapa. O cartão 16
-  permite uma troca só por cota confirmada, quando há reserva habilitada.
-  Chave em ambiente privado; avaliação real é própria do AI-06.
+- Use perfis gratuitos qualificados e orçamentos da etapa. O
+  [cartão de reserva de LLM (16)](docs/prompts/testes-e-correcoes/16-reserva-de-llm.md)
+  permite uma troca por cota confirmada com reserva habilitada. Chaves ficam
+  em ambiente privado. [Prompt da avaliação real (AI-06)](docs/prompts/05-ia-rag/AI-06.md).
 
 ## Iniciador e ensaio de imagens
 

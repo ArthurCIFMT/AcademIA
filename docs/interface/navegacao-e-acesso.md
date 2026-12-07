@@ -44,3 +44,8 @@ para loopback. Os caminhos diretos continuam sob os controles da sessão e
 da [autorização no backend](../arquitetura/autorizacao.md). Alternar a área
 apenas navega. O frontend oculta a área desde o início do logout, e os estados
 de verificação, expiração e falha preservam o contrato de sessão.
+
+## Prompts citados
+
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)
+- [Navegação por perfil e telas de acesso (UX-03)](../prompts/11-experiencia-interface/UX-03.md)

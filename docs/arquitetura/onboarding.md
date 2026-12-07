@@ -1,6 +1,6 @@
 # Persistência do onboarding
 
-ONB-02 usa o ponto de composição `backend/app/main.py` para montar a API.
+[ONB-02](../prompts/03-onboarding/ONB-02.md "Persistência do onboarding e avaliações versionadas") usa o ponto de composição `backend/app/main.py` para montar a API.
 `backend/app/modules/people/onboarding_directory.py` fornece o bloqueio do
 cadastro e a data de nascimento pelo contrato de pessoas. O MOD-03 guarda
 rascunhos, versões concluídas e avaliações no seu próprio schema de domínio.
@@ -61,14 +61,14 @@ avaliação com autor, data e snapshot do próprio cliente. A chave estrangeira
 composta impede associar a avaliação ao snapshot de outra pessoa. A
 autorização por designação e as rotas profissionais estão descritas na
 [avaliação pelo instrutor designado](#avaliação-pelo-instrutor-designado).
-ONB-03 implementa a interface do cliente.
+[ONB-03](../prompts/03-onboarding/ONB-03.md "Formulário e consulta responsivos do onboarding") implementa a interface do cliente.
 
-O teste de migration do PES-03 continua verificando a revisão 0005. A checagem
+O teste de migration do [PES-03](../prompts/02-identidade-pessoas/PES-03.md "Designação de instrutor responsável") continua verificando a revisão 0005. A checagem
 global do Alembic acompanha a revisão mais recente no teste de ONB-02.
 
 ## Convite inicial e sessão restrita
 
-ONB-01 acrescenta a migration 0007 e as rotas abaixo. O atendente ou
+[ONB-01](../prompts/03-onboarding/ONB-01.md "Convite e acesso por link seguro") acrescenta a migration 0007 e as rotas abaixo. O atendente ou
 administrador autenticado usa o e-mail já vinculado ao cliente. A API exige
 origem e CSRF da sessão normal para emitir ou reenviar. Só a versão inicial
 editável aceita convite novo. Uma conclusão anterior retorna 409.
@@ -164,7 +164,7 @@ O serviço interno `read_assessment_context` entrega ao orquestrador o
 snapshot vigente autorizado pelo cliente autenticado e, quando houver,
 a avaliação mais recente desse mesmo cliente e snapshot. A resposta
 tipada carrega referências de origem e dispensa nomes, identificadores de
-funcionários e histórico completo. AI-01 fará a projeção resumida. O
+funcionários e histórico completo. [AI-01](../prompts/05-ia-rag/AI-01.md "Triagem acadêmica do onboarding e regras de restrição") fará a projeção resumida. O
 conteúdo da avaliação é dado de entrada e não atribui elegibilidade.
 O consumidor encerra a transação de leitura antes de chamar serviços
 externos e revalida o snapshot na publicação.

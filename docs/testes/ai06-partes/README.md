@@ -15,3 +15,7 @@ antiga está no [relatório arquivado](../historico/ai06-2026-11-12-pre-academic
 A rodada ficou incompleta e a extrapolação observada em L04 permanece no
 registro. Para um teste novo, use o
 [procedimento de avaliação atual](../avaliacao-ia.md).
+
+## Prompts citados
+
+- [Avaliação automatizada da IA (AI-06)](../../prompts/05-ia-rag/AI-06.md)

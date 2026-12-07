@@ -26,3 +26,7 @@ projeções dos módulos proprietários de identidade, acesso e financeiro.
 DSH/FIN/E2E cobrem escopo por papel, dados persistidos por período, leitura
 dos gráficos, consistência de lotação, falha parcial e legibilidade no
 celular.
+
+## Prompts citados
+
+- [Aceitação e regressão dos módulos finais (VAL-02)](../prompts/10-validacao-final/VAL-02.md)

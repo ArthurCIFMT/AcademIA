@@ -2,7 +2,7 @@
 
 Status: ACEITA
 Data: 2026-11-12
-Origem: responsável solicitou corrigir idioma e fundamentação e concluir AI-06;
+Origem: responsável solicitou corrigir idioma e fundamentação e concluir [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA");
 seleção técnica e decisões de implementação já delegadas.
 
 O LLM continua criando fichas/adaptações, com catálogo e inventário do backend.

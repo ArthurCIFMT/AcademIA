@@ -27,7 +27,7 @@ continuam sob seus respectivos módulos.
 
 ## Aceite
 
-PES-03 e cartão de revisão 17. Verifique unicidade vigente, distribuição
+[PES-03](../prompts/02-identidade-pessoas/PES-03.md "Designação de instrutor responsável") e cartão de revisão 17. Verifique unicidade vigente, distribuição
 com e sem instrutor ativo, transferência, autoria, histórico e recusa de
 acesso do instrutor anterior. Exercite cliente recém-cadastrado e
 consultas simultâneas em contextos diferentes.

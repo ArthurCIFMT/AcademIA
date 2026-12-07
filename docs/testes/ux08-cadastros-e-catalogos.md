@@ -49,3 +49,7 @@ cadastros administrativos e atendimento nas quatro larguras.
 Os testes `test_failed_invite_can_be_reissued_and_old_link_is_revoked`
 e `test_failed_invite_can_be_reissued_with_new_token` ficam em
 `backend/tests/people/` e usam o ambiente de integração documentado.
+
+## Prompts citados
+
+- [Cadastros, catálogos e operação administrativa (UX-08)](../prompts/11-experiencia-interface/UX-08.md)

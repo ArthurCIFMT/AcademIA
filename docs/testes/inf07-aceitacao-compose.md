@@ -2,8 +2,8 @@
 
 Rodada de 06/12/2026 sobre a revisão `9b9366b29192af7dbf64421fe70c5438247ae86e`.
 **Aceite acadêmico concluído em 07/12/2026 no Docker Desktop para Windows.**
-O responsável aprovou essa plataforma para o INF-07 e adiou a jornada em
-outra máquina ou VM com AVX por hardware para depois de VAL-03. O ensaio
+O responsável aprovou essa plataforma para o [INF-07](../prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo") e adiou a jornada em
+outra máquina ou VM com AVX por hardware para depois de [VAL-03](../prompts/10-validacao-final/VAL-03.md "Documentação e roteiro de demonstração acadêmica"). O ensaio
 usou contas, fotos e volumes sintéticos dedicados. O modo nativo permanece
 com a evidência própria de [VAL-02](val02-aceitacao-final.md).
 
@@ -27,7 +27,7 @@ registrou 24 ingestões no Qdrant real.
 | CompreFace e dados de teste | CompreFace 1.2.0/FaceNet real. A referência e a nova captura são quadros distintos da identidade sintética de DigiFace-1M usada no ensaio. As chaves são exclusivas da rodada. |
 | Financeiro e painel | A jornada de acesso passou pelo registro simulado e pelo painel administrativo. |
 | Onboarding, ficha e agenda | Passou em 390 px. Convite real no Mailpit, rascunho, reabertura, conclusão, agenda editável conforme papel, ficha manual publicada, consulta antes do parecer e parecer do instrutor. |
-| TRN-05 | Passou em 390 px. Exercício marcado como feito, carga e repetições informadas e sessão consultada no histórico após recarga. |
+| [TRN-05](../prompts/04-treinos/TRN-05.md "Registrar exercícios realizados e consultar histórico") | Passou em 390 px. Exercício marcado como feito, carga e repetições informadas e sessão consultada no histórico após recarga. |
 | Assistente e geração | Pergunta recuperou evidência com Qdrant/E5 real. A credencial ausente foi tratada na resposta. A geração falhou de forma controlada, com a ficha manual preservada. O ensaio usou chaves externas vazias. |
 | Equipamentos e fotos | Passou em 390 px. Seletor da página, cancelamento, foco com sessão em revalidação, envio PNG, recarga e catálogo público. JPG inválido foi rejeitado com a imagem anterior preservada. |
 
@@ -160,3 +160,7 @@ node node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.compose.c
 O ensaio do cartão usa configuração de testes apontada para o frontend
 publicado por Compose. A configuração original da jornada nativa segue
 pelo executor descrito no [guia de aceitação](aceitacao-mvp.md).
+
+## Prompts citados
+
+- [Aceitação e regressão dos módulos finais (VAL-02)](../prompts/10-validacao-final/VAL-02.md)

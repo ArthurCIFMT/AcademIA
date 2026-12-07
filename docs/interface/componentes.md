@@ -20,7 +20,7 @@ Importe os componentes de [ui/primitives](../../frontend/src/ui/primitives.tsx).
 | `StatusMessage` | Use `empty` para uma lista vazia, `loading` durante uma consulta, `success` para resultado confirmado, `conflict` para versão superada e `error` para falha. O título descreve o estado, e o complemento sugere a ação disponível. Conflito e falha usam alerta, carregamento e sucesso usam região de status. |
 | `Card` | Agrupa conteúdo com título semântico. Use cabeçalho de página acima dos painéis e mantenha as ações relacionadas junto ao seu conteúdo. |
 | `ResponsiveTable` | Recebe cabeçalhos e linhas de uma tabela com legenda. Em uma largura insuficiente para colunas que precisam ser comparadas, a rolagem fica na região nomeada e focável. Use cartões/listas quando a relação entre linhas e colunas for dispensável. |
-| `NavigationDisclosure` | Abre e fecha pelo controle nativo. Escape fecha e devolve o foco ao resumo. A rota ativa, a autorização e a troca entre áreas pertencem à navegação de UX-03. |
+| `NavigationDisclosure` | Abre e fecha pelo controle nativo. Escape fecha e devolve o foco ao resumo. A rota ativa, a autorização e a troca entre áreas pertencem à navegação de [UX-03](../prompts/11-experiencia-interface/UX-03.md "Navegação por perfil e telas de acesso"). |
 
 ```tsx
 <FormField label="E-mail" required error={emailError}>
@@ -42,3 +42,7 @@ controles dos fluxos e do backend. Um menu recolhido ou botão desabilitado
 serve à interação. Nenhum fluxo dos próximos cartões exige modal nesta
 etapa. A avaliação de um diálogo nativo pode acompanhar a primeira
 necessidade concreta desse componente.
+
+## Prompts citados
+
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)

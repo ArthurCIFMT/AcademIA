@@ -5,7 +5,7 @@ Modelo do escopo completo: documento/versão implementados na migration 0012
 ([RAG-04](../indexacao-documental.md)); orquestrador/triagem/etapas/evidências entregues na migration 0014
 ([AI-03](../geracao-persistente.md)); mensagens privadas entregues na
 migration 0015 ([AI-05](../chat-e-adaptacao.md)) e normalizadas na revisão 0016.
-RAG-03 mantém [artefatos privados de extração](../extracao-documental.md), por
+[RAG-03](../../prompts/05-ia-rag/RAG-03.md "Extração PDF e TXT com proveniência") mantém [artefatos privados de extração](../extracao-documental.md), por
 versão/hash/configuração, fora do índice e do Git. Não são ingestões vetoriais ativas.
 MER original permanece preservado. Substitui a extensão agentiva.
 
@@ -50,7 +50,7 @@ A [triagem](../triagem-academica.md) entrega projeção, decisões tipadas e por
 assistida, com auditoria mínima. Não cria tabelas paralelas de execução/triagem.
 O registro interno inclui códigos, resumo, snapshot, política e referências;
 execucao_ia/triagem/etapa_ia/evidencia_execucao são implementadas em
-AI-03, usando as portas definidas em AI-02. A API de preparação não armazena anamnese no log ou no índice RAG.
+[AI-03](../../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino"), usando as portas definidas em [AI-02](../../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador"). A API de preparação não armazena anamnese no log ou no índice RAG.
 
 ## Histórico consultável e janela de IA
 
@@ -73,3 +73,10 @@ Essas mudanças preservam contratos, orçamento e limpeza de dados privados em
 90 dias; não unificam tabelas de domínio com responsabilidades distintas.
 As [evidências de migração e regressão](../../testes/otimizacao-modelagem-20261119.md)
 registram a preservação dos dados legados e os limites da verificação.
+
+## Prompts citados
+
+- [Triagem acadêmica do onboarding e regras de restrição (AI-01)](../../prompts/05-ia-rag/AI-01.md)
+- [Chat e adaptação versionada do treino (AI-05)](../../prompts/05-ia-rag/AI-05.md)
+- [Corpus, versões e aprovação documental (RAG-01)](../../prompts/05-ia-rag/RAG-01.md)
+- [Chunking, embeddings e indexação idempotente (RAG-04)](../../prompts/05-ia-rag/RAG-04.md)

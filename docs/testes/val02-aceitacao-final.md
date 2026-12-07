@@ -30,7 +30,7 @@ com sessões, imagens e dados de teste ficam no diretório privado da rodada.
   43 tabelas e 77 FKs. O dump sintético foi restaurado em um terceiro banco
   e comparado com a origem.
 - O primeiro ensaio de infraestrutura ainda consultava o healthcheck do
-  simulador legado. Dois ciclos com a configuração de ACS-08 passaram no
+  simulador legado. Dois ciclos com a configuração de [ACS-08](../prompts/06-acesso/ACS-08.md "Biometria catraca e lotação acadêmica") passaram no
   reteste. Conferiram site, proxy, OpenAPI, Mailpit, sessão protegida,
   persistência e liberação das portas. O iniciador segue compatível.
 - Ruff, formato, mypy e os 21 testes do iniciador passaram.
@@ -80,7 +80,7 @@ simulador externo de catraca desligado, com imagens JPEG e PNG sintéticas.
   os manifestos versionados e o reteste passou com 37 PDFs, sendo 24 no
   corpus inicial e 13 em reserva. A regressão continua verificando
   idempotência e preservação da revogação.
-- O benchmark RAG-05, com E5 local, Qdrant e PostgreSQL reais, aprovou
+- O benchmark [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial"), com E5 local, Qdrant e PostgreSQL reais, aprovou
   28 consultas em uma amostra de sete trechos, com recall@5 e abstenção de
   100%. A busca teve p95 de 3,47 ms nessa amostra. O teste adicional com
   o acervo ampliado passou as quatro perguntas aeróbicas, mas recuperou
@@ -155,5 +155,5 @@ Escape e ausência de rolagem horizontal, com texto a 200%.
 A amostra com LLM real e a confirmação com CompreFace real são as evidências
 da rodada inicial. O reteste da correção não consumiu cota de LLM.
 O iniciador e os serviços seguem compatíveis com a configuração local.
-Os critérios pendentes foram atendidos. VAL-02 está concluído e VAL-03
+Os critérios pendentes foram atendidos. VAL-02 está concluído e [VAL-03](../prompts/10-validacao-final/VAL-03.md "Documentação e roteiro de demonstração acadêmica")
 está pronto segundo o manifesto.

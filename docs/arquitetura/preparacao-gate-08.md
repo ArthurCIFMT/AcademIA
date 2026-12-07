@@ -2,7 +2,7 @@
 
 Estado **FECHADO** em 24/11/2026. O gate foi tratado em conjunto por escolha
 do responsável. O [manifesto](../prompts/README.md) registra a liberação de
-MEM-01 e ACS-07. Os testes integrados de cada módulo pertencem ao seu cartão.
+[MEM-01](../prompts/06-acesso/MEM-01.md "Planos e matrícula manual mínima") e [ACS-07](../prompts/06-acesso/ACS-07.md "API externa fictícia de catraca"). Os testes integrados de cada módulo pertencem ao seu cartão.
 
 ## Decisões vigentes
 
@@ -18,7 +18,7 @@ MEM-01 e ACS-07. Os testes integrados de cada módulo pertencem ao seu cartão.
   passagens confirmadas. A alternativa manual registra responsável e motivo.
 - Em 22/11/2026 o responsável autorizou Docker apenas para uma instância
   local dedicada do CompreFace, cuja distribuição oficial usa Compose. O
-  AcademIA e a catraca fictícia têm execução nativa. Os cartões INF-01–INF-04
+  AcademIA e a catraca fictícia têm execução nativa. Os cartões [INF-01](../prompts/09-infraestrutura/INF-01.md "Pré-requisitos e build para instalação local")–[INF-04](../prompts/09-infraestrutura/INF-04.md "Instalação local e teste integrado")
   validam a instalação acadêmica local.
 - O responsável aprovou, em 22/11/2026, as três regras abaixo para matrícula
   e acesso. Aplicá-las nos cartões correspondentes.
@@ -31,16 +31,16 @@ Fontes do projeto: [fluxos de acesso](fluxos-atualizados.md),
 
 | Tema | Regra | Cartão |
 |---|---|---|
-| Janela e unidade | Limite de entradas confirmadas por cliente no dia civil de São Paulo, configurável no plano e congelado na matrícula. Limite ausente representa acesso sem teto diário. Renovar no mesmo dia conserva o uso já realizado. | MEM-01, ACS-03 |
+| Janela e unidade | Limite de entradas confirmadas por cliente no dia civil de São Paulo, configurável no plano e congelado na matrícula. Limite ausente representa acesso sem teto diário. Renovar no mesmo dia conserva o uso já realizado. | MEM-01, [ACS-03](../prompts/06-acesso/ACS-03.md "Motor de autorização de entrada") |
 | Renovação | Evitar sobreposição de períodos de matrícula do cliente. Uma renovação antecipada pode começar no dia seguinte ao fim do período já contratado. Preservar o histórico. | MEM-01 |
-| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, vigência da matrícula e limite continuam obrigatórios. O registro distingue a origem manual. | ACS-04 |
+| Alternativa manual | Após falha de reconhecimento, atendente autorizado confirma a identidade, informa o motivo e solicita passagem pelo mesmo motor. Conta, vigência da matrícula e limite continuam obrigatórios. O registro distingue a origem manual. | [ACS-04](../prompts/06-acesso/ACS-04.md "Liberação manual auditada") |
 
 ## Contratos para a integração
 
 | Tema | Decisão técnica | Cartão |
 |---|---|---|
 | Validade | A consulta retorna a matrícula ativa no intervalo civil e os limites contratados. Todos os planos dão acesso ao ponto de entrada da academia durante a vigência. | MEM-01, ACS-03 |
-| Concorrência | Uma decisão de entrada pendente reserva uma unidade do limite aplicável até a passagem ou expiração do comando. A passagem confirmada consome a entrada. Repetição, negação, saída e autorização expirada não incrementam o uso. A reserva do limite e o registro da decisão são atômicos. | ACS-03, ACS-05 |
+| Concorrência | Uma decisão de entrada pendente reserva uma unidade do limite aplicável até a passagem ou expiração do comando. A passagem confirmada consome a entrada. Repetição, negação, saída e autorização expirada não incrementam o uso. A reserva do limite e o registro da decisão são atômicos. | ACS-03, [ACS-05](../prompts/06-acesso/ACS-05.md "Frequência e lotação consistentes") |
 | Serviço simulado | Serviço Python/FastAPI separado em `simulators/turnstile/`, executado nativamente. O AcademIA e a catraca trocam JSON versionado, com credenciais distintas por sentido e endereços fixados na configuração. | ACS-07, ACS-03 |
 
 ### Contrato da catraca fictícia
@@ -118,7 +118,7 @@ fora do Git. [DigiFace-1M](https://microsoft.github.io/DigiFace1M/) e
 
 A primeira chamada coincidiu com o aquecimento do serviço e recebeu HTTP 502.
 A repetição após a API responder passou. Os valores medidos descrevem esta
-amostra sintética. ACS-01 e ACS-02 continuam responsáveis pelo aceite
+amostra sintética. [ACS-01](../prompts/06-acesso/ACS-01.md "Cadastro e substituição da referência biométrica") e [ACS-02](../prompts/06-acesso/ACS-02.md "Captura facial e integração real de reconhecimento") continuam responsáveis pelo aceite
 integrado de cadastro e reconhecimento.
 
 ### Execução local da instância dedicada

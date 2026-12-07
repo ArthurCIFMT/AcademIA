@@ -116,7 +116,7 @@ Reserva transacional com advisory lock PostgreSQL ocorre antes de RAG/embeddings
 reservas de mensagens ainda sem execução também ocupam vaga. O claim de execução
 exclui sua própria reserva e não cobra duas vezes. Concorrência/replay não ampliam
 o orçamento. GERACAO inicial conserva o limite próprio vigente.
-Cada etapa reserva despacho e consumo na persistência de AI-03, sem segurar
+Cada etapa reserva despacho e consumo na persistência de [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino"), sem segurar
 transação SQL durante a rede. Consulta GET, foco e recarga nunca geram POST.
 Retry de transporte é explícito com o mesmo UUID; entrada diferente exige UUID novo.
 Após 100 segundos, uma reserva abandonada sem execução não pode ser reaberta.
@@ -153,7 +153,7 @@ remove conteúdo privado; retomada usa UUID na URL e somente GET.
 Falha/429 não abre retry automático. A confirmação de adaptação é invalidada se
 snapshot ou base mudar. A ficha publicada abre no recurso existente de consulta.
 
-UX-05 apresenta Dúvida, Geração e Adaptação sob a entrada **Assistente** da
+[UX-05](../prompts/11-experiencia-interface/UX-05.md "Experiência unificada do assistente e da geração de treino") apresenta Dúvida, Geração e Adaptação sob a entrada **Assistente** da
 área do cliente. `/area/cliente/assistente` abre Dúvida e
 `/area/cliente/assistente?modo=adaptacao` abre Adaptação. O histórico paginado
 identifica a finalidade de cada mensagem; a solicitação selecionada aparece
@@ -177,7 +177,7 @@ em fronteira de dados, rejeição de referências/JSON inválidos, texto HTML in
 links inseguros bloqueados e cota atômica concorrente/replay.
 Testes usam PostgreSQL/Qdrant reais e respostas/embeddings sintéticos controlados;
 a regressão também exercita E5 e Mailpit reais. Não comprova qualidade/latência do
-LLM gratuito. Na entrega original de AI-05, AI-06/TST-01 ainda estavam abertos;
+LLM gratuito. Na entrega original de [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino"), [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") ainda estavam abertos;
 o fechamento posterior está no manifesto e nos relatórios próprios. A correção
 abaixo não requalifica o LLM nem encerra pendências técnicas do corpus/livro.
 

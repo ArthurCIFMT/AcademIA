@@ -1,6 +1,6 @@
 # Validação da reformulação visual
 
-Status: UX-01 a UX-09 verificados. Consulte a
+Status: [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos") a [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada") verificados. Consulte a
 [linha de base](ux01-referencia-visual.md) e a
 [verificação dos componentes e das telas existentes](ux02-base-visual.md),
 além dos ensaios de [navegação e acesso](ux03-navegacao-e-acesso.md),
@@ -20,7 +20,7 @@ React/Vite e o backend existentes, PostgreSQL academia_test e fixtures
 sintéticas, com Mailpit quando o fluxo exigir. Não apagar ou usar o banco de
 desenvolvimento para a preparação automatizada. Preservar chaves, fotos e dados
 reais fora de capturas/commits. IA controlada serve para verificar interação e
-contagem de chamadas; não aprova qualidade do modelo nem substitui AI-06 real.
+contagem de chamadas; não aprova qualidade do modelo nem substitui [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") real.
 Não reexecutar o LLM real para conferir cores, navegação ou espaçamentos.
 
 ## Verificação por cartão
@@ -28,13 +28,13 @@ Não reexecutar o LLM real para conferir cores, navegação ou espaçamentos.
 | Etapa | Evidência mínima esperada na execução |
 |---|---|
 | UX-01 | Inventário de telas e rotas atuais; plano e protótipos locais de cliente, instrutor e administração, incluindo onboarding/assistente; linha de base sintética no navegador. |
-| UX-02 | Exemplos dos componentes e estados, contraste medido e testes de interação/foco dos componentes interativos novos. |
-| UX-03 | Navegação desktop/móvel para quatro papéis e papéis acumulados; links diretos, logout e recusa de API preservados. |
-| UX-04 | Formulário por etapas em convite e conta, campos condicionais, rascunho/retomada, confirmação de nova versão e falha de rede. |
-| UX-05 | Dúvida, fontes, geração e adaptação pelos contratos corretos; quota/abstenção/bloqueio; zero geração causada por abrir tela ou consultar estado. |
-| UX-06 | Ficha atual por dia, histórico, parecer, exportação e conteúdo expirado, inclusive a 390 px. |
-| UX-07 | Designação vigente, avaliação, edição manual, conflito, publicação e parecer posterior; dados de outro cliente inacessíveis. |
-| UX-08 | Cadastros/listagens, pesquisa/paginação existentes, validação e disponibilidade de equipamentos; nada de falso dashboard ou menu financeiro sem implementação. |
+| [UX-02](../prompts/11-experiencia-interface/UX-02.md "Tokens visuais e componentes comuns acessíveis") | Exemplos dos componentes e estados, contraste medido e testes de interação/foco dos componentes interativos novos. |
+| [UX-03](../prompts/11-experiencia-interface/UX-03.md "Navegação por perfil e telas de acesso") | Navegação desktop/móvel para quatro papéis e papéis acumulados; links diretos, logout e recusa de API preservados. |
+| [UX-04](../prompts/11-experiencia-interface/UX-04.md "Onboarding por etapas com privacidade preservada") | Formulário por etapas em convite e conta, campos condicionais, rascunho/retomada, confirmação de nova versão e falha de rede. |
+| [UX-05](../prompts/11-experiencia-interface/UX-05.md "Experiência unificada do assistente e da geração de treino") | Dúvida, fontes, geração e adaptação pelos contratos corretos; quota/abstenção/bloqueio; zero geração causada por abrir tela ou consultar estado. |
+| [UX-06](../prompts/11-experiencia-interface/UX-06.md "Fichas e histórico do cliente no celular") | Ficha atual por dia, histórico, parecer, exportação e conteúdo expirado, inclusive a 390 px. |
+| [UX-07](../prompts/11-experiencia-interface/UX-07.md "Área de trabalho do instrutor") | Designação vigente, avaliação, edição manual, conflito, publicação e parecer posterior; dados de outro cliente inacessíveis. |
+| [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa") | Cadastros/listagens, pesquisa/paginação existentes, validação e disponibilidade de equipamentos; nada de falso dashboard ou menu financeiro sem implementação. |
 | UX-09 | Jornadas integradas, teclado, ampliação, viewports, capturas comparáveis e relatório com defeitos e limitações. |
 
 Medir larguras 320/390/768/1440 e texto a 200%; inspecionar contraste/foco e
@@ -74,6 +74,6 @@ de cobertura por tela/perfil/critério, incluindo feedback manual quando dispon�
 Revisão do responsável é recomendada, mas ausência de feedback não vira aprovação
 presumida nem impede verificações independentes já autorizadas. Não declarar
 UX-09 concluído com falha obrigatória ou somente com mockups/testes unitários.
-Relatórios AI-06/TST-01 históricos conservam seus hashes; não são alterados para
+Relatórios AI-06/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") históricos conservam seus hashes; não são alterados para
 parecer que exercitaram uma interface nova. Falhas de API ou requisito novo
 descobertos são registrados para uma entrega funcional própria.

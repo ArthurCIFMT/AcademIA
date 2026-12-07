@@ -147,8 +147,9 @@ Não se trata de autoalteração do código durante a abertura do painel: a manu
    iniciador pronto. Migrations aprovadas continuam explícitas e reproduzíveis;
    Use **Instalar AcademIA.cmd** para o preparo explícito do Compose. Os
    atalhos de uso diário preservam banco, imagens e opções existentes.
-   No modo nativo, o CompreFace conserva a instância do GATE-08. No modo
+   No modo nativo, o CompreFace usa uma instância dedicada. No modo
    Compose, os atalhos operam o projeto indicado no contexto `desktop-linux`.
+   [Preparo do reconhecimento facial no Windows](../arquitetura/preparacao-gate-08.md).
 5. Preservar autenticação, loopback/isolamento, credenciais só no backend,
    Mailpit sem relay e encerramento apenas de processos próprios. Abertura
    repetida não duplica serviços; falha deve ser informada sem encerrar terceiros

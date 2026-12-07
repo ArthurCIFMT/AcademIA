@@ -10,7 +10,7 @@ Alembic e psycopg 3; uv para ambiente/lockfile; Ruff e mypy; pytest + HTTPX.
 Frontend: Node 24 LTS, npm, React + TypeScript estrito + Vite, React Router,
 formulários com componentes React e validação do backend; Vitest/Testing Library
 e Playwright.
-Fixar versões exatas compatíveis nos lockfiles durante FND-04/FND-07; não instalar
+Fixar versões exatas compatíveis nos lockfiles durante [FND-04](../../prompts/01-fundacao/FND-04.md "Scaffold do backend Python")/[FND-07](../../prompts/01-fundacao/FND-07.md "Scaffold React, TypeScript e Vite"); não instalar
 nada nem inventar comandos de teste executados nesta preparação documental.
 
 Módulos se comunicam por interfaces de aplicação tipadas. REST/eventos usam JSON

@@ -1,7 +1,7 @@
 # ADR-009 — Gemini API como candidato explícito de reserva
 
 Status: ACEITA quanto à integração por solicitação do responsável em 2026-11-12.
-A qualificação de qualidade/tempo continua dependente do AI-06 do próprio modelo.
+A qualificação de qualidade/tempo continua dependente do [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") do próprio modelo.
 
 O responsável forneceu credencial Gemini para avaliar uma reserva independente
 da quota Groq. A chave foi validada por listagem autenticada de modelos e salva

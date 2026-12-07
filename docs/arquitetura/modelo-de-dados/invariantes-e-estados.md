@@ -112,7 +112,7 @@ Módulos e ownership preservados. Cada entrega cria apenas suas próprias tabela
 | Documento | PENDENTE → APROVADO → REVOGADO; ativação exige ingestão completa |
 | Ingestão | PROCESSANDO → CONCLUIDA/FALHA/REVOGADA; FALHA retoma PROCESSANDO; PENDENTE_TRATAMENTO exige revisão; reparo de CONCLUIDA retorna PROCESSANDO |
 | Matrícula | Estado persistido ATIVA ou ENCERRADA. Para ATIVA, situação FUTURA, VIGENTE ou VENCIDA deriva do dia civil. A renovação cria outro período. |
-| Acesso | ACS-02 guarda uma identificação por origem e ID. Só IDENTIFICADO recebe cliente. Autorização ALLOW/DENY e passagem confirmada são etapas próprias |
+| Acesso | [ACS-02](../../prompts/06-acesso/ACS-02.md "Captura facial e integração real de reconhecimento") guarda uma identificação por origem e ID. Só IDENTIFICADO recebe cliente. Autorização ALLOW/DENY e passagem confirmada são etapas próprias |
 | Comando | CRIADO → ACEITO/FALHOU/EXPIRADO; aceito não implica passagem |
 | Aviso | PENDENTE → ENVIADO/FALHOU; reenvio controlado, sem duplicar pendência |
 
@@ -136,3 +136,7 @@ A versão publicada retém seus metadados e identifica cada sessão de treino.
 O expurgo de dia e item prescritos nunca remove os snapshots das sessões.
 Cada correção cria revisão imutável pela API e registro de auditoria na
 mesma transação. A ordem positiva do item diferencia exercícios repetidos.
+
+## Prompts citados
+
+- [Registrar exercícios realizados e consultar histórico (TRN-05)](../../prompts/04-treinos/TRN-05.md)

@@ -18,9 +18,9 @@ memória e a conclusão exige ação explícita na revisão.
 | Antes | [Formulário da UX-02 a 390 px](../interface/evidencias-ux02/onboarding-390.png) |
 | Depois | [Convite a 390 px](../interface/evidencias-ux04/convite-390.png) · [Revisão na conta a 390 px](../interface/evidencias-ux04/revisao-390.png) |
 
-As duas capturas da UX-04 vêm das jornadas integradas e usam dados sintéticos.
+As duas capturas da [UX-04](../prompts/11-experiencia-interface/UX-04.md "Onboarding por etapas com privacidade preservada") vêm das jornadas integradas e usam dados sintéticos.
 O dispositivo móvel foi emulado no Edge. Testes em aparelho físico e o aceite
-visual completo seguem no roteiro de UX-09. A entrega não exigiu mudanças
+visual completo seguem no roteiro de [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada"). A entrega não exigiu mudanças
 no iniciador, nos serviços ou em suas configurações.
 
 ## Reprodução
@@ -31,3 +31,7 @@ Em `frontend/`, executar `npm test -- --maxWorkers=2`, `npm run lint`,
 e E2E-04 registram as capturas com o prefixo `ux04-`. Para inspecionar as
 quatro larguras, usar o [verificador visual](../interface/verificar-ux02.cjs)
 conforme os [comandos de reprodução](ux02-base-visual.md#reprodução).
+
+## Prompts citados
+
+- [Tokens visuais e componentes comuns acessíveis (UX-02)](../prompts/11-experiencia-interface/UX-02.md)

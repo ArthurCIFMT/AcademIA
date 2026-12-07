@@ -8,7 +8,7 @@ o build do React/Vite com respostas sintéticas e viewports de 320, 390, 768 e
 
 ## Telas, perfis e capturas
 
-As comparações usam o aplicativo em UX-01 e UX-09. Em cada par, o primeiro
+As comparações usam o aplicativo em [UX-01](../prompts/11-experiencia-interface/UX-01.md "Plano visual, mapa de navegação e protótipos") e [UX-09](../prompts/11-experiencia-interface/UX-09.md "Aceitação visual, acessibilidade e regressão integrada"). Em cada par, o primeiro
 arquivo é de 390 px e o segundo é de 1440 px. As 14 rotas da matriz passaram
 nas quatro larguras, com fonte a 200% também em 320 e 390 px.
 
@@ -72,7 +72,7 @@ A execução cobre o Edge no Windows e viewports emulados. O ensaio de ampliaç�
 altera a fonte raiz. A verificação de contraste e alvos é amostral, com cobertura
 por rota conforme a matriz. Dispositivos físicos, leitores de tela e conformidade
 integral com WCAG ficam fora deste aceite. O ensaio usa IA controlada e preserva
-os registros históricos de AI-06 e TST-01 associados às versões que exercitaram.
+os registros históricos de [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA") e [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") associados às versões que exercitaram.
 
 ## Revisão manual disponível
 
@@ -84,3 +84,11 @@ exercício em um rascunho e consultar o parecer de uma ficha de demonstração.
 Atendente e administrador podem conferir cadastros, convites e as opções
 visíveis para cada papel. A biometria, a matrícula e os demais módulos futuros
 terão suas verificações de interface nas próprias entregas.
+
+## Prompts citados
+
+- [Onboarding por etapas com privacidade preservada (UX-04)](../prompts/11-experiencia-interface/UX-04.md)
+- [Experiência unificada do assistente e da geração de treino (UX-05)](../prompts/11-experiencia-interface/UX-05.md)
+- [Fichas e histórico do cliente no celular (UX-06)](../prompts/11-experiencia-interface/UX-06.md)
+- [Área de trabalho do instrutor (UX-07)](../prompts/11-experiencia-interface/UX-07.md)
+- [Cadastros, catálogos e operação administrativa (UX-08)](../prompts/11-experiencia-interface/UX-08.md)

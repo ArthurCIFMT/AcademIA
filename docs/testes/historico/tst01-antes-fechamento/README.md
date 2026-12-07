@@ -8,4 +8,8 @@ MVP. Use esta pasta para comparar o resultado original com o
 
 [Relatório anterior](resultado-publicado.json) preservado exatamente como publicado.
 Não corresponde ao último runner com adaptador Gemini; não aprova o código atual.
-O fechamento usa a evidência compatível e a consolidação vinculada ao AI-06.
+O fechamento usa a evidência compatível e a consolidação vinculada ao [AI-06](../../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
+
+## Prompts citados
+
+- [Aceitação ponta a ponta do MVP (TST-01)](../../../prompts/05-ia-rag/TST-01.md)

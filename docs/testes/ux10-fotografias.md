@@ -38,3 +38,7 @@ Em frontend/, use os comandos de teste, lint, tipos e build do
 das dependências instaladas pelo Node 24. Para repetir o envio integrado,
 use a [suíte E2E](aceitacao-mvp.md), com banco de teste vazio e uma pasta
 isolada para os arquivos indicada por ACADEMIA_EQUIPMENT_IMAGES_DIR.
+
+## Prompts citados
+
+- [Identidade visual com fotografias e catálogo de demonstração (UX-10)](../prompts/11-experiencia-interface/UX-10.md)

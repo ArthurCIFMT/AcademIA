@@ -51,7 +51,7 @@ Uma fonte aprovada sem ingestão completa não vira evidência por estar cadastr
   curador inexistente e retirada auditada de seleção antiga foram exercitados.
 - Lint, formato, tipos, build, documentação e sincronismo do SPEC verificados.
 
-Os aceites antigos de RAG-05/AI-06/TST-01 permanecem históricos. Este trabalho
+Os aceites antigos de [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial")/[AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") permanecem históricos. Este trabalho
 prepara o ambiente manual; não amplia a certificação de qualidade do LLM.
 Backup, mensagens, respostas privadas, banco e pesos permanecem fora do Git.
 

@@ -65,7 +65,7 @@ Cada comando usa suas variáveis já documentadas e portas dos serviços
 configurados. A imagem contém os insumos versionados; o build e o start
 não preparam banco, catálogo, biometria, corpus ou pesos. data, models e
 uploads começam vazios, graváveis pelo usuário da API, e são pontos para
-persistência no INF-06. A aplicação usa PyTorch na CPU. O lockfile Linux
+persistência no [INF-06](../../docs/prompts/09-infraestrutura/INF-06.md "Orquestração local de todos os serviços com Compose"). A aplicação usa PyTorch na CPU. O lockfile Linux
 também traz bibliotecas CUDA como dependências transitivas, o que
 responde pela maior parte do tamanho da imagem. Nenhuma GPU é necessária.
 
@@ -84,6 +84,6 @@ verificar upload pelo navegador. A autenticação usa credenciais sintéticas
 em memória. O ensaio remove seus contêineres e sua rede ao terminar.
 
 A instalação integrada usa as imagens, redes e volumes do INF-06. O
-ensaio INF-07 registra o aceite em um ambiente limpo.
+ensaio [INF-07](../../docs/prompts/09-infraestrutura/INF-07.md "Aceite da instalação Docker em ambiente limpo") registra o aceite em um ambiente limpo.
 [Instalação integrada](../../docs/instalacao/instalacao-compose.md) ·
 [Resultados do aceite](../../docs/testes/inf07-aceitacao-compose.md).

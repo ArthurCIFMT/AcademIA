@@ -54,5 +54,5 @@ Não alterar onboarding, aprovação do instrutor, cadastros ou acesso de client
 ## Verificação
 
 [Regressão da revisão manual](../../testes/reparo-ia-20261119.md) separa testes
-controlados, recuperação real e chamadas reais. Relatórios AI-06/TST-01 anteriores
+controlados, recuperação real e chamadas reais. Relatórios [AI-06](../../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA")/[TST-01](../../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") anteriores
 são históricos: não herdam novos hashes nem comprovam a versão alterada.

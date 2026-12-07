@@ -41,7 +41,7 @@ a existência, a visibilidade e as regras de publicação ou retenção. A inter
 usa os papéis para navegação. A API decide o acesso e retorna 401 para sessão
 inválida ou 403 para sessão válida sem permissão.
 
-`AssignmentReader` é fornecido pelo módulo de designação entregue no PES-03.
+`AssignmentReader` é fornecido pelo módulo de designação entregue no [PES-03](../prompts/02-identidade-pessoas/PES-03.md "Designação de instrutor responsável").
 O adaptador PostgreSQL verifica o vínculo vigente e a elegibilidade dos
 perfis. Rotas profissionais podem usar a dependência `AssignmentAccess`
 e aplicar a política ao identificador do cliente obtido pelo backend.

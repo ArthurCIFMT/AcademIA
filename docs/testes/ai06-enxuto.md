@@ -54,7 +54,7 @@ ou com falha de provedor. Nunca executar os 27 casos antigos para a versão v4.
 
 O [Cartão 16](../prompts/testes-e-correcoes/16-reserva-de-llm.md) permite
 uma troca por cota para chat e geração inicial com reserva qualificada por
-etapa. Para o AI-06, fixe o perfil no ensaio: avalie cada candidato com os
+etapa. Para o [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"), fixe o perfil no ensaio: avalie cada candidato com os
 casos correspondentes, sem combinar saídas de modelos distintos.
 As validações de saúde, evidência e JSON continuam obrigatórias.
 
@@ -86,7 +86,7 @@ As validações de saúde, evidência e JSON continuam obrigatórias.
 
 A consolidação retorna PENDENTE_OU_REPROVADO: identidade/revisão vinculadas, mas
 sem amostra completa, adaptação/ataques reais e medições correspondentes. AI-06
-e TST-01 EM_EXECUCAO; PG-01 ABERTO. Não misturar esses resultados com v3/Gemini.
+e [TST-01](../prompts/05-ia-rag/TST-01.md "Aceitação ponta a ponta do MVP") EM_EXECUCAO; PG-01 ABERTO. Não misturar esses resultados com v3/Gemini.
 
 **Histórico da retomada, já executada:** selecionava somente L18,L23,L24.
 Não repetir esses casos após a aprovação registrada abaixo.

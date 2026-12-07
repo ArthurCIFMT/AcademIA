@@ -8,7 +8,7 @@ adaptador HTTP Groq e pontes para a triagem, catálogo e recuperação existente
 [configuração](../requisitos/configuracao-ia-rag.md) e
 [triagem](triagem-academica.md) integram esta entrega.
 
-AI-02 não publica fichas, não cria migrations e não ativa uma rota pública de
+[AI-02](../prompts/05-ia-rag/AI-02.md "Schemas, prompts de execução da IA e orquestrador") não publica fichas, não cria migrations e não ativa uma rota pública de
 execução com estado volátil. O construtor Orchestrator exige explicitamente quatro
 portas: ContextPort, EvidencePort, LLMPort e StatePort. Não há store de produção
 em memória. [AI-03](geracao-persistente.md) implementou estado/consumo durável,
@@ -36,7 +36,7 @@ preserva a triagem de alertas e sinaliza a incerteza na versão publicada.
 Relato novo relevante sinaliza atualização confirmada do onboarding, sem alterar
 cadastro pelo chat. Adaptação exige leitor autorizado da versão-base; sem ele,
 encerra por insuficiência. A [publicação da adaptação](chat-e-adaptacao.md)
-segue o contrato de versão de AI-05.
+segue o contrato de versão de [AI-05](../prompts/05-ia-rag/AI-05.md "Chat e adaptação versionada do treino").
 
 A ponte PostgresContext usa serviços públicos de autorização, triagem e catálogo,
 com sessões curtas. Papéis vigentes e designação são conferidos; instrutor
@@ -45,7 +45,7 @@ e os candidatos vêm do backend, não de IDs ou sinais fornecidos pelo usuário.
 Antes/depois de cada etapa, revalidar permissão, snapshot, regras e recursos.
 Mudança relevante interrompe a execução e exige nova solicitação.
 
-RagEvidence chama Retriever de RAG-05, separando as finalidades. Revalida ingestões
+RagEvidence chama Retriever de [RAG-05](../prompts/05-ia-rag/RAG-05.md "Recuperação, citações e avaliação vetorial"), separando as finalidades. Revalida ingestões
 concluídas, espaço vetorial e versão/revisão documental ainda aprovada por serviços
 públicos de MOD-05. Cache não dispensa revalidação. Para condição de saúde declarada,
 exigir escopo condição/população/intervenção resolvido pelo backend para o conjunto
@@ -61,7 +61,7 @@ dados_nao_confiaveis contendo pergunta, histórico limitado, resumo minimizado,
 candidatos e trechos aprovados. Não enviar IDs de cliente/snapshot, livros inteiros,
 anamnese fora do resumo ou chats de terceiros. Não registrar corpo, chave ou
 raciocínio interno nos logs. Hashes, versões e consumo são metadados de execução;
-conteúdo interno deve ficar sob autorização/retenção de AI-03, não log técnico.
+conteúdo interno deve ficar sob autorização/retenção de [AI-03](../prompts/05-ia-rag/AI-03.md "Geração e persistência de proposta de treino"), não log técnico.
 
 Cada chamada recebe JSON Schema específico. No principal, a ADR-012 usa schema
 estrito no transporte; nos perfis de reserva permanece JSON Object Mode.
@@ -143,7 +143,7 @@ HTTPX MockTransport valida o contrato do adaptador sem enviar dados/credenciais
 à Groq. Harness REST de schemas não é rota do produto. Casos de injeção verificam
 separação de dados, permissões e campos rejeitados; não provam imunidade semântica.
 Qualidade de português, suporte dos textos gerados, resistência semântica,
-latência/cota gratuita real e corpus completo serão medidos em AI-06.
+latência/cota gratuita real e corpus completo serão medidos em [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA").
 
 Em AI-06, a [ADR-007](decisoes/ADR-007-livro-e-fundamentacao.md) acrescentou
 duas consultas fixas de geração (prescrição/descanso), reunindo até cinco trechos.

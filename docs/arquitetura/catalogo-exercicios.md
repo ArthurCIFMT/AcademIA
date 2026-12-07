@@ -24,7 +24,7 @@ de séries, carga, descanso e ordem ficam no item da ficha.
 
 ## Disponibilidade e histórico
 
-Na UX-08, o cartão do exercício mostra a elegibilidade retornada pelo
+Na [UX-08](../prompts/11-experiencia-interface/UX-08.md "Cadastros, catálogos e operação administrativa"), o cartão do exercício mostra a elegibilidade retornada pelo
 backend e permite consultar as alternativas cadastradas. A edição marca
 quais equipamentos são usados juntos e sinaliza os vínculos que ficaram
 indisponíveis. A dispensa continua sendo uma escolha explícita.

@@ -24,7 +24,7 @@ Para chat e geração reais, configure uma chave própria de um
 [perfil gratuito qualificado](../requisitos/configuracao-ia-rag.md)
 no arquivo privado do ambiente. Sem chave, marque a resposta e a geração por
 LLM como indisponíveis e continue pela ficha manual. O ensaio externo
-[AI-06](../prompts/05-ia-rag/AI-06.md) mede qualidade, referências e cota
+[de avaliação das respostas da IA (AI-06)](../prompts/05-ia-rag/AI-06.md) mede qualidade, referências e cota
 separadamente. Para a catraca, separe duas imagens sintéticas distintas da
 mesma identidade, uma para matrícula e outra para reconhecimento.
 
@@ -75,8 +75,15 @@ Mailpit. Esse convite é separado do e-mail de primeiro acesso.
 
 ## Evidência do VAL-03
 
-Em 07/12/2026 foi reaberta a instalação sintética restaurada do INF-07
-(imagens da revisão `9b9366b`). A inspeção no navegador integrado percorreu
+Esta etapa registrou a demonstração final no navegador.
+[Prompt do roteiro e do teste manual (VAL-03)](../prompts/10-validacao-final/VAL-03.md).
+
+Em 07/12/2026 foi reaberto o ambiente de teste restaurado na validação
+da instalação Docker, com imagens da revisão `9b9366b`. O
+[prompt da validação Docker (INF-07)](../prompts/09-infraestrutura/INF-07.md)
+descreve o preparo desse ambiente.
+
+A inspeção no navegador integrado percorreu
 a página inicial, o catálogo com fotos/ilustrações e a agenda. No Edge, a
 execução guiada com Playwright passou pelo cadastro, convite no Mailpit,
 rascunho persistido, ficha manual visível antes do parecer, chat nesse
@@ -85,12 +92,14 @@ posterior, triagem bloqueante e isolamento entre clientes.
 
 O chat devolveu indisponibilidade controlada por ausência de chave,
 depois da recuperação local com o corpus preparado. O resultado de uma
-resposta com LLM real permanece no [VAL-02](../testes/val02-aceitacao-final.md).
+resposta com LLM real está no relatório da regressão final.
+[Prompt da regressão do sistema (VAL-02)](../prompts/10-validacao-final/VAL-02.md) ·
+[Relatório da regressão final](../testes/val02-aceitacao-final.md).
 A rechecagem dos volumes restaurados confirmou o índice, o Mailpit,
 as fotos e o reconhecimento sintético acima de 0,95 com CompreFace real.
 A matrícula sem pagamento e a lotação 0 → 1 → 0 foram exercitadas em Edge
-no [INF-07](../testes/inf07-aceitacao-compose.md#checkout-e-execução-local).
-O modo nativo mantém a validação própria de VAL-02.
+no [teste da instalação Docker](../testes/inf07-aceitacao-compose.md#checkout-e-execução-local).
+O modo nativo tem resultados próprios no relatório da regressão final.
 
 Para o seu teste manual, anote revisão, modo, navegador, data, resultado por
 etapa e diferenças observadas. Use capturas com dados de demonstração e guarde

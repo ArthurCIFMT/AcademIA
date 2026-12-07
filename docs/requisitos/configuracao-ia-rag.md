@@ -89,7 +89,7 @@ A [ADR-009](../arquitetura/decisoes/ADR-009-gemini-api.md) autoriza o perfil
 gemini-3.5-flash-lite, credencial GEMINI_API_KEY separada e esforço mínimo.
 Contexto, corpus, schema, limite por etapa e metas permanecem iguais. Tokens
 de pensamentos são somados à saída; includeThoughts=false não equivale a
-consumo zero. Nos ensaios AI-06, selecione o perfil explicitamente. O uso
+consumo zero. Nos ensaios [AI-06](../prompts/05-ia-rag/AI-06.md "Avaliação automatizada da IA"), selecione o perfil explicitamente. O uso
 operacional segue a [política de habilitação por etapa](#gestão-de-cota-e-reserva-por-etapa).
 [Estado de qualificação](../testes/ai06-gemini.md); respostas de modelos distintos
 não são intercambiáveis como evidência de aceite.
@@ -186,3 +186,8 @@ suas mensagens dos últimos 90 dias, em páginas de 20, mesmo após nova ficha.
 Até três perguntas anteriores do contexto vigente entram na janela do modelo;
 consultar mensagens antigas não aumenta esse orçamento. Expurgo/revogação e
 isolamento continuam validados; detalhes em chat-e-adaptacao.md e CA-18.9/CA-18.10.
+
+## Prompts citados
+
+- [Schemas, prompts de execução da IA e orquestrador (AI-02)](../prompts/05-ia-rag/AI-02.md)
+- [Aceitação e regressão dos módulos finais (VAL-02)](../prompts/10-validacao-final/VAL-02.md)

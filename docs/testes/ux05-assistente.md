@@ -42,3 +42,7 @@ com API Python, PostgreSQL e Mailpit de teste, usar o
 [runner E2E](aceitacao-mvp.md) com uma pasta nova. O
 [verificador visual](../interface/verificar-ux02.cjs) complementa
 as jornadas nas quatro larguras com fixtures sintéticas.
+
+## Prompts citados
+
+- [Experiência unificada do assistente e da geração de treino (UX-05)](../prompts/11-experiencia-interface/UX-05.md)
