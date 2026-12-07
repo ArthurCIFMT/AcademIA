@@ -55,7 +55,7 @@ npm run build
 Na raiz, após preparar o ambiente Python do backend no Windows:
 
 ~~~text
-backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py -o addopts=''
+backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py tests/test_iniciador_compose.py -o addopts=''
 ~~~
 
 Para fluxos de foto, siga o [ensaio de imagens do AGENTS](../../AGENTS.md#iniciador-e-ensaio-de-imagens),

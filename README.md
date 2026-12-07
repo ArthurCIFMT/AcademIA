@@ -86,8 +86,7 @@ integrações/IA têm comandos e evidências próprios.
 
 ## Inicialização com dois cliques no Windows
 
-Abra **Iniciar AcademIA.cmd** na raiz do projeto. O painel liga os serviços e
-abre o site; para terminar use **Encerrar sistema**, o X do painel ou
-**Encerrar AcademIA.cmd**. Em uma instalação nova, prepare os serviços e
-configure os caminhos conforme o
-[guia de uso e configuração](docs/instalacao/iniciar-com-dois-cliques.md).
+Abra **Iniciar AcademIA.cmd** na raiz para ligar o ambiente preparado e abrir
+o site. Use **Encerrar AcademIA.cmd** ao terminar. Os atalhos operam o
+Docker Compose quando configurado e o painel nativo nos demais casos.
+[Guia de dois cliques](docs/instalacao/iniciar-com-dois-cliques.md).

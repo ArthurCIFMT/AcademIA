@@ -103,6 +103,8 @@ materiais e pause somente a parte que depende de resolução.
   autorizou a manutenção de `Iniciar AcademIA.cmd`, `Encerrar AcademIA.cmd`,
   `scripts/academia_local.py`, exemplo, documentação e testes
   [no contrato de dois cliques](docs/instalacao/iniciar-com-dois-cliques.md#manutenção-permanente-entre-implementações).
+- Confira os dois modos dos atalhos Windows quando a entrega afetar o
+  [ciclo Compose](docs/instalacao/iniciar-com-dois-cliques.md#uso-diário-no-docker-desktop).
 - Ajuste só o necessário quando mudarem serviços, dependências, comandos,
   ambiente, portas, proxy, saúde ou encerramento. Preserve configuração,
   dados e processos preexistentes. Instalação, migrations e seeds são
@@ -131,7 +133,7 @@ materiais e pause somente a parte que depende de resolução.
   Use banco e serviços próprios de teste.
 - `frontend/`: `npm ci`, `npm test`, `npm run lint`,
   `npm run typecheck` e `npm run build`.
-- Iniciador: `backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py -o addopts=''`.
+- Iniciador: `backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py tests/test_iniciador_compose.py -o addopts=''`.
 - [E2E](docs/testes/aceitacao-mvp.md),
   [avaliação de IA](docs/testes/avaliacao-ia.md),
   [RAG real](docs/testes/comandos.md#recuperação-semântica-e-avaliação-rag) e

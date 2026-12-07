@@ -147,6 +147,12 @@ dentro dessa rede. O perfil mantém a catraca principal do sistema disponível.
 
 ## Encerrar, reabrir e preservar os dados
 
+No Windows, após a preparação inicial, abra **Iniciar AcademIA.cmd** e use
+**Encerrar AcademIA.cmd** ao terminar. Consulte o
+[guia de dois cliques](iniciar-com-dois-cliques.md#uso-diário-no-docker-desktop).
+
+Para aplicar mudanças nas imagens ou na configuração pelo terminal:
+
 ```powershell
 docker @dc --profile simulador stop
 docker @dc up -d --no-build --wait --wait-timeout 300

@@ -2638,3 +2638,22 @@ links locais e a rastreabilidade já existente. O comando legado
 `python scripts/gerar_spec.py --check` executa a mesma verificação.
 A opção `--write` foi removida. Informações detalhadas permanecem nas fontes
 vinculadas pelo [mapa](../../SPEC.md).
+
+## Atalhos Windows no Docker Desktop
+
+O [guia de dois cliques](../instalacao/iniciar-com-dois-cliques.md#uso-diário-no-docker-desktop)
+descreve a seleção do ambiente. A partir da raiz, execute:
+
+~~~powershell
+backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py tests/test_iniciador_compose.py -o addopts=''
+~~~
+
+Em 07/12/2026, passaram 28 testes no Windows, com CLI, navegador e respostas
+HTTP controlados nos casos Compose. O ensaio real abriu o Docker Desktop
+fechado e iniciou o projeto sintético restaurado do
+[INF-07](inf07-aceitacao-compose.md#recuperação-em-volumes-novos) pelo mesmo
+script PowerShell do atalho, com abertura do navegador desativada. Os serviços
+atingiram prontidão e a porta publicada respondeu em `/api/health`.
+`Encerrar AcademIA.cmd` parou o projeto. A verificação confirmou zero
+contêineres em execução nesse projeto, os seis volumes preservados e os
+demais contêineres no estado anterior. A rodada teve foco no ciclo dos atalhos.

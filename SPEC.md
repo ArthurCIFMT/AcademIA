@@ -180,8 +180,9 @@ divergência material, registre a origem e atualize a fonte aprovada.
 - [Windows nativo](docs/instalacao/instalacao-local.md) e
   [Docker Compose](docs/instalacao/instalacao-compose.md) preservam
   configurações e dados separados.
-- [Dois cliques](docs/instalacao/iniciar-com-dois-cliques.md) é o caminho
-  cotidiano do modo nativo. Instalação, migrations e corpus têm preparo explícito.
+- Os [atalhos de dois cliques](docs/instalacao/iniciar-com-dois-cliques.md)
+  operam o modo nativo ou o projeto Compose configurado no Windows.
+  Instalação, migrations e corpus têm preparo explícito.
 - [Estratégia de testes](docs/testes/estrategia.md) e
   [comandos vigentes](docs/testes/execucao.md) identificam suítes, ambiente e evidências.
 - Para reconstruir, use a revisão desejada do repositório, os documentos

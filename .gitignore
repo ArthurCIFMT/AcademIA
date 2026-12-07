@@ -68,3 +68,4 @@ backend/data/
 
 # Caminhos privados do iniciador Windows
 /iniciador.local.json
+/iniciador.compose.local.json

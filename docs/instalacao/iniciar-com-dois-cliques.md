@@ -1,15 +1,41 @@
 # Abrir e encerrar o AcademIA com dois cliques no Windows
 
-Na pasta do projeto, dê dois cliques em **Iniciar AcademIA.cmd**. Não é preciso
-digitar comandos nem abrir os PowerShells dos serviços. O pequeno painel inicia
-PostgreSQL, Mailpit, API e frontend. O menu **Biometria catraca** registra passagens no backend. O navegador padrão abre quando os serviços respondem corretamente. A primeira inicialização pode demorar.
+Na pasta do projeto, dê dois cliques em **Iniciar AcademIA.cmd**. O navegador
+abre quando a aplicação estiver pronta. Para desligar, use
+**Encerrar AcademIA.cmd**. Consulte o [manual por papel](../operacao/README.md).
 
-Para reconhecimento facial, prepare a instância dedicada de
-[CompreFace](../arquitetura/preparacao-gate-08.md) separadamente. O painel
-inicia os serviços nativos listados acima. O
-[manual por papel](../operacao/README.md) orienta o uso no navegador.
+| Configuração na raiz | Modo dos dois atalhos |
+|---|---|
+| `iniciador.compose.local.json` | Projeto Compose indicado nesse arquivo |
+| `.env.compose` | Projeto `academia-portatil`, com o `compose.yaml` da raiz |
+| Opções Compose ausentes | Painel nativo com `iniciador.local.json` |
+
+O argumento `--nativo` seleciona o modo nativo explicitamente. É possível
+incluí-lo em um atalho na Área de Trabalho.
+
+## Uso diário no Docker Desktop
+
+Prepare o ambiente uma vez pelo [guia Compose](instalacao-compose.md). Depois,
+**Iniciar AcademIA.cmd** abre o Docker Desktop se necessário, aguarda os
+serviços e abre a porta local do frontend. **Encerrar AcademIA.cmd** para os
+contêineres desse projeto, preservando os volumes, as imagens e o Docker
+Desktop. O simulador opcional também é parado. Fechar o navegador mantém
+o projeto em execução.
+
+Para conectar os atalhos a uma instalação Compose preparada em outra pasta
+ou com outro nome de projeto, copie o [exemplo](../../iniciador.compose.local.example.json)
+para `iniciador.compose.local.json` na raiz. Informe o nome exato do projeto
+e os caminhos absolutos do Compose e do ambiente privado. Use a mesma
+configuração para os dois atalhos. O arquivo local fica fora do Git.
+
+Os atalhos reutilizam os contêineres já criados. Para aplicar mudanças de
+configuração ou imagem, siga o procedimento explícito de
+[manutenção Compose](instalacao-compose.md#encerrar-reabrir-e-preservar-os-dados).
 
 ## Uso diário
+
+No modo nativo, o painel inicia PostgreSQL, Mailpit, API e frontend.
+A biometria usa o [CompreFace dedicado](../arquitetura/preparacao-gate-08.md).
 
 1. Abra Iniciar AcademIA.cmd e aguarde “Sistema pronto”.
 2. Use o navegador normalmente. O botão **Abrir site** volta à página inicial.
@@ -119,7 +145,8 @@ Não se trata de autoalteração do código durante a abertura do painel: a manu
    pela tarefa, realizá-la separadamente com os cuidados pertinentes e deixar o
    iniciador pronto. Migrations aprovadas continuam explícitas e reproduzíveis;
    não introduzir instalação, reset, seed ou upgrade silencioso ao abrir o painel.
-   O CompreFace conserva a instância Docker local dedicada do GATE-08.
+   No modo nativo, o CompreFace conserva a instância do GATE-08. No modo
+   Compose, os atalhos operam o projeto indicado no contexto `desktop-linux`.
 5. Preservar autenticação, loopback/isolamento, credenciais só no backend,
    Mailpit sem relay e encerramento apenas de processos próprios. Abertura
    repetida não duplica serviços; falha deve ser informada sem encerrar terceiros

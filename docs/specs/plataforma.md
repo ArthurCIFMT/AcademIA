@@ -13,9 +13,9 @@ contrato. O [mapa do projeto](../../SPEC.md) indica as demais capacidades.
   consistente, idempotência e erros sanitizados são responsabilidades
   transversais. O acesso de navegador a rotas protegidas passa pela sessão
   e autorização do backend.
-- O modo nativo do Windows usa suas próprias configurações e o iniciador
-  de dois cliques. Mailpit, PostgreSQL e CompreFace são serviços preparados
-  explicitamente. Mudanças de infraestrutura respeitam o contrato do iniciador.
+- No Windows, os atalhos de dois cliques operam o modo nativo ou o Compose
+  configurado. Cada modo usa configuração e dados próprios e exige
+  preparação explícita. Mudanças de infraestrutura respeitam o contrato do iniciador.
 - O modo Compose empacota frontend e backend em imagens separadas. O
   PostgreSQL facial é separado do banco de domínio. Qdrant abre em um
   processo e usa volumes para dados, pesos e uploads.
@@ -31,7 +31,7 @@ contrato. O [mapa do projeto](../../SPEC.md) indica as demais capacidades.
 | Academia única e tempo | [ADR-003](../arquitetura/decisoes/ADR-003-academia-git-e-tempo.md) |
 | Serviços nativos e Compose | [ADR-005](../arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md), [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) |
 | Dependências | [API](../../backend/pyproject.toml), [SPA](../../frontend/package.json), [lockfiles](../../backend/uv.lock) e [npm](../../frontend/package-lock.json) |
-| Configuração inicial | [Ambiente da API](../../.env.example), [SPA](../../frontend/.env.example), [iniciador](../../iniciador.local.example.json) e [Compose](../../.env.compose.example) |
+| Configuração inicial | [Ambiente da API](../../.env.example), [SPA](../../frontend/.env.example), [iniciador nativo](../../iniciador.local.example.json), [iniciador Compose](../../iniciador.compose.local.example.json) e [ambiente Compose](../../.env.compose.example) |
 | Instalação e manutenção | [Nativa](../instalacao/instalacao-local.md), [Compose](../instalacao/instalacao-compose.md), [iniciador](../instalacao/iniciar-com-dois-cliques.md), [imagens](../../infra/docker/README.md) |
 | Restrições de qualidade | [RNF](../requisitos/requisitos-nao-funcionais.md) |
 

@@ -10,7 +10,7 @@ Para uso diário, consulte o [manual por papel](../operacao/README.md).
 | Modo | Preparação | Abrir e encerrar |
 |---|---|---|
 | Windows nativo | Siga a [instalação nativa](../instalacao/instalacao-local.md), com Python 3.12, Node 24, PostgreSQL 17, Mailpit e configuração local. Prepare o [CompreFace dedicado](../arquitetura/preparacao-gate-08.md) em Docker. | Na raiz do projeto, dê dois cliques em `Iniciar AcademIA.cmd`. Abra o endereço indicado no painel e finalize com `Encerrar AcademIA.cmd`. |
-| Docker Compose | Siga a [instalação portátil](../instalacao/instalacao-compose.md), validada no Docker Desktop para Windows com contêineres Linux/amd64, Engine 29.10.1, Compose v5.8.1 e AVX para o FaceNet. Use arquivo de ambiente e volumes próprios desse modo. | Na raiz, suba com `docker compose --env-file .env.compose up -d --wait`. Abra `http://127.0.0.1:18081` ou a porta configurada. Encerre com `docker compose --env-file .env.compose stop`. |
+| Docker Compose | Siga a [instalação portátil](../instalacao/instalacao-compose.md), validada no Docker Desktop para Windows com contêineres Linux/amd64, Engine 29.10.1, Compose v5.8.1 e AVX para o FaceNet. Use arquivo de ambiente e volumes próprios desse modo. | Após o preparo, use [Iniciar AcademIA.cmd e Encerrar AcademIA.cmd](../instalacao/iniciar-com-dois-cliques.md#uso-diário-no-docker-desktop). O navegador abre na porta configurada. |
 
 Em uma instalação nova, aplique as migrations, crie o [primeiro administrador](../instalacao/primeiro-administrador.md)
 e carregue o [catálogo de demonstração](../../database/seeds/README.md).
