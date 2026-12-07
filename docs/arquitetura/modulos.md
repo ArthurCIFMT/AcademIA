@@ -9,8 +9,8 @@
 | MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas com histórico e revisões. |
 | MOD-05 | Base de conhecimento RAG | Corpus, ingestão, embeddings e ferramentas de busca/contexto documental com proveniência. |
 | MOD-06 | Orquestrador e IA | Resumo de onboarding, triagem assistida, rotas fixas de RAG, geração/adaptação pelo LLM, validação e chat com orçamento. |
-| MOD-07 | Biometria e acesso | API facial real, referência/captura, decisão, simulador externo de catraca, frequência e lotação. |
-| MOD-08 | Planos, matrícula e financeiro | Matrícula pelo atendente sem pagamento obrigatório, validade/limites e financeiro tardio. |
+| MOD-07 | Biometria e acesso | API facial real, referência e captura, decisão de acesso, catraca acadêmica, frequência e lotação. Simulador externo opcional. |
+| MOD-08 | Planos, matrícula e financeiro | Matrículas e renovações registradas no atendimento, com vigência e limites. Pagamentos simulados e cobranças têm registros próprios. |
 | MOD-09 | Agenda e reservas | [Ocorrências e agenda pública](agenda.md). Capacidade e reservas dependem do escopo aprovado. |
 | MOD-10 | Equipamentos | MVP: cadastro administrativo, disponibilidade e contrato de recursos para prescrição. |
 | MOD-11 | Dashboard e relatórios | [Indicadores administrativos](painel-administrativo.md) de clientes, funcionários, frequência e lotação. Receita em FIN-03. |
@@ -52,7 +52,8 @@ Veja a [análise de cobertura](revisao-modulos.md) e a [análise do MER](revisao
   validado com parecer PENDENTE, sem esperar aceite humano.
 - MOD-07 separa API facial real, autorização interna e API externa fictícia de catraca.
 - MOD-08 permite matrícula pelo atendente sem depender de pagamento e fornece
-  validade ao motor de acesso. Registros financeiros são uma capacidade posterior.
+  validade ao motor de acesso. Os [registros financeiros](../specs/financeiro.md)
+  alimentam os indicadores do MOD-11.
 - MOD-12 entrega avisos e registra auditoria, mas não se torna proprietário das
   entidades nem do workflow de origem.
 - A exportação pertence ao módulo dono do dado, com a mesma autorização da consulta.

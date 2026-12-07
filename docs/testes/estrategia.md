@@ -3,7 +3,8 @@
 ## Estado
 
 A estratégia se baseia em AGENTS.md, RNF-07 e critérios de aceite RF/RN/MRF.
-As suites disponíveis e seus comandos constam no [registro de comandos](comandos.md).
+Use os [comandos vigentes](execucao.md) para executar as suítes. Consulte
+o [registro de comandos](comandos.md) para as evidências por entrega.
 
 ## Níveis
 

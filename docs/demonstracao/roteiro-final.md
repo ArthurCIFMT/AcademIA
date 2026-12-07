@@ -3,6 +3,7 @@
 Use contas de demonstração, dados fictícios e fotos sintéticas. Abra sessões
 separadas para administrador, atendente, instrutor e cliente. Use endereços
 distintos em `example.test` e acompanhe os convites no Mailpit local.
+Para uso diário, consulte o [manual por papel](../operacao/README.md).
 
 ## Do clone ao primeiro acesso
 

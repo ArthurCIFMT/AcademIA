@@ -30,9 +30,9 @@ Módulos e ownership preservados. Cada entrega cria apenas suas próprias tabela
   PENDENTE é a ausência de parecer conclusivo no fluxo implementado.
 - Nova versão não herda parecer; origem MANUAL exige instrutor autor/designação;
   IA identifica execução, não inventa autor humano. Parecer nunca bloqueia consulta.
-- Item mantém snapshot de nome/descrição usado; edição do catálogo não reescreve
-  histórico. Quando existirem execuções de treino, snapshots já registrados não
-  são apagados; não criar módulo de execução nesta fundação.
+- Item mantém snapshot de nome/descrição usado; edição do catálogo preserva
+  o histórico. As [sessões implementadas em TRN-05](../execucoes-de-treino.md)
+  conservam os snapshots registrados após o expurgo da ficha.
 - Exercício/variação: nome_normalizado obrigatório e único, inclusive inativos;
   trim + espaços internos colapsados + lowercase, mantido pelo serviço e constraint.
 - Exercício ativo: grupo de alternativa não vazio, todos seus recursos disponíveis,

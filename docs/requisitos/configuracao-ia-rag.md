@@ -49,7 +49,8 @@ Amostra maior e relatório por rota devem informar numerador/denominador e falha
 Metas de p95 total são objetivos iniciais (15 s chat, 60 s ficha), não resultados;
 se não atendidas, relatar e ajustar configuração por decisão registrada, não mentir
 sobre desempenho. p95 vetorial ≤2 s permanece requisito no cenário de ensaio.
-Nenhuma avaliação real foi executada nesta preparação.
+Veja a [avaliação registrada](../testes/avaliacao-ia.md) e os
+[resultados de aceitação](../testes/val02-aceitacao-final.md).
 
 ## Proteção contra abuso no chat
 
@@ -77,7 +78,7 @@ Demais limites/metas não foram afrouxados; ausência de evidência continua abs
 Por solicitação do responsável em 2026-11-12, a [ADR-008](../arquitetura/decisoes/ADR-008-reserva-llm-explicita.md)
 prepara a [configuração candidata GPT-OSS 20B](schemas/configuracao-ia-reserva-groq20b-v2.json).
 ACADEMIA_LLM_PROFILE=principal é o padrão; reserva-groq20b é seleção explícita,
-sem fallback/retry automático. Todos os demais parâmetros e limiares permanecem
+fora do roteamento automático vigente. Todos os demais parâmetros e limiares permanecem
 iguais. Não altera a configuração principal nem aprova qualidade por herança.
 Conferir [estado do ensaio](../testes/ai06-reserva.md) antes de usar a reserva.
 
@@ -88,7 +89,8 @@ A [ADR-009](../arquitetura/decisoes/ADR-009-gemini-api.md) autoriza o perfil
 gemini-3.5-flash-lite, credencial GEMINI_API_KEY separada e esforço mínimo.
 Contexto, corpus, schema, limite por etapa e metas permanecem iguais. Tokens
 de pensamentos são somados à saída; includeThoughts=false não equivale a
-consumo zero. A seleção é explícita antes da execução, sem fallback automático.
+consumo zero. Nos ensaios AI-06, selecione o perfil explicitamente. O uso
+operacional segue a [política de habilitação por etapa](#gestão-de-cota-e-reserva-por-etapa).
 [Estado de qualificação](../testes/ai06-gemini.md); respostas de modelos distintos
 não são intercambiáveis como evidência de aceite.
 

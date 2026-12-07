@@ -4,6 +4,11 @@ Na pasta do projeto, dê dois cliques em **Iniciar AcademIA.cmd**. Não é preci
 digitar comandos nem abrir os PowerShells dos serviços. O pequeno painel inicia
 PostgreSQL, Mailpit, API e frontend. O menu **Biometria catraca** registra passagens no backend. O navegador padrão abre quando os serviços respondem corretamente. A primeira inicialização pode demorar.
 
+Para reconhecimento facial, prepare a instância dedicada de
+[CompreFace](../arquitetura/preparacao-gate-08.md) separadamente. O painel
+inicia os serviços nativos listados acima. O
+[manual por papel](../operacao/README.md) orienta o uso no navegador.
+
 ## Uso diário
 
 1. Abra Iniciar AcademIA.cmd e aguarde “Sistema pronto”.
@@ -76,7 +81,7 @@ padrão. Os caminhos de URLs/portas vêm dos ambientes já documentados.
 | Falta configuração/caminho | Conferir iniciador.local.json e instalação inicial; não é preciso decorar os comandos diários. |
 | Migrations pendentes | Pedir ao responsável técnico a atualização seguindo o guia do banco. |
 | Falha em verificar-banco | Abra os registros e confira o diagnóstico de `verificar-banco.log`. Na configuração local, verifique escuta em loopback, credenciais e revisão. |
-| IA retorna erro/quota | O ambiente pode estar ligado normalmente; conferir a resposta e o provedor. Não há retry ou fallback automático novo. |
+| IA retorna erro ou cota | Confira o estado salvo no Assistente e a [configuração de IA](../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa). Com reserva qualificada e habilitada, cota confirmada pode acionar uma única troca de provedor. |
 | Links de e-mail expirados | Reenviar convite pela aplicação; não redefinir senha diretamente no banco. |
 
 Logs ficam em backend/data/iniciador e a caixa de e-mail em backend/data; tudo

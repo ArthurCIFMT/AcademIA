@@ -92,7 +92,8 @@ Os pesos e o corpus ficam em volumes separados. Ao iniciar normalmente, a
 API usa um único worker e lê os pesos verificados. Repita a preparação
 usando o mesmo projeto, ator e volumes para preservar índices e cadastros.
 Para chamadas reais, preencha as opções `ACADEMIA_COMPOSE_*API_KEY` ou as
-credenciais da Cloudflare de acordo com o perfil e as qualificações existentes.
+credenciais da Cloudflare conforme o exemplo versionado e a
+[política de configuração e qualificação](../requisitos/configuracao-ia-rag.md).
 O modo acadêmico inicia com chaves vazias. A indisponibilidade da IA preserva
 cadastros, sessões e treinos manuais.
 

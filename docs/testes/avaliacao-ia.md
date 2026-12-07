@@ -14,7 +14,9 @@ A migração autorizada do modelo está na
 [ADR-006](../arquitetura/decisoes/ADR-006-modelo-groq-vigente.md).
 O modelo anterior retornou 404/model_not_found; a
 [Groq documenta sua retirada](https://console.groq.com/docs/deprecations).
-Não contratar plano pago ou escolher um fallback automaticamente.
+A rodada real fixa um perfil gratuito para medir seus resultados. Para a troca de
+provedor no produto, consulte a
+[política operacional](../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
 
 ## Execução reproduzível
 
@@ -31,8 +33,10 @@ Escolher pasta nova por execução; runner recusa sobrescrever evidência anteri
 backend/data/ é ignorado pelo Git. --node pode indicar o executável Node 24.
 ACADEMIA_EMBEDDING_PATH aponta para os pesos E5 verificados. O runner ativa o
 ensaio E5, sem substituí-lo por double; ausência dos pesos não vira aprovação.
-Modo real exige a chave do perfil selecionado: GROQ_API_KEY para Groq ou
-GEMINI_API_KEY para Gemini. O programa não imprime a chave.
+O modo real exige credenciais do perfil selecionado. Use `GROQ_API_KEY` para Groq,
+`GEMINI_API_KEY` para Gemini ou `CLOUDFLARE_ACCOUNT_ID` e `CLOUDFLARE_API_TOKEN`
+para a [avaliação de chat no Workers AI](../requisitos/configuracao-ia-rag.md#reserva-de-chat-no-workers-ai).
+O runner mantém as credenciais no ambiente privado.
 ACADEMIA_LLM_PROXY_URL é opcional/explícito; TLS e host do modelo permanecem
 validados e o adaptador não herda proxies de requisições de usuário.
 

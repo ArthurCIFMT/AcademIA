@@ -64,4 +64,4 @@ Use RAG-01–05 e testes de corpus/retrieval. Verifique aprovação e revogaçã
 retomada, dimensão, latência, proveniência, isolamento e abstenção sob
 insuficiência. E5 real exige pesos provisionados e a flag da suite.
 Fixtures isoladas deixam o corpus de desenvolvimento intacto.
-[Comandos](../testes/comandos.md) e [matriz de consultas sobre adultos](../testes/rag-adultos-v1.json).
+[Ensaio E5/Qdrant](../testes/comandos.md#recuperação-semântica-e-avaliação-rag) e [matriz de consultas sobre adultos](../testes/rag-adultos-v1.json).

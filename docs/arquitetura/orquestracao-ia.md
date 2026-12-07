@@ -11,18 +11,22 @@ adaptador HTTP Groq e pontes para a triagem, catálogo e recuperação existente
 AI-02 não publica fichas, não cria migrations e não ativa uma rota pública de
 execução com estado volátil. O construtor Orchestrator exige explicitamente quatro
 portas: ContextPort, EvidencePort, LLMPort e StatePort. Não há store de produção
-em memória. [AI-03 implementa](geracao-persistente.md) estado/consumo durável, recuperação segura de
-execuções interrompidas e publicação pelo serviço de MOD-04. AI-04/AI-05 entregarão
-as interfaces de geração e chat/adaptação. A rota GET de preparação permanece
-somente leitura, sem chamar LLM ou gastar cota.
+em memória. [AI-03](geracao-persistente.md) implementou estado/consumo durável,
+recuperação segura de execuções interrompidas e publicação pelo serviço de
+MOD-04. A [interface de geração](../prompts/05-ia-rag/AI-04.md) e o
+[chat e adaptação](chat-e-adaptacao.md) completam os fluxos. A rota GET de
+preparação é somente leitura e dispensa chamadas ao LLM.
 
 ## Fluxo determinístico
 
-| Finalidade | Sequência | Chamadas físicas LLM máximas |
+| Finalidade | Sequência | Chamadas LLM no fluxo normal |
 |---|---|---|
 | DUVIDA | contexto próprio → busca DUVIDAS → resposta → validação | 1 CHAT |
 | GERACAO | preparação → busca TRIAGEM → análise → busca GERACAO_GERAL → geração → validação | 1 TRIAGEM + 1 GERACAO |
 | ADAPTACAO | mesma sequência da geração, com versão-base autorizada e pedido explícito | 1 TRIAGEM + 1 GERACAO |
+
+A [política de cota](#cota-compartilhada-e-troca-por-provedor) admite uma
+chamada física adicional, quando a troca é elegível.
 
 Bloqueio determinístico ou dados insuficientes terminam antes de buscar/chamar o
 modelo. Casos desconhecidos não se tornam saudáveis por ausência de dados. O
@@ -31,7 +35,8 @@ A política v3 admite respostas de saúde desconhecidas na geração inicial,
 preserva a triagem de alertas e sinaliza a incerteza na versão publicada.
 Relato novo relevante sinaliza atualização confirmada do onboarding, sem alterar
 cadastro pelo chat. Adaptação exige leitor autorizado da versão-base; sem ele,
-encerra por insuficiência. A integração/publicação de adaptações fica em AI-05.
+encerra por insuficiência. A [publicação da adaptação](chat-e-adaptacao.md)
+segue o contrato de versão de AI-05.
 
 A ponte PostgresContext usa serviços públicos de autorização, triagem e catálogo,
 com sessões curtas. Papéis vigentes e designação são conferidos; instrutor
@@ -69,8 +74,8 @@ Fontes citadas devem estar no pacote recuperado. Recurso ausente, exercício
 proibido/inexistente ou evidência inventada impedem resultado pronto.
 
 RESPOSTA_PRONTA é resposta de dúvida; PRONTA_PARA_PUBLICACAO é proposta interna
-validada, não ficha publicada nem aceite profissional. Somente AI-03/MOD-04
-publicará com parecer PENDENTE, independente do aceite posterior do instrutor.
+validada. A [publicação](geracao-persistente.md) por MOD-04 disponibiliza a
+ficha com parecer PENDENTE, antes da avaliação do instrutor.
 Nenhum schema permite SQL, ferramentas, autor administrativo ou parecer humano.
 FALHA, JSON_INVALIDO, SCHEMA_INVALIDO, TIMEOUT, CANCELADA, INTERROMPIDA,
 DADOS_INSUFICIENTES, BLOQUEADA, ABSTENCAO e CONFLITO são resultados distintos.

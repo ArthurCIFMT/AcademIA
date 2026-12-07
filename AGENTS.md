@@ -118,7 +118,7 @@ materiais e pause somente a parte que depende de resolução.
 ## Testes e comandos
 
 - Consulte [estratégia](docs/testes/estrategia.md) e
-  [comandos reais](docs/testes/comandos.md). Cubra regras com unitários,
+  [comandos vigentes](docs/testes/execucao.md). Cubra regras com unitários,
   persistência e API com integração, contratos JSON e regressões.
 - Raiz: `python scripts/verificar_documentacao.py` (Python 3.10+);
   `git diff --check`.
@@ -134,7 +134,7 @@ materiais e pause somente a parte que depende de resolução.
 - Iniciador: `backend/.venv/Scripts/python.exe -m pytest -c backend/pyproject.toml tests/test_iniciador_local.py -o addopts=''`.
 - [E2E](docs/testes/aceitacao-mvp.md),
   [avaliação de IA](docs/testes/avaliacao-ia.md),
-  [RAG real](docs/testes/comandos.md) e
+  [RAG real](docs/testes/comandos.md#recuperação-semântica-e-avaliação-rag) e
   [aceite Compose](docs/testes/inf07-aceitacao-compose.md) têm pré-requisitos
   e comandos próprios. Separe cenários sintéticos, dublês e provedor real.
 - Rode testes proporcionais à alteração. Registre falhas, testes impedidos,

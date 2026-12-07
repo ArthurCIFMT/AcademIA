@@ -1,9 +1,10 @@
 # Primeiro administrador
 
-Prepare o PostgreSQL e execute a revisão `0003` ou superior. O
-[guia do banco](../../database/README.md) reúne os comandos de conexão e
-migration. No `.env` local da raiz, mantenha a URL de desenvolvimento e
-configure a origem do navegador conforme `.env.example`.
+No modo nativo, prepare o PostgreSQL e aplique as migrations até `head`
+conforme o [guia do banco](../../database/README.md). Para o modo portátil,
+siga o [bootstrap no Compose](instalacao-compose.md#aplicar-migrations-e-criar-o-administrador).
+No `.env` local da raiz, mantenha a URL de desenvolvimento e configure a
+origem do navegador conforme `.env.example`.
 
 Na pasta `backend/`, informe ao processo o e-mail, o nome e a data de admissão
 do responsável pelo ambiente. Escolha credenciais próprias ou dados sintéticos

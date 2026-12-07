@@ -2,6 +2,10 @@
 
 Aplicação web acadêmica para gestão de uma academia e geração assistida de treinos.
 
+- **Instalar** · [Windows nativo](docs/instalacao/instalacao-local.md) ou [Docker Compose](docs/instalacao/instalacao-compose.md).
+- **Usar** · [Manual por papel](docs/operacao/README.md) e [checklist de demonstração](docs/demonstracao/roteiro-final.md).
+- **Manter** · [Índice da documentação](docs/README.md) e [comandos de verificação](docs/testes/execucao.md).
+
 ## Comece pela especificação
 
 O [SPEC.md](SPEC.md) é o mapa de arquitetura, fluxos e
@@ -84,5 +88,6 @@ integrações/IA têm comandos e evidências próprios.
 
 Abra **Iniciar AcademIA.cmd** na raiz do projeto. O painel liga os serviços e
 abre o site; para terminar use **Encerrar sistema**, o X do painel ou
-**Encerrar AcademIA.cmd**. Nesta máquina os caminhos já estão configurados.
-Veja o [guia de uso e configuração](docs/instalacao/iniciar-com-dois-cliques.md).
+**Encerrar AcademIA.cmd**. Em uma instalação nova, prepare os serviços e
+configure os caminhos conforme o
+[guia de uso e configuração](docs/instalacao/iniciar-com-dois-cliques.md).

@@ -1,5 +1,9 @@
 # Registro de comandos de verificação
 
+Consulte os [comandos vigentes](execucao.md) para iniciar uma verificação.
+As seções abaixo conservam os comandos, os ambientes e os resultados das
+entregas indicadas, inclusive etapas intermediárias e versões anteriores.
+
 ## Navegação e telas de acesso UX-03
 
 Os [comandos e resultados](ux03-navegacao-e-acesso.md#reprodução) reproduzem
@@ -118,8 +122,8 @@ git diff --check
 O verificador é somente leitura: confere referências, IDs, grafo, manifesto,
 rastreabilidade e integridade dos materiais. Não executa testes clínicos, aplicação
 ou URLs externas. Se `python` for apenas um alias de instalação no Windows, usar
-o executável real de Python do ambiente. As siglas de outros conjuntos continuam
-sem comandos até seus cartões de configuração; não substituí-los por este DOC.
+o executável real de Python do ambiente. Veja os [comandos vigentes](execucao.md)
+para as demais suítes.
 
 ## Verificações do backend
 

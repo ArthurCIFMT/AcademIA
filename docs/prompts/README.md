@@ -2,7 +2,7 @@
 
 ## Organização e uso
 
-- [SPEC completo](../../SPEC.md): especificação portátil e mapa de fontes oficiais.
+- [SPEC](../../SPEC.md): mapa da arquitetura, regras essenciais e fontes oficiais.
   Prompts são instrumentos de planejamento/execução e consultam essa base.
 - [Mestre de planejamento](00-prompt-mestre.md): produz plano completo em chat,
   com resumo e detalhamento; o limite didático de 40 linhas foi retirado.
@@ -13,7 +13,7 @@
   matrícula sem pagamento obrigatório, API facial real e catraca fictícia.
 - [Funcionamento da IA/RAG](../arquitetura/funcionamento-ia-rag.md): tabela dos
   macrorequisitos, evidência obrigatória para saúde e retenção de fichas rejeitadas.
-- [Estratégia de testes](../testes/estrategia.md) e [comandos](../testes/comandos.md).
+- [Estratégia de testes](../testes/estrategia.md) e [comandos vigentes](../testes/execucao.md).
 - [Revisão dos módulos](../arquitetura/revisao-modulos.md) e
   [análise do MER preservado](../arquitetura/revisao-mer.md).
 

@@ -3,6 +3,8 @@
 Aplicação acadêmica em português para operar uma academia, acompanhar treinos
 e apoiar clientes e instrutores com IA. Este mapa aponta onde encontrar os
 contratos, requisitos, dados e testes de cada capacidade.
+O [índice da documentação](docs/README.md) dá acesso aos guias de instalação,
+operação, verificação e demonstração.
 
 ## 1. Ordem de leitura
 
@@ -181,7 +183,7 @@ divergência material, registre a origem e atualize a fonte aprovada.
 - [Dois cliques](docs/instalacao/iniciar-com-dois-cliques.md) é o caminho
   cotidiano do modo nativo. Instalação, migrations e corpus têm preparo explícito.
 - [Estratégia de testes](docs/testes/estrategia.md) e
-  [comandos reais](docs/testes/comandos.md) identificam suites, ambiente e evidências.
+  [comandos vigentes](docs/testes/execucao.md) identificam suítes, ambiente e evidências.
 - Para reconstruir, use a revisão desejada do repositório, os documentos
   vinculados, lockfiles, recursos públicos aprovados e configuração privada
   própria. Para uma tarefa pontual, basta o recorte do módulo e das fronteiras

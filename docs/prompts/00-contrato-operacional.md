@@ -43,8 +43,9 @@ Cartões exclusivamente documentais não exigem mudar código ou iniciar serviç
 ## Critérios e testes
 
 Os cenários do cartão são mínimos e complementam os critérios completos dos RF/RN.
-Use os códigos dos conjuntos de testes de docs/testes/comandos.md, resolvidos em
-comandos reais pelos cartões responsáveis; DOC já possui verificador reutilizável.
+Consulte a [estratégia](../testes/estrategia.md) para os códigos dos conjuntos
+e os [comandos vigentes](../testes/execucao.md) para executá-los. Os cartões
+indicam os comandos específicos e o registro conserva as evidências por etapa.
 Código de conjunto de testes não é comando de terminal. Não declare
 sucesso se um comando estiver pendente ou se faltou serviço externo necessário.
 
