@@ -7,7 +7,7 @@ O [SPEC](SPEC.md) é o mapa de arquitetura, fluxos, módulos e regras essenciais
 MVP, VAL-02, INF-07 e VAL-03 estão concluídos. Consulte o
 [manifesto](docs/prompts/README.md) para entregas e o
 [checklist final](docs/demonstracao/roteiro-final.md) para demonstração.
-A validação em outra máquina ou VM com AVX por hardware permanece posterior.
+O [reteste em outra VM com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx) passou via ponte local.
 
 1. Leia este arquivo e o [SPEC](SPEC.md). Localize a sub-spec da tarefa.
 2. Leia o cartão autorizado, o [contrato comum](docs/prompts/00-contrato-operacional.md)

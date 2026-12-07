@@ -42,5 +42,5 @@ limpa, saúde, OpenAPI, integração de serviço e preservação de volumes.
 A [validação nativa](../testes/val02-aceitacao-final.md) e o
 [aceite Compose](../testes/inf07-aceitacao-compose.md) têm revisões próprias.
 A demonstração atual cobre Windows e Docker Desktop para Windows.
-O ensaio em outra máquina ou VM com AVX por hardware é posterior.
+O [ensaio posterior em VM WSLc com AVX](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx) passou via ponte local.
 [Comandos](../testes/comandos.md).

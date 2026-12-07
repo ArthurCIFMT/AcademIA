@@ -426,8 +426,9 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 
 Ordem de execução: UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
 Os aceites nativos de VAL-01 e VAL-02 mantêm sua revisão e evidência. A
-instalação empacotada foi aprovada no Docker Desktop pelo INF-07. O ensaio em
-outra máquina ou VM com AVX por hardware fica para depois de VAL-03.
+instalação empacotada foi aprovada no Docker Desktop pelo INF-07. O
+[ensaio pós-VAL-03 em VM WSLc com AVX](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+confirmou jornadas e recuperação via ponte local.
 [Decisão de arquitetura](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 ## Validação final

@@ -167,5 +167,6 @@ para conferir uma restauração. O iniciador nativo continua com seu próprio
 fluxo e seus próprios dados. O [ensaio de recuperação em volumes novos](../testes/inf07-aceitacao-compose.md#recuperação-em-volumes-novos)
 registra os artefatos e as verificações efetuadas. O INF-07 aprovou o
 Docker Desktop para Windows a partir de uma exportação limpa do Git.
-A validação em outra máquina ou VM com AVX por hardware fica para depois
-de VAL-03.
+O [reteste posterior em VM WSLc com AVX](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+passou com uma ponte local; o acesso pelas portas padrão do Compose continua
+documentado para Docker Desktop.

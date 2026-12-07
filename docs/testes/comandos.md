@@ -2615,8 +2615,8 @@ acessa a origem do projeto de teste.
 As imagens de equipamentos também passaram no comando de upload do INF-05
 com a origem do Compose. A restauração em outro projeto confirmou domínio,
 fotos, índice vetorial, Mailpit e reconhecimento. O aceite foi concluído
-no Docker Desktop. O ensaio em outro ambiente com AVX por hardware
-permanece pendente após VAL-03, conforme decisão do responsável.
+no Docker Desktop. O [ensaio pós-VAL-03 em VM WSLc com AVX](inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+repetiu as jornadas e a recuperação com ponte local para o navegador.
 
 
 ## Verificação do contexto modular

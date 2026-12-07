@@ -96,6 +96,42 @@ revisão executada. A VM de teste e seus arquivos temporários foram removidos.
 
 [Suporte de QEMU/TCG a AVX e AVX2](https://www.qemu.org/2022/12/14/qemu-7-2-0/).
 
+## Validação posterior em VM WSLc com AVX
+
+Em 07/12/2026 foi usada uma VM local do WSL Containers 3.0.5
+(`x86_64`, kernel 6.18.58.1, cerca de 12 GiB de RAM). O convidado expôs AVX
+e tinha boot próprio, distinto do WSL Ubuntu. O servidor Docker Engine
+25.0.3/API 1.44 tinha ID próprio e iniciou sem imagens, contêineres ou
+volumes. A exportação limpa de `fe9b2fa` teve o SHA-256
+`89c4a0789f8cf280292e76dd658c04eaac2cecd2d7f961ccea43833bc51e9811`
+conferido dentro da VM.
+
+O convidado precisou do Compose v5.8.1 e do Buildx v0.19.3, verificados
+pelos checksums oficiais e mantidos em um volume do ensaio. A construção
+limpa das duas imagens passou. Todos os contêineres reportaram prontidão.
+As portas de loopback publicadas pelo Compose ficaram sem resposta no
+WSLc; para o ensaio, uma ponte temporária em `127.0.0.1` encaminhou a
+SPA, o Mailpit e a interface de manutenção facial para as redes internas.
+Os serviços e suas políticas de autorização permaneceram iguais.
+
+| Verificação | Resultado |
+|---|---|
+| Instalação | API e OpenAPI responderam 200. A migration 0032, bootstrap e seed foram repetidos. O segundo seed preservou 16 equipamentos e 30 exercícios. |
+| RAG | Pesos E5-small verificados e 24 ingestões concluídas no Qdrant local. A aplicação tratou ausência de chave externa de forma controlada. |
+| Acesso e fotos | Edge confirmou referência e reconhecimento em capturas sintéticas distintas, matrícula sem pagamento, lotação 0 → 1 → 0, limite de 12 horas, permissões e persistência de fotos de perfil JPEG/PNG. |
+| Treino e operação | Edge confirmou convites no Mailpit, onboarding, agenda, ficha manual antes do parecer, sessão realizada, revisão e falha controlada do provedor. A checagem de equipamento confirmou upload e recusa de arquivo inválido. |
+| Recuperação | Dois dumps PostgreSQL e volumes de dados, pesos, uploads e Mailpit foram restaurados em um projeto novo. A verificação confirmou login, histórico, fotos, busca semântica e reconhecimento facial acima de 0,95. |
+
+A rodada comprova o funcionamento da aplicação em outra VM local com
+AVX, com acesso ao navegador pela ponte de teste. A publicação direta
+das portas nessa variante WSLc ficou sem validação. O modo Docker Desktop
+continua sendo o caminho de instalação documentado no Windows. LLM
+externo não foi chamado nesta rodada.
+
+[Infraestrutura WSL Containers](https://learn.microsoft.com/windows/wsl/wsl-container) ·
+[Compose v5.8.1](https://github.com/docker/compose/releases/tag/v5.8.1) ·
+[Buildx v0.19.3](https://github.com/docker/buildx/releases/tag/v0.19.3).
+
 ## Reproduzir as jornadas
 
 Prepare o projeto sintético pelo [guia Compose](../instalacao/instalacao-compose.md).

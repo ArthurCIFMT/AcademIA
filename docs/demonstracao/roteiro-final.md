@@ -64,9 +64,9 @@ Mailpit. Esse convite é separado do e-mail de primeiro acesso.
   [catraca externa fictícia](../instalacao/catraca-ficticia.md) é opcional.
 - A entrega cobre uma única academia. Reservas de aulas, pagamentos reais e
   hardware físico de catraca ficam fora do escopo demonstrado.
-  Provedores gratuitos têm cota. A
-  [validação em outra máquina ou VM com AVX por hardware](../testes/inf07-aceitacao-compose.md#vm-independente-e-pendências)
-  segue como etapa posterior.
+  Provedores gratuitos têm cota. O
+  [reteste posterior em VM WSLc com AVX](../testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+  passou com uma ponte em loopback para o navegador.
 - Consulte o [modelo lógico vigente](../arquitetura/modelo-de-dados/modelo-logico.dbml),
   o [MER original](../arquitetura/modelo-de-dados/original/README.md), a
   [matriz de rastreabilidade](../arquitetura/rastreabilidade.md) e os

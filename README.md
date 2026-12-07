@@ -23,8 +23,9 @@ o acesso biométrico e os registros financeiros didáticos. A instalação acad�
 já validada usa serviços nativos no Windows e CompreFace em Docker. O
 [modo portátil com Docker Compose](docs/instalacao/instalacao-compose.md) foi
 integrado em INF-06 e [aprovado no Docker Desktop para Windows](docs/testes/inf07-aceitacao-compose.md)
-em INF-07. O ensaio em outra máquina ou VM com AVX por hardware fica para
-depois de VAL-03. [Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
+em INF-07. O [reteste posterior em VM WSLc com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+passou com uma ponte de teste restrita a loopback.
+[Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 O [manifesto](docs/prompts/README.md) registra capacidades entregues, pendentes,
 dependências e evidências. O resumo por módulo está no

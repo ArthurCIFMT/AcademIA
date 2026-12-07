@@ -124,8 +124,8 @@ mantêm autoria e histórico.
 - Windows nativo validado em VAL-02. Docker Desktop para Windows validado em
   INF-07 com CompreFace, jornadas no Edge e restauração em volumes novos.
 - VAL-03 concluiu o roteiro de demonstração e o teste manual final está
-  disponível. A validação em outra máquina ou VM com AVX por hardware
-  permanece como rodada posterior.
+  disponível. O [reteste em VM WSLc com AVX](docs/testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx)
+  confirmou as jornadas e a restauração via ponte local.
 - Avaliações com provedor real são vinculadas ao perfil, à amostra e à
   versão ensaiados. O chat e a geração em execução exigem chave configurada.
 
