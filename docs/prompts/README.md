@@ -1,5 +1,13 @@
 # Manifesto dos prompts
 
+Este índice explica como o projeto foi desenvolvido em etapas. Cada cartão
+descreve uma entrega, o que precisa estar pronto antes dela e os testes de
+aceite. Para entender o que o site faz hoje, consulte a
+[visão de capacidades](../../SPEC.md#5-capacidades-e-estágio-da-implementação).
+Para alterar o projeto, comece pela organização abaixo.
+
+**Para usar o site** · [Instalação guiada](../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../operacao/README.md)
+
 ## Organização e uso
 
 - [SPEC](../../SPEC.md): mapa da arquitetura, regras essenciais e fontes oficiais.
@@ -17,9 +25,9 @@
 - [Revisão dos módulos](../arquitetura/revisao-modulos.md) e
   [análise do MER preservado](../arquitetura/revisao-mer.md).
 
-Foram redigidos 76 prompts operacionais, incluindo UX-10, TRN-05 e INF-05–INF-07.
-P00 representa a preparação Git já concluída. Os cartões escritos são documentos revisáveis; nenhum módulo funcional
-foi implementado pela criação desses arquivos.
+Existem 76 cartões operacionais. As tabelas mostram a finalidade, as
+dependências e o estado de cada entrega. P00 registra a preparação do Git.
+As seções datadas conservam o progresso observado em cada etapa.
 
 Leia AGENTS.md, SPEC.md e suas fontes afetadas, contexto, contrato e cartão;
 resolva dependências/ADRs antes de

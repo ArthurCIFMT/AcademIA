@@ -1,5 +1,12 @@
 # Catálogo para demonstração acadêmica
 
+Esta pasta reúne os dados de exemplo para explorar o AcademIA em uma
+demonstração. No instalador Docker, selecione **Carregar equipamentos e
+exercícios de demonstração**. Abaixo está o procedimento para carregar os
+mesmos dados no modo nativo.
+
+**Para usar o site** · [Instalação guiada](../../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../docs/operacao/README.md)
+
 O arquivo [catalogo-demonstracao-v1.json](catalogo-demonstracao-v1.json) contém
 16 equipamentos e 30 exercícios sintéticos em português, com combinações
 obrigatórias/alternativas de recursos e dispensa explícita para peso corporal.

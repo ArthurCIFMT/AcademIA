@@ -1,5 +1,12 @@
 # Banco do AcademIA
 
+Aqui ficam a evolução da estrutura do banco, as instruções para preparar
+PostgreSQL no Windows e as cargas de teste. O instalador Docker já prepara o
+banco e aplica as migrations da instalação. Use os passos abaixo para trabalhar
+com o banco no modo nativo.
+
+**Para usar o site** · [Instalação guiada](../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../docs/operacao/README.md)
+
 ## PostgreSQL local
 
 Use PostgreSQL 17 nativo no Windows, em `127.0.0.1:5432`. Crie os bancos

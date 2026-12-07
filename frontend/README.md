@@ -1,5 +1,13 @@
 # Frontend do AcademIA
 
+Esta pasta contém as telas e os menus do site, escritos em React e TypeScript.
+Use os comandos abaixo para desenvolver e testar a interface. Para usar as
+telas como cliente ou funcionário, comece pelo manual de operação.
+
+**Para usar o site** · [Instalação guiada](../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../docs/operacao/README.md)
+
+## Rodar a interface em desenvolvimento
+
 Use Node.js 24 e npm 11. Em `frontend/`, execute `npm ci`. Crie
 `.env.local` a partir de `.env.example` para usar o proxy de desenvolvimento.
 Inicie o backend conforme o [guia](../backend/README.md) e execute `npm run dev`.
@@ -11,8 +19,8 @@ O proxy encaminha `/api/health` para `/health` e mantém o caminho das rotas
 versionadas. A tela inicial informa carregamento, sucesso ou falha e oferece
 nova tentativa. O cliente HTTP fica em `src/lib/` e os fluxos em `src/features/`.
 
-Os convites e a recuperação de senha usam Mailpit local; não chegam ao Gmail
-ou Outlook. Configure `VITE_TEST_MAILBOX_URL=http://127.0.0.1:8025` em
+Os convites e a recuperação de senha aparecem na caixa local Mailpit, mesmo
+quando o cadastro usa Gmail ou Outlook. Configure `VITE_TEST_MAILBOX_URL=http://127.0.0.1:8025` em
 `.env.local` para mostrar o botão de abertura da caixa nos formulários.
 Reinicie o Vite depois de mudar variáveis. Links e persistência da caixa estão
 no [guia de notificações](../docs/arquitetura/notificacoes.md).
@@ -49,7 +57,6 @@ confirmação de adaptação e 429 sem repetição automática.
 
 ## Inicialização com dois cliques no Windows
 
-Abra **Iniciar AcademIA.cmd** na raiz do projeto. O painel liga os serviços e
-abre o site; para terminar use **Encerrar sistema**, o X do painel ou
-**Encerrar AcademIA.cmd**. Nesta máquina os caminhos já estão configurados.
-Veja o [guia de uso e configuração](../docs/instalacao/iniciar-com-dois-cliques.md).
+Com a instalação preparada, use **Iniciar AcademIA.cmd** e **Encerrar
+AcademIA.cmd** na raiz. Os atalhos usam o ambiente configurado no seu PC.
+[Guia dos atalhos](../docs/instalacao/iniciar-com-dois-cliques.md).

@@ -1,4 +1,13 @@
 # Ensaio com o livro e explicação ainda livre
+
+Esta rodada histórica testou a geração de fichas usando o livro de
+educação física. Use os relatórios para verificar a origem do resumo
+automático que hoje acompanha a ficha.
+[Decisão sobre livro e fundamentação](../../../arquitetura/decisoes/ADR-007-livro-e-fundamentacao.md) ·
+[Avaliação acadêmica aprovada](../../ai06-enxuto.md).
+
+**Para usar o site** · [Instalação guiada](../../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../../operacao/README.md)
+
 Rodada real-01 desta correção: 27 casos tecnicamente atendidos.
 O livro foi recuperado e títulos vieram em português, mas a revisão detectou
 justificativas inventadas no texto livre, incluindo confusão entre séries e

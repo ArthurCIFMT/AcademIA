@@ -1,22 +1,34 @@
 # Manual de operação
 
-Abra o endereço mostrado pelo [iniciador Windows](../instalacao/iniciar-com-dois-cliques.md)
-ou indicado no [guia Compose](../instalacao/instalacao-compose.md).
-O atalho de cada área depende do papel da conta. Use **Meu perfil** para
-consultar seus dados, adicionar ou alterar seu endereço e trocar sua foto
-pessoal. A foto biométrica da matrícula é cadastrada pelo atendimento.
+Este manual mostra como entrar e usar o AcademIA. Se alguém já instalou
+o site, abra o endereço que essa pessoa informou. Se você instalou o sistema
+no seu PC, dê dois cliques em **Iniciar AcademIA.cmd** e aguarde o navegador.
+[Instalação guiada](../instalacao/instalacao-compose.md#instalação-guiada-no-windows) ·
+[Apresentação do AcademIA](../../README.md)
+
+Vá direto para seu perfil. [Cliente](#cliente) · [Instrutor](#instrutor) ·
+[Atendente](#atendente) · [Administrador](#administrador)
 
 ## Primeiro acesso
 
-1. Peça ao atendimento ou à administração para cadastrar sua conta. Em uma
-   instalação nova, o responsável técnico cria o
-   [primeiro administrador](../instalacao/primeiro-administrador.md).
-2. Na demonstração acadêmica, abra o convite na caixa **Mailpit**. No Windows
-   nativo, use **Abrir e-mails de teste**. No Compose, use a
-   [interface de manutenção](../instalacao/instalacao-compose.md#abrir-caixa-de-e-mail-e-provisionar-biometria).
-3. Abra o link de primeiro acesso, defina a senha e entre no site. Para
+Quem já tem senha pode clicar em **Entrar** e usar o e-mail da conta.
+A ativação de uma conta nova segue os passos abaixo.
+
+1. Peça ao atendimento ou à administração para cadastrar sua conta. O
+   responsável pela instalação informa o e-mail e escolhe a senha do
+   primeiro administrador.
+   [Primeiro administrador](../instalacao/primeiro-administrador.md)
+2. Localize o convite na caixa de e-mails de teste, chamada **Mailpit**.
+   As mensagens ficam nessa caixa mesmo que a conta use Gmail ou Outlook.
+   No modo nativo, use **Abrir e-mails de teste** no painel. Para Docker,
+   veja como abrir a [caixa de e-mails](../instalacao/instalacao-compose.md#abrir-caixa-de-e-mail-e-provisionar-biometria).
+3. Abra o link do convite, escolha sua senha e entre no site. Se precisar
    recuperar a senha, solicite um novo link na tela de login e consulte a
-   mesma caixa local. A entrega de e-mail ocorre no Mailpit.
+   mesma caixa.
+
+Em **Meu perfil**, você pode consultar seus dados, adicionar ou alterar
+seu endereço e trocar sua foto pessoal. O atendimento cadastra a foto
+usada para a entrada pela catraca.
 
 ## Cliente
 

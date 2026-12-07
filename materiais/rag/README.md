@@ -1,16 +1,19 @@
 # Materiais para o RAG do AcademIA
 
-Coleta inicial em 3 de novembro e ampliação autorizada em 4 de novembro de 2026.
-O acervo atual reúne **37 PDFs e 1332 páginas físicas**, incluindo guias de
-curadoria em português para dúvidas de treino e saúde. A ampliação de novembro acrescentou
-11 documentos e 457 páginas, sem alterar os sete
-originais. O manifesto atual registra 24 fontes selecionadas para preparo e 13 em
-reserva. A indexação local usa recortes por finalidade, conforme o
-[guia de preparo](../../docs/instalacao/preparar-rag-local.md). As alterações de especificação
-autorizadas estão descritas em [funcionamento da IA/RAG](../../docs/arquitetura/funcionamento-ia-rag.md).
+Esta pasta reúne as fontes que o Assistente consulta para fundamentar
+dúvidas e apoiar a geração de treinos. A tabela identifica cada arquivo,
+sua finalidade e sua licença. Para preparar as fontes no sistema, use a
+opção de base de conhecimento no instalador ou siga o guia de preparo.
 
-RAG usa documentos como fontes de consulta. Reunir estes arquivos é a coleta
-bibliográfica, não o treinamento da IA nem a implementação do pipeline.
+**Para usar o site** · [Instalação guiada](../../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../docs/operacao/README.md)
+
+O acervo reúne **37 PDFs e 1.332 páginas físicas**. O manifesto separa
+24 fontes selecionadas para preparo e 13 em reserva. No fluxo de RAG, sigla
+de *geração aumentada por recuperação*, o sistema transforma recortes em
+um índice pesquisável e consulta esse índice ao responder. Os modelos de
+IA usados pelo sistema já vêm treinados.
+[Guia de preparo](../../docs/instalacao/preparar-rag-local.md) ·
+[Como a IA usa as fontes](../../docs/arquitetura/funcionamento-ia-rag.md).
 
 ## Arquivos
 

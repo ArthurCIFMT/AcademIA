@@ -1,5 +1,12 @@
 # Comparação e diagrama da modelagem após a revisão 0016
 
+Esta pasta reúne uma comparação histórica do banco antes e depois da
+revisão 0016. Abra o painel para entender a redução obtida nessa etapa.
+Para reproduzir a estrutura da versão atual, use o
+[esquema de dados vigente](../../../specs/database-schema.md).
+
+**Para usar o site** · [Instalação guiada](../../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../../operacao/README.md)
+
 O [painel navegável](index.html) separa o modelo conceitual original, o físico do
 MVP antes/depois da normalização e o escopo lógico completo. A comparação não
 regrava o [MER original em PNG](../original/MER_Academia_Completo_v4.drawio.png).
@@ -11,7 +18,7 @@ regrava o [MER original em PNG](../original/MER_Academia_Completo_v4.drawio.png)
 | MVP físico após a revisão 0016 | 31 tabelas | 258 | 51 |
 | Modelo lógico completo após a revisão | 42 tabelas | 331 | Inclui capacidades futuras; não é contagem física instalada |
 
-As onze tabelas futuras são academia, plano, matricula, cobranca, pagamento,
+Na revisão 0016, onze tabelas ainda estavam planejadas: academia, plano, matricula, cobranca, pagamento,
 biometria, evento_acesso, decisao_acesso, catraca_comando, presenca e aula_ocorrencia.
 Academia é configuração singleton planejada; as outras pertencem às extensões
 de matrícula/acesso, financeiro e agenda. Não foram criadas antecipadamente.
@@ -22,11 +29,12 @@ de matrícula/acesso, financeiro e agenda. Não foram criadas antecipadamente.
 - [Diagrama físico completo em SVG](fisico-final-diagrama-completo.svg), ampliável
   sem perder definição, com as 31 tabelas, 258 colunas e 51 FKs.
 - [Diagrama editável no draw.io](fisico-final.drawio), gerado do mesmo retrato físico.
-- [Modelo lógico completo DBML](../modelo-logico.dbml), [JSON](../modelo-logico.json)
-  e [dicionário](../dicionario.md), incluindo o escopo futuro.
+- [Modelo lógico vigente em DBML](../modelo-logico.dbml), [JSON](../modelo-logico.json)
+  e [dicionário](../dicionario.md). Esses arquivos acompanham a evolução do projeto.
 
-O diagrama físico usa metadados do ORM SQLAlchemy vigente, comparados com as
-migrations nos testes. É a representação das colunas/FKs implementadas; uma FK
+O diagrama físico usa os metadados do SQLAlchemy da revisão 0016, comparados
+às migrations daquela etapa. Ele representa as colunas e chaves estrangeiras
+existentes naquele momento. Uma FK
 composta é uma única constraint com vários pares de colunas. Referências simples
 do DBML lógico não substituem essas proteções de titularidade. Qdrant é um banco
 vetorial separado e não aparece como tabela PostgreSQL adicional.

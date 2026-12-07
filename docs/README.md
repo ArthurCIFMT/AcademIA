@@ -1,39 +1,40 @@
 # Documentação do AcademIA
 
-O AcademIA é uma aplicação web acadêmica em português para uma única academia.
-MVP, VAL-02, INF-07 e VAL-03 foram concluídos. O procedimento de instalação
-especifica as integrações que exigem preparação própria.
+Escolha o caminho pela tarefa que você quer fazer no AcademIA.
 
 ## Instalar e usar
 
-| Objetivo | Página |
+| Quero… | Comece aqui |
 |---|---|
-| Instalar com os serviços nativos no Windows | [Instalação local](instalacao/instalacao-local.md), [primeiro administrador](instalacao/primeiro-administrador.md) e [iniciador de dois cliques](instalacao/iniciar-com-dois-cliques.md) |
-| Instalar no Windows com Docker Desktop e CPU x86-64 com AVX | [Instalação guiada](instalacao/instalacao-compose.md#instalação-guiada-no-windows) e [procedimento manual](instalacao/instalacao-compose.md#configurar-e-iniciar) |
-| Usar as telas no dia a dia | [Manual por papel](operacao/README.md) |
-| Demonstrar o projeto ou fazer o teste manual final | [Roteiro VAL-03](demonstracao/roteiro-final.md) e [checklist para registrar resultados](testes/checklist-manual-final.md) |
-| Preparar dados e integrações | [Banco e migrations](../database/README.md), [seed sintético](../database/seeds/README.md), [pesos e corpus RAG](instalacao/preparar-rag-local.md) e [CompreFace no modo nativo](arquitetura/preparacao-gate-08.md) |
-| Diagnosticar a instalação ou preservar dados | [Diagnóstico nativo](instalacao/instalacao-local.md#diagnóstico-de-prontidão), [backup nativo](instalacao/instalacao-local.md#backup-e-restauração) e [volumes e backup Compose](instalacao/instalacao-compose.md#encerrar-reabrir-e-preservar-os-dados) |
+| Instalar o site pela primeira vez | [Instalador guiado no Docker Desktop](instalacao/instalacao-compose.md#instalação-guiada-no-windows) ou [instalação nativa no Windows](instalacao/instalacao-local.md) |
+| Entrar com uma conta ou aprender os menus | [Manual de operação por perfil](operacao/README.md) |
+| Abrir e fechar o sistema após a instalação | [Atalhos de dois cliques](instalacao/iniciar-com-dois-cliques.md) |
+| Apresentar o trabalho ou testar pelo navegador | [Roteiro de demonstração](demonstracao/roteiro-final.md) e [checklist para registrar resultados](testes/checklist-manual-final.md) |
+| Voltar à apresentação do projeto | [README principal](../README.md) |
 
-## Entender e manter
+## Operar e manter a instalação
 
-| Tema | Página |
+| Preciso… | Guia |
 |---|---|
-| Escopo entregue, arquitetura e fronteiras | [SPEC](../SPEC.md), [sub-specs por módulo](../SPEC.md#6-sub-specs-por-módulo) e [ADRs](arquitetura/decisoes/README.md) |
-| Comportamento e aceite | [RF](requisitos/requisitos-funcionais.md), [RN](requisitos/regras-de-negocio.md), [RNF](requisitos/requisitos-nao-funcionais.md), [MRF da IA/RAG](requisitos/macrorequisitos-ia-rag.md) e [rastreabilidade](arquitetura/rastreabilidade.md) |
-| APIs e persistência | [Contratos REST/JSON](specs/api-contracts.md), [esquema do banco](specs/database-schema.md) e [modelo lógico](arquitetura/modelo-de-dados/modelo-logico.dbml) |
-| Interface e recursos visuais | [Referência da interface](interface/README.md) e [créditos e licenças](interface/creditos-de-imagens.md) |
-| IA e RAG | [Fluxo e orquestração](arquitetura/funcionamento-ia-rag.md), [configuração vigente](requisitos/configuracao-ia-rag.md) e [acervo](../materiais/rag/README.md) |
-| Fazer uma mudança ou reconstruir o sistema | [AGENTS](../AGENTS.md), [prompt mestre](prompts/00-prompt-mestre.md), [manifesto](prompts/README.md), [modelo de cartão](prompts/templates/prompt-operacional.md) e [roteiro de reconstrução](especificacao/roteiro-reconstrucao.md) |
-| Validar uma mudança | [Comandos vigentes](testes/execucao.md), [estratégia](testes/estrategia.md) e [cartões de testes e correções](prompts/testes-e-correcoes/README.md) |
+| Criar o primeiro administrador ou preparar exemplos | [Primeiro administrador](instalacao/primeiro-administrador.md) e [catálogo de demonstração](../database/seeds/README.md) |
+| Configurar os serviços de apoio | [E-mails e biometria no Docker](instalacao/instalacao-compose.md#abrir-caixa-de-e-mail-e-provisionar-biometria), [CompreFace nativo](arquitetura/preparacao-gate-08.md) e [preparo da base de conhecimento](instalacao/preparar-rag-local.md) |
+| Fazer backup ou diagnosticar uma falha | [Diagnóstico nativo](instalacao/instalacao-local.md#diagnóstico-de-prontidão), [backup nativo](instalacao/instalacao-local.md#backup-e-restauração) e [volumes e backup Compose](instalacao/instalacao-compose.md#encerrar-reabrir-e-preservar-os-dados) |
 
-Comece pelo SPEC ao alterar o sistema. A sub-spec conduz à fonte canônica de
-cada decisão e contrato. Use o manifesto para conferir dependências e evidência
-de entrega. Atualize os documentos atingidos junto com a mudança de comportamento.
+## Desenvolver e revisar
 
-## Resultados e histórico
+| Tema | Fonte |
+|---|---|
+| Arquitetura e escopo entregue | [SPEC](../SPEC.md), [módulos](arquitetura/modulos.md), [sub-specs](../SPEC.md#6-sub-specs-por-módulo) e [decisões de arquitetura](arquitetura/decisoes/README.md) |
+| Regras e critérios de aceite | [Requisitos funcionais](requisitos/requisitos-funcionais.md), [regras de negócio](requisitos/regras-de-negocio.md), [requisitos não funcionais](requisitos/requisitos-nao-funcionais.md), [macrorequisitos da IA](requisitos/macrorequisitos-ia-rag.md) e [rastreabilidade](arquitetura/rastreabilidade.md) |
+| Código e dados | [Backend](../backend/README.md), [frontend](../frontend/README.md), [banco e migrations](../database/README.md), [contratos da API](specs/api-contracts.md) e [esquema relacional](specs/database-schema.md) |
+| Interface | [Referência visual](interface/README.md) e [créditos das imagens](interface/creditos-de-imagens.md) |
+| IA e base de conhecimento | [Fluxos de IA](arquitetura/funcionamento-ia-rag.md), [configuração](requisitos/configuracao-ia-rag.md) e [acervo](../materiais/rag/README.md) |
+| Alterar ou reconstruir o sistema | [Instruções para agentes](../AGENTS.md), [prompt mestre](prompts/00-prompt-mestre.md), [manifesto](prompts/README.md), [modelo de cartão](prompts/templates/prompt-operacional.md) e [roteiro de reconstrução](especificacao/roteiro-reconstrucao.md) |
+| Verificar uma mudança | [Comandos de teste](testes/execucao.md), [estratégia](testes/estrategia.md), [registro de comandos e resultados](testes/comandos.md) e [cartões de testes e correções](prompts/testes-e-correcoes/README.md) |
 
-- [MVP (TST-01)](testes/aceitacao-mvp.md) e [regressão final (VAL-02)](testes/val02-aceitacao-final.md).
-- [Aceite Docker Desktop (INF-07)](testes/inf07-aceitacao-compose.md) e [reteste WSLc com AVX e ponte local](testes/inf07-aceitacao-compose.md#validação-posterior-em-vm-wslc-com-avx).
-- [Demonstração no navegador (VAL-03)](demonstracao/roteiro-final.md#evidência-do-val-03) e [avaliação acadêmica de IA (AI-06)](testes/ai06-enxuto.md).
-- [Histórico de análises, formatos substituídos e evidências](historico.md).
+## Evidências e versões anteriores
+
+- [Aceitação do MVP](testes/aceitacao-mvp.md) e [regressão final](testes/val02-aceitacao-final.md).
+- [Aceite no Docker Desktop e reteste em VM com AVX](testes/inf07-aceitacao-compose.md).
+- [Demonstração no navegador](demonstracao/roteiro-final.md#evidência-do-val-03) e [avaliação acadêmica de IA](testes/ai06-enxuto.md).
+- [Histórico de análises, decisões substituídas e evidências](historico.md) e [registro da preparação inicial](arquitetura/preparacao-implementacao.md).

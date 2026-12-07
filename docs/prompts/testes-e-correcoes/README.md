@@ -1,5 +1,13 @@
 # Testes e correções do AcademIA
 
+Esta pasta reúne roteiros para verificar o sistema e corrigir problemas
+pontuais. Para testar pelo navegador como cliente, instrutor ou atendente,
+comece com o [checklist manual](../../testes/checklist-manual-final.md).
+Para uma revisão técnica, encontre o problema na tabela de cartões e abra
+o roteiro correspondente.
+
+**Para usar o site** · [Instalação guiada](../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../operacao/README.md)
+
 Use estes cartões para o Codex executar testes, diagnosticar regressões e fazer
 correções delimitadas. Os cartões 01 a 11 concluídos podem ser reutilizados como
 roteiros de regressão. Os cartões 12, 13 e 15 estão prontos para verificações
@@ -69,8 +77,8 @@ o relato manual não registrou o seu resultado específico.
 - Para uma correção, limite o diff aos caminhos do cartão e à documentação
   diretamente afetada. Se precisar mudar um contrato fora do escopo, registre a
   dependência. Mantenha o banco de uso, as configurações privadas e as migrations
-  já aplicadas preservados. Siga o AGENTS.md para avaliar o iniciador e verificar
-  ou recompilar a SPEC.
+  já aplicadas preservados. Siga o AGENTS.md para avaliar o iniciador e conferir
+  a coerência da documentação.
 - Toda operação sobre Git segue GATE-05 e a autorização da conversa. Publique
   evidência sanitizada. Relatórios detalhados, fotos, dados e logs privados
   permanecem no ambiente local.

@@ -1,24 +1,29 @@
 # Backend do AcademIA
 
+Esta pasta contém a API Python que recebe os pedidos do site, aplica as
+regras da academia e acessa o banco. As instruções abaixo servem a quem vai
+desenvolver ou testar a API localmente. Para o sistema completo, use o instalador.
+
+**Para usar o site** · [Instalação guiada](../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../docs/operacao/README.md)
+
 O FastAPI é montado por `app.main:create_app`. `app/core/` contém a configuração
 e a rota técnica. A fábrica valida `ACADEMIA_APP_NAME` na inicialização e usa
 seu valor como título da documentação OpenAPI.
 
 ## Execução local
 
-Com [uv](https://docs.astral.sh/uv/getting-started/installation/) e Python 3.12
-disponíveis, execute a partir da raiz do repositório:
+Prepare o PostgreSQL e o arquivo privado `.env` pelo guia de instalação
+nativa. Depois, com Python 3.12 e uv, execute na raiz do projeto.
+[Guia de instalação nativa](../docs/instalacao/instalacao-local.md) · [Instalação do uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 ```powershell
 Set-Location backend
 uv sync --locked
-uv run --locked --env-file ../.env.example uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
+uv run --locked --env-file ../.env uvicorn app.main:create_app --factory --host 127.0.0.1 --port 8000 --workers 1 --no-access-log
 ```
 
-O exemplo fornece o nome padrão. Para usar configuração local própria, copie
-`.env.example` para `.env` na raiz e troque a opção para `--env-file ../.env`.
-A aplicação lê as variáveis do processo. Nome ausente ou em branco interrompe
-a inicialização com erro de validação.
+A API lê as variáveis do processo. O arquivo `.env.example` da raiz lista
+os campos de configuração. O `.env` privado guarda os valores da sua instalação.
 
 - `GET /health` responde HTTP 200 com JSON `{"status":"ok"}` quando a API atende requisições.
 - A documentação interativa está em <http://127.0.0.1:8000/docs>.
@@ -129,13 +134,17 @@ HTTPX passou de dependência de teste a runtime, sem alterar sua versão.
 
 ## Geração persistente AI-03
 
-[Contrato, rotas e limites](../docs/arquitetura/geracao-persistente.md). Aplicar
-a migration 0014 conforme database/README.md. POST autenticado em
-/api/v1/ia/fichas/execucoes, com solicitacao_id UUID e CSRF, gera para o titular.
+A revisão 0014 introduziu a geração persistente. Aplique as migrations até
+a versão mais recente seguindo o guia do banco.
+[Contrato, rotas e limites](../docs/arquitetura/geracao-persistente.md) · [Migrations](../database/README.md#migrations)
+
+O POST autenticado em `/api/v1/ia/fichas/execucoes` gera a ficha do titular
+com `solicitacao_id` em formato UUID e proteção CSRF.
 GET/DELETE da própria solicitação consultam/cancelam sem repetir LLM.
 Publicação cria origem IA/parecer PENDENTE e aplica retenção pelo MOD-04.
-Requer configuração local do corpus/embeddings e GROQ_API_KEY para uso real;
-sem evidência pertinente, abster-se. A interface foi entregue em AI-04.
+O uso real requer corpus, embeddings e credencial do perfil de IA
+configurado. A geração se abstém quando a evidência é insuficiente.
+A interface foi entregue em AI-04.
 O aceite de qualidade/latência está na amostra aprovada de AI-06; os testes
 controlados deste módulo são evidência separada.
 
@@ -148,7 +157,7 @@ mesmo evento de TRN-03 e SMTP fora da transação; GET não tenta envio.
 
 ## Chat e adaptação — AI-05
 
-Aplicar migration 0015. Rotas próprias em /api/v1/ia/chat exigem sessão/CSRF;
+A revisão 0015 introduziu o chat. As rotas em /api/v1/ia/chat exigem sessão/CSRF;
 GET não dispara geração. Dúvida funciona sem onboarding; adaptação confirma
 snapshot/base e dia-alvo antes de nova triagem/publicação. O limite compartilhado
 é seis novas dúvidas/adaptações por minuto/cliente. Replay conserva o UUID.
@@ -166,8 +175,10 @@ Testes controlados não representam aceite do provedor real (AI-06).
 Configuração v2: Groq/openai/gpt-oss-120b, reasoning_effort=low e
 include_reasoning=false; sem alterar etapas ou limites. A v1 é histórica.
 GROQ_API_KEY e eventual ACADEMIA_LLM_PROXY_URL são apenas ambiente local.
-O adaptador conserva host/TLS, sem retries, ferramentas ou fallback.
-[ADR-006](../docs/arquitetura/decisoes/ADR-006-modelo-groq-vigente.md).
+O adaptador fixa host e TLS. A política de troca por cota é aplicada pelo
+orquestrador segundo o perfil e as etapas qualificadas.
+[Decisão do modelo principal](../docs/arquitetura/decisoes/ADR-006-modelo-groq-vigente.md) ·
+[Configuração de IA](../docs/requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
 
 O [runner de avaliação](../docs/testes/avaliacao-ia.md) executa modos
 determinístico/real e consolidação independente. Em backend/:
@@ -177,7 +188,6 @@ Falha ou abstenção permanece no relatório; o runner não repara resultados.
 
 ## Inicialização com dois cliques no Windows
 
-Abra **Iniciar AcademIA.cmd** na raiz do projeto. O painel liga os serviços e
-abre o site; para terminar use **Encerrar sistema**, o X do painel ou
-**Encerrar AcademIA.cmd**. Nesta máquina os caminhos já estão configurados.
-Veja o [guia de uso e configuração](../docs/instalacao/iniciar-com-dois-cliques.md).
+Com a instalação preparada, use **Iniciar AcademIA.cmd** e **Encerrar
+AcademIA.cmd** na raiz. Os atalhos usam o ambiente configurado no seu PC.
+[Guia dos atalhos](../docs/instalacao/iniciar-com-dois-cliques.md).

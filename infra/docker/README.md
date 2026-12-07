@@ -1,7 +1,16 @@
 # Imagens portáteis do AcademIA
 
-O INF-05 empacota a SPA e a API em duas imagens. Execute a partir da raiz do
-repositório com Docker em modo Linux e BuildKit habilitado.
+Esta pasta define como o Docker constrói e conecta as imagens do site e
+da API. Para instalar o AcademIA completo no Windows, comece pelo instalador
+guiado. Os comandos abaixo servem para inspecionar ou construir uma imagem
+separadamente.
+
+**Para usar o site** · [Instalação guiada](../../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../docs/operacao/README.md)
+
+## Construir imagens separadamente
+
+Execute os comandos na raiz do repositório, com Docker em modo Linux e
+BuildKit habilitado.
 
 ```powershell
 docker build --platform linux/amd64 -f infra/docker/frontend.Dockerfile -t academia-frontend:inf05 .
@@ -74,5 +83,7 @@ as dependências de teste do frontend e Microsoft Edge locais para
 verificar upload pelo navegador. A autenticação usa credenciais sintéticas
 em memória. O ensaio remove seus contêineres e sua rede ao terminar.
 
-A [instalação integrada](../../docs/instalacao/instalacao-compose.md) usa as
-imagens, redes e volumes do INF-06. O aceite limpo segue em INF-07.
+A instalação integrada usa as imagens, redes e volumes do INF-06. O
+ensaio INF-07 registra o aceite em um ambiente limpo.
+[Instalação integrada](../../docs/instalacao/instalacao-compose.md) ·
+[Resultados do aceite](../../docs/testes/inf07-aceitacao-compose.md).

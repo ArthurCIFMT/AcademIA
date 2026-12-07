@@ -1,5 +1,11 @@
 # Referência visual do AcademIA
 
+Use esta referência para entender o visual das telas e como ele evoluiu.
+Comece pelo tema escuro vigente. Os protótipos registram a evolução do
+trabalho. Para aprender onde clicar no site, consulte o manual de operação.
+
+**Para usar o site** · [Instalação guiada](../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../operacao/README.md)
+
 ## Interface vigente — tema escuro
 
 A [especificação de experiência](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação)

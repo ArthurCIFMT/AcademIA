@@ -1,4 +1,10 @@
-# Decisões aceitas para iniciar
+# Decisões de arquitetura do AcademIA
+
+Aqui estão os registros das decisões de arquitetura (ADRs). Cada registro
+explica a escolha feita para o projeto e o que ela afeta. Para entender o
+conjunto antes de abrir uma decisão, veja a [especificação](../../../SPEC.md).
+
+**Para usar o site** · [Instalação guiada](../../instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../operacao/README.md)
 
 A seleção técnica foi delegada pelo responsável em 2026-11-04.
 
@@ -18,7 +24,7 @@ pela decisão de financeiro simulado. Consulte o manifesto para reservas e marco
 
 - [ADR-007 — Livro e fundamentação](ADR-007-livro-e-fundamentacao.md): aceita; extração com escopo explícito, consultas fixas e instruções de idioma/evidências.
 
-- [ADR-008 — Reserva LLM explícita](ADR-008-reserva-llm-explicita.md): mecanismo aceito; GPT-OSS 20B candidato sujeito a ensaio separado, sem fallback automático.
+- [ADR-008 — Perfil alternativo de LLM](ADR-008-reserva-llm-explicita.md) registra a escolha inicial do GPT-OSS 20B para ensaios separados. A política operacional posterior está na [configuração de IA](../../requisitos/configuracao-ia-rag.md#gestão-de-cota-e-reserva-por-etapa).
 
 - [ADR-009 — Gemini API](ADR-009-gemini-api.md): integração explícita nativa, credencial separada e avaliação por modelo.
 

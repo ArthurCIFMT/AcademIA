@@ -1,5 +1,12 @@
 # Amostras sintéticas de extração
 
+Esta pasta contém PDFs e um arquivo de texto feitos para verificar a
+extração de conteúdo durante os testes. Use a tabela para identificar o
+caso ilustrado por cada amostra. Para consultar as fontes usadas pelo
+Assistente no site, veja o [acervo do AcademIA](../../../../materiais/rag/README.md).
+
+**Para usar o site** · [Instalação guiada](../../../../docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) · [Manual de operação](../../../../docs/operacao/README.md)
+
 Arquivos artificiais exclusivos dos testes; não compõem literatura ou evidência
 científica. Gerados com ReportLab/DejaVu Sans e pypdf, sem dados reais.
 expectativas.json contém as frases/símbolos conferidos visualmente na amostra.
