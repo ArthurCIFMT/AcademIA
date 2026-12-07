@@ -94,8 +94,9 @@ A revisão 0028 acrescenta o endereço opcional da conta. A 0029 acrescenta
 a miniatura privada da referência facial. A revisão 0030 acrescenta à versão
 da ficha o indicador de dados de saúde incompletos da geração inicial.
 A revisão 0031 registra cota e modelo por tentativa LLM em etapa_ia.
-O modelo lógico tem 44 tabelas e 369 colunas, incluindo uma tabela futura.
-O físico tem 43 tabelas, 365 colunas e 77 FKs.
+A revisão 0032 acrescenta sessões de treino, snapshots de itens e revisões.
+O modelo lógico tem 47 tabelas e 388 colunas, incluindo uma tabela futura.
+O físico tem 46 tabelas, 384 colunas e 81 FKs.
 A [comparação visual da revisão 0016](docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md)
 separa o conceito original, o físico daquela revisão e o escopo completo.
 Análises datadas, relatórios de preparação e documentos marcados como substituídos
@@ -187,7 +188,7 @@ complementares das pendências essenciais antes de chamar o LLM.
 | MOD-01 — Identidade/pessoas | [Autenticação](docs/arquitetura/autenticacao.md), [clientes](docs/arquitetura/clientes.md) e [funcionários](docs/arquitetura/funcionarios.md) | Entregue nos cartões IAM/PES correspondentes |
 | MOD-02 — Designação | [Vínculo cliente–instrutor e histórico](docs/arquitetura/designacoes.md) | Entregue |
 | MOD-03 — Onboarding/avaliações | [Convite, preenchimento, snapshots e avaliações](docs/arquitetura/onboarding.md) | Entregue |
-| MOD-04 — Exercícios/fichas | [Catálogo](docs/arquitetura/catalogo-exercicios.md), [editor manual](docs/arquitetura/fichas-manuais.md), [publicação/parecer](docs/arquitetura/publicacao-e-parecer.md) e [consulta/exportação](docs/arquitetura/ficha-do-cliente.md) | Fluxo manual e [publicação de geração IA](docs/arquitetura/geracao-persistente.md) entregues; [interface de solicitação/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue. [Registro de exercícios realizados](docs/arquitetura/execucoes-de-treino.md) planejado em TRN-05 |
+| MOD-04 — Exercícios/fichas | [Catálogo](docs/arquitetura/catalogo-exercicios.md), [editor manual](docs/arquitetura/fichas-manuais.md), [publicação/parecer](docs/arquitetura/publicacao-e-parecer.md) e [consulta/exportação](docs/arquitetura/ficha-do-cliente.md) | Fluxo manual e [publicação de geração IA](docs/arquitetura/geracao-persistente.md) entregues; [interface de solicitação/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue. [Registro de exercícios realizados](docs/arquitetura/execucoes-de-treino.md) entregue em TRN-05 |
 | MOD-05 — Conhecimento | [Curadoria e versões](docs/arquitetura/corpus.md), [conexão vetorial](docs/arquitetura/banco-vetorial.md), [extração](docs/arquitetura/extracao-documental.md), [ingestão e recuperação semântica](docs/arquitetura/rag-semantico.md) | Curadoria, extração, indexação e recuperação semântica com E5 CPU entregues; avaliação inicial delimitada; quatro fontes com revisão técnica pendente; livro Nahas com política/seleção explícitas de quatro páginas válidas, sem declarar extração integral |
 | MOD-06 — Orquestrador/IA | [Triagem resumida, geração, chat e adaptação](docs/arquitetura/funcionamento-ia-rag.md) | Triagem, API de preparação, [orquestrador fixo e adaptador Groq](docs/arquitetura/orquestracao-ia.md) entregues com schemas e portas; [persistência/publicação IA e API próprias](docs/arquitetura/geracao-persistente.md) entregues; [interface de geração/acompanhamento](docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue; [chat/adaptação públicos](docs/arquitetura/chat-e-adaptacao.md) entregues com confirmação de snapshot e comparação de versões |
 | MOD-07 — Biometria/acesso | [Referência facial](docs/arquitetura/biometria.md) e [identificação](docs/arquitetura/reconhecimento-facial.md) | Cadastro, troca, identificação e [catraca fictícia](docs/instalacao/catraca-ficticia.md) entregues. [Motor de autorização e retorno](docs/arquitetura/autorizacao-acesso.md) implementados pelo ACS-03. [Confirmação manual](docs/arquitetura/confirmacao-manual.md) entregue pelo ACS-04. [Projeção de frequência e lotação](docs/arquitetura/frequencia-lotacao.md) entregue pelo ACS-05. ACS-06 entrega as consultas protegidas. ACS-08 registra a entrada biométrica vinculada ao cliente e a saída anônima no menu do atendimento. |
@@ -284,9 +285,10 @@ fechado após a revisão de [escopo e evidências](docs/arquitetura/rastreabilid
 O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a validação nativa.
 O [UX-10](docs/testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
-demonstração. O próximo cartão é [TRN-05](docs/prompts/04-treinos/TRN-05.md)
-para registrar sessões realizadas. INF-05–INF-07 empacotam, integram e
-validam Docker Compose.
+demonstração. O [TRN-05](docs/arquitetura/execucoes-de-treino.md) entregou
+registro, correções auditadas e histórico de sessões realizadas. A próxima
+etapa é [INF-05](docs/prompts/09-infraestrutura/INF-05.md). INF-05–INF-07
+empacotam, integram e validam Docker Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
@@ -2446,6 +2448,48 @@ Table validacao_ficha {
   Note: 'Owner MOD-04. Validação técnica da publicação manual por revisão; imutável e separada do parecer'
 }
 
+Table sessao_treino {
+  id uuid [pk]
+  cliente_id uuid [not null]
+  versao_id uuid [not null]
+  solicitacao_id uuid [not null]
+  dia_ordem integer [not null]
+  dia_titulo varchar(60) [not null]
+  iniciada_por uuid [not null]
+  iniciada_em timestamptz [not null]
+  indexes {
+    (cliente_id, solicitacao_id) [unique]
+    (cliente_id, iniciada_em, id)
+  }
+  Note: 'Origem publicada e dia executado; idempotência por cliente; vínculo de versão preserva histórico.'
+}
+
+Table item_sessao_treino {
+  id uuid [pk]
+  sessao_id uuid [not null]
+  ordem integer [not null]
+  exercicio_nome varchar(120) [not null]
+  indexes {
+    (sessao_id, ordem) [unique]
+  }
+  Note: 'Snapshot mínimo do nome e da posição; sem FK para itens prescritos expurgáveis.'
+}
+
+Table revisao_item_sessao_treino {
+  id uuid [pk]
+  item_id uuid [not null]
+  solicitacao_id uuid [not null]
+  revisao integer [not null]
+  carga_kg numeric(8,2)
+  repeticoes integer
+  feito boolean [not null]
+  indexes {
+    (item_id, revisao) [unique]
+    (item_id, solicitacao_id) [unique]
+  }
+  Note: 'Valores realizados por revisão; ID correlacionado ao evento de auditoria com data e autor.'
+}
+
 Table parecer {
   id uuid [pk]
   versao_id uuid [not null]
@@ -2910,6 +2954,11 @@ Ref: validacao_ficha.versao_id > versao_ficha.id
 Ref: validacao_ficha.validado_por > usuario.id
 
 Ref: execucao_ia.ator_id > usuario.id
+
+Ref: sessao_treino.iniciada_por > usuario.id
+Ref: item_sessao_treino.sessao_id > sessao_treino.id
+Ref: revisao_item_sessao_treino.item_id > item_sessao_treino.id
+Ref: sessao_treino.(cliente_id, versao_id) > versao_ficha.(cliente_id, id)
 ````
 ### 2. Dicionário dos campos
 
@@ -3643,6 +3692,18 @@ Publicação de domínio e evento na mesma transação; consumidor idempotente
 | estado | varchar(25) | required | — |
 | criado_em | timestamptz | required | — |
 | entregue_em | timestamptz | opcional | — |
+
+#### Sessões realizadas e correções
+
+| Tabela | Dado persistido | Invariantes |
+|---|---|---|
+| sessao_treino | Cliente, versão, dia (ordem e título da época), início UTC, autor e solicitação | FK composta para a versão do cliente e unicidade da solicitação por cliente. |
+| item_sessao_treino | Nome histórico do exercício e posição na sessão | Posição positiva, única na sessão. O item não referencia a linha expurgável da prescrição. |
+| revisao_item_sessao_treino | Carga decimal opcional, repetições inteiras opcionais, feito e revisão | Carga de 0 a 999999,99 e repetições de 1 a 10000 quando informadas. Uma revisão por número e solicitação em cada item. |
+
+A revisão inicial é virtual, de número 0, sem valores ou marcação. Cada
+gravação aceita cria uma revisão e um evento de auditoria com o mesmo UUID.
+Os valores anteriores permanecem nas revisões, sem armazená-los nos logs.
 ### 3. Constraints, transações e estados
 
 Fonte versionada: [docs/arquitetura/modelo-de-dados/invariantes-e-estados.md](docs/arquitetura/modelo-de-dados/invariantes-e-estados.md).
@@ -3776,6 +3837,13 @@ referência, eventos, decisões e presença. ASSINATURA → matrícula.
 PLANO/COBRANCA/PAGAMENTO e AULA → capacidades posteriores correspondentes.
 Corpus, metadados e eventos duráveis completam as lacunas documentadas.
 PNG original é origem histórica, não foi regravado.
+
+#### Execução realizada
+
+A versão publicada retém seus metadados e identifica cada sessão de treino.
+O expurgo de dia e item prescritos nunca remove os snapshots das sessões.
+Cada correção cria revisão imutável pela API e registro de auditoria na
+mesma transação. A ordem positiva do item diferencia exercícios repetidos.
 ### 4. Avaliação do tamanho conceitual, lógico e físico após o MVP
 
 Fonte versionada: [docs/analises/2026-11-19-tamanho-modelagem.md](docs/analises/2026-11-19-tamanho-modelagem.md).
@@ -16160,7 +16228,7 @@ Fonte versionada: [docs/arquitetura/modulos.md](docs/arquitetura/modulos.md).
 | MOD-01 | Identidade e pessoas | Usuários, papéis, clientes, funcionários, autenticação e autorização. |
 | MOD-02 | Designação profissional | Vínculo cliente–instrutor, responsabilidade vigente e histórico. |
 | MOD-03 | Onboarding e avaliações | Convites, dados físicos/saúde, avaliações versionadas e conclusão. |
-| MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas previstas em TRN-05. |
+| MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas com histórico e revisões. |
 | MOD-05 | Base de conhecimento RAG | Corpus, ingestão, embeddings e ferramentas de busca/contexto documental com proveniência. |
 | MOD-06 | Orquestrador e IA | Resumo de onboarding, triagem assistida, rotas fixas de RAG, geração/adaptação pelo LLM, validação e chat com orçamento. |
 | MOD-07 | Biometria e acesso | API facial real, referência/captura, decisão, simulador externo de catraca, frequência e lotação. |
@@ -17981,8 +18049,7 @@ falha exata. A tela lê o ledger atual antes do reenvio.
 
 Fonte versionada: [docs/arquitetura/execucoes-de-treino.md](docs/arquitetura/execucoes-de-treino.md).
 
-Estado: especificação aceita pelo pedido do responsável em 06/12/2026.
-A implementação aguarda [TRN-05](docs/prompts/04-treinos/TRN-05.md).
+Fluxo implementado em [TRN-05](docs/prompts/04-treinos/TRN-05.md).
 O requisito é [RF-39](docs/requisitos/requisitos-funcionais.md#rf-39--registrar-exercícios-realizados-e-consultar-histórico).
 
 #### Prescrição e execução
@@ -18003,8 +18070,8 @@ RF-39 também se aplica ao acesso direto ao histórico.
   origem. O ID do exercício isolado é insuficiente quando ele se repete.
   Registra uma carga em kg opcional, total de repetições realizadas opcional
   e o estado feito/a fazer. Carga zero identifica treino sem carga externa.
-  Ausência de valor permanece explícita. A proposta técnica define os
-  DTOs versionados em JSON e a identidade estável na implementação.
+  Ausência de valor permanece explícita. A ordem do dia é a da versão
+  utilizada e a posição de cada item é identificável pela sessão.
 - **Correções** registram responsável, hora e informação alterada na auditoria.
   Atualizações concorrentes usam a revisão do recurso e reenvios não duplicam
   a sessão ou o evento. Alterar a carga, repetições ou marcação registra o
@@ -18023,9 +18090,42 @@ expurgo da prescrição consultável. O histórico de sessões não restaura
 a ficha expirada, não entra no limite de 15 e fica fora da exportação
 da ficha e do contexto automático da IA.
 
-O MER entregue e o esquema físico atuais preservam o recorte anterior.
-TRN-05 define e testa a nova migration, o modelo lógico derivado e os
-contratos específicos de sessão no mesmo diff de implementação.
+O MER original permanece como referência conceitual. A revisão 0032 cria
+as três tabelas de sessão, item e revisões documentadas no modelo lógico.
+
+#### Contrato REST v1
+
+O prefixo é /api/v1/treinos/clientes/{client_id}/sessoes. As respostas
+fornecem schema_version 1 e usam Cache-Control no-store.
+
+| Método e caminho relativo | Operação |
+|---|---|
+| POST no prefixo | Iniciar sessão com versao_id, dia_ordem (começa em 1) e solicitacao_id. A repetição da mesma solicitação pelo mesmo iniciador retorna a sessão já criada. |
+| GET no prefixo | Listar sessões da mais recente à mais antiga, com pagina e limite. Cada resumo inclui data UTC, título/ordem do dia, número e origem da ficha. |
+| GET /{session_id} | Abrir a sessão com os itens e valores realizados de cada posição. |
+| PUT /{session_id}/itens/{position} | Enviar solicitacao_id, revisao esperada, carga_kg, repeticoes e feito. A repetição do mesmo comando pelo mesmo autor não grava de novo e retorna o estado atual. |
+
+Carga em JSON é uma string decimal com ponto e até duas casas ou null.
+Zero é válido. Repetições são um inteiro entre 1 e 10000 ou null. A tela
+converte a vírgula decimal sem arredondamento. O estado feito é booleano
+e independe do preenchimento da carga e das repetições.
+
+A API exige sessão em todas as rotas e origem/CSRF para escritas. Retorna
+401 para falta de sessão, 403 para falta de permissão, 404 para contexto
+ou item inexistente, 409 para revisão divergente ou colisão de solicitação
+e 422 para DTO inválido. O reenvio de uma sessão já criada continua
+permitido após expurgo, sujeito à autorização vigente. O histórico abre
+cada sessão pelo ID, inclusive se a prescrição foi expurgada.
+
+Para consultar o histórico no cliente, use Meus treinos. No instrutor,
+abra a revisão de uma versão do cliente designado. Os registros ficam em
+Sessões de treino, após a prescrição, com ações para reabrir, marcar e
+desmarcar. Os formulários de sessão não fazem parte da exportação ou do chat.
+
+O MOD-04 valida a designação pelo contrato de MOD-02 na própria transação.
+A correção acrescenta uma revisão e envia o evento ao MOD-12, que conserva
+autor e data. O ID comum da revisão e do evento liga os dados anteriores
+à autoria sem replicar cargas e repetições nos registros técnicos.
 ### 25. Consulta e exportação
 
 Fonte versionada: [docs/arquitetura/ficha-do-cliente.md](docs/arquitetura/ficha-do-cliente.md).
@@ -18052,8 +18152,8 @@ responsável e data quando disponíveis. Todos permitem consulta e exportação.
 A ausência de responsável atual também não bloqueia a consulta própria.
 O chat continua sendo uma entrega dos cartões AI.
 
-A [execução por sessão e seu histórico próprio](docs/arquitetura/execucoes-de-treino.md) estão
-planejados em TRN-05. Os valores exibidos na ficha são os prescritos na versão.
+A [execução por sessão](docs/arquitetura/execucoes-de-treino.md) oferece formulário e histórico
+abaixo da ficha. Os valores da prescrição permanecem na versão consultada.
 
 O painel **Histórico de versões** oferece até quinze versões publicadas
 completas, incluindo a vigente. Consultar uma versão histórica mantém
@@ -18422,7 +18522,7 @@ tentativas e registros/snapshots de execuções não entram na contagem. Conteú
 excedente é removido também de exportação/cache/contexto ativo. Auditoria guarda
 identificação, autoria, parecer, datas e motivo, sem reexpor a prescrição excluída.
 O [registro de execução por sessão](docs/arquitetura/execucoes-de-treino.md) é evolução prevista
-em TRN-05 dentro de MOD-04. A execução registra os valores realizados e o
+em MOD-04 por TRN-05. A execução registra os valores realizados e o
 estado de cada item, com histórico próprio e acesso autorizado.
 ### 29. Preparação do GATE-08
 
@@ -19035,8 +19135,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | ID / texto | Entrega | Módulos | Depende de | Estado |
 |---|---|---|---|---|
 | [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | [Arte de fundo e fotos de equipamentos](docs/testes/ux10-fotografias.md) | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | CONCLUIDO |
-| [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | PRONTO |
-| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | BLOQUEADO |
+| [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | CONCLUIDO |
+| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | PRONTO |
 | [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | BLOQUEADO |
 | [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | BLOQUEADO |
 
@@ -20496,7 +20596,7 @@ ou nas notas abaixo.
 | RF-36 | ACS-02 · nova captura com CompreFace | [Comparação real histórica e falhas controladas](docs/testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). | Entregue |
 | RF-37 | ACS-07/03/06 · simulador separado e callback | [Comando, reenvio e contrato](docs/testes/comandos.md#acs-07--simulador-de-catraca). [Decisão e retorno](docs/testes/comandos.md#acs-03--motor-de-autorização-e-passagens). [Jornada no Edge](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RF-38 | TRN-01/EQP-01/UX-08 · exercícios e recursos elegíveis | [Catálogo, autorização e combinações](docs/testes/comandos.md#catálogo-de-exercícios). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-06. | Entregue |
-| RF-39 | TRN-05 · registro e histórico de sessões realizadas | [Contrato planejado](docs/arquitetura/execucoes-de-treino.md) e [critérios de regressão](docs/prompts/04-treinos/TRN-05.md). | Planejado |
+| RF-39 | TRN-05 · registro e histórico de sessões realizadas | [Contrato](docs/arquitetura/execucoes-de-treino.md) e [verificação de sessões](docs/testes/comandos.md#sessões-de-treino-trn-05). | Implementado |
 
 ##### Regras de negócio
 
@@ -20597,7 +20697,7 @@ O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
   As demais fontes e os quatro PDFs pendentes permanecem sem promoção automática.
 - A agenda usa ocorrências sem reservas, e a aplicação preserva os registros
   históricos existentes. O [registro de execução de treinos](docs/arquitetura/execucoes-de-treino.md)
-  entra no escopo de TRN-05, ainda pendente de implementação.
+  foi entregue por TRN-05.
 - A avaliação visual cobre o Windows/Edge e as larguras declaradas. A revisão
   manual do responsável permanece disponível. [Escopo da avaliação](docs/testes/ux09-aceite-visual.md).
 ### 3. Avaliação e segurança de IA/RAG
@@ -20743,8 +20843,9 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
 concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
-sem pessoas e as fotos dos equipamentos de demonstração. A próxima sequência
-é TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os
+sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
+as sessões de treino. A próxima sequência é INF-05 → INF-06 → INF-07 → VAL-03,
+uma entrega por vez. Use os
 estados do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
@@ -20816,7 +20917,7 @@ necessária para sua entrega.
 - Reter no máximo 15 versões publicadas completas por cliente, incluindo a vigente;
   excluir conteúdo excedente das mais antigas, mantendo auditoria e snapshots de
   treinos executados. Aplicar também a regra específica de rejeitadas (RF-17/RF-35).
-- RF-39/TRN-05 prevê sessões executadas no MOD-04, distintas da prescrição.
+- RF-39/TRN-05 registra sessões executadas no MOD-04, distintas da prescrição.
   Registro pelo titular ou instrutor designado, com histórico autorizado e
   retenção independente do conteúdo da ficha.
 - Interface, prescrições e explicações são em português; fontes estrangeiras são
@@ -24569,6 +24670,13 @@ conteúdo de mensagens não devem ser reconstruídos com contexto atualizado.
 Os [passos/evidências desta execução](docs/testes/otimizacao-modelagem-20261119.md)
 indicam o diretório privado do backup, a verificação de restauração e os limites
 do teste. O projeto não acrescenta backups privados nem scripts pontuais ao Git.
+
+#### Sessões de treino (0032)
+
+A revisão 0032 acrescenta as sessões de treino, o snapshot dos itens e
+o histórico de correções. O upgrade é aditivo. A volta para 0031 é
+permitida em uma base sem sessões, pois a versão anterior não pode
+preservá-las. Use o procedimento explícito de atualização da instalação.
 ### 2. Backend
 
 Fonte versionada: [backend/README.md](backend/README.md).
@@ -25563,10 +25671,10 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `6d167d847fc0aa3df5a9df7ac562b17b105d9e94ef742e71b4c6d5b5b4321ec8` |
+| `AGENTS.md` | `eef3c3beccb4cf7142d9eff928e004b77d62c9ff8641314928fb7d644dd967dd` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
-| `database/README.md` | `62e681eb228d6475853672a46f4b101b5703fff47eb29c3937ebb85adf00082b` |
+| `database/README.md` | `e55052b9c6bf29d2be900679e7165ee0688dd681826716db48c8b6bf68f581c6` |
 | `docs/analises/2026-11-19-tamanho-modelagem.md` | `81e9420e88c48398545f53025230b11a4d7c5a4bdd638473479633bf0cbb02a2` |
 | `docs/arquitetura/agenda.md` | `d0e60a63783476b414eb495fbdb9d17b9d6c6e4a29606423e5a6bcd8a3ceb883` |
 | `docs/arquitetura/auditoria-e-eventos.md` | `f0650c577005a182d82bb5b2114005f541a1e6eccf84cb0110d28b4f3eb816ce` |
@@ -25599,22 +25707,22 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `01170d278c655ebd0a3c5c63c6f5859549ddce4118e109f616f09e2e052d0b49` |
 | `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
-| `docs/arquitetura/execucoes-de-treino.md` | `30e04bfd6876b885f4aa2b8b3c62b547f24fb2abbc86cdfb70b660ce4423abdd` |
+| `docs/arquitetura/execucoes-de-treino.md` | `5b8571a0499e87aa2cb7a0c9b246f9126de5b62f365f0b4a50a04d2d8dd13b96` |
 | `docs/arquitetura/extracao-documental.md` | `0ffd9a5e0ad6dbe743cf061c7c6daaaab5a5bb7be78af95d8942f48b1fc3b710` |
-| `docs/arquitetura/ficha-do-cliente.md` | `6704991b443cd4eb8f89aba5cedf8b7daf151d1b4e43c190423238d14175495f` |
+| `docs/arquitetura/ficha-do-cliente.md` | `1638b8e38c8ac0fd1d9467de2893c217389207ef39213f17b1b584a73b51c2eb` |
 | `docs/arquitetura/fichas-manuais.md` | `01510cb822c527c2fc14f737c463aa0d9c50795773ecfb82b2f265a4af502282` |
-| `docs/arquitetura/fluxos-atualizados.md` | `d5ac54e95ec2d876fe43233103e05ae961a7a081d8b4423be4e18a5fbff17ca5` |
+| `docs/arquitetura/fluxos-atualizados.md` | `08dafeb148ca42f6de61c1ba62012b3a332491c12577a2d567e3755493f02763` |
 | `docs/arquitetura/frequencia-lotacao.md` | `926fa4aa14ddfc5324a0b62b7020f40b4d9f8c278f69a285263aa20dad47c59a` |
 | `docs/arquitetura/funcionarios.md` | `94717fc30fd3072402243a89df754272805a05c85bf6e06af04b0a2e8e5725e2` |
 | `docs/arquitetura/geracao-persistente.md` | `375fbab76008066d4c454584456668d8b3530fd353013bd8a4624e6ea73ced53` |
 | `docs/arquitetura/indexacao-documental.md` | `e2b16ee247c71351fe407c4b7cddc297264036342fc728003ccba870f794f98b` |
 | `docs/arquitetura/matriculas.md` | `3a8184310407ae3128936f99385a645e00562bff4360b0306e818b06a9079049` |
 | `docs/arquitetura/modelo-de-dados/dados-rag-ia.md` | `ee81193be06dd71a85917284681a570631e71806528bcbabdc4bd9e490a38f5f` |
-| `docs/arquitetura/modelo-de-dados/dicionario.md` | `29a81b57242712d69a56c08475fe57f9d9a1ff9c8573d7773d5543f3e6afc845` |
-| `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `f0f289df4137e71eaefef4cc7add10bca8a8c8f416739f44716cdb537d2d6bed` |
-| `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `751bfe229418e3b3233f85e0dceff66ed1af93744e3f998cc67a1941d0648f16` |
+| `docs/arquitetura/modelo-de-dados/dicionario.md` | `24cc1ea6b79fdaa760f59c8218adc31181e0ea1aa0d8bfa87435903b12a072af` |
+| `docs/arquitetura/modelo-de-dados/invariantes-e-estados.md` | `8971a0fa13c738496aa57c9570b6a000712cee16cec27f289eca742645047c59` |
+| `docs/arquitetura/modelo-de-dados/modelo-logico.dbml` | `497e4bb29f3f7aeb566366f66f8399f30b5485ef8336078670a121cff4d8164c` |
 | `docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md` | `4bd6d62ca9083fdeb546eb6c9c0fe8a177edfc15769959b7738501f47b7db2e1` |
-| `docs/arquitetura/modulos.md` | `cb9027694b8eb4d5bf5496385e4b4778f2a5d0f8c320a50e1749ba4d132cb739` |
+| `docs/arquitetura/modulos.md` | `9fb53d5fba5436457e0977a8d2faaf5a2348ac2f9de1ae4ba636de6314aaeaa0` |
 | `docs/arquitetura/notificacoes.md` | `77f3666708b92de685803ca6bd0bd479c28b5e1ecc0f756479d69973f2e81323` |
 | `docs/arquitetura/onboarding.md` | `7852cc9b8fb99da7f3ada6eb86eb524ee835799cd9be785d91b070498b78f351` |
 | `docs/arquitetura/orquestracao-ia.md` | `754e61483a91a987189abaec8e1b1b77a333d583fe389fc393e26e9a2710fe47` |
@@ -25624,14 +25732,14 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `f2b89ccbc7f49c6f7d9088e8183a0dd83441feed0d5c43d79d8cd7fb4c98cfae` |
-| `docs/arquitetura/rastreabilidade.md` | `49fd077eb3e1421f69b4d35fc60184159faebb2c31806ce4c77654d585d0bb2f` |
+| `docs/arquitetura/rastreabilidade.md` | `c65c1f34d5082bff751a958254616cba0af474ccdb16ad2a1a74de0339418aa8` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `ce63ed602b0bbcc3773e655f3afddbfca92ebf733c59bd9bc3fd28bbc41faf21` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `43ee9fe308438be8bdfd4dba7b825178991bf6c2c386d99f8b64d351af85590c` |
-| `docs/especificacao/visao-geral.md` | `09fdcafadf737300d39dddaafa983cf25dd5947be8062506a5f2a49084043bbf` |
+| `docs/especificacao/visao-geral.md` | `1cc618ff284e8a34f148f0d70635bafce0d88d19e3c6a01c2a6c2d2d8cc69c28` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-local.md` | `c43f0ae0635245b2a640588a4578c632cefcc6e72ade9b650a4cd13cddb17e7b` |
@@ -25652,7 +25760,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
 | `docs/prompts/11-experiencia-interface/UX-10.md` | `eafa739c1262c3eb416c60603af06487bafdf0c95ed31466bc6ce9067e7fdc93` |
-| `docs/prompts/README.md` | `28eeb2f59fb8c70d994d5c5f08787061a15533fcb5b3d30cb807a38d364132d7` |
+| `docs/prompts/README.md` | `44b2fff37703e934c5746654c2b2f1139b005a4da0eb14525cf5dcd5151fc435` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `3f14f5067af5f6ca9b8c28e2bf87bb99ee06dc9c98d5ab6360e9f67f7dec8c4c` |

@@ -167,3 +167,10 @@ conteúdo de mensagens não devem ser reconstruídos com contexto atualizado.
 Os [passos/evidências desta execução](../docs/testes/otimizacao-modelagem-20261119.md)
 indicam o diretório privado do backup, a verificação de restauração e os limites
 do teste. O projeto não acrescenta backups privados nem scripts pontuais ao Git.
+
+## Sessões de treino (0032)
+
+A revisão 0032 acrescenta as sessões de treino, o snapshot dos itens e
+o histórico de correções. O upgrade é aditivo. A volta para 0031 é
+permitida em uma base sem sessões, pois a versão anterior não pode
+preservá-las. Use o procedimento explícito de atualização da instalação.

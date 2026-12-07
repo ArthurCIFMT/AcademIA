@@ -127,7 +127,7 @@ function AreaContent({ feature, role, session, retrySession }: {
     case "training-review": return <TrainingReviewPage key={userId} csrf={csrf} userId={userId} />;
     case "training-queue": return <TrainingQueuePage key={userId} />;
     case "assistant": return <AssistantPage key={userId} csrf={csrf} />;
-    case "my-training": return <MyTrainingPage key={userId} clientId={userId} />;
+    case "my-training": return <MyTrainingPage key={userId} clientId={userId} csrf={csrf} />;
     case "training-editor": return <WorkoutEditorPage key={userId} csrf={csrf} userId={userId} />;
     case "assessments": return <AssessmentPage key={userId} csrf={csrf} />;
     case "my-assignments": return <div className="area-overview" key={userId}><MyAssignmentsPage csrf={csrf} /><PendingNotices /></div>;

@@ -62,7 +62,7 @@ permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consu
   distinto do link de onboarding.
 - O onboarding e as avaliações fornecem contexto versionado para o treino.
 - Exercícios formam catálogo; prescrição pertence ao item da ficha. TRN-05
-  prevê carga, repetições e estado realizado em sessões próprias, sem reescrever
+  registra carga, repetições e estado realizado em sessões próprias, sem reescrever
   versões publicadas e com acesso do titular e instrutor designado.
 - Equipamentos disponíveis são restrição obrigatória no MVP; administrador mantém
   inventário e gerador/publicador validam recursos por contrato.

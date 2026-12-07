@@ -34,6 +34,7 @@ import_module("app.modules.memberships.models")
 import_module("app.modules.people.profiles")
 import_module("app.modules.training.models")
 import_module("app.modules.training.workout_models")
+import_module("app.modules.training.session_models")
 
 
 def include_name(name: str | None, type_: str, _parent_names: object) -> bool:

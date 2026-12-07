@@ -220,6 +220,48 @@ Table validacao_ficha {
   Note: 'Owner MOD-04. Validação técnica da publicação manual por revisão; imutável e separada do parecer'
 }
 
+Table sessao_treino {
+  id uuid [pk]
+  cliente_id uuid [not null]
+  versao_id uuid [not null]
+  solicitacao_id uuid [not null]
+  dia_ordem integer [not null]
+  dia_titulo varchar(60) [not null]
+  iniciada_por uuid [not null]
+  iniciada_em timestamptz [not null]
+  indexes {
+    (cliente_id, solicitacao_id) [unique]
+    (cliente_id, iniciada_em, id)
+  }
+  Note: 'Origem publicada e dia executado; idempotência por cliente; vínculo de versão preserva histórico.'
+}
+
+Table item_sessao_treino {
+  id uuid [pk]
+  sessao_id uuid [not null]
+  ordem integer [not null]
+  exercicio_nome varchar(120) [not null]
+  indexes {
+    (sessao_id, ordem) [unique]
+  }
+  Note: 'Snapshot mínimo do nome e da posição; sem FK para itens prescritos expurgáveis.'
+}
+
+Table revisao_item_sessao_treino {
+  id uuid [pk]
+  item_id uuid [not null]
+  solicitacao_id uuid [not null]
+  revisao integer [not null]
+  carga_kg numeric(8,2)
+  repeticoes integer
+  feito boolean [not null]
+  indexes {
+    (item_id, revisao) [unique]
+    (item_id, solicitacao_id) [unique]
+  }
+  Note: 'Valores realizados por revisão; ID correlacionado ao evento de auditoria com data e autor.'
+}
+
 Table parecer {
   id uuid [pk]
   versao_id uuid [not null]
@@ -684,3 +726,8 @@ Ref: validacao_ficha.versao_id > versao_ficha.id
 Ref: validacao_ficha.validado_por > usuario.id
 
 Ref: execucao_ia.ator_id > usuario.id
+
+Ref: sessao_treino.iniciada_por > usuario.id
+Ref: item_sessao_treino.sessao_id > sessao_treino.id
+Ref: revisao_item_sessao_treino.item_id > item_sessao_treino.id
+Ref: sessao_treino.(cliente_id, versao_id) > versao_ficha.(cliente_id, id)

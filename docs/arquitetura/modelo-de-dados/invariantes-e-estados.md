@@ -129,3 +129,10 @@ referência, eventos, decisões e presença. ASSINATURA → matrícula.
 PLANO/COBRANCA/PAGAMENTO e AULA → capacidades posteriores correspondentes.
 Corpus, metadados e eventos duráveis completam as lacunas documentadas.
 PNG original é origem histórica, não foi regravado.
+
+## Execução realizada
+
+A versão publicada retém seus metadados e identifica cada sessão de treino.
+O expurgo de dia e item prescritos nunca remove os snapshots das sessões.
+Cada correção cria revisão imutável pela API e registro de auditoria na
+mesma transação. A ordem positiva do item diferencia exercícios repetidos.

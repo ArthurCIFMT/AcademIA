@@ -91,7 +91,7 @@ ou nas notas abaixo.
 | RF-36 | ACS-02 · nova captura com CompreFace | [Comparação real histórica e falhas controladas](../testes/comandos.md#acs-02--reconhecimento-facial-e-eventos). | Entregue |
 | RF-37 | ACS-07/03/06 · simulador separado e callback | [Comando, reenvio e contrato](../testes/comandos.md#acs-07--simulador-de-catraca). [Decisão e retorno](../testes/comandos.md#acs-03--motor-de-autorização-e-passagens). [Jornada no Edge](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). | Entregue |
 | RF-38 | TRN-01/EQP-01/UX-08 · exercícios e recursos elegíveis | [Catálogo, autorização e combinações](../testes/comandos.md#catálogo-de-exercícios). [Jornadas do MVP](../testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-06. | Entregue |
-| RF-39 | TRN-05 · registro e histórico de sessões realizadas | [Contrato planejado](execucoes-de-treino.md) e [critérios de regressão](../prompts/04-treinos/TRN-05.md). | Planejado |
+| RF-39 | TRN-05 · registro e histórico de sessões realizadas | [Contrato](execucoes-de-treino.md) e [verificação de sessões](../testes/comandos.md#sessões-de-treino-trn-05). | Implementado |
 
 ### Regras de negócio
 
@@ -192,6 +192,6 @@ O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
   As demais fontes e os quatro PDFs pendentes permanecem sem promoção automática.
 - A agenda usa ocorrências sem reservas, e a aplicação preserva os registros
   históricos existentes. O [registro de execução de treinos](execucoes-de-treino.md)
-  entra no escopo de TRN-05, ainda pendente de implementação.
+  foi entregue por TRN-05.
 - A avaliação visual cobre o Windows/Edge e as larguras declaradas. A revisão
   manual do responsável permanece disponível. [Escopo da avaliação](../testes/ux09-aceite-visual.md).

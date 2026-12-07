@@ -210,6 +210,34 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
   const download = clientPage.waitForEvent("download");
   await clientPage.getByRole("button", { name: "Exportar ficha em JSON", exact: true }).click();
   expect((await download).suggestedFilename()).toMatch(/\.json$/);
+  const ownSessions = clientPage.getByRole("region", { name: "Sessões de treino" });
+  const createdSession = clientPage.waitForResponse(r => r.url().endsWith("/sessoes") && r.request().method() === "POST");
+  await ownSessions.getByRole("button", { name: /^Iniciar sessão/ }).click();
+  const sessionId = (await (await createdSession).json()).id;
+  const storedSession = "/api/v1/treinos/clientes/" + client.id + "/sessoes/" + sessionId;
+  await ownSessions.getByLabel("Carga usada (kg)").first().fill("12,50");
+  await ownSessions.getByLabel("Total de repetições realizadas").first().fill("8");
+  await ownSessions.getByRole("button", { name: "Marcar como feito", exact: true }).first().click();
+  await expect(ownSessions.getByRole("button", { name: "Desmarcar feito" })).toBeVisible();
+  expect(await clientPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await clientPage.screenshot({ path: process.env.ACADEMIA_E2E_OUTPUT + "/trn05-execucao-390.png", fullPage: true });
+
+  await instructor.goto("/area/instrutor/clientes/" + client.id + "/treinos/" + published.treino.ficha.id + "/revisao");
+  const coachSessions = instructor.getByRole("region", { name: "Sessões de treino" });
+  await coachSessions.getByRole("button", { name: "Histórico de sessões", exact: true }).click();
+  await coachSessions.getByRole("button", { name: /^Sessão 1 · / }).click();
+  await expect(coachSessions.getByLabel("Carga usada (kg)").first()).toHaveValue("12,50");
+  await coachSessions.getByLabel("Total de repetições realizadas").first().fill("9");
+  await coachSessions.getByRole("button", { name: "Desmarcar feito" }).click();
+  await expect(coachSessions.getByText(/Execução salva/)).toBeVisible();
+
+  await clientPage.reload();
+  await ownSessions.getByRole("button", { name: "Histórico de sessões", exact: true }).click();
+  await ownSessions.getByRole("button", { name: /^Sessão 1 · / }).click();
+  await expect(ownSessions.getByLabel("Total de repetições realizadas").first()).toHaveValue("9");
+  await expect(ownSessions.getByRole("button", { name: "Desmarcar feito" })).toHaveCount(0);
+  await expect(ownSessions.getByRole("button", { name: "Marcar como feito", exact: true }).first()).toBeVisible();
+
   await instructor.goto("/area/instrutor/revisoes");
   await expect(instructor.getByRole("link", { name: /Cliente Jornada.*Versão 1/ })).toBeVisible();
   await review(instructor, client.id, published.treino.ficha.id, "REJEITADO");
@@ -236,6 +264,7 @@ test("E2E-01 cadastro, primeiro acesso, convite, onboarding e ficha manual", asy
   await successor.getByRole("button", { name: target!.nome, exact: true }).click();
   await successor.getByRole("button", { name: "Confirmar transferência" }).click();
   await expect(successor.getByText(/Cliente Jornada está sob responsabilidade de/)).toBeVisible();
+  expect((await instructor.request.get(storedSession)).status()).toBe(403);
   await instructor.getByRole("button", { name: "Recarregar versão" }).click();
   await expect(instructor.getByRole("alert")).toContainText("Seu acesso a esta ficha não está disponível.");
   await expect(instructor.getByText("Rosca Jornada", { exact: true })).toHaveCount(0);
@@ -441,6 +470,15 @@ test("E2E-04 geração única, confirmação do onboarding e adaptação version
   await page.getByRole("button", { name: "Ver fontes da ficha" }).press("Enter");
   await expect(page.getByRole("link", { name: "Documento sintético", exact: true }).first()).toBeVisible();
   expect(writes).toEqual(["/api/v1/ia/fichas/execucoes", "/api/v1/ia/chat"]);
+  const aiSessions = page.getByRole("region", { name: "Sessões de treino" });
+  const aiSession = page.waitForResponse(r => r.url().endsWith("/sessoes") && r.request().method() === "POST");
+  await aiSessions.getByRole("button", { name: "Iniciar sessão · Dia 2" }).click();
+  const aiEntry = await (await aiSession).json();
+  expect(aiEntry.origem).toBe("IA");
+  expect(aiEntry.dia_ordem).toBe(2);
+  await aiSessions.getByLabel("Carga usada (kg)").first().fill("0");
+  await aiSessions.getByRole("button", { name: "Marcar como feito", exact: true }).first().click();
+  await expect(aiSessions.getByRole("button", { name: "Desmarcar feito" })).toBeVisible();
   const outsider = await browser.newPage({ baseURL: origin }); await signIn(outsider, fixture.usuarios.instrutor_alheio.email);
   expect((await outsider.request.get("/api/v1/treinos/clientes/" + client.id + "/versoes/" + result.versao_publicada_id + "/revisao")).status()).toBe(403);
 });

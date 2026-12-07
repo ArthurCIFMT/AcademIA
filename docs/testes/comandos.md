@@ -2491,3 +2491,33 @@ código, os comandos do ambiente de teste, os resultados e as pendências por
 requisito. A execução usa uma cópia do projeto, serviços locais e dados sintéticos.
 O ensaio de IA real e a conferência facial usam as respectivas configurações
 privadas do ambiente de teste. O PostgreSQL de desenvolvimento permanece separado.
+
+## Sessões de treino (TRN-05)
+
+Em backend/, executar testes locais de validação e a integração com banco
+dedicado, incluindo a ida e volta da migration, autenticação e CSRF,
+repetição idempotente, concorrência e sobrevivência a expurgo.
+
+    uv run --locked pytest tests/training/test_sessions.py
+    uv run --locked --env-file ../.env pytest -o addopts= tests/training/test_sessions.py tests/training/test_catalog.py
+
+No frontend, rodar a suíte Vitest, lint, tipos e build. O runner de
+[aceitação](aceitacao-mvp.md) exercita as sessões no Edge em E2E-01 (ficha
+manual, marcação, correção do instrutor, recarga e perda de autorização)
+e E2E-04 (ficha de IA, escolha do dia, carga zero e marcação). PostgreSQL
+e API são reais. A IA usa os dados sintéticos do runner, sem cota externa.
+
+Resultados da implementação em 06/12/2026. A suíte BE passou com 507 testes
+e base temporária explícita após a primeira execução encontrar restrição de
+escrita no TEMP do Windows. Os 73 testes de treinos e catálogo passaram com
+PostgreSQL, incluindo a migration 0032 e a retenção, e a regressão de IA
+teve 35 testes aprovados, em reteste com temporários isolados. As 8 jornadas no Edge passaram, com verificação mobile,
+PostgreSQL e backend reais, fixtures de IA e rollback do banco de teste.
+No frontend, 173 testes passaram na primeira execução e o teste da tela de
+avaliações que excedeu o tempo passou no reteste isolado. Lint, tipos e build
+passaram. O Vite manteve o aviso de tamanho do pacote principal.
+
+A migration 0032 foi aplicada explicitamente ao banco de desenvolvimento
+após backup local verificado. As contagens de usuários, versões e itens
+prescritos permaneceram iguais. A checagem de revisão do iniciador passou
+com 0032, sem alterar seus comandos ou a configuração privada.

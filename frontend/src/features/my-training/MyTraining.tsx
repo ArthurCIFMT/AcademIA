@@ -5,6 +5,7 @@ import { Button, FormField, StatusMessage } from "../../ui/primitives";
 import { downloadTraining, loadTraining, removedVersion, type Workspace } from "./api";
 import { HealthDataNotice } from "./HealthDataNotice";
 import { opinions, Prescription } from "./Prescription";
+import { WorkoutSessions } from "./WorkoutSessions";
 import { WorkoutSources } from "./WorkoutSources";
 import "./my-training.css";
 
@@ -17,7 +18,7 @@ function failureMessage(failure: unknown) {
   return "Não foi possível carregar seus treinos. Tente novamente.";
 }
 
-export function MyTrainingPage({ clientId }: { clientId: string }) {
+export function MyTrainingPage({ clientId, csrf }: { clientId: string; csrf?: string }) {
   const [query, setQuery] = useState<Query>({ versionId: null, revision: 0 });
   const [outcome, setOutcome] = useState<Outcome | null>(null);
   const [day, setDay] = useState<{ versionId: string; index: number } | null>(null);
@@ -152,6 +153,8 @@ export function MyTrainingPage({ clientId }: { clientId: string }) {
             onUnavailable={showUnavailable} />}
         </div>
       </>}
+      {csrf && <WorkoutSessions clientId={clientId} csrf={csrf}
+        version={workout?.ficha ?? null} selectedDay={selectedDay} />}
     </>}
     {exportNotice && <StatusMessage state={exportNotice.error ? "error" : "success"} title={exportNotice.message} />}
   </section>;

@@ -957,6 +957,163 @@
       "unique": []
     },
     {
+      "name": "sessao_treino",
+      "owner": "MOD-04",
+      "note": "Origem publicada e dia executado; idempotência por cliente; vínculo de versão preserva histórico.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "flags": "pk",
+          "ref": null
+        },
+        {
+          "name": "cliente_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "versao_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "solicitacao_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "dia_ordem",
+          "type": "integer",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "dia_titulo",
+          "type": "varchar(60)",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "iniciada_por",
+          "type": "uuid",
+          "flags": "required",
+          "ref": "usuario.id"
+        },
+        {
+          "name": "iniciada_em",
+          "type": "timestamptz",
+          "flags": "required",
+          "ref": null
+        }
+      ],
+      "unique": [
+        [
+          "cliente_id",
+          "solicitacao_id"
+        ]
+      ]
+    },
+    {
+      "name": "item_sessao_treino",
+      "owner": "MOD-04",
+      "note": "Snapshot mínimo do nome e da posição; sem FK para itens prescritos expurgáveis.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "flags": "pk",
+          "ref": null
+        },
+        {
+          "name": "sessao_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": "sessao_treino.id"
+        },
+        {
+          "name": "ordem",
+          "type": "integer",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "exercicio_nome",
+          "type": "varchar(120)",
+          "flags": "required",
+          "ref": null
+        }
+      ],
+      "unique": [
+        [
+          "sessao_id",
+          "ordem"
+        ]
+      ]
+    },
+    {
+      "name": "revisao_item_sessao_treino",
+      "owner": "MOD-04",
+      "note": "Valores realizados por revisão; ID correlacionado ao evento de auditoria com data e autor.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "uuid",
+          "flags": "pk",
+          "ref": null
+        },
+        {
+          "name": "item_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": "item_sessao_treino.id"
+        },
+        {
+          "name": "solicitacao_id",
+          "type": "uuid",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "revisao",
+          "type": "integer",
+          "flags": "required",
+          "ref": null
+        },
+        {
+          "name": "carga_kg",
+          "type": "numeric(8,2)",
+          "flags": "",
+          "ref": null
+        },
+        {
+          "name": "repeticoes",
+          "type": "integer",
+          "flags": "",
+          "ref": null
+        },
+        {
+          "name": "feito",
+          "type": "boolean",
+          "flags": "required",
+          "ref": null
+        }
+      ],
+      "unique": [
+        [
+          "item_id",
+          "revisao"
+        ],
+        [
+          "item_id",
+          "solicitacao_id"
+        ]
+      ]
+    },
+    {
       "name": "parecer",
       "owner": "MOD-04",
       "note": "Parecer conclusivo imutável por versão; índice parcial versao_id onde estado != PENDENTE; rejeição exige motivo",
@@ -1910,7 +2067,10 @@
         }
       ],
       "unique": [
-        ["id", "cliente_id"]
+        [
+          "id",
+          "cliente_id"
+        ]
       ]
     },
     {
@@ -2273,7 +2433,10 @@
         }
       ],
       "unique": [
-        ["id", "cliente_id"]
+        [
+          "id",
+          "cliente_id"
+        ]
       ]
     },
     {
@@ -2440,7 +2603,10 @@
         }
       ],
       "unique": [
-        ["id", "cliente_id"]
+        [
+          "id",
+          "cliente_id"
+        ]
       ]
     },
     {

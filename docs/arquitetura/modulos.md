@@ -6,7 +6,7 @@
 | MOD-01 | Identidade e pessoas | Usuários, papéis, clientes, funcionários, autenticação e autorização. |
 | MOD-02 | Designação profissional | Vínculo cliente–instrutor, responsabilidade vigente e histórico. |
 | MOD-03 | Onboarding e avaliações | Convites, dados físicos/saúde, avaliações versionadas e conclusão. |
-| MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas previstas em TRN-05. |
+| MOD-04 | Exercícios, fichas e execução | Catálogo, prescrição, publicação, versões imutáveis e parecer posterior. Sessões realizadas com histórico e revisões. |
 | MOD-05 | Base de conhecimento RAG | Corpus, ingestão, embeddings e ferramentas de busca/contexto documental com proveniência. |
 | MOD-06 | Orquestrador e IA | Resumo de onboarding, triagem assistida, rotas fixas de RAG, geração/adaptação pelo LLM, validação e chat com orçamento. |
 | MOD-07 | Biometria e acesso | API facial real, referência/captura, decisão, simulador externo de catraca, frequência e lotação. |

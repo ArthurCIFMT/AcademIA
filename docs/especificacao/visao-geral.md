@@ -76,8 +76,9 @@ A revisão 0028 acrescenta o endereço opcional da conta. A 0029 acrescenta
 a miniatura privada da referência facial. A revisão 0030 acrescenta à versão
 da ficha o indicador de dados de saúde incompletos da geração inicial.
 A revisão 0031 registra cota e modelo por tentativa LLM em etapa_ia.
-O modelo lógico tem 44 tabelas e 369 colunas, incluindo uma tabela futura.
-O físico tem 43 tabelas, 365 colunas e 77 FKs.
+A revisão 0032 acrescenta sessões de treino, snapshots de itens e revisões.
+O modelo lógico tem 47 tabelas e 388 colunas, incluindo uma tabela futura.
+O físico tem 46 tabelas, 384 colunas e 81 FKs.
 A [comparação visual da revisão 0016](../../docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md)
 separa o conceito original, o físico daquela revisão e o escopo completo.
 Análises datadas, relatórios de preparação e documentos marcados como substituídos
@@ -169,7 +170,7 @@ complementares das pendências essenciais antes de chamar o LLM.
 | MOD-01 — Identidade/pessoas | [Autenticação](../../docs/arquitetura/autenticacao.md), [clientes](../../docs/arquitetura/clientes.md) e [funcionários](../../docs/arquitetura/funcionarios.md) | Entregue nos cartões IAM/PES correspondentes |
 | MOD-02 — Designação | [Vínculo cliente–instrutor e histórico](../../docs/arquitetura/designacoes.md) | Entregue |
 | MOD-03 — Onboarding/avaliações | [Convite, preenchimento, snapshots e avaliações](../../docs/arquitetura/onboarding.md) | Entregue |
-| MOD-04 — Exercícios/fichas | [Catálogo](../../docs/arquitetura/catalogo-exercicios.md), [editor manual](../../docs/arquitetura/fichas-manuais.md), [publicação/parecer](../../docs/arquitetura/publicacao-e-parecer.md) e [consulta/exportação](../../docs/arquitetura/ficha-do-cliente.md) | Fluxo manual e [publicação de geração IA](../../docs/arquitetura/geracao-persistente.md) entregues; [interface de solicitação/acompanhamento](../../docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue. [Registro de exercícios realizados](../arquitetura/execucoes-de-treino.md) planejado em TRN-05 |
+| MOD-04 — Exercícios/fichas | [Catálogo](../../docs/arquitetura/catalogo-exercicios.md), [editor manual](../../docs/arquitetura/fichas-manuais.md), [publicação/parecer](../../docs/arquitetura/publicacao-e-parecer.md) e [consulta/exportação](../../docs/arquitetura/ficha-do-cliente.md) | Fluxo manual e [publicação de geração IA](../../docs/arquitetura/geracao-persistente.md) entregues; [interface de solicitação/acompanhamento](../../docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue. [Registro de exercícios realizados](../arquitetura/execucoes-de-treino.md) entregue em TRN-05 |
 | MOD-05 — Conhecimento | [Curadoria e versões](../../docs/arquitetura/corpus.md), [conexão vetorial](../../docs/arquitetura/banco-vetorial.md), [extração](../../docs/arquitetura/extracao-documental.md), [ingestão e recuperação semântica](../../docs/arquitetura/rag-semantico.md) | Curadoria, extração, indexação e recuperação semântica com E5 CPU entregues; avaliação inicial delimitada; quatro fontes com revisão técnica pendente; livro Nahas com política/seleção explícitas de quatro páginas válidas, sem declarar extração integral |
 | MOD-06 — Orquestrador/IA | [Triagem resumida, geração, chat e adaptação](../../docs/arquitetura/funcionamento-ia-rag.md) | Triagem, API de preparação, [orquestrador fixo e adaptador Groq](../../docs/arquitetura/orquestracao-ia.md) entregues com schemas e portas; [persistência/publicação IA e API próprias](../../docs/arquitetura/geracao-persistente.md) entregues; [interface de geração/acompanhamento](../../docs/arquitetura/solicitacao-e-acompanhamento-ia.md) entregue; [chat/adaptação públicos](../../docs/arquitetura/chat-e-adaptacao.md) entregues com confirmação de snapshot e comparação de versões |
 | MOD-07 — Biometria/acesso | [Referência facial](../../docs/arquitetura/biometria.md) e [identificação](../../docs/arquitetura/reconhecimento-facial.md) | Cadastro, troca, identificação e [catraca fictícia](../../docs/instalacao/catraca-ficticia.md) entregues. [Motor de autorização e retorno](../../docs/arquitetura/autorizacao-acesso.md) implementados pelo ACS-03. [Confirmação manual](../../docs/arquitetura/confirmacao-manual.md) entregue pelo ACS-04. [Projeção de frequência e lotação](../../docs/arquitetura/frequencia-lotacao.md) entregue pelo ACS-05. ACS-06 entrega as consultas protegidas. ACS-08 registra a entrada biométrica vinculada ao cliente e a saída anônima no menu do atendimento. |
@@ -266,9 +267,10 @@ fechado após a revisão de [escopo e evidências](../../docs/arquitetura/rastre
 O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a validação nativa.
 O [UX-10](../testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
-demonstração. O próximo cartão é [TRN-05](../prompts/04-treinos/TRN-05.md)
-para registrar sessões realizadas. INF-05–INF-07 empacotam, integram e
-validam Docker Compose.
+demonstração. O [TRN-05](../arquitetura/execucoes-de-treino.md) entregou
+registro, correções auditadas e histórico de sessões realizadas. A próxima
+etapa é [INF-05](../prompts/09-infraestrutura/INF-05.md). INF-05–INF-07
+empacotam, integram e validam Docker Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é

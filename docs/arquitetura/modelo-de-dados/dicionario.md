@@ -728,3 +728,15 @@ Publicação de domínio e evento na mesma transação; consumidor idempotente
 | estado | varchar(25) | required | — |
 | criado_em | timestamptz | required | — |
 | entregue_em | timestamptz | opcional | — |
+
+## Sessões realizadas e correções
+
+| Tabela | Dado persistido | Invariantes |
+|---|---|---|
+| sessao_treino | Cliente, versão, dia (ordem e título da época), início UTC, autor e solicitação | FK composta para a versão do cliente e unicidade da solicitação por cliente. |
+| item_sessao_treino | Nome histórico do exercício e posição na sessão | Posição positiva, única na sessão. O item não referencia a linha expurgável da prescrição. |
+| revisao_item_sessao_treino | Carga decimal opcional, repetições inteiras opcionais, feito e revisão | Carga de 0 a 999999,99 e repetições de 1 a 10000 quando informadas. Uma revisão por número e solicitação em cada item. |
+
+A revisão inicial é virtual, de número 0, sem valores ou marcação. Cada
+gravação aceita cria uma revisão e um evento de auditoria com o mesmo UUID.
+Os valores anteriores permanecem nas revisões, sem armazená-los nos logs.

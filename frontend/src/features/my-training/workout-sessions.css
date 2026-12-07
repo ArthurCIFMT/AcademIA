@@ -1,0 +1,59 @@
+.workout-sessions {
+  display: grid;
+  gap: var(--ac-space-3);
+  justify-items: start;
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-panel);
+  background: var(--ac-surface);
+  padding: var(--ac-space-4);
+  min-inline-size: 0;
+}
+
+.workout-sessions h3,
+.workout-sessions h4,
+.workout-session-state {
+  margin: 0;
+}
+
+.workout-session-history,
+.workout-session-active {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
+.workout-session-history ul {
+  display: grid;
+  gap: var(--ac-space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.workout-session-history button {
+  text-align: start;
+}
+
+.workout-session-fields,
+.workout-session-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ac-space-3);
+}
+
+.workout-session-fields > * {
+  flex: 1 1 min(100%, 15rem);
+}
+
+.workout-session-item {
+  display: grid;
+  gap: var(--ac-space-3);
+  min-inline-size: 0;
+  margin: var(--ac-space-4) 0 0;
+  padding: var(--ac-space-3);
+  border: 1px solid var(--ac-border);
+  border-radius: var(--ac-radius-control);
+}
+
+.workout-session-item legend {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}

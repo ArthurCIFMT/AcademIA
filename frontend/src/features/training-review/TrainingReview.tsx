@@ -3,6 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import { ApiError } from "../../lib/api/auth";
 import { Button, StatusMessage } from "../../ui/primitives";
 import { ClientWorkspaceNav } from "../assignments/ClientWorkspaceNav";
+import { WorkoutSessions } from "../my-training/WorkoutSessions";
 import { HealthDataNotice } from "../my-training/HealthDataNotice";
 import { loadContext } from "../training-editor/api";
 import { publish, readDetail, readQueue, resend, review, type Detail, type MailStatus, type Queue } from "./api";
@@ -213,6 +214,8 @@ function VersionReview({ clientId, versionId, csrf, userId }: {
           {item.observacoes && <p className="instructor-note">{item.observacoes}</p>}
         </li>)}</ol>
       </section>)}
+    {!draft && <WorkoutSessions clientId={clientId} csrf={csrf}
+      version={expired ? null : data.ficha} />}
     {error && <StatusMessage state="error" title={error} />}
     <Button variant="secondary" disabled={busy} onClick={() => {
       setData(null); setError(""); setNotice(""); setRefresh(value => value + 1);

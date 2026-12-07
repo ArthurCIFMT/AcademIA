@@ -182,5 +182,5 @@ tentativas e registros/snapshots de execuções não entram na contagem. Conteú
 excedente é removido também de exportação/cache/contexto ativo. Auditoria guarda
 identificação, autoria, parecer, datas e motivo, sem reexpor a prescrição excluída.
 O [registro de execução por sessão](execucoes-de-treino.md) é evolução prevista
-em TRN-05 dentro de MOD-04. A execução registra os valores realizados e o
+em MOD-04 por TRN-05. A execução registra os valores realizados e o
 estado de cada item, com histórico próprio e acesso autorizado.
