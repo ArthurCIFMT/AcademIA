@@ -32,7 +32,7 @@ contrato. O [mapa do projeto](../../SPEC.md) indica as demais capacidades.
 | Serviços nativos e Compose | [ADR-005](../arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md), [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) |
 | Dependências | [API](../../backend/pyproject.toml), [SPA](../../frontend/package.json), [lockfiles](../../backend/uv.lock) e [npm](../../frontend/package-lock.json) |
 | Configuração inicial | [Ambiente da API](../../.env.example), [SPA](../../frontend/.env.example), [iniciador nativo](../../iniciador.local.example.json), [iniciador Compose](../../iniciador.compose.local.example.json) e [ambiente Compose](../../.env.compose.example) |
-| Instalação e manutenção | [Nativa](../instalacao/instalacao-local.md), [Compose](../instalacao/instalacao-compose.md), [iniciador](../instalacao/iniciar-com-dois-cliques.md), [imagens](../../infra/docker/README.md) |
+| Instalação e manutenção | [Nativa](../instalacao/instalacao-local.md), [instalador e comandos Compose](../instalacao/instalacao-compose.md), [iniciador](../instalacao/iniciar-com-dois-cliques.md), [imagens](../../infra/docker/README.md) |
 | Restrições de qualidade | [RNF](../requisitos/requisitos-nao-funcionais.md) |
 
 ## Aceite

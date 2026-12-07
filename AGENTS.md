@@ -103,6 +103,8 @@ materiais e pause somente a parte que depende de resolução.
   autorizou a manutenção de `Iniciar AcademIA.cmd`, `Encerrar AcademIA.cmd`,
   `scripts/academia_local.py`, exemplo, documentação e testes
   [no contrato de dois cliques](docs/instalacao/iniciar-com-dois-cliques.md#manutenção-permanente-entre-implementações).
+- Confira o [instalador guiado](docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows)
+  quando mudarem os pré-requisitos, migrations ou a preparação inicial.
 - Confira os dois modos dos atalhos Windows quando a entrega afetar o
   [ciclo Compose](docs/instalacao/iniciar-com-dois-cliques.md#uso-diário-no-docker-desktop).
 - Ajuste só o necessário quando mudarem serviços, dependências, comandos,

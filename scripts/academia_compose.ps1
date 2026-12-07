@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
-    [ValidateSet('iniciar', 'encerrar')]
+    [ValidateSet('instalar', 'iniciar', 'encerrar')]
     [string]$Acao,
     [switch]$SemNavegador
 )
@@ -33,8 +33,12 @@ try {
         $arquivoEnv = $config.env
     }
 
+    if ($Acao -eq 'instalar' -and [IO.Path]::GetFullPath($arquivoCompose) -ne (Join-Path $raiz 'compose.yaml')) {
+        throw 'Este atalho aponta para outra copia. Execute Instalar AcademIA.cmd na pasta que deseja instalar.'
+    }
+    $novoAmbiente = $Acao -eq 'instalar' -and -not (Test-Path -LiteralPath $local)
     if (-not (Test-Path -LiteralPath $arquivoCompose -PathType Leaf) -or
-        -not (Test-Path -LiteralPath $arquivoEnv -PathType Leaf)) {
+        (-not $novoAmbiente -and -not (Test-Path -LiteralPath $arquivoEnv -PathType Leaf))) {
         throw 'Prepare o ambiente Compose pelo guia docs/instalacao/instalacao-compose.md.'
     }
     if (-not (Get-Command docker.exe -ErrorAction SilentlyContinue)) {
@@ -54,7 +58,7 @@ try {
         }
 
         $tipo = Get-DockerEngineType
-        if (-not $tipo -and $Acao -eq 'iniciar') {
+        if (-not $tipo -and $Acao -ne 'encerrar') {
             Write-Host 'Iniciando Docker Desktop...'
             & docker.exe desktop start --timeout 120
             if ($LASTEXITCODE -ne 0) {
@@ -74,10 +78,15 @@ try {
             if ($LASTEXITCODE -ne 0) { throw 'O Compose nao confirmou o encerramento.' }
             Write-Host 'AcademIA encerrado. Os volumes permanecem salvos.'
         } else {
-            Write-Host "Iniciando AcademIA ($projeto)..."
-            & docker.exe @compose up -d --no-build --pull never --no-recreate --wait --wait-timeout 300
-            if ($LASTEXITCODE -ne 0) {
-                throw 'O Compose nao atingiu a prontidao. Confira a preparacao e o status dos conteineres.'
+            if ($Acao -eq 'instalar') {
+                . (Join-Path $PSScriptRoot 'academia_instalacao.ps1')
+                Invoke-AcademiaSetup -Raiz $raiz -Projeto $projeto -ArquivoEnv $arquivoEnv -ComposeArgs $compose
+            } else {
+                Write-Host "Iniciando AcademIA ($projeto)..."
+                & docker.exe @compose up -d --no-build --pull never --no-recreate --wait --wait-timeout 300
+                if ($LASTEXITCODE -ne 0) {
+                    throw 'O Compose nao atingiu a prontidao. Confira a preparacao e o status dos conteineres.'
+                }
             }
             $endereco = & docker.exe @compose port frontend 8080
             if ($LASTEXITCODE -ne 0 -or $endereco -isnot [string] -or

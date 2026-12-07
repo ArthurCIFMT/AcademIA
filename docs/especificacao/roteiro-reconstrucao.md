@@ -130,8 +130,11 @@ manifesto e suas evidências identificam a revisão e as plataformas examinadas.
 
 Reproduzir também o início/encerramento local com dois cliques descrito no
 [guia do iniciador](../instalacao/iniciar-com-dois-cliques.md). No Windows,
-Iniciar AcademIA.cmd e Encerrar AcademIA.cmd são as entradas públicas; caminhos
-privados ficam fora do Git e o setup inicial continua explícito.
+**Instalar AcademIA.cmd** prepara o Compose, e **Iniciar AcademIA.cmd** e
+**Encerrar AcademIA.cmd** controlam o uso diário. Os caminhos privados ficam
+fora do Git. Reproduza a criação das credenciais de banco, as migrations e
+o bootstrap explícito conforme o
+[guia de instalação](../instalacao/instalacao-compose.md#instalação-guiada-no-windows).
 
 Manter a compatibilidade desse caminho em cada implementação que afetar a
 execução. AGENTS.md e o contrato comum autorizam os ajustes estritamente

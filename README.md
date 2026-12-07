@@ -2,7 +2,7 @@
 
 Aplicação web acadêmica para gestão de uma academia e geração assistida de treinos.
 
-- **Instalar** · [Windows nativo](docs/instalacao/instalacao-local.md) ou [Docker Compose](docs/instalacao/instalacao-compose.md).
+- **Instalar** · [Instalador de dois cliques para Docker Desktop](docs/instalacao/instalacao-compose.md#instalação-guiada-no-windows) ou [Windows nativo](docs/instalacao/instalacao-local.md).
 - **Usar** · [Manual por papel](docs/operacao/README.md) e [checklist de demonstração](docs/demonstracao/roteiro-final.md).
 - **Manter** · [Índice da documentação](docs/README.md) e [comandos de verificação](docs/testes/execucao.md).
 

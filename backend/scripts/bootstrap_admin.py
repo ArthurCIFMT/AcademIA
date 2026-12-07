@@ -1,3 +1,5 @@
+import argparse
+import subprocess
 import sys
 from datetime import date
 from getpass import getpass
@@ -24,6 +26,15 @@ class BootstrapSettings(BaseSettings):
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Cadastra o primeiro administrador.")
+    parser.add_argument(
+        "--catalogo", action="store_true", help="Carrega o catálogo de demonstração."
+    )
+    parser.add_argument(
+        "--rag", action="store_true", help="Prepara o RAG com a API parada."
+    )
+    args = parser.parse_args()
+
     try:
         settings = BootstrapSettings()
     except ValidationError:
@@ -46,7 +57,7 @@ def main() -> int:
         try:
             sessions = create_session_factory(engine)
             with sessions.begin() as session:
-                bootstrap_admin(
+                user_id = bootstrap_admin(
                     session,
                     email=settings.email,
                     name=settings.nome,
@@ -70,6 +81,33 @@ def main() -> int:
         return 1
 
     print("Administrador inicial disponível.")
+    steps = []
+    if args.catalogo:
+        steps.append(
+            (
+                "Carregando o catálogo.",
+                ["scripts.seed_catalog", "--actor", str(user_id)],
+            )
+        )
+    if args.rag:
+        steps.extend(
+            [
+                (
+                    "Preparando os pesos E5.",
+                    ["app.modules.knowledge.embeddings.provision"],
+                ),
+                (
+                    "Indexando o corpus. Esta etapa pode levar alguns minutos.",
+                    ["scripts.prepare_knowledge", "--actor", str(user_id)],
+                ),
+            ]
+        )
+    for message, step in steps:
+        print(message, flush=True)
+        result = subprocess.run([sys.executable, "-m", *step], check=False)
+        if result.returncode:
+            # A conta já foi persistida. O instalador pode subir o sistema.
+            return 10
     return 0
 
 

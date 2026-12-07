@@ -15,7 +15,8 @@ incluí-lo em um atalho na Área de Trabalho.
 
 ## Uso diário no Docker Desktop
 
-Prepare o ambiente uma vez pelo [guia Compose](instalacao-compose.md). Depois,
+Em uma instalação nova, abra [Instalar AcademIA.cmd](../../Instalar%20AcademIA.cmd)
+e siga o [guia Compose](instalacao-compose.md#instalação-guiada-no-windows). Depois,
 **Iniciar AcademIA.cmd** abre o Docker Desktop se necessário, aguarda os
 serviços e abre a porta local do frontend. **Encerrar AcademIA.cmd** para os
 contêineres desse projeto, preservando os volumes, as imagens e o Docker
@@ -144,7 +145,8 @@ Não se trata de autoalteração do código durante a abertura do painel: a manu
    autorização da etapa. Quando a preparação do ambiente local estiver abrangida
    pela tarefa, realizá-la separadamente com os cuidados pertinentes e deixar o
    iniciador pronto. Migrations aprovadas continuam explícitas e reproduzíveis;
-   não introduzir instalação, reset, seed ou upgrade silencioso ao abrir o painel.
+   Use **Instalar AcademIA.cmd** para o preparo explícito do Compose. Os
+   atalhos de uso diário preservam banco, imagens e opções existentes.
    No modo nativo, o CompreFace conserva a instância do GATE-08. No modo
    Compose, os atalhos operam o projeto indicado no contexto `desktop-linux`.
 5. Preservar autenticação, loopback/isolamento, credenciais só no backend,

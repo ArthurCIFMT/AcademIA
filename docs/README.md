@@ -9,7 +9,7 @@ especifica as integrações que exigem preparação própria.
 | Objetivo | Página |
 |---|---|
 | Instalar com os serviços nativos no Windows | [Instalação local](instalacao/instalacao-local.md), [primeiro administrador](instalacao/primeiro-administrador.md) e [iniciador de dois cliques](instalacao/iniciar-com-dois-cliques.md) |
-| Instalar com contêineres Linux/amd64 em host com AVX | [Docker Compose](instalacao/instalacao-compose.md) |
+| Instalar no Windows com Docker Desktop e CPU x86-64 com AVX | [Instalação guiada](instalacao/instalacao-compose.md#instalação-guiada-no-windows) e [procedimento manual](instalacao/instalacao-compose.md#configurar-e-iniciar) |
 | Usar as telas no dia a dia | [Manual por papel](operacao/README.md) |
 | Demonstrar o projeto ou fazer o teste manual final | [Roteiro VAL-03](demonstracao/roteiro-final.md) e [checklist para registrar resultados](testes/checklist-manual-final.md) |
 | Preparar dados e integrações | [Banco e migrations](../database/README.md), [seed sintético](../database/seeds/README.md), [pesos e corpus RAG](instalacao/preparar-rag-local.md) e [CompreFace no modo nativo](arquitetura/preparacao-gate-08.md) |

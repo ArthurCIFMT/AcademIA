@@ -2,7 +2,8 @@
 
 No modo nativo, prepare o PostgreSQL e aplique as migrations até `head`
 conforme o [guia do banco](../../database/README.md). Para o modo portátil,
-siga o [bootstrap no Compose](instalacao-compose.md#aplicar-migrations-e-criar-o-administrador).
+use o [instalador guiado](instalacao-compose.md#instalação-guiada-no-windows) ou
+o [bootstrap manual no Compose](instalacao-compose.md#aplicar-migrations-e-criar-o-administrador).
 No `.env` local da raiz, mantenha a URL de desenvolvimento e configure a
 origem do navegador conforme `.env.example`.
 

@@ -2657,3 +2657,20 @@ atingiram prontidão e a porta publicada respondeu em `/api/health`.
 `Encerrar AcademIA.cmd` parou o projeto. A verificação confirmou zero
 contêineres em execução nesse projeto, os seis volumes preservados e os
 demais contêineres no estado anterior. A rodada teve foco no ciclo dos atalhos.
+
+## Instalação guiada do Compose no Windows
+
+O [guia](../instalacao/instalacao-compose.md#instalação-guiada-no-windows) reúne
+o preparo inicial e as opções. Após a mudança de 07/12/2026, a suíte dos
+atalhos passou com 35 testes (inclui recusa de volume sem ambiente original,
+retry com configuração preservada e falha de opção com login disponível).
+A suíte unitária de identidade passou com 15 testes.
+
+Em uma cópia limpa com volumes sintéticos, o script do instalador abriu a
+interface HTTP após gerar o ambiente, construir as imagens, aplicar migrations
+e criar o administrador. Um login REST confirmou o papel ADMINISTRADOR. O
+catálogo foi consultado em PostgreSQL e continha 16 equipamentos e 30 exercícios.
+O ensaio injetou uma credencial sintética no processo de teste e manteve o
+navegador fechado. Em uma retomada, o comando opcional preparou 24 ingestões
+reais com E5/Qdrant, sem chamada a LLM. Credenciais de serviços e a operação
+biométrica continuam cobertas pelos ensaios próprios.

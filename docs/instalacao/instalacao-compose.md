@@ -12,7 +12,40 @@ volumes. A imagem da API tem cerca de 8,75 GiB e o núcleo facial cerca de
 [CompreFace 1.2.0](https://github.com/exadel-inc/CompreFace/releases/tag/v1.2.0) ·
 [Mailpit em Docker](https://mailpit.axllent.org/docs/install/docker/)
 
+## Instalação guiada no Windows
+
+1. Instale o Docker Desktop com contêineres Linux e extraia o ZIP do GitHub
+   ou clone o repositório. Abra a pasta que contém `compose.yaml`.
+2. Dê dois cliques em [Instalar AcademIA.cmd](../../Instalar%20AcademIA.cmd).
+   Confirme o preparo, informe o e-mail e o nome do administrador e escolha
+   se deseja carregar o catálogo sintético e preparar o RAG.
+3. Quando solicitado, digite a senha do administrador no terminal. Ela tem
+   de 10 a 128 caracteres e a digitação fica oculta.
+4. Ao terminar, o navegador abre o endereço local. Entre com o e-mail e a
+   senha escolhidos. No dia a dia, use **Iniciar AcademIA.cmd** e
+   **Encerrar AcademIA.cmd**. [Guia dos atalhos](iniciar-com-dois-cliques.md).
+
+O instalador abre o Docker Desktop, prepara `.env.compose` com senhas
+aleatórias de banco, constrói as imagens, aplica as migrations e cria a
+conta. O catálogo e o RAG dependem das escolhas feitas no assistente.
+Para receber e-mails de teste, configurar as chaves do CompreFace e usar
+um LLM real, siga o [preparo complementar](#abrir-caixa-de-e-mail-e-provisionar-biometria)
+e as [opções de IA](#preparar-pesos-e-rag).
+
+A primeira rodada precisa de acesso aos registros de imagens e pacotes.
+O RAG opcional também baixa os pesos E5. Se o catálogo ou o RAG falhar após
+o cadastro do administrador, o site abre com aviso e você pode preparar
+a opção pendente depois. Em uma instalação já usada, encerre
+a aplicação e guarde um backup antes de rodar o instalador novamente.
+Use o e-mail do administrador já registrado. A senha da conta, os volumes
+e os cadastros existentes são preservados. Se perder o `.env.compose` de um
+projeto que já possui volumes, recupere a configuração original antes de
+continuar. Se os atalhos apontarem para outra cópia, execute o instalador
+na pasta da instalação desejada.
+
 ## Configurar e iniciar
+
+Esta seção descreve a instalação manual e a preparação para manutenção.
 
 1. Copie `.env.compose.example` para `.env.compose` na raiz, uma vez. Preencha
    as três senhas de banco com valores independentes de pelo menos 48
