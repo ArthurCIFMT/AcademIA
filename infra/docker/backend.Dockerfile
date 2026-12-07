@@ -22,6 +22,7 @@ RUN groupadd --gid 10001 academia \
 COPY --from=dependencies /opt/venv /opt/venv
 COPY backend/app ./app
 COPY backend/scripts ./scripts
+COPY simulators/turnstile/ ../simulators/turnstile/
 COPY database/ ../database/
 COPY docs/requisitos/schemas/ ../docs/requisitos/schemas/
 COPY docs/testes/ ../docs/testes/

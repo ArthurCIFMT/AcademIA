@@ -74,5 +74,5 @@ as dependências de teste do frontend e Microsoft Edge locais para
 verificar upload pelo navegador. A autenticação usa credenciais sintéticas
 em memória. O ensaio remove seus contêineres e sua rede ao terminar.
 
-A instalação integrada, configuração dos volumes e documentação de uso
-do Compose seguem nos cartões INF-06 e INF-07.
+A [instalação integrada](../../docs/instalacao/instalacao-compose.md) usa as
+imagens, redes e volumes do INF-06. O aceite limpo segue em INF-07.

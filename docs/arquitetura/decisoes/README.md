@@ -30,4 +30,4 @@ pela decisão de financeiro simulado. Consulte o manifesto para reservas e marco
 
 - [ADR-013 — Normalização da persistência de IA e chat](ADR-013-normalizacao-persistencia-ia-chat.md): revisão 0016, fontes canônicas, backup e reversão, preservando contratos e regras.
 
-- [ADR-014 — Instalação acadêmica portátil com Docker Compose](ADR-014-docker-compose-local.md): escopo aceito, implementação prevista em INF-05–INF-07.
+- [ADR-014 — Instalação acadêmica portátil com Docker Compose](ADR-014-docker-compose-local.md): imagens e orquestração entregues em INF-05/06, com aceite final em INF-07.

@@ -80,6 +80,23 @@ def test_configuration_rejects_unsafe_values(changes: dict[str, str]) -> None:
         )
 
 
+def test_compose_accepts_only_the_private_simulator_and_callback() -> None:
+    credentials = {"command_token": COMMAND_TOKEN, "callback_token": CALLBACK_TOKEN}
+    compose = {
+        "compose_local": True,
+        "url": "http://turnstile:8011",
+        "callback_url": "http://backend:8000" + CALLBACK_PATH,
+    }
+    assert Settings.model_validate({**credentials, **compose}).compose_local
+    for invalid in (
+        {"compose_local": False},
+        {"url": "http://turnstile:8080"},
+        {"callback_url": "http://backend:8000/outra-rota"},
+    ):
+        with pytest.raises(ValueError):
+            Settings.model_validate({**credentials, **compose, **invalid})
+
+
 def test_store_preparation_is_explicit_and_keeps_existing_commands(
     tmp_path: Path,
 ) -> None:

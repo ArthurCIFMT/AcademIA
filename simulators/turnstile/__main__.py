@@ -27,7 +27,8 @@ def main() -> None:
         parser.exit(1, "Confira o ambiente privado e a preparação do simulador.\n")
     port = urlsplit(settings.url).port
     assert port is not None
-    uvicorn.run(app, host="127.0.0.1", port=port, access_log=False)
+    host = "0.0.0.0" if settings.compose_local else "127.0.0.1"
+    uvicorn.run(app, host=host, port=port, access_log=False)
 
 
 if __name__ == "__main__":

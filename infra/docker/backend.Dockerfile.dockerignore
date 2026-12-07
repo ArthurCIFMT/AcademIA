@@ -6,6 +6,9 @@
 !backend/app/**
 !backend/scripts/
 !backend/scripts/**/*.py
+!simulators/
+!simulators/turnstile/
+!simulators/turnstile/*.py
 !database/
 !database/alembic.ini
 !database/migrations/

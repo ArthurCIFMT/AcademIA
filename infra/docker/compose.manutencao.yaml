@@ -1,0 +1,14 @@
+# Use junto de compose.yaml somente para manutenção local.
+services:
+  mailpit:
+    ports:
+      - "127.0.0.1:${ACADEMIA_COMPOSE_MAIL_PORT:-18025}:8025"
+    networks: [correio, manutencao-mail]
+  compreface-fe:
+    ports:
+      - "127.0.0.1:${ACADEMIA_COMPOSE_FACE_PORT:-18082}:80"
+    networks: [facial-app, captura, manutencao-facial]
+
+networks:
+  manutencao-mail:
+  manutencao-facial:

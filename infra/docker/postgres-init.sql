@@ -1,0 +1,5 @@
+\set ON_ERROR_STOP on
+\getenv app_password ACADEMIA_COMPOSE_DB_PASSWORD
+CREATE ROLE academia_dev_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE PASSWORD :'app_password';
+CREATE DATABASE academia_dev OWNER academia_dev_app;
+REVOKE CONNECT ON DATABASE academia_dev FROM PUBLIC;

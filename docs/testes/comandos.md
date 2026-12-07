@@ -2553,3 +2553,48 @@ incluindo as dependências Linux transitivas do PyTorch fixadas em uv.lock.
   e não foi afetado. A instalação integrada segue em INF-06 e INF-07.
 
 [Configuração, imagens e limites](../../infra/docker/README.md).
+
+## Integração do modo Docker Compose (INF-06)
+
+Ensaio no Docker Desktop para Windows, Engine 29.10.1 e Compose v5.8.1,
+com contêineres Linux/amd64. Use um arquivo privado de teste a partir de
+.env.compose.example, com senhas e portas sintéticas exclusivas. Os testes
+abaixo partem da raiz e exigem um projeto de teste vazio.
+
+    docker compose -p academia-inf06-teste --env-file CAMINHO_ENV_TESTE --profile simulador config --quiet
+    docker compose -p academia-inf06-teste --env-file CAMINHO_ENV_TESTE build frontend backend
+    python infra/docker/verificar_compose.py --env-file CAMINHO_ENV_TESTE --edge --rag
+
+- A configuração normal publicou somente a SPA em loopback. O arquivo
+  adicional abriu Mailpit e CompreFace em loopback durante a preparação.
+  Conferidos saúde, DNS interno, PostgreSQL 17 com papel sem privilégios
+  administrativos, Mailpit e os cinco serviços do CompreFace 1.2.0.
+- Migração até a revisão 0032, criação do primeiro administrador e carga
+  do catálogo repetidas sem duplicação. Convite real capturado no Mailpit,
+  primeiro login, autorização e armazenamento preservados na recriação.
+- E5 fixado, download explícito e checagem integral dos hashes. Com a
+  API parada, o preparo fez 24 ingestões em Qdrant; a repetição criou
+  zero versões de documentos. A pergunta de teste recuperou evidência e
+  respondeu com falha controlada por credencial ausente, sem chamada a LLM.
+  A integração foi verificada em duas etapas no mesmo projeto de teste.
+  O primeiro ensaio local esgotou a espera de oito segundos do cliente do
+  teste no carregamento frio. A repetição aguardou o orçamento do teste,
+  sem ajustar os limites da aplicação. Um segundo download do modelo
+  apresentou demora no serviço externo. A confirmação funcional usou o
+  volume já provisionado e verificado.
+- Microsoft Edge 158.0.4370.61, a 390 px: seletor da página, cancelamento, volta ao foco
+  durante revalidação, envio PNG, recarga, catálogo público e rejeição de
+  JPG inválido sem perda da imagem anterior.
+- CompreFace real com conta e chaves sintéticas distintas. Detecção
+  rejeitou uma imagem sem rosto e a coleção de reconhecimento permaneceu
+  disponível após recriar o banco e os serviços faciais. Os dois dumps
+  sintéticos foram conferidos com pg_restore --list. O perfil legado subiu
+  com armazenamento próprio e prontidão HTTP privada.
+- Suite nativa de unidade e contrato: 511 testes passaram. Na rodada
+  focada, passaram 41 testes e 1 ensaio de SMTP
+  nativo ficou dispensado sem o Mailpit nativo. O SMTP em contêiner foi
+  exercitado com convite real neste ensaio. Ruff, mypy, documentação,
+  SPEC e diff passaram. O iniciador nativo ficou compatível sem alteração.
+
+O aceite ponta a ponta em outro ambiente e a restauração de backup em
+novos volumes pertencem ao INF-07. [Instalação Compose](../instalacao/instalacao-compose.md).

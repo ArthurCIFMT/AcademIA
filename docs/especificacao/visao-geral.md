@@ -123,7 +123,8 @@ A instalação nativa Windows validada segue o
 A alternativa local portátil com Docker Compose segue o
 [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md). As
 [imagens separadas da SPA e da API](../../infra/docker/README.md) foram
-validadas em INF-05. A orquestração e o aceite integrado seguem em INF-06/07.
+validadas em INF-05. A [instalação com Compose](../instalacao/instalacao-compose.md)
+integra serviços, volumes e preparo em INF-06. O aceite em ambiente limpo é INF-07.
 
 O [guia de instalação local](../../docs/instalacao/instalacao-local.md) consolida
 pré-requisitos, lockfiles e o preparo explícito de schema, catálogo e corpus.
@@ -270,8 +271,9 @@ O [UX-10](../testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
 demonstração. O [TRN-05](../arquitetura/execucoes-de-treino.md) entregou
 registro, correções auditadas e histórico de sessões realizadas. INF-05
-entregou as duas imagens. A próxima etapa é
-[INF-06](../prompts/09-infraestrutura/INF-06.md), que integra os serviços no Compose.
+entregou as duas imagens e INF-06 integrou os serviços no Compose. A próxima
+etapa é [INF-07](../prompts/09-infraestrutura/INF-07.md), com aceite em ambiente
+limpo.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é

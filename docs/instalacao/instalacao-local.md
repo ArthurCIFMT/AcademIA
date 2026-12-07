@@ -2,9 +2,8 @@
 
 Prepare o ambiente uma vez. Depois use [Iniciar AcademIA e Encerrar
 AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
-os comandos do modo nativo validado. As [imagens do modo portátil](../../infra/docker/README.md)
-foram verificadas separadamente. A instalação com Docker Compose segue em
-INF-06 e INF-07.
+os comandos do modo nativo validado. O [guia do Docker Compose](instalacao-compose.md)
+documenta o modo portátil integrado em INF-06, com aceite em INF-07.
 [Decisão e sequência](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 ## Pré-requisitos

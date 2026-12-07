@@ -1,0 +1,245 @@
+name: academia-portatil
+
+x-face-db: &face-db
+  POSTGRES_USER: postgres
+  POSTGRES_DB: frs
+  POSTGRES_PASSWORD: ${ACADEMIA_COMPOSE_FACE_DB_PASSWORD:?Defina a senha privada do banco facial}
+  POSTGRES_URL: jdbc:postgresql://compreface-postgres-db:5432/frs
+
+x-legacy-auth: &legacy-auth
+  ACADEMIA_TURNSTILE_COMPOSE_LOCAL: "true"
+  ACADEMIA_TURNSTILE_COMMAND_TOKEN: ${ACADEMIA_COMPOSE_TURNSTILE_COMMAND_TOKEN:-}
+  ACADEMIA_TURNSTILE_CALLBACK_TOKEN: ${ACADEMIA_COMPOSE_TURNSTILE_CALLBACK_TOKEN:-}
+
+services:
+  frontend:
+    image: ${COMPOSE_PROJECT_NAME:-academia-portatil}-frontend:inf06
+    pull_policy: never
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: infra/docker/frontend.Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ACADEMIA_COMPOSE_WEB_PORT:-18081}:8080"
+    networks: [web]
+
+  backend:
+    image: ${COMPOSE_PROJECT_NAME:-academia-portatil}-backend:inf06
+    pull_policy: never
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: infra/docker/backend.Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    environment:
+      <<: *legacy-auth
+      ACADEMIA_DATABASE_URL: postgresql+psycopg://academia_dev_app:${ACADEMIA_COMPOSE_DB_PASSWORD:?Defina a senha privada da API}@db:5432/academia_dev
+      ACADEMIA_AUTH_ORIGIN: http://127.0.0.1:${ACADEMIA_COMPOSE_WEB_PORT:-18081}
+      ACADEMIA_AUTH_ALLOW_LOCAL_HTTP: "true"
+      ACADEMIA_SMTP_HOST: mailpit
+      ACADEMIA_SMTP_COMPOSE_LOCAL: "true"
+      ACADEMIA_COMPREFACE_COMPOSE_LOCAL: "true"
+      ACADEMIA_COMPREFACE_DETECTION_KEY: ${ACADEMIA_COMPOSE_FACE_DETECTION_KEY:-}
+      ACADEMIA_COMPREFACE_RECOGNITION_KEY: ${ACADEMIA_COMPOSE_FACE_RECOGNITION_KEY:-}
+      ACADEMIA_ACCESS_IDENTIFICATION_TOKEN: ${ACADEMIA_COMPOSE_IDENTIFICATION_TOKEN:-}
+      ACADEMIA_TURNSTILE_URL: http://turnstile:8011
+      ACADEMIA_CORPUS_HTTP_ENABLED: "false"
+      ACADEMIA_LLM_PROFILE: ${ACADEMIA_COMPOSE_LLM_PROFILE:-principal}
+      ACADEMIA_LLM_DEMO_SINTETICA: ${ACADEMIA_COMPOSE_LLM_DEMO_SINTETICA:-0}
+      ACADEMIA_LLM_RESERVA_ETAPAS: ${ACADEMIA_COMPOSE_LLM_RESERVA_ETAPAS:-}
+      ACADEMIA_LLM_CLOUDFLARE_CHAT_APROVADO: ${ACADEMIA_COMPOSE_LLM_CLOUDFLARE_CHAT_APROVADO:-0}
+      GROQ_API_KEY: ${ACADEMIA_COMPOSE_GROQ_API_KEY:-}
+      GEMINI_API_KEY: ${ACADEMIA_COMPOSE_GEMINI_API_KEY:-}
+      CLOUDFLARE_ACCOUNT_ID: ${ACADEMIA_COMPOSE_CLOUDFLARE_ACCOUNT_ID:-}
+      CLOUDFLARE_API_TOKEN: ${ACADEMIA_COMPOSE_CLOUDFLARE_API_TOKEN:-}
+    networks: [web, dados, correio, captura, catraca]
+    volumes:
+      - privado:/opt/academia/backend/data
+      - pesos:/opt/academia/backend/models
+      - uploads:/opt/academia/backend/uploads
+
+  db:
+    image: postgres:17-bookworm@sha256:1eff563f6c868b9b433566e9f3cf6e5c79fbd3b95bf70ec7277d376cdbfc50d7
+    platform: linux/amd64
+    environment:
+      POSTGRES_PASSWORD: ${ACADEMIA_COMPOSE_POSTGRES_PASSWORD:?Defina a senha privada do PostgreSQL}
+      ACADEMIA_COMPOSE_DB_PASSWORD: ${ACADEMIA_COMPOSE_DB_PASSWORD:?Defina a senha privada da API}
+    volumes:
+      - postgres:/var/lib/postgresql/data
+      - ./infra/docker/postgres-init.sql:/docker-entrypoint-initdb.d/10-academia.sql:ro
+    networks: [dados]
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=\"$$ACADEMIA_COMPOSE_DB_PASSWORD\" psql -w -h 127.0.0.1 -U academia_dev_app -d academia_dev -tAc 'SELECT 1'"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
+    platform: linux/amd64
+    environment:
+      MP_DATABASE: /data/mailpit.db
+    volumes:
+      - mailpit:/data
+    networks: [correio]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  compreface-postgres-db:
+    image: exadel/compreface-postgres-db:1.2.0@sha256:fe898d327bc3dd738513ef7cafcbe97da51ac10d2542493141ac7878d3bc9f3a
+    platform: linux/amd64
+    environment: *face-db
+    volumes:
+      - facial:/var/lib/postgresql/data
+    networks: [facial-dados]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "frs"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  compreface-core:
+    image: exadel/compreface-core:1.2.0@sha256:c9c70f0f270b1767bdf59d8e549f00f7d8f06e29315ac2ff624e276dcf37385b
+    platform: linux/amd64
+    environment:
+      ML_PORT: "3000"
+      LOGGING_LEVEL_NAME: WARNING
+      IMG_LENGTH_LIMIT: "640"
+      UWSGI_PROCESSES: "1"
+      UWSGI_THREADS: "1"
+    networks: [facial-app]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/healthcheck"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+
+  compreface-api:
+    image: exadel/compreface-api:1.2.0@sha256:4e131ba2c51a2e711f0bdad0720f9ab47c827f383c5c956b1be4dfd994edc1cc
+    platform: linux/amd64
+    depends_on:
+      compreface-postgres-db:
+        condition: service_healthy
+      compreface-core:
+        condition: service_healthy
+    environment:
+      <<: *face-db
+      SPRING_PROFILES_ACTIVE: dev
+      LOGGING_LEVEL_ROOT: ERROR
+      API_JAVA_OPTS: -Xmx1g
+      SAVE_IMAGES_TO_DB: "false"
+      MAX_FILE_SIZE: 5MB
+      MAX_REQUEST_SIZE: 10MB
+      CONNECTION_TIMEOUT: "10000"
+      READ_TIMEOUT: "60000"
+    networks: [facial-app, facial-dados]
+    healthcheck:
+      test: ["CMD", "curl", "-sS", "-o", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+
+  compreface-admin:
+    image: exadel/compreface-admin:1.2.0@sha256:1d199d4d1ab703e8c8bec5825ac6150c49de70568cd2b27658dd234c444fa7ed
+    platform: linux/amd64
+    depends_on:
+      compreface-postgres-db:
+        condition: service_healthy
+      compreface-api:
+        condition: service_healthy
+    environment:
+      <<: *face-db
+      SPRING_PROFILES_ACTIVE: dev
+      LOGGING_LEVEL_ROOT: ERROR
+      ADMIN_JAVA_OPTS: -Xmx768m
+      ENABLE_EMAIL_SERVER: "false"
+      EMAIL_HOST: ""
+      EMAIL_USERNAME: ""
+      EMAIL_FROM: ""
+      EMAIL_PASSWORD: ""
+      MAX_FILE_SIZE: 5MB
+      MAX_REQUEST_SIZE: 10MB
+    networks: [facial-app, facial-dados]
+    healthcheck:
+      test: ["CMD", "curl", "-sS", "-o", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 5s
+      timeout: 4s
+      retries: 36
+
+  compreface-fe:
+    image: exadel/compreface-fe:1.2.0@sha256:3c92742ba75295b474b83ab27f8418aa94041e6e48d6006fe6ca7e6f06536508
+    platform: linux/amd64
+    depends_on:
+      compreface-admin:
+        condition: service_healthy
+      compreface-api:
+        condition: service_healthy
+    environment:
+      CLIENT_MAX_BODY_SIZE: 10M
+      PROXY_READ_TIMEOUT: 60000ms
+      PROXY_CONNECT_TIMEOUT: 10000ms
+    networks: [facial-app, captura]
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/core/healthcheck"]
+      interval: 5s
+      timeout: 4s
+      retries: 24
+
+  turnstile:
+    profiles: [simulador]
+    image: ${COMPOSE_PROJECT_NAME:-academia-portatil}-backend:inf06
+    pull_policy: never
+    platform: linux/amd64
+    depends_on:
+      backend:
+        condition: service_healthy
+    working_dir: /opt/academia
+    command: ["python", "-m", "simulators.turnstile"]
+    environment:
+      <<: *legacy-auth
+      UVICORN_PORT: "8011"
+      ACADEMIA_TURNSTILE_URL: http://turnstile:8011
+      ACADEMIA_TURNSTILE_CALLBACK_URL: http://backend:8000/api/v1/acesso/catraca/passagens
+      ACADEMIA_TURNSTILE_STORE_PATH: /opt/academia/backend/data/turnstile.sqlite3
+    networks: [catraca]
+    volumes:
+      - simulador:/opt/academia/backend/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8011/health', timeout=3).close()"]
+      interval: 10s
+      timeout: 4s
+      retries: 12
+
+networks:
+  web:
+  dados:
+    internal: true
+  correio:
+    internal: true
+  captura:
+    internal: true
+  facial-app:
+    internal: true
+  facial-dados:
+    internal: true
+  catraca:
+    internal: true
+
+volumes:
+  postgres:
+  facial:
+  mailpit:
+  privado:
+  pesos:
+  uploads:
+  simulador:

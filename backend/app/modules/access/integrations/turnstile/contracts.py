@@ -26,6 +26,7 @@ class AccessSettings(BaseSettings):
     )
 
     turnstile_url: str = "http://127.0.0.1:8011"
+    turnstile_compose_local: bool = False
     turnstile_command_token: SecretStr | None = None
     turnstile_callback_token: SecretStr | None = None
     access_command_ttl_seconds: Annotated[int, Field(ge=1, le=120)] = 30
@@ -54,6 +55,10 @@ class AccessSettings(BaseSettings):
             and self.turnstile_command_token == self.turnstile_callback_token
         ):
             raise ValueError("Use tokens distintos para comando e passagem.")
+        if self.turnstile_compose_local:
+            if self.turnstile_url != "http://turnstile:8011":
+                raise ValueError("No Compose, use somente o simulador interno.")
+            return self
         parsed = urlsplit(self.turnstile_url)
         if (
             parsed.scheme != "http"

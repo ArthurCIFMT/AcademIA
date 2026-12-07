@@ -89,6 +89,7 @@ class Settings(BaseSettings):
     )
 
     url: str = "http://127.0.0.1:8011"
+    compose_local: bool = False
     callback_url: str = "http://127.0.0.1:8000" + CALLBACK_PATH
     command_token: SecretStr
     callback_token: SecretStr
@@ -112,6 +113,15 @@ class Settings(BaseSettings):
     def validate_settings(self) -> Self:
         if self.command_token == self.callback_token:
             raise ValueError("Use tokens diferentes para comando e retorno.")
+        if self.compose_local:
+            if (
+                self.url != "http://turnstile:8011"
+                or self.callback_url != "http://backend:8000" + CALLBACK_PATH
+            ):
+                raise ValueError(
+                    "No Compose, use somente as rotas internas da catraca."
+                )
+            return self
         for value, expected in ((self.url, ""), (self.callback_url, CALLBACK_PATH)):
             parsed = urlsplit(value)
             if (

@@ -24,9 +24,9 @@ O [prompt mestre](docs/prompts/00-prompt-mestre.md) orienta planejamento e os
 [Evidências e limites do aceite](docs/testes/aceitacao-mvp.md).
 A revisão manual pode ser feita no aplicativo local. As entregas pós-MVP incluem
 o acesso biométrico e os registros financeiros didáticos. A instalação acadêmica
-já validada usa serviços nativos no Windows e CompreFace em Docker. O modo
-portátil com Docker Compose está planejado em INF-05–INF-07, após UX-10 e o
-[registro de treinos realizados](docs/prompts/04-treinos/TRN-05.md).
+já validada usa serviços nativos no Windows e CompreFace em Docker. O
+[modo portátil com Docker Compose](docs/instalacao/instalacao-compose.md) foi
+integrado em INF-06. INF-07 cobre o aceite em outra máquina ou VM limpa.
 [Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 O [manifesto](docs/prompts/README.md) registra capacidades entregues, pendentes,

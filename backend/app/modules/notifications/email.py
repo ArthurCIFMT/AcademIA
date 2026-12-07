@@ -4,10 +4,10 @@ from email.errors import HeaderParseError
 from email.headerregistry import Address
 from email.message import EmailMessage
 from smtplib import SMTP, SMTPRecipientsRefused, SMTPResponseException
-from typing import Annotated, Literal, Protocol, cast
+from typing import Annotated, Literal, Protocol, Self, cast
 from uuid import UUID, uuid4
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
@@ -30,10 +30,22 @@ class SmtpSettings(BaseSettings):
         env_prefix="ACADEMIA_SMTP_", hide_input_in_errors=True
     )
 
-    host: Literal["127.0.0.1", "::1"] = "127.0.0.1"
+    host: Literal["127.0.0.1", "::1", "mailpit"] = "127.0.0.1"
+    compose_local: bool = False
     port: Annotated[int, Field(ge=1, le=65535)] = 1025
     sender: str = "academia@example.test"
     timeout: Annotated[float, Field(gt=0, le=30)] = 5
+
+    @model_validator(mode="after")
+    def validate_internal_mailpit(self) -> Self:
+        if self.compose_local:
+            if (self.host, self.port) != ("mailpit", 1025):
+                raise ValueError(
+                    "No Compose, use somente o Mailpit interno na porta 1025."
+                )
+        elif self.host == "mailpit":
+            raise ValueError("No modo nativo, use SMTP no loopback.")
+        return self
 
 
 @dataclass(frozen=True)

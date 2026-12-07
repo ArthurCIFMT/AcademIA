@@ -50,14 +50,14 @@ def wait(check, description, seconds=60):
     raise RuntimeError(f"Tempo esgotado ao aguardar {description}.")
 
 
-def request(browser, origin, path, *, payload=None, headers=None):
+def request(browser, origin, path, *, payload=None, headers=None, timeout=8):
     headers = headers or {}
     data = None
     if payload is not None:
         headers = {"Content-Type": "application/json", **headers}
         data = json.dumps(payload).encode()
     try:
-        response = browser.open(Request(origin + path, data, headers), timeout=8)
+        response = browser.open(Request(origin + path, data, headers), timeout=timeout)
     except HTTPError as error:
         response = error
     with response:

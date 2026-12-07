@@ -110,6 +110,10 @@
         {
           "arquivo": "infra/docker/README.md",
           "titulo": "Imagens Docker do frontend e backend"
+        },
+        {
+          "arquivo": "docs/instalacao/instalacao-compose.md",
+          "titulo": "Instalação, preparação e manutenção com Docker Compose"
         }
       ]
     },

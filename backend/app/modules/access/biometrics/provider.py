@@ -46,6 +46,7 @@ class CompreFaceSettings(BaseSettings):
     )
 
     url: AnyHttpUrl | None = None
+    compose_local: bool = False
     detection_key: SecretStr | None = None
     recognition_key: SecretStr | None = None
     timeout_seconds: Annotated[float, Field(gt=0, le=30)] = 20
@@ -56,6 +57,13 @@ class CompreFaceSettings(BaseSettings):
 
     @model_validator(mode="after")
     def validate_connection(self) -> Self:
+        internal_url = AnyHttpUrl("http://compreface-fe")
+        if (
+            self.compose_local
+            and self.url is None
+            and (self.detection_key or self.recognition_key)
+        ):
+            self.url = internal_url
         if (
             self.url is None
             and self.detection_key is None
@@ -66,6 +74,12 @@ class CompreFaceSettings(BaseSettings):
             raise ValueError("Configure o endereço e as duas chaves do CompreFace.")
         if self.detection_key == self.recognition_key:
             raise ValueError("Use chaves distintas para detecção e reconhecimento.")
+        if self.compose_local:
+            if self.url != internal_url:
+                raise ValueError(
+                    "No Compose, use somente a origem interna do CompreFace."
+                )
+            return self
         url = self.url
         if (
             (
