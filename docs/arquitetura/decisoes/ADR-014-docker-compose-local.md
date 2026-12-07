@@ -1,6 +1,7 @@
 # ADR-014 — Instalação acadêmica portátil com Docker Compose
 
-Status: ACEITA quanto ao escopo. Implementação e aceite aguardam INF-05–INF-07.
+Status: ACEITA. [Imagens web e API](../../../infra/docker/README.md) validadas
+em INF-05. Integração e aceite portátil seguem em INF-06 e INF-07.
 Data: 2026-12-06.
 Origem: solicitação do responsável por uma instalação completa com Docker
 em outras máquinas, após o MVP e antes da documentação final.

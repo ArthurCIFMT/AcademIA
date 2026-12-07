@@ -139,8 +139,9 @@ de qualidade/latência pertencem às entregas de RAG/IA.
 A instalação nativa Windows validada segue o
 [ADR-005](docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md).
 A alternativa local portátil com Docker Compose segue o
-[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) e aguarda
-implementação de INF-05–INF-07.
+[ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md). As
+[imagens separadas da SPA e da API](infra/docker/README.md) foram
+validadas em INF-05. A orquestração e o aceite integrado seguem em INF-06/07.
 
 O [guia de instalação local](docs/instalacao/instalacao-local.md) consolida
 pré-requisitos, lockfiles e o preparo explícito de schema, catálogo e corpus.
@@ -286,9 +287,9 @@ O [VAL-02](docs/testes/val02-aceitacao-final.md) concluiu a validação nativa.
 O [UX-10](docs/testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
 demonstração. O [TRN-05](docs/arquitetura/execucoes-de-treino.md) entregou
-registro, correções auditadas e histórico de sessões realizadas. A próxima
-etapa é [INF-05](docs/prompts/09-infraestrutura/INF-05.md). INF-05–INF-07
-empacotam, integram e validam Docker Compose.
+registro, correções auditadas e histórico de sessões realizadas. INF-05
+entregou as duas imagens. A próxima etapa é
+[INF-06](docs/prompts/09-infraestrutura/INF-06.md), que integra os serviços no Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
@@ -2166,7 +2167,8 @@ triagem, parecer posterior ou seleção de recursos disponíveis.
 
 Fonte versionada: [docs/arquitetura/decisoes/ADR-014-docker-compose-local.md](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
-Status: ACEITA quanto ao escopo. Implementação e aceite aguardam INF-05–INF-07.
+Status: ACEITA. [Imagens web e API](infra/docker/README.md) validadas
+em INF-05. Integração e aceite portátil seguem em INF-06 e INF-07.
 Data: 2026-12-06.
 Origem: solicitação do responsável por uma instalação completa com Docker
 em outras máquinas, após o MVP e antes da documentação final.
@@ -2216,10 +2218,90 @@ As imagens oficiais do CompreFace têm requisitos de CPU/arquitetura a conferir
 na entrega. Referências técnicas:
 [Docker Compose e prontidão](https://docs.docker.com/compose/how-tos/startup-order/) e
 [CompreFace 1.2.0](https://github.com/exadel-inc/CompreFace/releases/tag/v1.2.0).
+### 15. Imagens Docker do frontend e backend
+
+Fonte versionada: [infra/docker/README.md](infra/docker/README.md).
+
+O INF-05 empacota a SPA e a API em duas imagens. Execute a partir da raiz do
+repositório com Docker em modo Linux e BuildKit habilitado.
+
+```powershell
+docker build --platform linux/amd64 -f infra/docker/frontend.Dockerfile -t academia-frontend:inf05 .
+docker build --platform linux/amd64 -f infra/docker/backend.Dockerfile -t academia-backend:inf05 .
+```
+
+#### Imagem web
+
+A primeira etapa usa Node 24.22.3 e npm 11.6.2 para instalar do lockfile e
+compilar com TypeScript e Vite. O Nginx 1.30.6 serve o resultado na porta 8080
+com UID 101. As bases são fixadas por versão e digest. [Node oficial](https://hub.docker.com/_/node/) · [Nginx oficial](https://hub.docker.com/_/nginx)
+
+- A SPA usa /api e desativa o painel técnico de curadoria por padrão.
+  Recargas de caminhos React devolvem o index.html. O HTML revalida a cada
+  consulta e os arquivos versionados em /assets/ têm cache imutável.
+- A API é encontrada pelo DNS Docker com o nome backend, na porta 8000.
+  /api/health e /api/openapi.json chegam aos caminhos correspondentes da API.
+  As rotas /api/v1, seus parâmetros, cookies e erros do backend são preservados.
+  Arquivo ausente e indisponibilidade do proxy têm resposta JSON.
+- Fotos sob /images/ viajam com a imagem web. Fotos cadastradas continuam
+  vindo pelas rotas da API, com as permissões existentes.
+- Para autenticação, ACADEMIA_AUTH_ORIGIN contém a URL exata vista pelo
+  navegador, incluindo a porta publicada. HTTP com
+  ACADEMIA_AUTH_ALLOW_LOCAL_HTTP=true é aceito apenas em loopback. O Nginx
+  define Host e cabeçalhos encaminhados. Para confiar nos encaminhados,
+  configure FORWARDED_ALLOW_IPS somente para o proxy ou a rede privada
+  que isola a API.
+
+#### Imagem Python
+
+A etapa de dependências usa a mesma base Debian slim e Python 3.12.16 do
+runtime. O uv 0.13.13 respeita uv.lock e instala somente as dependências de
+execução. O UID 10001 inicia o Uvicorn com um worker, preservando o uso
+exclusivo do Qdrant local por processo. A escuta usa UVICORN_HOST e
+UVICORN_PORT, com porta padrão 8000. Os logs de acesso brutos estão
+desativados. O /health mede vivacidade HTTP. [Python oficial](https://hub.docker.com/_/python/) · [uv em Docker](https://docs.astral.sh/uv/guides/integration/docker/)
+
+A imagem inclui código, migrations, seeds, schemas, seleções aprovadas e
+os documentos catalogados do repositório. A preparação é explícita, em
+processo dedicado, a partir de /opt/academia/backend. Exemplos de comandos
+nesse diretório:
+
+```text
+alembic -c ../database/alembic.ini upgrade head
+python -m scripts.bootstrap_admin
+python -m scripts.seed_catalog --actor UUID_DO_ADMINISTRADOR
+python -m app.modules.knowledge.embeddings.provision
+python -m scripts.prepare_knowledge --actor UUID_DO_ADMINISTRADOR
+```
+
+Cada comando usa suas variáveis já documentadas e portas dos serviços
+configurados. A imagem contém os insumos versionados; o build e o start
+não preparam banco, catálogo, biometria, corpus ou pesos. data, models e
+uploads começam vazios, graváveis pelo usuário da API, e são pontos para
+persistência no INF-06. A aplicação usa PyTorch na CPU. O lockfile Linux
+também traz bibliotecas CUDA como dependências transitivas, o que
+responde pela maior parte do tamanho da imagem. Nenhuma GPU é necessária.
+
+#### Verificação isolada
+
+```powershell
+python infra/docker/verificar_imagens.py
+python infra/docker/verificar_imagens.py --edge
+```
+
+O ensaio usa PostgreSQL 17 descartável e uma rede com identificadores
+gerados no momento. Apenas a web recebe uma porta de loopback. A primeira
+forma usa apenas Python e Docker no host. A opção Edge também usa Node,
+as dependências de teste do frontend e Microsoft Edge locais para
+verificar upload pelo navegador. A autenticação usa credenciais sintéticas
+em memória. O ensaio remove seus contêineres e sua rede ao terminar.
+
+A instalação integrada, configuração dos volumes e documentação de uso
+do Compose seguem nos cartões INF-06 e INF-07.
 
 ## 17. Modelo de dados, relacionamentos e invariantes
 
-Modelo lógico do escopo completo: 44 tabelas, 363 colunas e 76 referências, incluindo uma tabela futura. O schema físico na revisão 0029 tem 43 tabelas, 359 colunas e 77 constraints de chave estrangeira. A origem e a evolução do MER constam na visão geral e na comparação visual histórica da revisão 0016.
+Modelo lógico do escopo completo: 47 tabelas, 388 colunas e 79 referências, incluindo uma tabela futura. O schema físico na revisão 0032 tem 46 tabelas, 384 colunas e 81 constraints de chave estrangeira. A origem e a evolução do MER constam na visão geral e na comparação visual histórica da revisão 0016.
 
 ### 1. Modelo DBML completo
 
@@ -19136,8 +19218,8 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 |---|---|---|---|---|
 | [UX-10](docs/prompts/11-experiencia-interface/UX-10.md) | [Arte de fundo e fotos de equipamentos](docs/testes/ux10-fotografias.md) | MOD-00, MOD-01, MOD-10 | UX-09, EQP-01, VAL-02 | CONCLUIDO |
 | [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | CONCLUIDO |
-| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | PRONTO |
-| [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | BLOQUEADO |
+| [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | CONCLUIDO |
+| [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | PRONTO |
 | [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | BLOQUEADO |
 
 Ordem de execução: UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
@@ -20844,8 +20926,8 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
 concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
 sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
-as sessões de treino. A próxima sequência é INF-05 → INF-06 → INF-07 → VAL-03,
-uma entrega por vez. Use os
+as sessões de treino. INF-05 empacotou a SPA e a API em imagens separadas.
+A próxima sequência é INF-06 → INF-07 → VAL-03, uma entrega por vez. Use os
 estados do manifesto para escolher o próximo cartão elegível.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
@@ -25200,8 +25282,9 @@ Fonte versionada: [docs/instalacao/instalacao-local.md](docs/instalacao/instalac
 
 Prepare o ambiente uma vez. Depois use [Iniciar AcademIA e Encerrar
 AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
-os comandos do modo nativo validado. O modo portátil com Docker Compose
-será entregue separadamente em INF-05–INF-07.
+os comandos do modo nativo validado. As [imagens do modo portátil](infra/docker/README.md)
+foram verificadas separadamente. A instalação com Docker Compose segue em
+INF-06 e INF-07.
 [Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 #### Pré-requisitos
@@ -25671,7 +25754,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `eef3c3beccb4cf7142d9eff928e004b77d62c9ff8641314928fb7d644dd967dd` |
+| `AGENTS.md` | `0a4725fe9519244c2da526b006b2f5c603060715382276605039c1a7fba307f1` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `e55052b9c6bf29d2be900679e7165ee0688dd681826716db48c8b6bf68f581c6` |
@@ -25704,7 +25787,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `fc2449367eb95ccfc713c7a1b03042e4e6849b07d97c5ebe48e4705d4b5f4445` |
 | `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `fdf74445df2e4ba27c3dae339916c45fd1495fb94f9ad9b5de5bdb7c1a2b0df1` |
 | `docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md` | `1d6fe210330d7ed97d4454fcef830c3a1664fc08b9d403f5b899d376c339d763` |
-| `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `01170d278c655ebd0a3c5c63c6f5859549ddce4118e109f616f09e2e052d0b49` |
+| `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `4448fe8185ff27f70d7876aa724def59e8c70b95ecc358decf1bf55b17ffa950` |
 | `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
 | `docs/arquitetura/execucoes-de-treino.md` | `5b8571a0499e87aa2cb7a0c9b246f9126de5b62f365f0b4a50a04d2d8dd13b96` |
@@ -25737,12 +25820,12 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
-| `docs/especificacao/compilacao-spec.json` | `ce63ed602b0bbcc3773e655f3afddbfca92ebf733c59bd9bc3fd28bbc41faf21` |
+| `docs/especificacao/compilacao-spec.json` | `a6de03b96c07b5dbcb8ca41c13132d639635bcec273a01c547ae994299419fde` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `43ee9fe308438be8bdfd4dba7b825178991bf6c2c386d99f8b64d351af85590c` |
-| `docs/especificacao/visao-geral.md` | `1cc618ff284e8a34f148f0d70635bafce0d88d19e3c6a01c2a6c2d2d8cc69c28` |
+| `docs/especificacao/visao-geral.md` | `3c98ddec4f92234f5cc59dfe98e895606916995cf645142eb192bacf67f67da3` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
-| `docs/instalacao/instalacao-local.md` | `c43f0ae0635245b2a640588a4578c632cefcc6e72ade9b650a4cd13cddb17e7b` |
+| `docs/instalacao/instalacao-local.md` | `dfe8f040494e4475b87320c1d24fc8b03581e7f723dcfe66d7c7a1048b1aecda` |
 | `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
 | `docs/interface/creditos-de-imagens.md` | `977c927a07658d89440484ce6fcfc4eeed0d4d368013f5912c3c574a83cd681d` |
@@ -25760,7 +25843,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
 | `docs/prompts/11-experiencia-interface/UX-10.md` | `eafa739c1262c3eb416c60603af06487bafdf0c95ed31466bc6ce9067e7fdc93` |
-| `docs/prompts/README.md` | `44b2fff37703e934c5746654c2b2f1139b005a4da0eb14525cf5dcd5151fc435` |
+| `docs/prompts/README.md` | `d9f82fc50fbddb45044283c3c238d054a34df012f4b15b0641d0a15e47b80f52` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `3f14f5067af5f6ca9b8c28e2bf87bb99ee06dc9c98d5ab6360e9f67f7dec8c4c` |
@@ -25818,6 +25901,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `frontend/.env.example` | `1695913ea062a97cbf0f01d4cb67b74b7ca4cc5c2b59f5388d9ba10af5085f91` |
 | `frontend/README.md` | `8087005537ccbba2929d2fb1c38341efd58fa7619ca2e04a6167f02e6e203f4c` |
 | `frontend/package.json` | `fb1b0c8f5bb6eddcda683e7b2186c496ee15e2481a49e9a4e173dc77b69b2537` |
+| `infra/docker/README.md` | `fda6db5409a0e575b3e28d3d4b3d6ee5c5375f3b3d5fd0adb004203b8ec35eef` |
 | `iniciador.local.example.json` | `54be04e22c79846de440d5018fa8ddad7dc8c07dd4b152dcddf5f0b3104c1fad` |
 | `materiais/rag/catalogo.json` | `4c45559435609d3076ea6e61305ca820e04b89b40abe0f84186094fb61138e0c` |
 | `materiais/rag/corpus-inicial.json` | `3cb2e308492272016c5bf52c29f365e2f4a722dcb48d3ad9a3f28869e8d7dc51` |

@@ -2521,3 +2521,35 @@ A migration 0032 foi aplicada explicitamente ao banco de desenvolvimento
 após backup local verificado. As contagens de usuários, versões e itens
 prescritos permaneceram iguais. A checagem de revisão do iniciador passou
 com 0032, sem alterar seus comandos ou a configuração privada.
+
+## Imagens do frontend e backend (INF-05)
+
+A partir da raiz, com Docker Linux e BuildKit:
+
+    docker build --platform linux/amd64 -f infra/docker/frontend.Dockerfile -t academia-frontend:inf05 .
+    docker build --platform linux/amd64 -f infra/docker/backend.Dockerfile -t academia-backend:inf05 .
+    python infra/docker/verificar_imagens.py --edge
+
+Ensaio em Docker Engine 29.10.1 (Linux/amd64) no Docker Desktop em Windows.
+Os builds finais usaram uma exportação dos arquivos do Git e dos arquivos
+do INF-05 em diretório separado, sem .git, .env, dependências ou dados do host.
+Imagem web: 90.1 MiB. Imagem API: 8.75 GiB segundo docker image inspect,
+incluindo as dependências Linux transitivas do PyTorch fixadas em uv.lock.
+
+- Nginx: recarga de rota profunda, revalidação do HTML, cache imutável de
+  ativos e WebP do catálogo passaram. O primeiro teste flagrou tipo MIME
+  herdado de ativo ausente. A correção foi retestada para 404 de ativos,
+  413 local e 502 quando a API está ausente, todos com JSON.
+- API: saúde e OpenAPI (incluindo TRN-05) pelo proxy, 404 autêntico, CPU
+  do PyTorch e leitura dos insumos empacotados passaram. Banco PostgreSQL
+  17 descartável permaneceu vazio na subida. Aplicaram-se explicitamente
+  migrations até 0032, primeiro administrador e seed de demonstração.
+  Sessão, cookies, origem incorreta e exigência de CSRF passaram.
+- Microsoft Edge 158.0.4370.61, a 390 px: seletor de arquivo, cancelamento, seleção com
+  revalidação pendente, envio PNG, recarga e exibição no catálogo. JPG
+  inválido foi recusado com 422 e preservou a foto anterior.
+- Lockfiles, ESLint, TypeScript, build de produção, documentação, SPEC
+  e diff passaram. O iniciador nativo preserva seus caminhos e serviços
+  e não foi afetado. A instalação integrada segue em INF-06 e INF-07.
+
+[Configuração, imagens e limites](../../infra/docker/README.md).

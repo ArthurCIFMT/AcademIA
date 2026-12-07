@@ -106,12 +106,16 @@
         {
           "arquivo": "docs/arquitetura/decisoes/ADR-014-docker-compose-local.md",
           "titulo": "Instalação acadêmica portátil com Docker Compose"
+        },
+        {
+          "arquivo": "infra/docker/README.md",
+          "titulo": "Imagens Docker do frontend e backend"
         }
       ]
     },
     {
       "titulo": "17. Modelo de dados, relacionamentos e invariantes",
-      "nota": "Modelo lógico do escopo completo: 44 tabelas, 363 colunas e 76 referências, incluindo uma tabela futura. O schema físico na revisão 0029 tem 43 tabelas, 359 colunas e 77 constraints de chave estrangeira. A origem e a evolução do MER constam na visão geral e na comparação visual histórica da revisão 0016.",
+      "nota": "Modelo lógico do escopo completo: 47 tabelas, 388 colunas e 79 referências, incluindo uma tabela futura. O schema físico na revisão 0032 tem 46 tabelas, 384 colunas e 81 constraints de chave estrangeira. A origem e a evolução do MER constam na visão geral e na comparação visual histórica da revisão 0016.",
       "fontes": [
         {
           "arquivo": "docs/arquitetura/modelo-de-dados/modelo-logico.dbml",

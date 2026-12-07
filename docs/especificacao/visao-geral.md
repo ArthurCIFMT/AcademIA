@@ -121,8 +121,9 @@ de qualidade/latência pertencem às entregas de RAG/IA.
 A instalação nativa Windows validada segue o
 [ADR-005](../../docs/arquitetura/decisoes/ADR-005-servicos-locais-e-entrega.md).
 A alternativa local portátil com Docker Compose segue o
-[ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) e aguarda
-implementação de INF-05–INF-07.
+[ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md). As
+[imagens separadas da SPA e da API](../../infra/docker/README.md) foram
+validadas em INF-05. A orquestração e o aceite integrado seguem em INF-06/07.
 
 O [guia de instalação local](../../docs/instalacao/instalacao-local.md) consolida
 pré-requisitos, lockfiles e o preparo explícito de schema, catálogo e corpus.
@@ -268,9 +269,9 @@ O [VAL-02](../testes/val02-aceitacao-final.md) concluiu a validação nativa.
 O [UX-10](../testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
 demonstração. O [TRN-05](../arquitetura/execucoes-de-treino.md) entregou
-registro, correções auditadas e histórico de sessões realizadas. A próxima
-etapa é [INF-05](../prompts/09-infraestrutura/INF-05.md). INF-05–INF-07
-empacotam, integram e validam Docker Compose.
+registro, correções auditadas e histórico de sessões realizadas. INF-05
+entregou as duas imagens. A próxima etapa é
+[INF-06](../prompts/09-infraestrutura/INF-06.md), que integra os serviços no Compose.
 VAL-03 depende dessa validação para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
