@@ -422,11 +422,12 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [TRN-05](04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | CONCLUIDO |
 | [INF-05](09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | CONCLUIDO |
 | [INF-06](09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | CONCLUIDO |
-| [INF-07](09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | PRONTO |
+| [INF-07](09-infraestrutura/INF-07.md) | [Aceite em projeto limpo no Docker Desktop](../testes/inf07-aceitacao-compose.md) | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | CONCLUIDO |
 
 Ordem de execução: UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
 Os aceites nativos de VAL-01 e VAL-02 mantêm sua revisão e evidência. A
-instalação empacotada será validada por INF-07 antes do roteiro final.
+instalação empacotada foi aprovada no Docker Desktop pelo INF-07. O ensaio em
+outra máquina ou VM com AVX por hardware fica para depois de VAL-03.
 [Decisão de arquitetura](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 ## Validação final
@@ -435,7 +436,7 @@ instalação empacotada será validada por INF-07 antes do roteiro final.
 |---|---|---|---|---|
 | [VAL-01](10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
-| [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | BLOQUEADO |
+| [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | PRONTO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](testes-e-correcoes/17-designacao-automatica-e-perfil.md),

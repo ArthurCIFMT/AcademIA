@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { expect, request, type Page } from "@playwright/test";
 
 export const origin = process.env.ACADEMIA_E2E_ORIGIN!;
+const mailboxOrigin = process.env.ACADEMIA_E2E_MAILPIT_ORIGIN ?? "http://127.0.0.1:8025";
 export const password = process.env.ACADEMIA_E2E_PASSWORD!;
 export const fixture = JSON.parse(readFileSync(process.env.ACADEMIA_E2E_FIXTURE!, "utf8")) as {
   usuarios: Record<string, { id: string; email: string; onboarding_id?: string }>;
@@ -33,11 +34,11 @@ export async function mailLink(email: string, pathname: string) {
   let found = "";
   try {
     await expect.poll(async () => {
-      const reply = await mailbox.get("http://127.0.0.1:8025/api/v1/search?query=" + encodeURIComponent("to:" + email));
+      const reply = await mailbox.get(mailboxOrigin + "/api/v1/search?query=" + encodeURIComponent("to:" + email));
       expect(reply.ok()).toBeTruthy();
       const body = await reply.json() as { messages: { ID: string }[] };
       for (const item of body.messages) {
-        const detail = await (await mailbox.get("http://127.0.0.1:8025/api/v1/message/" + item.ID)).json() as { Text: string };
+        const detail = await (await mailbox.get(mailboxOrigin + "/api/v1/message/" + item.ID)).json() as { Text: string };
         for (const match of detail.Text.matchAll(/https?:\/\/[^\s<>"']+/g)) {
           const url = new URL(match[0]);
           if (url.origin === origin && url.pathname === pathname) { found = url.href; return true; }

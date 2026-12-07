@@ -121,9 +121,10 @@ designado. Reproduzir o histórico de execução separado da prescrição e test
 preservação dos registros após a retenção de fichas.
 O [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md) define
 imagens separadas para entrega web e monólito Python, serviços/volumes privados,
-preparo explícito e validação em outra máquina ou VM limpa. Para reproduzir
-uma entrega anterior, o manifesto e suas evidências identificam o que já
-foi implementado e quais plataformas passaram no ensaio.
+preparo explícito e aceite em projeto limpo no Docker Desktop para Windows.
+O ensaio em outra máquina ou VM com AVX por hardware fica para depois da
+entrega final. Para reproduzir uma entrega anterior, o manifesto e suas
+evidências identificam o que foi implementado e as plataformas comprovadas.
 
 ## Operação local reproduzível durante a evolução
 

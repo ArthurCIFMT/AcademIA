@@ -2,7 +2,10 @@
 
 Status: ACEITA. [Imagens web e API](../../../infra/docker/README.md) validadas
 em INF-05 e [integração Compose](../../instalacao/instalacao-compose.md)
-validada em INF-06. O aceite em outra máquina ou VM pertence a INF-07.
+validada em INF-06. O [aceite do INF-07](../../testes/inf07-aceitacao-compose.md)
+foi concedido para Docker Desktop no Windows em 07/12/2026. O responsável
+adiou a validação em outra máquina ou VM com AVX por hardware para depois
+de VAL-03.
 Data: 2026-12-06.
 Origem: solicitação do responsável por uma instalação completa com Docker
 em outras máquinas, após o MVP e antes da documentação final.

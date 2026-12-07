@@ -10,8 +10,11 @@
 
 ## Tarefa e referências
 
-Reproduzir o sistema completo a partir de um clone limpo e comprovar o uso
-em outra máquina ou VM limpa compatível com a stack. Leia
+Reproduzir o sistema completo a partir de um clone ou arquivo limpo no
+Docker Desktop para Windows, em projetos e volumes Compose dedicados.
+Em 07/12/2026, o responsável aprovou esse ambiente para o aceite acadêmico
+e transferiu a validação em outra máquina ou VM com AVX por hardware
+para depois de VAL-03. Leia
 [AGENTS.md](../../../AGENTS.md), [SPEC](../../../SPEC.md), o
 [contexto](../00-contexto-de-execucao.md), o [contrato](../00-contrato-operacional.md),
 [ADR-014](../../arquitetura/decisoes/ADR-014-docker-compose-local.md),
@@ -39,11 +42,10 @@ testada em VAL-01 e VAL-02. A evidência em Compose é desta rodada.
 
 ## Entregáveis e critérios de aceite
 
-1. Uma pessoa segue o README em ambiente limpo, a partir de clone ou arquivo
-   da revisão no GitHub, com navegador e Docker/Compose compatíveis no host.
-   Confirme passos executados, revisão,
-   versões do Docker/Compose, arquitetura, pré-requisitos e resultado do
-   primeiro acesso. Registre qual máquina/VM foi de fato usada.
+1. Uma pessoa segue o README a partir de clone ou arquivo da revisão no
+   GitHub, com navegador, Docker Desktop e dados de teste isolados. Confirme
+   passos executados, revisão, versões de Docker e Compose, arquitetura,
+   pré-requisitos, plataforma e resultado do primeiro acesso.
 2. Smoke e jornada integrada exercitam login/permissões, convites no Mailpit,
    onboarding, equipamentos/imagens, ficha manual, Assistente/RAG, geração
    controlada, consulta antes do parecer, exercício feito e histórico de

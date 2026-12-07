@@ -33,10 +33,10 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
 concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
 sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
-as sessões de treino. INF-05 empacotou a SPA e a API e INF-06 integrou
-os serviços, a preparação e os volumes no Compose. A próxima sequência é
-INF-07 → VAL-03, uma entrega por vez. Use os
-estados do manifesto para escolher o próximo cartão elegível.
+as sessões de treino. INF-05 empacotou a SPA e a API, INF-06 integrou
+os serviços, e INF-07 aprovou a instalação em Docker Desktop no Windows.
+O ensaio em outra máquina ou VM com AVX por hardware fica para depois
+de VAL-03, que é o próximo cartão elegível no manifesto.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos

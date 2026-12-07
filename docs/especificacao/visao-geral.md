@@ -271,10 +271,10 @@ O [UX-10](../testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
 demonstração. O [TRN-05](../arquitetura/execucoes-de-treino.md) entregou
 registro, correções auditadas e histórico de sessões realizadas. INF-05
-entregou as duas imagens e INF-06 integrou os serviços no Compose. A próxima
-etapa é [INF-07](../prompts/09-infraestrutura/INF-07.md), com aceite em ambiente
-limpo.
-VAL-03 depende dessa validação para fechar a documentação e o roteiro.
+entregou as duas imagens e INF-06 integrou os serviços no Compose.
+O [INF-07](../testes/inf07-aceitacao-compose.md) aprovou o Docker Desktop para
+Windows. A validação em outra máquina ou VM com AVX por hardware ficou
+adiada. VAL-03 está liberado para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).

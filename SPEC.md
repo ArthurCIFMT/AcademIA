@@ -289,10 +289,10 @@ O [UX-10](docs/testes/ux10-fotografias.md) entregou a ilustração sem pessoas
 na página inicial e no login, além das fotos licenciadas de equipamentos de
 demonstração. O [TRN-05](docs/arquitetura/execucoes-de-treino.md) entregou
 registro, correções auditadas e histórico de sessões realizadas. INF-05
-entregou as duas imagens e INF-06 integrou os serviços no Compose. A próxima
-etapa é [INF-07](docs/prompts/09-infraestrutura/INF-07.md), com aceite em ambiente
-limpo.
-VAL-03 depende dessa validação para fechar a documentação e o roteiro.
+entregou as duas imagens e INF-06 integrou os serviços no Compose.
+O [INF-07](docs/testes/inf07-aceitacao-compose.md) aprovou o Docker Desktop para
+Windows. A validação em outra máquina ou VM com AVX por hardware ficou
+adiada. VAL-03 está liberado para fechar a documentação e o roteiro.
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](docs/requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
@@ -2171,7 +2171,10 @@ Fonte versionada: [docs/arquitetura/decisoes/ADR-014-docker-compose-local.md](do
 
 Status: ACEITA. [Imagens web e API](infra/docker/README.md) validadas
 em INF-05 e [integração Compose](docs/instalacao/instalacao-compose.md)
-validada em INF-06. O aceite em outra máquina ou VM pertence a INF-07.
+validada em INF-06. O [aceite do INF-07](docs/testes/inf07-aceitacao-compose.md)
+foi concedido para Docker Desktop no Windows em 07/12/2026. O responsável
+adiou a validação em outra máquina ou VM com AVX por hardware para depois
+de VAL-03.
 Data: 2026-12-06.
 Origem: solicitação do responsável por uma instalação completa com Docker
 em outras máquinas, após o MVP e antes da documentação final.
@@ -2469,7 +2472,11 @@ com o mesmo ponto de referência. O backup facial e os vínculos biométricos
 do banco de domínio devem ser restaurados juntos. Preserve o arquivo privado
 em armazenamento protegido separado do repositório. Use um projeto alternativo
 para conferir uma restauração. O iniciador nativo continua com seu próprio
-fluxo e seus próprios dados. A validação em instalação limpa segue em INF-07.
+fluxo e seus próprios dados. O [ensaio de recuperação em volumes novos](docs/testes/inf07-aceitacao-compose.md#recuperação-em-volumes-novos)
+registra os artefatos e as verificações efetuadas. O INF-07 aprovou o
+Docker Desktop para Windows a partir de uma exportação limpa do Git.
+A validação em outra máquina ou VM com AVX por hardware fica para depois
+de VAL-03.
 
 ## 17. Modelo de dados, relacionamentos e invariantes
 
@@ -19179,9 +19186,10 @@ designado. Reproduzir o histórico de execução separado da prescrição e test
 preservação dos registros após a retenção de fichas.
 O [ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md) define
 imagens separadas para entrega web e monólito Python, serviços/volumes privados,
-preparo explícito e validação em outra máquina ou VM limpa. Para reproduzir
-uma entrega anterior, o manifesto e suas evidências identificam o que já
-foi implementado e quais plataformas passaram no ensaio.
+preparo explícito e aceite em projeto limpo no Docker Desktop para Windows.
+O ensaio em outra máquina ou VM com AVX por hardware fica para depois da
+entrega final. Para reproduzir uma entrega anterior, o manifesto e suas
+evidências identificam o que foi implementado e as plataformas comprovadas.
 
 #### Operação local reproduzível durante a evolução
 
@@ -19392,11 +19400,12 @@ o padrão e passam por suas próprias verificações visuais na entrega.
 | [TRN-05](docs/prompts/04-treinos/TRN-05.md) | Exercícios realizados e histórico de sessões | MOD-02, MOD-04, MOD-12 | TRN-04, PES-03, UX-10 | CONCLUIDO |
 | [INF-05](docs/prompts/09-infraestrutura/INF-05.md) | Imagens do frontend e backend | MOD-00 | INF-04, TRN-05 | CONCLUIDO |
 | [INF-06](docs/prompts/09-infraestrutura/INF-06.md) | Compose, redes, preparação e volumes | MOD-00, MOD-05, MOD-06, MOD-07, MOD-12 | INF-05, GATE-08 | CONCLUIDO |
-| [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | Aceite em ambiente limpo de Docker | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | PRONTO |
+| [INF-07](docs/prompts/09-infraestrutura/INF-07.md) | [Aceite em projeto limpo no Docker Desktop](docs/testes/inf07-aceitacao-compose.md) | MOD-00–MOD-12 conforme escopo entregue | INF-06, VAL-02 | CONCLUIDO |
 
 Ordem de execução: UX-10 → TRN-05 → INF-05 → INF-06 → INF-07 → VAL-03.
 Os aceites nativos de VAL-01 e VAL-02 mantêm sua revisão e evidência. A
-instalação empacotada será validada por INF-07 antes do roteiro final.
+instalação empacotada foi aprovada no Docker Desktop pelo INF-07. O ensaio em
+outra máquina ou VM com AVX por hardware fica para depois de VAL-03.
 [Decisão de arquitetura](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 #### Validação final
@@ -19405,7 +19414,7 @@ instalação empacotada será validada por INF-07 antes do roteiro final.
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
-| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | BLOQUEADO |
+| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | PRONTO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](docs/prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md),
@@ -20509,8 +20518,11 @@ Fonte versionada: [docs/prompts/09-infraestrutura/INF-07.md](docs/prompts/09-inf
 
 #### Tarefa e referências
 
-Reproduzir o sistema completo a partir de um clone limpo e comprovar o uso
-em outra máquina ou VM limpa compatível com a stack. Leia
+Reproduzir o sistema completo a partir de um clone ou arquivo limpo no
+Docker Desktop para Windows, em projetos e volumes Compose dedicados.
+Em 07/12/2026, o responsável aprovou esse ambiente para o aceite acadêmico
+e transferiu a validação em outra máquina ou VM com AVX por hardware
+para depois de VAL-03. Leia
 [AGENTS.md](AGENTS.md), [SPEC](SPEC.md), o
 [contexto](docs/prompts/00-contexto-de-execucao.md), o [contrato](docs/prompts/00-contrato-operacional.md),
 [ADR-014](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md),
@@ -20538,11 +20550,10 @@ testada em VAL-01 e VAL-02. A evidência em Compose é desta rodada.
 
 #### Entregáveis e critérios de aceite
 
-1. Uma pessoa segue o README em ambiente limpo, a partir de clone ou arquivo
-   da revisão no GitHub, com navegador e Docker/Compose compatíveis no host.
-   Confirme passos executados, revisão,
-   versões do Docker/Compose, arquitetura, pré-requisitos e resultado do
-   primeiro acesso. Registre qual máquina/VM foi de fato usada.
+1. Uma pessoa segue o README a partir de clone ou arquivo da revisão no
+   GitHub, com navegador, Docker Desktop e dados de teste isolados. Confirme
+   passos executados, revisão, versões de Docker e Compose, arquitetura,
+   pré-requisitos, plataforma e resultado do primeiro acesso.
 2. Smoke e jornada integrada exercitam login/permissões, convites no Mailpit,
    onboarding, equipamentos/imagens, ficha manual, Assistente/RAG, geração
    controlada, consulta antes do parecer, exercício feito e histórico de
@@ -21098,10 +21109,10 @@ controle de acesso, agenda, equipamentos, indicadores e geração assistida por 
 O MVP acadêmico está concluído, com TST-01 aprovado, PG-01 fechado e UX-09
 concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
 sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
-as sessões de treino. INF-05 empacotou a SPA e a API e INF-06 integrou
-os serviços, a preparação e os volumes no Compose. A próxima sequência é
-INF-07 → VAL-03, uma entrega por vez. Use os
-estados do manifesto para escolher o próximo cartão elegível.
+as sessões de treino. INF-05 empacotou a SPA e a API, INF-06 integrou
+os serviços, e INF-07 aprovou a instalação em Docker Desktop no Windows.
+O ensaio em outra máquina ou VM com AVX por hardware fica para depois
+de VAL-03, que é o próximo cartão elegível no manifesto.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos
@@ -25926,7 +25937,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `0fd9422e56f8c0ce60ea9ad018304b963df6d945423411ddbcfdfd135ec0261b` |
+| `AGENTS.md` | `b96833cd016d8bdf444355447d72489904b62f98dda390ebf78ee2b2e88620ba` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `e55052b9c6bf29d2be900679e7165ee0688dd681826716db48c8b6bf68f581c6` |
@@ -25959,7 +25970,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/decisoes/ADR-011-amostra-real-minima.md` | `fc2449367eb95ccfc713c7a1b03042e4e6849b07d97c5ebe48e4705d4b5f4445` |
 | `docs/arquitetura/decisoes/ADR-012-estabilidade-ia-e-cobertura-aerobica.md` | `fdf74445df2e4ba27c3dae339916c45fd1495fb94f9ad9b5de5bdb7c1a2b0df1` |
 | `docs/arquitetura/decisoes/ADR-013-normalizacao-persistencia-ia-chat.md` | `1d6fe210330d7ed97d4454fcef830c3a1664fc08b9d403f5b899d376c339d763` |
-| `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `4b0ba522920dc117655d1778c195aeda8dbaa6124477bed2ba7df642578c8e94` |
+| `docs/arquitetura/decisoes/ADR-014-docker-compose-local.md` | `cd5e0c13dd71be5c7bf5e2bd1c9099494107fbd53fa51b5705ce9fba84babf86` |
 | `docs/arquitetura/designacoes.md` | `dd32437c91de24f661490597be64c27d1410a40b898f928cc46894e75edf606d` |
 | `docs/arquitetura/equipamentos.md` | `1bc2803d130d0ae5d91b791379f06d16b50ae9bd38a00beff270111892144098` |
 | `docs/arquitetura/execucoes-de-treino.md` | `5b8571a0499e87aa2cb7a0c9b246f9126de5b62f365f0b4a50a04d2d8dd13b96` |
@@ -25993,11 +26004,11 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
 | `docs/especificacao/compilacao-spec.json` | `1565fc1c6f9092c7872db92657cda72e125765b0f9f829cd7ccb34e94ebb26ab` |
-| `docs/especificacao/roteiro-reconstrucao.md` | `43ee9fe308438be8bdfd4dba7b825178991bf6c2c386d99f8b64d351af85590c` |
-| `docs/especificacao/visao-geral.md` | `05345303f66c480edef9e2324882062060fd942f7607ac6155b008b876dc03f4` |
+| `docs/especificacao/roteiro-reconstrucao.md` | `118b80698becab0fa2244cb61e54534e0521ccad1a01452f818d710569dff7e0` |
+| `docs/especificacao/visao-geral.md` | `27fa8ef75343aac9fa2a03ff4a1d16c8abb49b45b1a00db0bf1f18d61fe4c9c4` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
-| `docs/instalacao/instalacao-compose.md` | `a1c41dca8a38aa992f50b963d81c4e27e2175179791ee005812557fa8dd0b866` |
+| `docs/instalacao/instalacao-compose.md` | `63da1def3b991e158a1c4e7858fe72799952d8ef7a1f4e6b951ca19c97a0fa7e` |
 | `docs/instalacao/instalacao-local.md` | `f204dc36a4eb26ec9aa2eb6bd2b33d6c8347f6833a71a799621e41b6cb619e34` |
 | `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
@@ -26005,7 +26016,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/04-treinos/TRN-05.md` | `eccb8a890b84b4fbd9afd3af1a796a3b2d2adc298c033deba487b4b2a088f2fd` |
 | `docs/prompts/09-infraestrutura/INF-05.md` | `950a568587a37810adc82821dc4bde1e344fdaad661a061dab9cfc64795cc523` |
 | `docs/prompts/09-infraestrutura/INF-06.md` | `b08ca1252518fa5666e62d89f787503b5f83467314b3ce6b1e94519562a0b6ff` |
-| `docs/prompts/09-infraestrutura/INF-07.md` | `e03a8b183fa3d1d34bcff9e17bbae219345fba7e7e0c2dfc2b6fd549eb88ca9f` |
+| `docs/prompts/09-infraestrutura/INF-07.md` | `f9d9467566b860d6649250598c8362cc49ec5cdbf2bf25e0960dcc73b6dff2ee` |
 | `docs/prompts/11-experiencia-interface/UX-01.md` | `0bc321c8654b85591b2e23829d2aee835e3023093a7d1a159fd277de9490a2fe` |
 | `docs/prompts/11-experiencia-interface/UX-02.md` | `450a9d31071288453e5d4e0eebbc32da50db36917aa624d0ee44540b7449f59c` |
 | `docs/prompts/11-experiencia-interface/UX-03.md` | `5e087b620c8e9b835dc9564247b330f6749ba419776cc303e9a21e162d85dcc9` |
@@ -26016,7 +26027,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
 | `docs/prompts/11-experiencia-interface/UX-10.md` | `eafa739c1262c3eb416c60603af06487bafdf0c95ed31466bc6ce9067e7fdc93` |
-| `docs/prompts/README.md` | `2d216c5dad80ae50ff4dc510448061c01447c7bbcaaeca3d1b66231a603ee9dc` |
+| `docs/prompts/README.md` | `fb67151e5b9e6707ce397542702ea28e335fa80041cc90763e6d4d2f2d41be32` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `3f14f5067af5f6ca9b8c28e2bf87bb99ee06dc9c98d5ab6360e9f67f7dec8c4c` |

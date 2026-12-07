@@ -2596,5 +2596,20 @@ abaixo partem da raiz e exigem um projeto de teste vazio.
   exercitado com convite real neste ensaio. Ruff, mypy, documentação,
   SPEC e diff passaram. O iniciador nativo ficou compatível sem alteração.
 
-O aceite ponta a ponta em outro ambiente e a restauração de backup em
-novos volumes pertencem ao INF-07. [Instalação Compose](../instalacao/instalacao-compose.md).
+O aceite ponta a ponta no Docker Desktop, em projeto limpo, e a restauração
+de backup em novos volumes pertencem ao INF-07. [Instalação Compose](../instalacao/instalacao-compose.md).
+
+## Aceite do Compose em ambiente limpo (INF-07)
+
+As [evidências da rodada](inf07-aceitacao-compose.md) registram os cenários
+em Compose, o uso de dados sintéticos, a restauração e o progresso na VM.
+A configuração do Playwright para o Compose roda no diretório frontend e
+acessa a origem do projeto de teste.
+
+    node node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.compose.config.ts
+
+As imagens de equipamentos também passaram no comando de upload do INF-05
+com a origem do Compose. A restauração em outro projeto confirmou domínio,
+fotos, índice vetorial, Mailpit e reconhecimento. O aceite foi concluído
+no Docker Desktop. O ensaio em outro ambiente com AVX por hardware
+permanece pendente após VAL-03, conforme decisão do responsável.

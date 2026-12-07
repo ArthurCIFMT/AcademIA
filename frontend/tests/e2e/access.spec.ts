@@ -83,7 +83,7 @@ async function verifyProfilePhoto(page: Page, file: string) {
 }
 
 async function enter(page: Page, outcome: string) {
-  await page.getByLabel("Selecionar foto", { exact: true }).setInputFiles(process.env.ACADEMIA_E2E_ACCESS_PHOTO!);
+  await page.getByLabel("Selecionar foto", { exact: true }).setInputFiles((process.env.ACADEMIA_E2E_ACCESS_CAPTURE ?? process.env.ACADEMIA_E2E_ACCESS_PHOTO)!);
   await page.getByRole("button", { name: "Registrar entrada", exact: true }).click();
   await expect(page.getByText(outcome, { exact: true })).toBeVisible();
 }

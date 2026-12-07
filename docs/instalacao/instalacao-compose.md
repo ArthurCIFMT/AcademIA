@@ -164,4 +164,8 @@ com o mesmo ponto de referência. O backup facial e os vínculos biométricos
 do banco de domínio devem ser restaurados juntos. Preserve o arquivo privado
 em armazenamento protegido separado do repositório. Use um projeto alternativo
 para conferir uma restauração. O iniciador nativo continua com seu próprio
-fluxo e seus próprios dados. A validação em instalação limpa segue em INF-07.
+fluxo e seus próprios dados. O [ensaio de recuperação em volumes novos](../testes/inf07-aceitacao-compose.md#recuperação-em-volumes-novos)
+registra os artefatos e as verificações efetuadas. O INF-07 aprovou o
+Docker Desktop para Windows a partir de uma exportação limpa do Git.
+A validação em outra máquina ou VM com AVX por hardware fica para depois
+de VAL-03.

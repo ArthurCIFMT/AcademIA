@@ -26,8 +26,9 @@ A revisão manual pode ser feita no aplicativo local. As entregas pós-MVP inclu
 o acesso biométrico e os registros financeiros didáticos. A instalação acadêmica
 já validada usa serviços nativos no Windows e CompreFace em Docker. O
 [modo portátil com Docker Compose](docs/instalacao/instalacao-compose.md) foi
-integrado em INF-06. INF-07 cobre o aceite em outra máquina ou VM limpa.
-[Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
+integrado em INF-06 e [aprovado no Docker Desktop para Windows](docs/testes/inf07-aceitacao-compose.md)
+em INF-07. O ensaio em outra máquina ou VM com AVX por hardware fica para
+depois de VAL-03. [Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
 
 O [manifesto](docs/prompts/README.md) registra capacidades entregues, pendentes,
 dependências e evidências. O resumo por módulo está no
