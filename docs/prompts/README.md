@@ -436,7 +436,7 @@ outra máquina ou VM com AVX por hardware fica para depois de VAL-03.
 |---|---|---|---|---|
 | [VAL-01](10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
-| [VAL-03](10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | PRONTO |
+| [VAL-03](10-validacao-final/VAL-03.md) | [Roteiro e teste manual final](../demonstracao/roteiro-final.md) | MOD-00 | VAL-02, INF-04, INF-07 | CONCLUIDO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](testes-e-correcoes/17-designacao-automatica-e-perfil.md),

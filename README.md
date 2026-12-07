@@ -46,7 +46,12 @@ em um requisito ou cartão não significa implementação concluída.
 - [Estratégia](docs/testes/estrategia.md) e [comandos/resultados](docs/testes/comandos.md).
 - [Materiais para RAG](materiais/rag/README.md).
 
-## Execução local
+## Teste manual final e execução local
+
+Comece pelo [checklist final do AcademIA](docs/demonstracao/roteiro-final.md).
+Ele reúne os comandos reais de abertura e encerramento, a preparação de
+contas de demonstração e o roteiro por papel. Consulte também a
+[evidência do VAL-03](docs/demonstracao/roteiro-final.md#evidência-do-val-03).
 
 Siga os guias de [PostgreSQL e migrations](database/README.md),
 [backend Python](backend/README.md), [frontend React](frontend/README.md) e

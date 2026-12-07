@@ -292,7 +292,8 @@ registro, correções auditadas e histórico de sessões realizadas. INF-05
 entregou as duas imagens e INF-06 integrou os serviços no Compose.
 O [INF-07](docs/testes/inf07-aceitacao-compose.md) aprovou o Docker Desktop para
 Windows. A validação em outra máquina ou VM com AVX por hardware ficou
-adiada. VAL-03 está liberado para fechar a documentação e o roteiro.
+para uma rodada posterior. VAL-03 concluiu a documentação com
+[roteiro de demonstração e checklist manual](docs/demonstracao/roteiro-final.md).
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](docs/requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).
@@ -19414,7 +19415,7 @@ outra máquina ou VM com AVX por hardware fica para depois de VAL-03.
 |---|---|---|---|---|
 | [VAL-01](docs/prompts/10-validacao-final/VAL-01.md) | Rastreabilidade e escopo final | MOD-00–MOD-12 | PG-02 | CONCLUIDO |
 | [VAL-02](docs/prompts/10-validacao-final/VAL-02.md) | Aceitação e regressão dos módulos finais | MOD-00–MOD-12 conforme escopo | VAL-01, ACS-08 | CONCLUIDO |
-| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | Documentação e roteiro de demonstração acadêmica | MOD-00 | VAL-02, INF-04, INF-07 | PRONTO |
+| [VAL-03](docs/prompts/10-validacao-final/VAL-03.md) | [Roteiro e teste manual final](docs/demonstracao/roteiro-final.md) | MOD-00 | VAL-02, INF-04, INF-07 | CONCLUIDO |
 
 Após o teste manual, a ordem recomendada é
 [17 — designação e perfil](docs/prompts/testes-e-correcoes/17-designacao-automatica-e-perfil.md),
@@ -20907,7 +20908,7 @@ ou nas notas abaixo.
 | RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](docs/testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](docs/testes/val02-aceitacao-final.md). | Entregue |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](docs/testes/comandos.md#notificações). [Jornadas do MVP](docs/testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
-| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais; INF-05–INF-07 · Compose | [Modo nativo](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). [Plano Compose](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md). | Nativo entregue; Compose planejado |
+| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais; INF-05–INF-07 · Compose | [Modo nativo](docs/testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md). [Aceite Compose](docs/testes/inf07-aceitacao-compose.md). [Roteiro final](docs/demonstracao/roteiro-final.md). | Nativo entregue; Compose validado no Docker Desktop |
 | RNF-13 | RAG-05 · p95 da busca ≤ 2 s no conjunto fixado | [Relatório RAG-05](docs/testes/rag05-avaliacao.json). Busca p95 2,12 ms em 28 consultas com sete trechos. | Recorte medido |
 | RNF-14 | UX-09/ACS-06/AUL-01/FIN-03 · interface móvel | [Aceite UX-09](docs/testes/ux09-aceite-visual.md). [Agenda](docs/testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Visitas e lotação](docs/testes/comandos.md#acs-06--interface-de-frequência-e-lotação). [Painel financeiro](docs/testes/comandos.md#fin-03--indicadores-financeiros-simulados). | Entregue |
 | RNF-15 | FND-06/NTF-01/INF-03 · diagnósticos com minimização | [Falha do PostgreSQL](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais). [Entrega SMTP e proteção de links](docs/testes/comandos.md#notificações). | Entregue |
@@ -20941,14 +20942,15 @@ ou nas notas abaixo.
 | Fonte | Conferência |
 |---|---|
 | [MER original](docs/arquitetura/modelo-de-dados/original/README.md) | Preservado pelo hash de referência. Suas 18 entidades são conceituais. O [relatório comparativo](docs/arquitetura/revisao-mer.md) registra os desdobramentos de identidade, designação, versões, equipamentos, IA e acesso. |
-| [Modelo lógico DBML](docs/arquitetura/modelo-de-dados/modelo-logico.dbml), [JSON](docs/arquitetura/modelo-de-dados/modelo-logico.json) e [dicionário](docs/arquitetura/modelo-de-dados/dicionario.md) | 44 tabelas, 363 colunas e 76 referências lógicas. `academia` fica planejada como configuração singleton. |
+| [Modelo lógico DBML](docs/arquitetura/modelo-de-dados/modelo-logico.dbml), [JSON](docs/arquitetura/modelo-de-dados/modelo-logico.json) e [dicionário](docs/arquitetura/modelo-de-dados/dicionario.md) | 47 tabelas, 388 colunas e 79 referências lógicas no modelo vigente. `academia` representa a academia única. |
 | [Migrations e PostgreSQL](database/README.md) | Revisão `0027` com 43 tabelas, 357 colunas e 77 constraints de chave estrangeira no schema `academia`. Foi comparado ao metadata do ORM antes e depois do round trip. A 0027 acrescenta os dois campos do recibo simulado. |
 | [Diagrama físico histórico](docs/arquitetura/modelo-de-dados/visualizacao-otimizada/README.md) | Retrato da revisão 0016, mantido como evidência da normalização. |
 
 As contagens de referências lógicas e constraints físicas usam critérios próprios.
 Após VAL-01, as migrations 0028 e 0029 acrescentaram endereço e miniatura.
-O modelo físico passa a 359 colunas, com as mesmas tabelas e referências.
-O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
+Esse recorte passou a 359 colunas, com as mesmas tabelas e referências.
+A instalação Compose exercitou a revisão `0032`, incluindo o histórico de
+sessões do TRN-05. O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
 `0027` e a divergência na expectativa do teste legado constam no
 [registro de execução](docs/testes/comandos.md#val-01--conferência-documental-e-do-modelo).
 
@@ -21111,8 +21113,11 @@ concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
 sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
 as sessões de treino. INF-05 empacotou a SPA e a API, INF-06 integrou
 os serviços, e INF-07 aprovou a instalação em Docker Desktop no Windows.
-O ensaio em outra máquina ou VM com AVX por hardware fica para depois
-de VAL-03, que é o próximo cartão elegível no manifesto.
+VAL-03 concluiu a documentação e publicou o
+[roteiro do teste manual final](docs/demonstracao/roteiro-final.md).
+O ensaio em outra máquina ou VM com AVX por hardware ficou pendente
+para uma rodada posterior. Correções e evidências posteriores devem ser
+registradas no escopo da entrega correspondente.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos
@@ -24436,7 +24441,135 @@ Em frontend/, use os comandos de teste, lint, tipos e build do
 das dependências instaladas pelo Node 24. Para repetir o envio integrado,
 use a [suíte E2E](docs/testes/aceitacao-mvp.md), com banco de teste vazio e uma pasta
 isolada para os arquivos indicada por ACADEMIA_EQUIPMENT_IMAGES_DIR.
-### 24. Correção do histórico e regressão completa de unitários/integração do MVP
+### 24. Aceite do Compose e ensaio posterior em outro ambiente
+
+Fonte versionada: [docs/testes/inf07-aceitacao-compose.md](docs/testes/inf07-aceitacao-compose.md).
+
+Rodada de 06/12/2026 sobre a revisão `9b9366b29192af7dbf64421fe70c5438247ae86e`.
+**Aceite acadêmico concluído em 07/12/2026 no Docker Desktop para Windows.**
+O responsável aprovou essa plataforma para o INF-07 e adiou a jornada em
+outra máquina ou VM com AVX por hardware para depois de VAL-03. O ensaio
+usou contas, fotos e volumes sintéticos dedicados. O modo nativo permanece
+com a evidência própria de [VAL-02](docs/testes/val02-aceitacao-final.md).
+
+#### Checkout e execução local
+
+A exportação de `git archive --format=tar HEAD` corresponde à revisão publicada.
+O SHA-256 do tar foi
+`7b4eb9dcc151ec345a008caa7d65c972f43e8930d6c0ba2d1364ec212564e7d9`.
+A pasta extraída começou sem Git, credenciais, pacotes instalados, pesos ou
+dados do host. A execução usou Docker Desktop no Windows, Engine 29.10.1,
+Compose v5.8.1, Linux/amd64. Portas e nomes de projeto foram exclusivos.
+`docker compose config --quiet`, builds das duas imagens, prontidão e o
+preparo da revisão 0032 passaram. Duas aplicações da migration, repetição
+do bootstrap e da carga de catálogo preservaram os cadastros.
+O E5 foi baixado e verificado por hash. Com a API parada, o preparo
+registrou 24 ingestões no Qdrant real.
+
+| Ensaio em Microsoft Edge 158.0.4370.61 | Resultado |
+|---|---|
+| Acesso autorizado e perfis móveis | Passou em 375 px. Exercitou convidado, papéis, fotos JPEG/PNG de perfil, matrícula, primeiro reconhecimento e saída. Lotação 0 → 1 → 0, segunda entrada em 12 horas recusada e frequência com isolamento. |
+| CompreFace e dados de teste | CompreFace 1.2.0/FaceNet real. A referência e a nova captura são quadros distintos da identidade sintética de DigiFace-1M usada no ensaio. As chaves são exclusivas da rodada. |
+| Financeiro e painel | A jornada de acesso passou pelo registro simulado e pelo painel administrativo. |
+| Onboarding, ficha e agenda | Passou em 390 px. Convite real no Mailpit, rascunho, reabertura, conclusão, agenda editável conforme papel, ficha manual publicada, consulta antes do parecer e parecer do instrutor. |
+| TRN-05 | Passou em 390 px. Exercício marcado como feito, carga e repetições informadas e sessão consultada no histórico após recarga. |
+| Assistente e geração | Pergunta recuperou evidência com Qdrant/E5 real. A credencial ausente foi tratada na resposta. A geração falhou de forma controlada, com a ficha manual preservada. O ensaio usou chaves externas vazias. |
+| Equipamentos e fotos | Passou em 390 px. Seletor da página, cancelamento, foco com sessão em revalidação, envio PNG, recarga e catálogo público. JPG inválido foi rejeitado com a imagem anterior preservada. |
+
+[DigiFace-1M, imagens renderizadas da revisão usada no GATE-08](https://github.com/microsoft/DigiFace1M/tree/1d173f305de9afefafb8589ce8e726ec685863e5/docs/img).
+
+#### Recuperação em volumes novos
+
+A API, o frontend, a caixa de teste e as interfaces de escrita da biometria
+foram parados para o backup coordenado. Os dumps de `academia_dev` e `frs`
+foram copiados pelo Compose e acompanhados dos arquivos dos volumes da API
+(`data`, `models` e `uploads`) e do Mailpit. Os arquivos gerados foram
+identificados por SHA-256 na saída privada da rodada.
+
+O novo projeto usou senhas de banco e portas diferentes. Restauraram-se o banco
+de domínio com o dono `academia_dev_app` e o banco facial com o papel do
+serviço. Os volumes foram extraídos com seus identificadores de usuário
+e grupo. O novo ambiente confirmou login, foto de perfil, imagem do catálogo,
+lotação, histórico de treino, busca semântica, mensagens e uma nova detecção
+reconhecida acima de 0,95 na coleção restaurada.
+Após remover a configuração de manutenção, apenas a SPA ficou publicada
+em loopback. Os projetos da rodada foram parados com os volumes preservados.
+
+#### VM independente e pendências
+
+Foi criado um convidado Ubuntu 24.04.5 LTS Linux/x86_64 com 4 vCPUs,
+8 GiB, QEMU/WHPX, Docker Engine 29.10.1 e Compose v5.8.1. A exportação
+do Git teve o mesmo SHA-256 dentro do convidado. As imagens das dependências
+foram obtidas pelo daemon do Ubuntu. O ambiente é separado do Docker
+Desktop usado na primeira rodada.
+Os builds das duas imagens terminaram com sucesso. Frontend, backend,
+PostgreSQL e Mailpit subiram na VM. As migrações foram aplicadas duas vezes,
+o administrador de teste autenticou-se e /api/health e /api/openapi.json
+responderam pelo proxy. O ensaio da VM cobriu esses serviços.
+
+O QEMU 11.1.0 permitiu a instalação do Ubuntu, mas o kernel convidado
+desabilitou XSAVE e AVX devido à inconsistência de tamanhos 832/576.
+A distribuição portátil de QEMU 11.2 incluía uma camada SDL2 sem a SDL3.
+A cópia da SDL3 3.4.22 autenticada resolveu o aviso de inicialização.
+As duas variantes de 11.2 RC ainda falharam no acelerador WHPX desse host.
+O FaceNet requer AVX na configuração adotada. O aceite nessa VM ficou
+incompleto. A validação da plataforma independente foi adiada.
+
+[Discussão e correção de XSAVE no QEMU](https://lore-kernel.gnuweeb.org/qemu-devel/20261109133035.7985-3-mohamed%40unpredictable.fr/T/) ·
+[CompreFace e requisitos de CPU](https://github.com/exadel-inc/CompreFace/tree/v1.2.0) ·
+[SDL 3.4.22](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.22).
+
+##### Reteste de 07/12/2026 com AVX emulado
+
+O mesmo convidado iniciou em QEMU 11.1.0, com TCG multithread e CPU `max`.
+O convidado enumerou AVX e carregou os registradores estendidos. O catálogo
+de demonstração criou 16 equipamentos e 30 exercícios. O E5-small de
+384 dimensões foi obtido pelo procedimento de preparo. A API respondeu
+`200` ao teste interno estendido e a caixa Mailpit respondeu `200`.
+
+O núcleo FaceNet permaneceu indisponível pela verificação de prontidão.
+O teste HTTP de dentro do contêiner expirou em 90 segundos e o Compose
+manteve o serviço como `unhealthy`. Os demais serviços dependentes do
+núcleo facial não concluíram a subida completa. A simples presença de AVX
+no convidado é insuficiente para confirmar prontidão e reconhecimento.
+A rodada anterior no Windows conserva sua evidência de biometria real,
+jornadas no Edge e recuperação de volumes. O responsável aprovou essa
+rodada para concluir o cartão e liberar VAL-03. Para ampliar o suporte
+comprovado, repetir instalação, reconhecimento e restauração em outra
+máquina ou VM limpa Linux/amd64 com AVX por hardware e identificar a
+revisão executada. A VM de teste e seus arquivos temporários foram removidos.
+
+[Suporte de QEMU/TCG a AVX e AVX2](https://www.qemu.org/2022/12/14/qemu-7-2-0/).
+
+#### Reproduzir as jornadas
+
+Prepare o projeto sintético pelo [guia Compose](docs/instalacao/instalacao-compose.md).
+Instale as dependências bloqueadas do frontend para executar o Playwright
+e use as portas de loopback do projeto de teste. Crie o administrador, o
+atendente e o instrutor e ative as contas de dois clientes sintéticos chamados
+`Cliente seguranca` e `Cliente manual` pelo Mailpit. Use exclusivamente senhas
+da rodada. Na fixture privada, inclua `usuarios` com `admin`, `atendente`,
+`instrutor`, `seguranca` e `manual`, cada um com `id` e `email`, além de
+`sufixo` com um rótulo único. A jornada espera catálogo preparado, dois
+clientes sem sessões anteriores e lotação vazia.
+
+Configure `ACADEMIA_E2E_ORIGIN`, `ACADEMIA_E2E_MAILPIT_ORIGIN`,
+`ACADEMIA_E2E_FIXTURE`, `ACADEMIA_E2E_PASSWORD` e `ACADEMIA_E2E_OUTPUT`.
+Informe `ACADEMIA_E2E_ACCESS_PHOTO` para referência e
+`ACADEMIA_E2E_ACCESS_CAPTURE` para o segundo quadro da mesma identidade.
+Informe `ACADEMIA_E2E_PROFILE_PNG` para a foto de teste do perfil.
+Os arquivos privados e as capturas da rodada ficam fora do Git.
+
+Em `frontend/`, com Edge instalado, execute:
+
+```text
+node node_modules/@playwright/test/cli.js test -c tests/e2e/playwright.compose.config.ts
+```
+
+O ensaio do cartão usa configuração de testes apontada para o frontend
+publicado por Compose. A configuração original da jornada nativa segue
+pelo executor descrito no [guia de aceitação](docs/testes/aceitacao-mvp.md).
+### 25. Correção do histórico e regressão completa de unitários/integração do MVP
 
 Fonte versionada: [docs/testes/historico-chat-mvp-20261119.md](docs/testes/historico-chat-mvp-20261119.md).
 
@@ -24540,7 +24673,7 @@ entidades conceituais, 43 tabelas planejadas e 32 implementadas. O schema é
 justificável pelo escopo; propostas de reduzir duplicação de triagem/consumo,
 FK redundante e tabela conversa não foram aplicadas. A imagem original,
 DBML/JSON lógico e migrations permanecem intactos.
-### 25. Backup, migração com dados legados e regressão da normalização 0016
+### 26. Backup, migração com dados legados e regressão da normalização 0016
 
 Fonte versionada: [docs/testes/otimizacao-modelagem-20261119.md](docs/testes/otimizacao-modelagem-20261119.md).
 
@@ -24681,7 +24814,7 @@ Na raiz verificar documentação/SPEC com os comandos de AGENTS.md.
 [Recibo estruturado](docs/testes/otimizacao-modelagem-20261119.json): contagens, hashes dos
 relatórios/fontes, limites e backup sem conteúdo privado. Artefatos brutos,
 dumps, pesos, chaves, logs e scripts temporários continuam fora do Git.
-### 26. Verificação do iniciador Windows e seus limites
+### 27. Verificação do iniciador Windows e seus limites
 
 Fonte versionada: [docs/testes/iniciador-local-20261120.md](docs/testes/iniciador-local-20261120.md).
 
@@ -25469,6 +25602,8 @@ AcademIA](iniciar-com-dois-cliques.md) na raiz do projeto. Este guia descreve
 os comandos do modo nativo validado. O [guia do Docker Compose](docs/instalacao/instalacao-compose.md)
 documenta o modo portátil integrado em INF-06, com aceite em INF-07.
 [Decisão e sequência](docs/arquitetura/decisoes/ADR-014-docker-compose-local.md).
+Depois de preparar o ambiente, siga o
+[checklist do teste manual final](docs/demonstracao/roteiro-final.md).
 
 #### Pré-requisitos
 
@@ -25706,7 +25841,105 @@ fictícia pode responder enquanto o CompreFace está desligado. A verificação
 facial usa o [procedimento próprio](docs/arquitetura/preparacao-gate-08.md).
 
 [Evidências do INF-03](docs/testes/comandos.md#inf-03--segurança-e-persistência-locais).
-### 10. Iniciador Windows com painel, serviços próprios e encerramento
+### 10. Roteiro de demonstração e checklist do teste manual final
+
+Fonte versionada: [docs/demonstracao/roteiro-final.md](docs/demonstracao/roteiro-final.md).
+
+Use contas de demonstração, dados fictícios e fotos sintéticas. Abra sessões
+separadas para administrador, atendente, instrutor e cliente. Use endereços
+distintos em `example.test` e acompanhe os convites no Mailpit local.
+
+#### Do clone ao primeiro acesso
+
+| Modo | Preparação | Abrir e encerrar |
+|---|---|---|
+| Windows nativo | Siga a [instalação nativa](docs/instalacao/instalacao-local.md), com Python 3.12, Node 24, PostgreSQL 17, Mailpit e configuração local. Prepare o [CompreFace dedicado](docs/arquitetura/preparacao-gate-08.md) em Docker. | Na raiz do projeto, dê dois cliques em `Iniciar AcademIA.cmd`. Abra o endereço indicado no painel e finalize com `Encerrar AcademIA.cmd`. |
+| Docker Compose | Siga a [instalação portátil](docs/instalacao/instalacao-compose.md), validada no Docker Desktop para Windows com contêineres Linux/amd64, Engine 29.10.1, Compose v5.8.1 e AVX para o FaceNet. Use arquivo de ambiente e volumes próprios desse modo. | Na raiz, suba com `docker compose --env-file .env.compose up -d --wait`. Abra `http://127.0.0.1:18081` ou a porta configurada. Encerre com `docker compose --env-file .env.compose stop`. |
+
+Em uma instalação nova, aplique as migrations, crie o [primeiro administrador](docs/instalacao/primeiro-administrador.md)
+e carregue o [catálogo de demonstração](database/seeds/README.md).
+Prepare os [pesos E5 e o corpus Qdrant](docs/instalacao/preparar-rag-local.md).
+Em Compose, use o procedimento equivalente do guia portátil, que mantém
+pesos, índice e imagens em volumes. A interface de manutenção do Compose
+abre o Mailpit e o cadastro de serviços faciais em loopback durante a preparação.
+Configure chaves diferentes para detecção e reconhecimento no CompreFace.
+
+Para chat e geração reais, configure uma chave própria de um
+[perfil gratuito qualificado](docs/requisitos/configuracao-ia-rag.md)
+no arquivo privado do ambiente. Sem chave, marque a resposta e a geração por
+LLM como indisponíveis e continue pela ficha manual. O ensaio externo
+[AI-06](docs/prompts/05-ia-rag/AI-06.md) mede qualidade, referências e cota
+separadamente. Para a catraca, separe duas imagens sintéticas distintas da
+mesma identidade, uma para matrícula e outra para reconhecimento.
+
+#### Checklist de demonstração
+
+| Etapa | Ação | Resultado a conferir |
+|---|---|---|
+| 1. Papéis | No painel administrativo, use **Gerenciar funcionários** para criar um atendente e um instrutor. Cadastre dois clientes fictícios em **Gerenciar clientes** ou **Clientes e convites**. Abra os links de primeiro acesso no Mailpit e defina as senhas. | Cada sessão mostra os menus do seu papel. Confira a designação automática e quem é o instrutor responsável. |
+| 2. Onboarding | Como o primeiro cliente, abra **Meus dados de treino**. Preencha altura, peso, experiência e disponibilidade, com respostas sintéticas de saúde. Salve, recarregue e conclua. | A idade vem do cadastro e o rascunho mantém os valores. O cliente consulta o próprio formulário. |
+| 3. Catálogo e agenda | Abra **Equipamentos disponíveis** e **Agenda de aulas**. Mostre um equipamento com foto e uma aula cadastrada para um dia futuro. Repita em uma janela estreita. | Fotos e ilustrações carregam, o catálogo lista os equipamentos ativos e a agenda exibe os horários no fuso de São Paulo. |
+| 4. Ficha e chat | Com chave qualificada, tente **Assistente → Gerar ficha**. Alternativamente, como instrutor designado, abra o cliente em **Meus clientes**, crie um rascunho com um dia e um exercício disponível e publique. Antes de registrar parecer, abra **Meus treinos** como cliente e pergunte “Como faço a rosca bíceps?” em **Assistente → Tirar dúvida**. | A ficha aparece com parecer pendente. Com o provedor disponível, a resposta sustentada deve citar suas fontes. A indisponibilidade deve aparecer de forma controlada e preservar a ficha publicada. |
+| 5. Sessão e histórico | Em **Meus treinos**, inicie uma sessão, informe, por exemplo, 12,50 kg e 8 repetições no cenário fictício e marque o exercício como feito. Recarregue e abra **Histórico de sessões**. Como instrutor designado, consulte a ficha do cliente e abra o histórico. | Carga, repetições e exercício feito persistem nos dois perfis. O cliente e o instrutor autorizado veem a mesma execução. |
+| 6. Parecer | O instrutor designado abre a revisão da ficha e registra uma decisão com motivo. O cliente volta a consultar a versão. | Versão, decisão, responsável e data são rastreáveis. A última ficha rejeitada permanece consultável conforme RF-35. |
+| 7. Triagem bloqueante | No segundo cliente fictício, conclua o onboarding marcando **Sim** para “Já recebeu alguma orientação para restringir exercícios?”. Solicite a geração no Assistente. | A tela mostra **Geração bloqueada pela triagem**. Nenhuma ficha nova é publicada para esse caso. |
+| 8. Matrícula | Na administração, crie um plano ativo com duração e limite diário. No atendimento, abra **Matrícula e acesso** do primeiro cliente, selecione a foto sintética, confira a prévia e clique em **Cadastrar foto**. Selecione o plano e registre a matrícula sem confirmar pagamento. | A referência facial é confirmada para o cliente. O cadastro mostra vigência e próximo ciclo sem cobrança real. |
+| 9. Catraca | Em **Biometria catraca**, com lotação inicial zero e sem entrada recente para o cliente, selecione a outra imagem sintética e clique em **Registrar entrada**. Registre a saída, tente outra saída com lotação zero e repita a entrada dentro de 12 horas. | O reconhecimento positivo vincula a entrada ao cliente. A lotação passa de 0 para 1 e volta a 0 com a saída anônima. As tentativas adicionais são recusadas. |
+| 10. Painel e permissões | Como administrador, confira lotação, frequência, finanças simuladas e agenda. Como cliente, tente abrir uma rota administrativa. | As métricas refletem os registros. O cliente recebe bloqueio de acesso à área administrativa. |
+
+O primeiro onboarding também pode ser ensaiado pelo convite específico.
+Com uma sessão administrativa, envie o convite pelo
+[contrato de onboarding](docs/arquitetura/onboarding.md#convite-inicial-e-sessão-restrita) em
+`POST /api/v1/onboarding/clientes/{client_id}/convite`, com um
+`solicitacao_id` UUID novo e o CSRF da sessão. Abra o link recebido no
+Mailpit. Esse convite é separado do e-mail de primeiro acesso.
+
+#### Arquitetura e limites da entrega
+
+- O [monólito modular](docs/arquitetura/modulos.md) usa serviços de aplicação
+  tipados entre módulos. A SPA e as integrações externas passam pela fronteira
+  REST, JSON e OpenAPI.
+- O [orquestrador de etapas fixas](docs/arquitetura/funcionamento-ia-rag.md)
+  coordena busca semântica, triagem e geração. O Qdrant armazena os trechos
+  curados e o PostgreSQL preserva o domínio. Catálogo e equipamentos
+  disponíveis restringem a seleção de exercícios antes da publicação.
+- O [reconhecimento facial](docs/arquitetura/reconhecimento-facial.md) usa
+  CompreFace real. A simulação de passagem e as regras de acesso ocorrem na
+  catraca acadêmica da aplicação. A
+  [catraca externa fictícia](docs/instalacao/catraca-ficticia.md) é opcional.
+- A entrega cobre uma única academia. Reservas de aulas, pagamentos reais e
+  hardware físico de catraca ficam fora do escopo demonstrado.
+  Provedores gratuitos têm cota. A
+  [validação em outra máquina ou VM com AVX por hardware](docs/testes/inf07-aceitacao-compose.md#vm-independente-e-pendências)
+  segue como etapa posterior.
+- Consulte o [modelo lógico vigente](docs/arquitetura/modelo-de-dados/modelo-logico.dbml),
+  o [MER original](docs/arquitetura/modelo-de-dados/original/README.md), a
+  [matriz de rastreabilidade](docs/arquitetura/rastreabilidade.md) e os
+  [créditos e licenças das imagens](docs/interface/creditos-de-imagens.md).
+
+#### Evidência do VAL-03
+
+Em 07/12/2026 foi reaberta a instalação sintética restaurada do INF-07
+(imagens da revisão `9b9366b`). A inspeção no navegador integrado percorreu
+a página inicial, o catálogo com fotos/ilustrações e a agenda. No Edge, a
+execução guiada com Playwright passou pelo cadastro, convite no Mailpit,
+rascunho persistido, ficha manual visível antes do parecer, chat nesse
+estado, carga e repetições persistidas para cliente e instrutor, parecer
+posterior, triagem bloqueante e isolamento entre clientes.
+
+O chat devolveu indisponibilidade controlada por ausência de chave,
+depois da recuperação local com o corpus preparado. O resultado de uma
+resposta com LLM real permanece no [VAL-02](docs/testes/val02-aceitacao-final.md).
+A rechecagem dos volumes restaurados confirmou o índice, o Mailpit,
+as fotos e o reconhecimento sintético acima de 0,95 com CompreFace real.
+A matrícula sem pagamento e a lotação 0 → 1 → 0 foram exercitadas em Edge
+no [INF-07](docs/testes/inf07-aceitacao-compose.md#checkout-e-execução-local).
+O modo nativo mantém a validação própria de VAL-02.
+
+Para o seu teste manual, anote revisão, modo, navegador, data, resultado por
+etapa e diferenças observadas. Use capturas com dados de demonstração e guarde
+fora do Git telas que contenham sessão, senhas, links privados ou fotos.
+### 11. Iniciador Windows com painel, serviços próprios e encerramento
 
 Fonte versionada: [docs/instalacao/iniciar-com-dois-cliques.md](docs/instalacao/iniciar-com-dois-cliques.md).
 
@@ -25844,7 +26077,7 @@ Mudanças apenas documentais ou sem efeito na execução local não precisam alt
 o código do iniciador nem repetir o ciclo completo. O agente registra essa
 avaliação e faz as verificações correspondentes ao escopo. Autorizações funcionais
 não dispensam as permissões técnicas exigidas pelo ambiente de trabalho.
-### 11. Inicialização e ensaio da catraca fictícia
+### 12. Inicialização e ensaio da catraca fictícia
 
 Fonte versionada: [docs/instalacao/catraca-ficticia.md](docs/instalacao/catraca-ficticia.md).
 
@@ -25914,7 +26147,7 @@ usa um receptor HTTP de teste. O [ACS-03](docs/arquitetura/autorizacao-acesso.md
 integra a rota de recepção real do AcademIA. O primeiro registro precisa
 chegar antes da expiração. Depois disso, o destino ainda reconhece reenvios
 idênticos de eventos já confirmados.
-### 12. Exemplo de caminhos locais do iniciador
+### 13. Exemplo de caminhos locais do iniciador
 
 Fonte versionada: [iniciador.local.example.json](iniciador.local.example.json).
 
@@ -25937,7 +26170,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | Fonte | SHA-256 |
 |---|---|
 | `.env.example` | `cdcc87410dc30135e1d1fca17af0ae607c7cf190b077c621a1ce8542c54c36ef` |
-| `AGENTS.md` | `b96833cd016d8bdf444355447d72489904b62f98dda390ebf78ee2b2e88620ba` |
+| `AGENTS.md` | `23a792546998c024dc4035b63b62b1914de8495a38d74581720bf984b6bda39f` |
 | `backend/README.md` | `25e6a33a662e6a1a41489d93a1a597cff89182efa4b5a48faeed95c69e92a7b7` |
 | `backend/pyproject.toml` | `101deb54bb790584c556d5671c71b89471c3f0f1e9a39c885c22e8c764403b23` |
 | `database/README.md` | `e55052b9c6bf29d2be900679e7165ee0688dd681826716db48c8b6bf68f581c6` |
@@ -25998,18 +26231,19 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/arquitetura/publicacao-e-parecer.md` | `7023dc870367f5e9436e8328dc6cec2b689cef745f08b83901c45c8fb2826425` |
 | `docs/arquitetura/rag-semantico.md` | `33f03391094e197592c66a723feecbae2379d6406a52cc44d144ed695382d8af` |
 | `docs/arquitetura/rastreabilidade-prompts.md` | `f2b89ccbc7f49c6f7d9088e8183a0dd83441feed0d5c43d79d8cd7fb4c98cfae` |
-| `docs/arquitetura/rastreabilidade.md` | `c65c1f34d5082bff751a958254616cba0af474ccdb16ad2a1a74de0339418aa8` |
+| `docs/arquitetura/rastreabilidade.md` | `306f91489143845694baf975b29d22e4c3f35003dee8f1d97e9267788068de9b` |
 | `docs/arquitetura/reconhecimento-facial.md` | `50a37f9d9aaacfa435de580547743c49baf1559a29d3917aacb1a1efc8367430` |
 | `docs/arquitetura/recuperacao-semantica.md` | `f524f913c34443437ed7dd4193cb10655fd91388852efedaf38dead10b3a612b` |
 | `docs/arquitetura/solicitacao-e-acompanhamento-ia.md` | `50a8362c88bba5ec371bab4111f3db8f805db2f2555fb2e27359859ca9481359` |
 | `docs/arquitetura/triagem-academica.md` | `2b563a4b74bb5d37b138abeabd7ade4bf4c718021b9342c0fdb9c4d0a240ca59` |
-| `docs/especificacao/compilacao-spec.json` | `1565fc1c6f9092c7872db92657cda72e125765b0f9f829cd7ccb34e94ebb26ab` |
+| `docs/demonstracao/roteiro-final.md` | `0651f7c3c0fddf5bd47b2860e8823fbb34826dcc30205622464d934dc5cdeff2` |
+| `docs/especificacao/compilacao-spec.json` | `5777830d0492127bc84c4c2a2671df9a20af68433378cc61d269cdcf08de4d03` |
 | `docs/especificacao/roteiro-reconstrucao.md` | `118b80698becab0fa2244cb61e54534e0521ccad1a01452f818d710569dff7e0` |
-| `docs/especificacao/visao-geral.md` | `27fa8ef75343aac9fa2a03ff4a1d16c8abb49b45b1a00db0bf1f18d61fe4c9c4` |
+| `docs/especificacao/visao-geral.md` | `0abef3ca63c141e255245ff1151c111286f9189dd86363a2c1157ae075d54114` |
 | `docs/instalacao/catraca-ficticia.md` | `f650d13b30bfe3427d56890b55bd39a709ea6a2672fbcaf278996e5ad80bf563` |
 | `docs/instalacao/iniciar-com-dois-cliques.md` | `5e16c1843ccfaafcbcb169e6740b74ca0e33c0197d9edc29f79b6b54b94300e6` |
 | `docs/instalacao/instalacao-compose.md` | `63da1def3b991e158a1c4e7858fe72799952d8ef7a1f4e6b951ca19c97a0fa7e` |
-| `docs/instalacao/instalacao-local.md` | `f204dc36a4eb26ec9aa2eb6bd2b33d6c8347f6833a71a799621e41b6cb619e34` |
+| `docs/instalacao/instalacao-local.md` | `a599ef716ec7ba1a5d124670c4ad84917eef3051254753fe0b4e1f6b54bcea64` |
 | `docs/instalacao/preparar-rag-local.md` | `2ee4aebe808b976c77eda17a1a8aeb45649414bba71451abb5f0059e4a6fbf1b` |
 | `docs/instalacao/primeiro-administrador.md` | `76eaa000dccf9dffd493eb7d8d36f3f2b54b1aad27d5da6c512ed365f29bee01` |
 | `docs/interface/creditos-de-imagens.md` | `977c927a07658d89440484ce6fcfc4eeed0d4d368013f5912c3c574a83cd681d` |
@@ -26027,7 +26261,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/prompts/11-experiencia-interface/UX-08.md` | `7ef8bd454104ef32235de534e5160d11a3ba904edbbf31053c3732f49fe2230a` |
 | `docs/prompts/11-experiencia-interface/UX-09.md` | `5e59efaeb9efe3b5b1955a5933e4b5c5e917393d99ec66e5cb18b11dffd9a9bd` |
 | `docs/prompts/11-experiencia-interface/UX-10.md` | `eafa739c1262c3eb416c60603af06487bafdf0c95ed31466bc6ce9067e7fdc93` |
-| `docs/prompts/README.md` | `fb67151e5b9e6707ce397542702ea28e335fa80041cc90763e6d4d2f2d41be32` |
+| `docs/prompts/README.md` | `ced3932b65d50acc1f242a5d706693377dc32652aa9d5211d19fec3fc61cc971` |
 | `docs/requisitos/configuracao-ia-rag.md` | `ac4c2d5d47d9281f577407a377ebe069a4872b587ef72c4abd8050d1d70c3ace` |
 | `docs/requisitos/escopo-ia-academico.md` | `5e792a54bb7563fa7541353e6ecb4ef09e3559bbfaef37141ecccb180e02c0cc` |
 | `docs/requisitos/experiencia-e-interface.md` | `3f14f5067af5f6ca9b8c28e2bf87bb99ee06dc9c98d5ab6360e9f67f7dec8c4c` |
@@ -26067,6 +26301,7 @@ as especificações essenciais selecionadas estão incorporadas neste arquivo.
 | `docs/testes/estrategia.md` | `2ebe1219e609ff96b41f83705bcccb792a66cf0c58ad15ead301e14d8d4a22c1` |
 | `docs/testes/extracao-corpus-rag03.json` | `62668dfb030b0ea6d43487e8a64204d4ab40cb072407157c93023f2f16e7d154` |
 | `docs/testes/historico-chat-mvp-20261119.md` | `efa4a40fe2e6dce5254a3abd5d09f7e72fefe1ec416088088c1a587e3d4566b0` |
+| `docs/testes/inf07-aceitacao-compose.md` | `f5dfef4b032450fc6133ef26e6c9f8c17182b2a53f705954810fe08b566cee6f` |
 | `docs/testes/iniciador-local-20261120.md` | `6fed6a3e6ea1cfbc30b2da181e118b326699ce915dc4d6e0cc75b632199fec61` |
 | `docs/testes/otimizacao-modelagem-20261119.md` | `1f74745b6165c4c27f671b71ac895539b2d2256e7b5ea7dae9630e766d21b44e` |
 | `docs/testes/preparacao-ai06.md` | `9a207c106f51010db20c66cadc87ec6fe344508ad82ce97a3cac0ccd832cbd67` |

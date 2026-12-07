@@ -811,6 +811,10 @@
           "titulo": "Validação de ilustração, catálogo e upload de equipamento"
         },
         {
+          "arquivo": "docs/testes/inf07-aceitacao-compose.md",
+          "titulo": "Aceite do Compose e ensaio posterior em outro ambiente"
+        },
+        {
           "arquivo": "docs/testes/historico-chat-mvp-20261119.md",
           "titulo": "Correção do histórico e regressão completa de unitários/integração do MVP"
         },
@@ -870,6 +874,10 @@
         {
           "arquivo": "docs/instalacao/instalacao-local.md",
           "titulo": "Pré-requisitos, instalação local e verificação da API"
+        },
+        {
+          "arquivo": "docs/demonstracao/roteiro-final.md",
+          "titulo": "Roteiro de demonstração e checklist do teste manual final"
         },
         {
           "arquivo": "docs/instalacao/iniciar-com-dois-cliques.md",

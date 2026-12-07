@@ -35,8 +35,11 @@ concluído. VAL-02 aprovou a instalação nativa. UX-10 entregou a arte de fundo
 sem pessoas e as imagens dos equipamentos de demonstração. TRN-05 entregou
 as sessões de treino. INF-05 empacotou a SPA e a API, INF-06 integrou
 os serviços, e INF-07 aprovou a instalação em Docker Desktop no Windows.
-O ensaio em outra máquina ou VM com AVX por hardware fica para depois
-de VAL-03, que é o próximo cartão elegível no manifesto.
+VAL-03 concluiu a documentação e publicou o
+[roteiro do teste manual final](docs/demonstracao/roteiro-final.md).
+O ensaio em outra máquina ou VM com AVX por hardware ficou pendente
+para uma rodada posterior. Correções e evidências posteriores devem ser
+registradas no escopo da entrega correspondente.
 O manifesto em
 `docs/prompts/README.md` registra o estado das entregas. Antes de implementar ou
 alterar um módulo, consulte a visão geral/invariantes de `SPEC.md` e os capítulos

@@ -274,7 +274,8 @@ registro, correções auditadas e histórico de sessões realizadas. INF-05
 entregou as duas imagens e INF-06 integrou os serviços no Compose.
 O [INF-07](../testes/inf07-aceitacao-compose.md) aprovou o Docker Desktop para
 Windows. A validação em outra máquina ou VM com AVX por hardware ficou
-adiada. VAL-03 está liberado para fechar a documentação e o roteiro.
+para uma rodada posterior. VAL-03 concluiu a documentação com
+[roteiro de demonstração e checklist manual](../demonstracao/roteiro-final.md).
 
 A direção visual vigente, atualizada em 2026-12-03, é
 [tema escuro com verde-lima](../requisitos/experiencia-e-interface.md#direção-visual-e-arquitetura-de-informação).

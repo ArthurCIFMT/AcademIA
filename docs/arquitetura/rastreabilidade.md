@@ -137,7 +137,7 @@ ou nas notas abaixo.
 | RNF-07 | TST-01/INF-04 · suítes unitária, integração, API e E2E | [Suítes executadas](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [Asserção de migrations corrigida na revisão 10](../testes/comandos.md#revisão-10--ida-e-volta-das-migrations). [Regressão VAL-02](../testes/val02-aceitacao-final.md). | Entregue |
 | RNF-08 | FND-04/INF-03 · ambiente e confidencialidade | [Isolamento de credenciais e arquivos](../testes/comandos.md#inf-03--segurança-e-persistência-locais). | Entregue |
 | RNF-09 | NTF-01/IAM-05/ONB-01 · e-mail local | [SMTP real em loopback](../testes/comandos.md#notificações). [Jornadas do MVP](../testes/aceitacao-mvp.md#o-que-as-jornadas-demonstram), E2E-01 e E2E-08. | Entregue |
-| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais; INF-05–INF-07 · Compose | [Modo nativo](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](preparacao-gate-08.md). [Plano Compose](decisoes/ADR-014-docker-compose-local.md). | Nativo entregue; Compose planejado |
+| RNF-10–RNF-12 | INF-01–INF-04/GATE-08 · instalação, rede e armazenamento locais; INF-05–INF-07 · Compose | [Modo nativo](../testes/comandos.md#inf-04--instalação-local-e-teste-integrado). [CompreFace dedicado](preparacao-gate-08.md). [Aceite Compose](../testes/inf07-aceitacao-compose.md). [Roteiro final](../demonstracao/roteiro-final.md). | Nativo entregue; Compose validado no Docker Desktop |
 | RNF-13 | RAG-05 · p95 da busca ≤ 2 s no conjunto fixado | [Relatório RAG-05](../testes/rag05-avaliacao.json). Busca p95 2,12 ms em 28 consultas com sete trechos. | Recorte medido |
 | RNF-14 | UX-09/ACS-06/AUL-01/FIN-03 · interface móvel | [Aceite UX-09](../testes/ux09-aceite-visual.md). [Agenda](../testes/comandos.md#aul-01--agenda-de-aulas-por-ocorrências). [Visitas e lotação](../testes/comandos.md#acs-06--interface-de-frequência-e-lotação). [Painel financeiro](../testes/comandos.md#fin-03--indicadores-financeiros-simulados). | Entregue |
 | RNF-15 | FND-06/NTF-01/INF-03 · diagnósticos com minimização | [Falha do PostgreSQL](../testes/comandos.md#inf-03--segurança-e-persistência-locais). [Entrega SMTP e proteção de links](../testes/comandos.md#notificações). | Entregue |
@@ -171,14 +171,15 @@ ou nas notas abaixo.
 | Fonte | Conferência |
 |---|---|
 | [MER original](modelo-de-dados/original/README.md) | Preservado pelo hash de referência. Suas 18 entidades são conceituais. O [relatório comparativo](revisao-mer.md) registra os desdobramentos de identidade, designação, versões, equipamentos, IA e acesso. |
-| [Modelo lógico DBML](modelo-de-dados/modelo-logico.dbml), [JSON](modelo-de-dados/modelo-logico.json) e [dicionário](modelo-de-dados/dicionario.md) | 44 tabelas, 363 colunas e 76 referências lógicas. `academia` fica planejada como configuração singleton. |
+| [Modelo lógico DBML](modelo-de-dados/modelo-logico.dbml), [JSON](modelo-de-dados/modelo-logico.json) e [dicionário](modelo-de-dados/dicionario.md) | 47 tabelas, 388 colunas e 79 referências lógicas no modelo vigente. `academia` representa a academia única. |
 | [Migrations e PostgreSQL](../../database/README.md) | Revisão `0027` com 43 tabelas, 357 colunas e 77 constraints de chave estrangeira no schema `academia`. Foi comparado ao metadata do ORM antes e depois do round trip. A 0027 acrescenta os dois campos do recibo simulado. |
 | [Diagrama físico histórico](modelo-de-dados/visualizacao-otimizada/README.md) | Retrato da revisão 0016, mantido como evidência da normalização. |
 
 As contagens de referências lógicas e constraints físicas usam critérios próprios.
 Após VAL-01, as migrations 0028 e 0029 acrescentaram endereço e miniatura.
-O modelo físico passa a 359 colunas, com as mesmas tabelas e referências.
-O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
+Esse recorte passou a 359 colunas, com as mesmas tabelas e referências.
+A instalação Compose exercitou a revisão `0032`, incluindo o histórico de
+sessões do TRN-05. O Qdrant é armazenamento vetorial separado. Os ensaios de paridade da revisão
 `0027` e a divergência na expectativa do teste legado constam no
 [registro de execução](../testes/comandos.md#val-01--conferência-documental-e-do-modelo).
 
