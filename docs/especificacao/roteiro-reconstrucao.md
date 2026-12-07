@@ -1,34 +1,34 @@
 # Roteiro para reconstrução por prompts
 
-Este roteiro é parte da especificação. Em uma reconstrução nova, use a sequência
-funcional e as dependências aqui incorporadas; os estados CONCLUIDO do projeto
-de origem não significam que a outra implementação já possui essas entregas.
-Para continuar o repositório atual, preserve as entregas existentes e consulte
-o estado corrente no manifesto.
+Em uma reconstrução nova, use o [mapa](../../SPEC.md), os
+[prompts operacionais](../prompts/README.md) e as fontes da fase em execução.
+Os estados do repositório de origem descrevem a origem. Na reconstrução,
+confirme cada entrega por critérios e testes próprios. Para continuar o
+repositório atual, preserve as entregas existentes e use o estado do manifesto.
 
 ## Preparar a nova execução
 
 - Definir o objetivo: reproduzir o estágio manual já entregue ou executar todo
   o MVP/escopo final especificado.
-- Criar AGENTS.md com as regras de trabalho incorporadas neste SPEC, estabelecer
-  repositório e ambiente e registrar decisões/pendências antes do módulo afetado.
+- Reutilizar [AGENTS.md](../../AGENTS.md) e estabelecer repositório e ambiente.
+  Registrar decisões abertas antes da tarefa que depender delas.
 - Reutilizar RF/RN/RNF/MRF e IDs de etapas. Não transformar recomendações antigas
   do MER em regras que contrariem decisões posteriores aprovadas.
 - Usar uma entrega pequena por prompt. Cada entrega tem dados, serviço, API,
   tela quando prevista, testes proporcionais e documentação.
-- Consultar visão geral/invariantes e os capítulos específicos do cartão.
-  O arquivo é completo para transporte; não é necessário colocar todos os
-  capítulos na janela de contexto de cada tarefa.
-- Ao recriar a partir de um único SPEC, criar os documentos especializados
-  necessários a partir dos capítulos incluídos, preservando conteúdo/IDs,
-  antes de criar referências para arquivos ainda inexistentes.
+- Entregar o clone ou um arquivo da revisão pelo Git. Para uma fase, fornecer
+  AGENTS, SPEC, sub-spec, cartão e as seções vinculadas de requisitos, contratos
+  e testes. Incluir módulos vizinhos só quando o fluxo depender deles.
+- Preservar caminhos, IDs e revisões das fontes. Usar o [SPEC compilado histórico](
+  https://github.com/ArthurCIFMT/AcademIA/blob/671b7ebca3468bbd57dbacebfb0516bed08b81d6/SPEC.md)
+  apenas para conferir o estado da rodada anterior à modularização.
 - Separar corpus e dados sintéticos de teste. Download de literatura e pesos,
   credenciais de serviços e serviços locais devem ser provisionados no ambiente.
 
 ## Modelo de prompt mestre de planejamento
 
 ```text
-Tarefa: elaborar o plano de desenvolvimento do AcademIA a partir do SPEC anexado.
+Tarefa: elaborar o plano de desenvolvimento do AcademIA a partir do SPEC e das fontes da fase.
 Não implementar código nesta execução.
 Meta: [reproduzir estágio atual / construir MVP / implementar fase explicitada].
 Leia a visão geral, fontes/precedência, módulos, fluxos e decisões técnicas.
@@ -43,7 +43,7 @@ dependências/gates, aceite e testes por etapa, dúvidas materiais e próxima et
 
 ```text
 Tarefa: implementar [ID — capacidade].
-Contexto: SPEC [capítulos] e requisitos [IDs], ADRs e contratos pertinentes.
+Contexto: SPEC, sub-spec [arquivo], requisitos [IDs], ADRs e contratos pertinentes.
 Dependências concluídas: [IDs e evidências].
 Escopo permitido: [arquivos/pastas ou equivalentes justificados].
 Fora de escopo: [capacidades/áreas que não pertencem à entrega].
@@ -83,7 +83,7 @@ incidentais do código linha a linha. A reprodução exata de dependências/cód
 usa o commit e os lockfiles do projeto original.
 
 Rascunho manual aceita até 7 dias e 30 itens/dia, com séries 1–100; o contrato
-inicial de geração por IA é mais restrito, conforme a configuração incorporada:
+inicial de geração por IA é mais restrito, conforme a configuração vinculada pela sub-spec de [IA](../specs/ia.md):
 até 6 dias, 6 itens/dia e séries 1–10. Os dois limites têm finalidades diferentes.
 Uma geração válida precisa passar também pelo contrato de publicação; não ampliar
 silenciosamente o limite do gerador para o limite de armazenamento/editor.
@@ -96,7 +96,7 @@ cenários de RAG/IA e TST-01 antes de declarar sua conclusão.
 ## Reformulação visual incremental
 
 Após reproduzir o MVP funcional, executar UX-01–UX-09 conforme o manifesto e os
-cartões incorporados. Não tratar CSS/acabamento como consequência automática de
+cartões versionados. Não tratar CSS/acabamento como consequência automática de
 outros prompts. A especificação de experiência traz RNF-19/RNF-20, jornadas,
 limites e critérios mensuráveis; UX-01 materializa a referência visual antes da
 migração das telas. No repositório atual, UX-09 já concluiu a trilha e o

@@ -132,7 +132,7 @@ módulos antes de INF-01, conforme orientação do professor.
 
 | AI-04 | CONCLUIDO | [Solicitação/acompanhamento](../arquitetura/solicitacao-e-acompanhamento-ia.md), [schemas](../requisitos/schemas/acompanhamento-ia-v1.schema.json) e [comandos](../testes/comandos.md#acompanhamento-e-interface-ai-04). Tela com retomada por ID, consulta/cancelamento sem repetir geração, ficha antes do parecer, fontes e alertas de contexto. Revisão/aviso existentes reutilizados; SMTP inicial fora da publicação e reenvio pelo ledger, sem duplicar pendência. 22 testes novos (8 BE/4 INT/10 FE), 246 BE na regressão e um contrato BE complementar (247 verificados), 142 DB/INT com E5/Mailpit, 9 API e 79 FE aprovados. Lint/tipos/build, SPEC e DOC verificados; preview controlado em 390/1280 px. Sem dependência/migration; chat em AI-05, qualidade real em AI-06. |
 
-Consolidação documental em 2026-11-11: [SPEC completo e portátil](../../SPEC.md),
+Consolidação documental em 2026-11-11: [SPEC compilado histórico](https://github.com/ArthurCIFMT/AcademIA/blob/671b7ebca3468bbd57dbacebfb0516bed08b81d6/SPEC.md),
 conteúdo das fontes oficiais incorporado, evolução do MER e roteiro para
 reconstrução por outra IA. Leitura pelos agentes/prompts e referências de estágio
 atualizadas. Aquela entrega não alterou os 61 cartões existentes à época nem o estado das capacidades

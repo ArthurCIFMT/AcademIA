@@ -1,4 +1,6 @@
 {
+  "status": "historico",
+  "nota": "Inventário da compilação anterior. O mapa SPEC atual é editado diretamente.",
   "versao": 1,
   "revisado_em": "2026-11-20",
   "base_implementacao": "602c807cf436f60420b3f992047b28d6654b1a17",

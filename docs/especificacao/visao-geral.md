@@ -1,4 +1,8 @@
-# SPEC — Especificação completa do AcademIA para reconstrução
+# Visão geral da compilação antiga — registro histórico
+
+> Esta página registra a abordagem anterior. Para trabalhar no repositório
+> atual, use o [mapa SPEC](../../SPEC.md) e as sub-specs vinculadas.
+> As instruções de compilação abaixo pertencem à versão histórica do Git.
 
 Versão documental: 1.0. Revisão: 2026-11-25.
 Natureza: especificação de uma aplicação web acadêmica para uma única academia.

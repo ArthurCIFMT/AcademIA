@@ -514,7 +514,11 @@ Schema permanece na migration 0011. Não houve integração LLM/RAG neste cartã
 
 ## SPEC portátil e sincronização das fontes
 
-A partir da raiz, com Python 3.10+ e sem dependências externas:
+Registro histórico da arquitetura anterior. Os comandos de compilação
+aplicam-se à [revisão histórica](https://github.com/ArthurCIFMT/AcademIA/blob/671b7ebca3468bbd57dbacebfb0516bed08b81d6/SPEC.md).
+Na estrutura atual, use a [verificação do contexto modular](#verificação-do-contexto-modular).
+
+Naquela revisão, a partir da raiz, com Python 3.10+:
 
 ```text
 python scripts/gerar_spec.py --write
@@ -816,8 +820,8 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 ~~~
 
-Na raiz: python scripts/gerar_spec.py --write, depois --check;
-python scripts/verificar_documentacao.py e git diff --check.
+Na raiz atual: `python scripts/verificar_documentacao.py` e `git diff --check`.
+A rodada original usou também a compilação histórica do SPEC.
 Testes não exigem GROQ_API_KEY nem fazem requisição à Groq. MockTransport exercita
 o adaptador HTTPX real, body/modelo/JSON, timeout, quota, redirects, tamanho, modelo
 divergente e ausência de credencial; não comprova disponibilidade ou latência real.
@@ -862,8 +866,8 @@ uv run --locked ruff format --check .
 uv run --locked mypy
 ~~~
 
-Na raiz: python scripts/gerar_spec.py --write/--check (uma opção por execução),
-python scripts/verificar_documentacao.py e git diff --check.
+Na raiz atual: `python scripts/verificar_documentacao.py` e `git diff --check`.
+A rodada original usou também a compilação histórica do SPEC.
 Migration 0014 testada por upgrade/downgrade/upgrade e comparação ORM/schema.
 Sem alterar migrations aplicadas. Novas integrações usam PostgreSQL/Qdrant reais,
 QueryDouble para embeddings sintéticos e GroqAdapter/HTTPX MockTransport.
@@ -2613,3 +2617,20 @@ com a origem do Compose. A restauração em outro projeto confirmou domínio,
 fotos, índice vetorial, Mailpit e reconhecimento. O aceite foi concluído
 no Docker Desktop. O ensaio em outro ambiente com AVX por hardware
 permanece pendente após VAL-03, conforme decisão do responsável.
+
+
+## Verificação do contexto modular
+
+Na raiz, com Python 3.10+:
+
+```text
+python scripts/verificar_documentacao.py
+git diff --check
+```
+
+A auditoria é somente leitura. Verifica teto de 500 linhas no SPEC,
+200 em AGENTS.md e 600 por sub-spec, uma entrada única por módulo,
+links locais e a rastreabilidade já existente. O comando legado
+`python scripts/gerar_spec.py --check` executa a mesma verificação.
+A opção `--write` foi removida. Informações detalhadas permanecem nas fontes
+vinculadas pelo [mapa](../../SPEC.md).

@@ -20,10 +20,12 @@ A especificação do produto está organizada em [SPEC.md](../../SPEC.md) e nas
 fontes especializadas que ele vincula. Este prompt orienta planejamento a partir
 dessa especificação. Os cartões operacionais delimitam a execução.
 
-Leia, nesta ordem:
+Para uma mudança focal, leia AGENTS.md e o SPEC central e siga apenas a
+sub-spec e as fontes do recorte. Para planejar o sistema completo, percorra
+as fontes abaixo por fase, abrindo cada parte quando ela afetar a decisão.
 
 1. [AGENTS.md](../../AGENTS.md), inclusive eventuais instruções locais aplicáveis.
-2. [SPEC central](../../SPEC.md), com seu mapa de fontes e estágio de capacidades.
+2. [SPEC central](../../SPEC.md) e [sub-specs do escopo](../../SPEC.md#6-sub-specs-por-módulo).
 3. [Contexto e escopo](../requisitos/contexto-e-escopo.md).
 4. [RFs](../requisitos/requisitos-funcionais.md), [RNs](../requisitos/regras-de-negocio.md),
    [RNFs](../requisitos/requisitos-nao-funcionais.md) e

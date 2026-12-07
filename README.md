@@ -4,15 +4,11 @@ Aplicação web acadêmica para gestão de uma academia e geração assistida de
 
 ## Comece pela especificação
 
-O [SPEC.md](SPEC.md) é a especificação completa para compreender ou reconstruir
-o sistema em outra IA. Ele incorpora requisitos/critérios, regras, decisões
-técnicas, evolução do MER, modelo de dados, contratos, parâmetros de IA/RAG,
-corpus, testes e sequência de prompts. Pode ser transportado como arquivo único.
-
-As fontes especializadas continuam versionadas; a compilação mantém a cópia
-completa sincronizada. A [visão geral](docs/especificacao/visao-geral.md) orienta
-a leitura e o [roteiro](docs/especificacao/roteiro-reconstrucao.md) explica como
-fragmentar uma reconstrução sem enviar o documento inteiro em cada prompt.
+O [SPEC.md](SPEC.md) é o mapa de arquitetura, fluxos e
+[sub-specs de domínio](SPEC.md#6-sub-specs-por-módulo). Abra a sub-spec da
+tarefa e siga seus links para as fontes específicas de requisitos, contratos
+e testes. Para reconstruir em outra IA, compartilhe o repositório ou o recorte
+da fase conforme o [roteiro](docs/especificacao/roteiro-reconstrucao.md).
 
 O [AGENTS.md](AGENTS.md) define as regras de trabalho dos agentes.
 O [prompt mestre](docs/prompts/00-prompt-mestre.md) orienta planejamento e os
@@ -60,10 +56,10 @@ Os exemplos de ambiente são versionados; credenciais locais ficam fora do Git.
 
 ## Trabalho com IA e evolução
 
-Leia AGENTS.md, SPEC.md e as fontes da capacidade antes de executar o cartão
-escolhido. A especificação define o produto e os contratos; o prompt organiza
-a entrega. Mudanças aprovadas atualizam a fonte especializada, os critérios,
-a rastreabilidade e os cartões afetados, conforme o
+Leia AGENTS.md, SPEC.md, a sub-spec e as fontes da capacidade antes de executar
+o cartão escolhido. A especificação define o produto e os contratos, e o prompt
+organiza a entrega. Mudanças aprovadas atualizam a fonte especializada, os
+critérios, a rastreabilidade e os cartões afetados, conforme o
 [protocolo do SPEC](SPEC.md#9-protocolo-de-alteração-e-manutenção).
 
 O [registro de preparação](docs/arquitetura/preparacao-implementacao.md) e as
@@ -75,14 +71,13 @@ e verificações históricas. Use o manifesto para acompanhar a execução atual
 Python 3.10+, sem dependências externas:
 
 ```text
-python scripts/gerar_spec.py --check
 python scripts/verificar_documentacao.py
 ```
 
-Após alterar uma fonte, execute `python scripts/gerar_spec.py --write` e
-versione fonte/cópia juntas. A verificação detecta cópia desatualizada e a
-auditoria confere a estrutura documental. Os testes da aplicação e os
-ensaios de integrações/IA têm comandos e evidências próprios.
+O verificador confere os limites de linhas de SPEC, AGENTS e sub-specs,
+a cobertura dos módulos e os links locais, além de requisitos, cartões,
+rastreabilidade, MER e corpus. Os testes da aplicação e os ensaios de
+integrações/IA têm comandos e evidências próprios.
 
 ## Inicialização com dois cliques no Windows
 

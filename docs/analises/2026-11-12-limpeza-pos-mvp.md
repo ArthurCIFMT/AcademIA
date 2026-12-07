@@ -10,7 +10,7 @@ Existem somente três scripts avulsos, todos necessários e mantidos:
 
 | Arquivo | Uso confirmado |
 |---|---|
-| [Gerador da SPEC](../../scripts/gerar_spec.py) | Compila/verifica as fontes do SPEC; exigido pelo fluxo documental. |
+| [Gerador histórico da SPEC](https://github.com/ArthurCIFMT/AcademIA/blob/671b7ebca3468bbd57dbacebfb0516bed08b81d6/scripts/gerar_spec.py) | Compilava as fontes no fluxo daquela revisão. |
 | [Verificador documental](../../scripts/verificar_documentacao.py) | Confere referências, requisitos, rastreabilidade, MER e catálogo. |
 | [Bootstrap](../../backend/scripts/bootstrap_admin.py) | Instala o primeiro administrador; necessário para iniciar a revisão manual. |
 

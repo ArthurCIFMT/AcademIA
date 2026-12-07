@@ -218,6 +218,56 @@ class Audit:
             return None
         return candidate
 
+    def check_context_layout(self):
+        spec_path = self.root / "SPEC.md"
+        spec = read_text(spec_path)
+        subspec_paths = sorted((self.root / "docs/specs").glob("*.md"))
+
+        for path, limit in [
+            (spec_path, 500),
+            (self.root / "AGENTS.md", 200),
+            *((path, 600) for path in subspec_paths),
+        ]:
+            lines = len((spec if path == spec_path else read_text(path)).splitlines())
+            if path == spec_path:
+                self.metrics["linhas_spec"] = lines
+            elif path.name == "AGENTS.md":
+                self.metrics["linhas_agents"] = lines
+            if lines > limit:
+                self.issue("CONTEXTO_LIMITE_LINHAS", f"{lines} linhas (máximo: {limit})", path)
+
+        module_pattern = re.compile(r"^\|\s*(MOD-\d+)\s*\|", re.MULTILINE)
+        modules = set(module_pattern.findall(read_text(self.root / "docs/arquitetura/modulos.md")))
+        if not modules:
+            self.issue("CONTEXTO_MODULOS_AUSENTES", "Catálogo sem módulos.", "docs/arquitetura/modulos.md")
+
+        subspecs = {self.relative(path) for path in subspec_paths}
+        indexed = {urlsplit(raw).path for raw, _ in link_targets(spec)} & subspecs
+        for path in sorted(subspecs - indexed):
+            self.issue("CONTEXTO_SUBSPEC_SEM_INDICE", path, spec_path)
+
+        rows = defaultdict(list)
+        for line in no_code(spec).splitlines():
+            match = module_pattern.match(line)
+            if match:
+                entries = {urlsplit(raw).path for raw, _ in link_targets(line)}
+                rows[match.group(1)].append(entries & subspecs)
+
+        for module in sorted(set(rows) - modules):
+            self.issue("CONTEXTO_MODULO_DESCONHECIDO", module, spec_path)
+        assigned = Counter()
+        for module in sorted(modules):
+            entries = rows.get(module, [])
+            if len(entries) != 1 or len(entries[0]) != 1:
+                self.issue("CONTEXTO_SUBSPEC_POR_MODULO", f"{module} precisa de uma única sub-spec.", spec_path)
+            else:
+                assigned.update(entries[0])
+        for path, count in assigned.items():
+            if count > 1:
+                self.issue("CONTEXTO_SUBSPEC_REUTILIZADA", f"{path}: {count} módulos.", spec_path)
+
+        self.metrics.update(subspecs=len(subspecs), modulos_com_subspec=len(assigned))
+
     def check_links(self):
         count = 0
         files = 0
@@ -626,6 +676,7 @@ class Audit:
 
     def run(self):
         for name, method in (
+            ("contexto", self.check_context_layout),
             ("links", self.check_links), ("requisitos", self.check_requirements),
             ("cartoes", self.check_cards), ("rastreabilidade", self.check_traceability),
             ("materiais", self.check_materials), ("preparacao", self.check_preparation),
@@ -640,11 +691,11 @@ class Audit:
                 "limite": "Verificação documental local; sem internet, sem escrita, sem aprovação clínica ou testes da aplicação. Páginas PDF são referências declaradas no catálogo."}
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Emite resultado estruturado em JSON")
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1], help="Raiz do repositório (padrão: diretório acima de scripts/)")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     result = Audit(args.root.resolve()).run()
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))

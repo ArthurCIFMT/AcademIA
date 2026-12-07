@@ -22,12 +22,11 @@ módulos. Não antecipe capacidades de prompts futuros.
 Antes de agir:
 
 1. leia integralmente o `AGENTS.md` aplicável;
-2. leia a visão geral/invariantes e os capítulos/fontes da capacidade no [SPEC](../../SPEC.md);
-3. leia `docs/requisitos/contexto-e-escopo.md`;
-4. leia os RF, RN, RNF e MRF citados pelo prompt operacional;
-5. leia os ADRs e documentos arquiteturais citados;
-6. verifique dependências e estado em `docs/prompts/README.md`;
-7. examine o estado e o diff do repositório sem apagar alterações alheias.
+2. leia o [SPEC](../../SPEC.md) e a sub-spec da capacidade;
+3. abra as seções de requisitos, ADRs, contratos e testes citadas no cartão
+   ou necessárias à sua fronteira;
+4. verifique dependências e estado no [manifesto](README.md);
+5. examine o estado e o diff do repositório sem apagar alterações alheias.
 
 ### Precedência e conflitos
 
@@ -53,46 +52,11 @@ de médico ou validação jurídica externa como gates. O responsável seleciona
 e documenta regras/casos sintéticos. Bloqueios de casos graves, evidências e isolamento
 permanecem; parecer do instrutor é funcionalidade posterior, sem bloquear consulta/chat.
 
-### Contexto funcional permanente
+### Contexto funcional
 
-- Um usuário pode acumular papéis de cliente, administrador, atendente e instrutor.
-- Cliente e funcionário são perfis de domínio vinculados à identidade.
-- A designação cliente–instrutor preserva histórico e responsabilidade.
-- A instalação e os cadastros possuem caminho de bootstrap/primeiro acesso,
-  distinto do link de onboarding.
-- O onboarding e as avaliações fornecem contexto versionado para o treino.
-- Exercícios formam catálogo; prescrição pertence ao item da ficha. TRN-05
-  registra carga, repetições e estado realizado em sessões próprias, sem reescrever
-  versões publicadas e com acesso do titular e instrutor designado.
-- Equipamentos disponíveis são restrição obrigatória no MVP; administrador mantém
-  inventário e gerador/publicador validam recursos por contrato.
-- Reter até 15 versões publicadas completas incluindo vigente; aplicar RF-17/RF-35
-  preservando metadados e execuções existentes. Saída ao usuário é em português,
-  com fontes estrangeiras permitidas e evidência original rastreável.
-- O backend publica treino validado e o cliente pode consultá-lo e usar o chat
-  sem aceite prévio do instrutor. Validação técnica não é aceite profissional.
-- O instrutor designado aceita/rejeita posteriormente; modificação cria versão.
-- Publicação verifica onboarding/restrições e versão-base; parecer identifica a
-  versão avaliada e não é herdado por novas versões.
-- Dados de clientes diferentes nunca compartilham contexto de IA.
-- Orquestrador coordena chat, triagem de resumo e geração/adaptação com busca
-  semântica fixa. Não implementar planner, pesquisa iterativa ou cadeia de agentes.
-- Até uma geração no chat; até uma análise de triagem e uma geração na ficha,
-  com limites globais e validações em código (MRF01–MRF15/RNF-18).
-- O RAG recupera somente documentos e versões aprovados; falta de suporte,
-  conflito e falha técnica têm encerramentos distintos e não contornam bloqueios.
-- Regras críticas e numéricas são validadas por código, não somente por LLM/RAG.
-- Reconhecimento facial por API real é separado da autorização e da catraca fictícia.
-- Referência confirmada pelo atendente em **Matrícula e acesso**, com um seletor
-  e prévia → matrícula ou renovação sem pagamento obrigatório → nova foto em
-  **Biometria catraca** → autorização → entrada confirmada no cadastro reconhecido.
-  A saída anônima reduz a lotação, e nova entrada do cliente requer 12 horas.
-  O simulador externo fica reservado aos ensaios legados.
-- Consulte `docs/arquitetura/fluxos-atualizados.md` para os contratos e estados.
-- A instalação validada no Windows usa serviços nativos e CompreFace dedicado.
-  INF-05–INF-07 acrescentam a instalação local com Docker Compose segundo
-  o [ADR-014](../arquitetura/decisoes/ADR-014-docker-compose-local.md).
-- O financeiro usa simulação local e registros didáticos, sem gateway.
+Consulte os [fluxos principais](../../SPEC.md#4-fluxos-principais) e a
+[sub-spec do módulo](../../SPEC.md#6-sub-specs-por-módulo). Abra detalhes
+de outras capacidades quando a tarefa afetar a integração com elas.
 
 ### Arquitetura permanente
 

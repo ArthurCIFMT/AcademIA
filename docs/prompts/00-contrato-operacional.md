@@ -5,12 +5,12 @@ as mesmas instruções em dezenas de arquivos. Sua leitura é obrigatória.
 
 ## Leitura e pré-condições
 
-Leia AGENTS.md, a visão geral/invariantes e capítulos/fontes afetados do [SPEC](../../SPEC.md), o contexto
-de execução, o cartão, os requisitos citados, os ADRs e a estratégia de testes. Leia o modelo lógico aceito quando existente
-e pertinente; FND-01/FND-02 antecedem sua criação, e FND-03 deve produzi-lo antes
-das implementações que dele dependem. Confirme no manifesto as dependências
-concluídas e os gates pertinentes fechados. Texto escrito não significa tarefa
-executada. Estado inicial dos cartões futuros: BLOQUEADO até suas dependências.
+Leia AGENTS.md, o mapa [SPEC](../../SPEC.md), a sub-spec da capacidade,
+o contexto e o cartão. Consulte as seções de requisitos, ADRs, contratos
+e testes pertinentes. Leia o modelo lógico quando afetado. FND-01/FND-02
+antecedem sua criação em FND-03. Confirme dependências e gates no
+[manifesto](README.md). Cartões futuros ficam BLOQUEADOS até terem
+dependências concluídas.
 
 ## Escopo e entregáveis
 
@@ -73,7 +73,9 @@ Não invente regras clínicas, fontes ou parâmetros financeiros para destravar 
 Mudança aprovada de comportamento atualiza a fonte da especificação, seus
 critérios/contratos e a rastreabilidade, conforme o
 [protocolo do SPEC](../../SPEC.md#9-protocolo-de-alteração-e-manutenção).
-Mantenha o mapa/resumo central e os cartões afetados coerentes.
+Mantenha a sub-spec e os cartões afetados coerentes. Ajuste o mapa
+quando mudarem navegação, decisões gerais ou estágio. Rode a verificação
+documental.
 
 Respeite ownership entre módulos. Inclua migration para novos invariantes, sem
 alterar migrations aplicadas. Atualize também o modelo textual e dicionário quando
